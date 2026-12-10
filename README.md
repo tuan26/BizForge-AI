@@ -19,6 +19,7 @@
 
 ## ⭐ Làm trước tiên
 
+- [`docs/planning/11-lean-mvp-plan.md`](docs/planning/11-lean-mvp-plan.md) — **Kế hoạch Lean MVP hiện hành** (9 workstream, ngân sách, công số, nghiệm thu, thông tin cần Founder). Constitution: [`.specify/memory/constitution.md`](.specify/memory/constitution.md)
 - [`docs/planning/10-phase-1-action-plan.md`](docs/planning/10-phase-1-action-plan.md) — **Kế hoạch giai đoạn 1 (4–5 tuần), 5 việc:** website BizForge + bảng gói, quét & đánh giá doanh nghiệp, SEO, prototype cho 5 khách, follow-up
 
 ## Bước tiếp theo
