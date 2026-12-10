@@ -1,0 +1,145 @@
+# BIZFORGE AI – KẾ HOẠCH GIAI ĐOẠN 1: 5 VIỆC LÀM TRƯỚC
+
+> **Trạng thái:** Đề xuất — chờ Founder xác nhận.
+> **Ngày tạo:** 2026-12-10
+> **Nguyên tắc:** Không xây toàn bộ nền tảng. Làm 5 việc nhỏ, dùng được ngay, để **bán được website đầu tiên** và đo số liệu thật. Các tài liệu `00`–`09` giữ làm tầm nhìn dài hạn.
+> **Thời gian dự kiến:** 4–5 tuần.
+
+---
+
+## Tổng quan
+
+| # | Việc | Phiên bản đầu (làm gì) | Chưa làm (để sau) | Thời gian |
+|---|---|---|---|---|
+| 1 | Website BizForge | Website tiếng Việt, có đủ thông tin và bảng gói dịch vụ, portfolio concept | Bản tiếng Nhật/Anh, blog, công cụ audit miễn phí | Tuần 1 |
+| 2 | Quét và đánh giá doanh nghiệp | Script quét 1 ngành × 1 thành phố (~100 doanh nghiệp), kiểm tra website, chấm điểm đơn giản, xuất ra bảng tính | Database, dashboard, chạy định kỳ, Creator Discovery | Tuần 2 |
+| 3 | Đề xuất nội dung SEO | (a) SEO cho website BizForge; (b) mục SEO trong báo cáo đánh giá gửi khách | GEO Monitoring, dịch vụ SEO thuê bao | Tuần 1–2 |
+| 4 | Tạo prototype | Chỉ cho 5 khách điểm cao nhất mà Founder duyệt; homepage Level 1–2; link riêng tư | Website đầy đủ, CMS, 3D, nhiều phương án | Tuần 3 |
+| 5 | Nhắc follow-up khi khách không phản hồi | Bảng theo dõi + lịch nhắc + mẫu tin nhắn; lần nhắc thứ 2 tặng báo cáo SEO miễn phí | CRM, gửi tin tự động | Tuần 3–5 |
+
+---
+
+## Việc 1 — Website BizForge
+
+**Mục tiêu:** Khách tìm tên BizForge sẽ thấy một website đáng tin, đẹp, có giá rõ ràng. Website cũng là sản phẩm mẫu tốt nhất.
+
+**Các trang:**
+
+- Trang chủ: giới thiệu ngắn, giá trị mang lại, nút liên hệ.
+- Dịch vụ và bảng giá: các gói (xem bên dưới).
+- Portfolio: 3–5 website concept, ghi rõ "Thiết kế concept", không dùng tên khách thật.
+- Quy trình làm việc: đánh giá → đề xuất → bản thiết kế → hoàn thiện → bàn giao và vận hành.
+- Về BizForge: thông tin thật của Founder và doanh nghiệp.
+- Liên hệ: Zalo, điện thoại, email, form.
+- Chính sách bảo mật.
+
+**Bảng gói (khung đề xuất — Founder chốt giá):**
+
+| Gói | Cấp thiết kế | Nội dung | Giá |
+|---|---|---|---|
+| Cơ bản | L1 – Premium Design | 4–5 trang, responsive, SEO kỹ thuật, CMS cơ bản | Founder chốt |
+| Nâng cao | L2 – Creative Motion | Thêm hiệu ứng chuyển động, đặt lịch hoặc form nâng cao | Founder chốt |
+| Cao cấp | L3 – Selective 3D | Thêm 3D cho sản phẩm hoặc showroom | Founder chốt / "Liên hệ" |
+| Vận hành hàng năm | — | Hosting, SSL, backup, bảo trì, hỗ trợ (Model A) | Founder chốt |
+| Mua đứt | — | Bàn giao mã nguồn, tự quản hạ tầng (Model C) | Founder chốt |
+
+**Công nghệ:** Next.js static, triển khai trên Vercel, Level 1–2. Mục tiêu: Lighthouse Mobile ≥ 90, SEO ≥ 95.
+
+**Founder cần chuẩn bị:** tên miền, logo (nếu có), thông tin liên hệ, giá các gói, hình thức pháp lý (hộ kinh doanh / công ty), ảnh và thông tin giới thiệu thật.
+
+**Hoàn thành khi:** website chạy trên tên miền thật, đạt các mục tiêu Lighthouse, form/Zalo liên hệ hoạt động, Founder duyệt.
+
+---
+
+## Việc 2 — Quét và đánh giá doanh nghiệp có cần website không
+
+**Mục tiêu:** Có danh sách khoảng 100 doanh nghiệp thật, biết ai chưa có website hoặc có website kém, chọn ra 20 khách tiềm năng nhất.
+
+**Phạm vi phiên bản đầu:**
+
+1. Founder chọn **1 ngành × 1 thành phố**, ví dụ spa ở TP.HCM hoặc nội thất ở Hà Nội.
+2. Script lấy danh sách doanh nghiệp từ Google Places API, có giới hạn ngân sách. Cần kiểm tra điều khoản lưu trữ dữ liệu của Google.
+3. Với mỗi doanh nghiệp: trạng thái hoạt động, số đánh giá, đánh giá gần nhất, website (có / không / chỉ có mạng xã hội / lỗi).
+4. Nếu có website: chụp màn hình desktop/mobile bằng Playwright, chạy Lighthouse, ghi lại các lỗi chính kèm bằng chứng.
+5. Chấm điểm theo quy tắc đơn giản, có ghi lý do. Không coi điểm là xác suất mua.
+6. Xuất ra bảng tính (CSV hoặc Google Sheet), không cần database hay dashboard.
+
+**Hoàn thành khi:** có khoảng 100 doanh nghiệp, 20 khách tiềm năng nhất được xếp hạng kèm lý do, Founder duyệt.
+
+**Founder cần chuẩn bị:** tài khoản Google Cloud và API key Places, có đặt giới hạn ngân sách.
+
+---
+
+## Việc 3 — Đề xuất nội dung SEO
+
+Gồm hai phần:
+
+**(a) SEO cho chính website BizForge**
+
+- Danh sách 10–20 từ khóa mục tiêu cho ngành và thành phố đã chọn.
+- Title, meta, structured data (LocalBusiness / Organization), sitemap, robots.
+- Tạo Google Business Profile và Google Search Console.
+- 2–3 bài viết thật sự hữu ích, ví dụ "Website spa cần có những gì". Không tạo nội dung AI hàng loạt.
+
+**(b) Mục SEO trong báo cáo đánh giá gửi khách**
+
+- Với mỗi khách tiềm năng: các lỗi SEO cụ thể (thiếu title/meta, không xuất hiện khi tìm theo tên + khu vực, tốc độ chậm…) kèm bằng chứng.
+- Đây là lý do thuyết phục khi bán hàng, đồng thời dùng làm "quà tặng" khi follow-up (Việc 5).
+
+**Hoàn thành khi:** website BizForge có SEO kỹ thuật đầy đủ và đã khai báo Search Console; mẫu báo cáo SEO cho khách được Founder duyệt.
+
+---
+
+## Việc 4 — Tạo prototype
+
+**Có, nhưng giới hạn:**
+
+- Chỉ làm cho **5 khách** điểm cao nhất mà Founder đã duyệt.
+- Mỗi prototype gồm homepage và 1–2 section chính, thiết kế Level 1–2.
+- Chỉ dùng thông tin công khai của doanh nghiệp, không bịa thông tin.
+- Link riêng tư, chặn công cụ tìm kiếm (noindex), có dòng ghi chú "Bản thiết kế đề xuất".
+- Kèm **1 trang đề xuất**: các vấn đề của website hiện tại, giải pháp, gói đề xuất, giá.
+- Ghi lại thời gian và chi phí tạo mỗi prototype.
+
+**Hoàn thành khi:** có 5 prototype và 5 trang đề xuất được Founder duyệt, sẵn sàng gửi khách.
+
+---
+
+## Việc 5 — Nhắc follow-up khi khách không phản hồi
+
+**Cách làm đơn giản:**
+
+- Một bảng theo dõi (Google Sheet hoặc Notion) gồm: khách, kênh liên hệ, ngày liên hệ, trạng thái, ngày nhắc tiếp theo, ghi chú.
+- Lịch nhắc nhờ Google Calendar hoặc bộ lọc "ngày nhắc = hôm nay".
+- Founder tự gửi tin nhắn. Claude soạn sẵn mẫu cho từng lần.
+
+**Nhịp follow-up đề xuất:**
+
+| Lần | Thời điểm | Nội dung |
+|---|---|---|
+| 1 | Ngày 0 | Giới thiệu ngắn + link prototype |
+| 2 | Ngày 3–4 | Tặng **báo cáo SEO miễn phí** cho doanh nghiệp (từ Việc 3b) |
+| 3 | Ngày 7–10 | Nhắc ngắn, hỏi có muốn điều chỉnh gì trong bản thiết kế |
+| 4 | Ngày 14–21 | Lần cuối, lịch sự; sau đó chuyển trạng thái "Chưa phản hồi" và dừng |
+
+Tôn trọng khách từ chối: dừng liên hệ ngay khi khách yêu cầu.
+
+---
+
+## Founder cần quyết định trước khi bắt đầu
+
+1. Ngành và thành phố đầu tiên.
+2. Giá các gói (Cơ bản / Nâng cao / Cao cấp / Vận hành năm / Mua đứt).
+3. Tên miền và kênh liên hệ (Zalo, điện thoại, email).
+4. Hộ kinh doanh hay công ty; cách xuất hóa đơn.
+5. Ngân sách API tối đa cho giai đoạn này.
+
+## Đo lường sau giai đoạn 1
+
+- Số doanh nghiệp đã quét, số khách tiềm năng.
+- Thời gian và chi phí tạo mỗi prototype.
+- Tỷ lệ phản hồi, tỷ lệ gặp đúng chủ doanh nghiệp.
+- Số khách quan tâm, số khách trả tiền, giá chốt.
+- Lý do khách từ chối.
+
+**Tiêu chí đánh giá:** sau khoảng 20 lần liên hệ, xem lại ngành, giá và cách tiếp cận. Chỉ tự động hóa thêm khi biết rõ bước nào tốn thời gian nhất.

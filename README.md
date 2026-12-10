@@ -17,6 +17,10 @@
 - [`docs/planning/08-commercial-ownership-deployment-model.md`](docs/planning/08-commercial-ownership-deployment-model.md) — Commercial / Ownership / Deployment Model: A (mua + vận hành), B (thuê), C (mua đứt); MANAGED vs STANDALONE; SLA; vòng đời khách hàng — **thay thế mục 11 của `03` (đổi tên B ↔ C)**
 - [`docs/planning/09-customer-subscription-contract-revenue.md`](docs/planning/09-customer-subscription-contract-revenue.md) — Quản lý khách hàng sau bán: gói dịch vụ có phiên bản, hợp đồng (snapshot giá), subscription 1–2–3–5 năm, thanh toán thủ công, doanh thu phân bổ, gia hạn, hỗ trợ, dashboard
 
+## ⭐ Làm trước tiên
+
+- [`docs/planning/10-phase-1-action-plan.md`](docs/planning/10-phase-1-action-plan.md) — **Kế hoạch giai đoạn 1 (4–5 tuần), 5 việc:** website BizForge + bảng gói, quét & đánh giá doanh nghiệp, SEO, prototype cho 5 khách, follow-up
+
 ## Bước tiếp theo
 
 1. Founder xem lại bản đề xuất.
