@@ -11,9 +11,10 @@
 - [`docs/planning/02-international-expansion-addendum.md`](docs/planning/02-international-expansion-addendum.md) — Bổ sung: module đa quốc gia, chiến lược 5 giai đoạn, đánh giá tổng thể, hướng khách Nhật/quốc tế
 - [`docs/planning/03-expanded-vision-and-requirements.md`](docs/planning/03-expanded-vision-and-requirements.md) — **Bản mở rộng mới nhất (20 mục):** Digital Growth Platform cho doanh nghiệp + creator, Prospect đa loại, Creator Discovery, 3 mô hình kinh doanh, hạ tầng, SEO VN/JP, White Label, yêu cầu phân tích ảnh hưởng
 - [`docs/planning/04-seo-aeo-geo-requirements.md`](docs/planning/04-seo-aeo-geo-requirements.md) — Bổ sung SEO, AEO, GEO: AI Search Visibility Monitoring, GEO Scoring, Brand Entity, CMS SEO, dịch vụ SEO/GEO
+- [`docs/planning/05-creative-website-engine.md`](docs/planning/05-creative-website-engine.md) — Advanced Creative Website Engine: đánh giá công nghệ 3D/animation/OSS/Agent Skills, Brand DNA, Creative Effects Registry, 3D asset pipeline, Design Quality Gate, 5 PoC
 
 ## Bước tiếp theo
 
 1. Founder xem lại bản đề xuất.
 2. Khởi tạo Spec-Kit (`specify init ... --integration claude`).
-3. Chạy Master Prompt kèm các file bổ sung `02` → `04` → dừng tại cổng G0 / báo cáo phân tích ảnh hưởng để Founder duyệt.
+3. Chạy Master Prompt kèm các file bổ sung `02` → `05` → dừng tại cổng G0 / báo cáo phân tích ảnh hưởng để Founder duyệt.
