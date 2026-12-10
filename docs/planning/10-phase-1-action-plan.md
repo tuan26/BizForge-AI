@@ -58,7 +58,7 @@
 **Phạm vi phiên bản đầu:**
 
 1. **Quét thăm dò ngành (2a)** — theo quyết định của Founder (2026-12-10): BizForge tự đề xuất ngành, Founder không cần chọn trước.
-   - Founder chỉ chọn **thành phố** (nên là nơi Founder có thể gặp khách trực tiếp).
+   - Founder liên hệ khách **online** (Zalo, điện thoại, email, Facebook), nên **không giới hạn thành phố**. BizForge quét thăm dò cả ngành lẫn khu vực (ví dụ TP.HCM, Hà Nội, Đà Nẵng và các tỉnh/thành khác) và đề xuất.
    - Quét mẫu nhỏ ~20 doanh nghiệp × 5–6 ngành ứng viên (ví dụ: spa/thẩm mỹ, nhà hàng, nội thất, nha khoa, trung tâm giáo dục, khách sạn/homestay).
    - So sánh theo ngành: % chưa có website, % website kém, mức độ hoạt động (đánh giá gần đây), dấu hiệu khả năng chi trả (giá dịch vụ, số chi nhánh), mức cạnh tranh.
    - BizForge đề xuất **1–2 ngành** kèm lý do và bằng chứng; Founder duyệt.
@@ -162,7 +162,7 @@ Tôn trọng khách từ chối: dừng liên hệ ngay khi khách yêu cầu.
 
 ## Founder cần quyết định trước khi bắt đầu
 
-1. Thành phố đầu tiên (ngành do BizForge quét thăm dò và đề xuất — Việc 2a).
+1. ~~Ngành và thành phố~~ — không cần chọn trước: BizForge quét thăm dò và đề xuất (Việc 2a); Founder chỉ duyệt kết quả.
 2. Giá các gói (Cơ bản / Nâng cao / Cao cấp / Vận hành năm / Mua đứt).
 3. Tên miền và kênh liên hệ (Zalo, điện thoại, email).
 4. Hộ kinh doanh hay công ty; cách xuất hóa đơn.
