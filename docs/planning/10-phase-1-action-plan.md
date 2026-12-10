@@ -15,7 +15,7 @@
 | 2 | Quét và đánh giá doanh nghiệp | Script quét 1 ngành × 1 thành phố (~100 doanh nghiệp), kiểm tra website, chấm điểm đơn giản, xuất ra bảng tính | Database, dashboard, chạy định kỳ, Creator Discovery | Tuần 2 |
 | 3 | Đề xuất nội dung SEO | (a) SEO cho website BizForge; (b) mục SEO trong báo cáo đánh giá gửi khách | GEO Monitoring, dịch vụ SEO thuê bao | Tuần 1–2 |
 | 4 | Tạo prototype | Chỉ cho 5 khách điểm cao nhất mà Founder duyệt; homepage Level 1–2; link riêng tư | Website đầy đủ, CMS, 3D, nhiều phương án | Tuần 3 |
-| 5 | Nhắc follow-up khi khách không phản hồi | Bảng theo dõi + lịch nhắc + mẫu tin nhắn; lần nhắc thứ 2 tặng báo cáo SEO miễn phí | CRM, gửi tin tự động | Tuần 3–5 |
+| 5 | Nhắc **Founder** follow-up khi khách không phản hồi | Hệ thống chỉ nhắc Founder; Founder tự nhắc khách. Bảng theo dõi + lịch nhắc + mẫu tin nhắn; lần nhắc thứ 2 tặng báo cáo SEO miễn phí | CRM, gửi tin tự động | Tuần 3–5 |
 
 ---
 
@@ -105,13 +105,15 @@ Gồm hai phần:
 
 ---
 
-## Việc 5 — Nhắc follow-up khi khách không phản hồi
+## Việc 5 — Nhắc Founder follow-up khi khách không phản hồi
+
+> **Quyết định của Founder (2026-12-10):** Hệ thống **chỉ nhắc Founder**. Founder **tự nhắc khách** bằng tay. **Không** tự động gửi tin nhắn, email, Zalo hay gọi điện cho khách.
 
 **Cách làm đơn giản:**
 
 - Một bảng theo dõi (Google Sheet hoặc Notion) gồm: khách, kênh liên hệ, ngày liên hệ, trạng thái, ngày nhắc tiếp theo, ghi chú.
-- Lịch nhắc nhờ Google Calendar hoặc bộ lọc "ngày nhắc = hôm nay".
-- Founder tự gửi tin nhắn. Claude soạn sẵn mẫu cho từng lần.
+- Nhắc Founder qua Google Calendar hoặc bộ lọc "ngày nhắc = hôm nay": mỗi sáng Founder thấy danh sách khách cần liên hệ lại.
+- Founder tự gửi tin nhắn cho khách. Claude chỉ soạn sẵn mẫu cho từng lần để Founder chỉnh và gửi.
 
 **Nhịp follow-up đề xuất:**
 
