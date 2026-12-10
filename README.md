@@ -15,9 +15,10 @@
 - [`docs/planning/06-performance-first-creative-design.md`](docs/planning/06-performance-first-creative-design.md) — Nguyên tắc Performance-first: 4 cấp độ thiết kế, Performance Budget (Lighthouse/Core Web Vitals), tách Prototype vs Production Scope — **ưu tiên hơn `05` khi mâu thuẫn**
 - [`docs/planning/07-solution-recommendation-multi-tier-proposal.md`](docs/planning/07-solution-recommendation-multi-tier-proposal.md) — Solution Recommendation & Multi-tier Proposal: 5 nhóm điểm, 1–3 phương án/khách, Pricing Engine VND/JPY, trang đề xuất cho khách, học từ dữ liệu sales
 - [`docs/planning/08-commercial-ownership-deployment-model.md`](docs/planning/08-commercial-ownership-deployment-model.md) — Commercial / Ownership / Deployment Model: A (mua + vận hành), B (thuê), C (mua đứt); MANAGED vs STANDALONE; SLA; vòng đời khách hàng — **thay thế mục 11 của `03` (đổi tên B ↔ C)**
+- [`docs/planning/09-customer-subscription-contract-revenue.md`](docs/planning/09-customer-subscription-contract-revenue.md) — Quản lý khách hàng sau bán: gói dịch vụ có phiên bản, hợp đồng (snapshot giá), subscription 1–2–3–5 năm, thanh toán thủ công, doanh thu phân bổ, gia hạn, hỗ trợ, dashboard
 
 ## Bước tiếp theo
 
 1. Founder xem lại bản đề xuất.
 2. Khởi tạo Spec-Kit (`specify init ... --integration claude`).
-3. Chạy Master Prompt kèm các file bổ sung `02` → `08` → dừng tại cổng G0 / báo cáo phân tích ảnh hưởng để Founder duyệt.
+3. Chạy Master Prompt kèm các file bổ sung `02` → `09` → dừng tại cổng G0 / báo cáo phân tích ảnh hưởng để Founder duyệt.
