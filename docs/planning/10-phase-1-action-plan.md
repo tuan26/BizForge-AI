@@ -13,9 +13,9 @@
 |---|---|---|---|---|
 | 1 | Website BizForge | Website tiếng Việt, có đủ thông tin và bảng gói dịch vụ, portfolio concept | Bản tiếng Nhật/Anh, blog, công cụ audit miễn phí | Tuần 1 |
 | 2 | Quét và đánh giá doanh nghiệp | Script quét 1 ngành × 1 thành phố (~100 doanh nghiệp), kiểm tra website, chấm điểm đơn giản, xuất ra bảng tính | Database, dashboard, chạy định kỳ, Creator Discovery | Tuần 2 |
-| 3 | Đề xuất nội dung SEO | (a) SEO cho website BizForge; (b) mục SEO trong báo cáo đánh giá gửi khách | GEO Monitoring, dịch vụ SEO thuê bao | Tuần 1–2 |
+| 3 | SEO & phân tích cơ hội kinh doanh | (a) SEO cho website BizForge; (b) báo cáo gửi khách (đã có web hoặc chưa): lỗi SEO, web nên có gì, web mới mang lại gì cho kinh doanh, đề xuất ưu tiên | GEO Monitoring, dịch vụ SEO thuê bao | Tuần 1–2 |
 | 4 | Tạo prototype | Chỉ cho 5 khách điểm cao nhất mà Founder duyệt; homepage Level 1–2; link riêng tư | Website đầy đủ, CMS, 3D, nhiều phương án | Tuần 3 |
-| 5 | Nhắc **Founder** follow-up khi khách không phản hồi | Hệ thống chỉ nhắc Founder; Founder tự nhắc khách. Bảng theo dõi + lịch nhắc + mẫu tin nhắn; lần nhắc thứ 2 tặng báo cáo SEO miễn phí | CRM, gửi tin tự động | Tuần 3–5 |
+| 5 | Nhắc **Founder** follow-up khi khách không phản hồi | Hệ thống chỉ nhắc Founder; Founder tự nhắc khách. Bảng theo dõi + lịch nhắc + mẫu tin nhắn; lần nhắc thứ 2 tặng báo cáo "SEO & Cơ hội kinh doanh" miễn phí | CRM, gửi tin tự động | Tuần 3–5 |
 
 ---
 
@@ -70,7 +70,7 @@
 
 ---
 
-## Việc 3 — Đề xuất nội dung SEO
+## Việc 3 — SEO và phân tích cơ hội kinh doanh
 
 Gồm hai phần:
 
@@ -81,12 +81,38 @@ Gồm hai phần:
 - Tạo Google Business Profile và Google Search Console.
 - 2–3 bài viết thật sự hữu ích, ví dụ "Website spa cần có những gì". Không tạo nội dung AI hàng loạt.
 
-**(b) Mục SEO trong báo cáo đánh giá gửi khách**
+**(b) Báo cáo "SEO & Cơ hội kinh doanh" gửi khách — cho cả khách đã có web và chưa có web**
 
-- Với mỗi khách tiềm năng: các lỗi SEO cụ thể (thiếu title/meta, không xuất hiện khi tìm theo tên + khu vực, tốc độ chậm…) kèm bằng chứng.
-- Đây là lý do thuyết phục khi bán hàng, đồng thời dùng làm "quà tặng" khi follow-up (Việc 5).
+> **Bổ sung theo yêu cầu Founder (2026-12-10):** Báo cáo không chỉ liệt kê lỗi SEO, mà phải phân tích **website của khách nên có những gì** và **website mới có thể mang lại gì cho việc kinh doanh của họ**.
 
-**Hoàn thành khi:** website BizForge có SEO kỹ thuật đầy đủ và đã khai báo Search Console; mẫu báo cáo SEO cho khách được Founder duyệt.
+Báo cáo gồm 4 phần:
+
+1. **Hiện trạng**
+   - *Khách đã có web:* lỗi SEO cụ thể (thiếu title/meta, chậm, không thân thiện mobile, không xuất hiện khi tìm theo tên + khu vực…), lỗi giao diện và trải nghiệm, kèm ảnh chụp và số đo.
+   - *Khách chưa có web:* khách đang có mặt ở đâu (Google Maps, Facebook, Zalo…), khi khách hàng tìm dịch vụ đó ở khu vực thì thấy ai, doanh nghiệp đang bỏ lỡ những gì.
+2. **Website nên có những gì** — theo ngành nghề. Ví dụ:
+   - Spa: bảng dịch vụ và giá, đặt lịch online, hình ảnh không gian thật, đội ngũ, chính sách, bản đồ, nút Zalo.
+   - Nhà hàng: menu có giá, đặt bàn, giờ mở cửa, hình món ăn, chỉ đường.
+   - Nội thất: portfolio dự án, quy trình, form yêu cầu báo giá, showroom.
+   - So sánh: website hiện tại đã có / còn thiếu (với khách chưa có web: tất cả là cơ hội).
+3. **Website mới mang lại gì cho kinh doanh**
+   - Được tìm thấy khi khách hàng tìm trên Google, Google Maps và công cụ AI.
+   - Nhận đặt lịch, đặt bàn, yêu cầu báo giá 24/7, giảm việc trả lời tin nhắn lặp lại.
+   - Tăng độ tin cậy và hình ảnh thương hiệu so với đối thủ trong khu vực.
+   - Ít phụ thuộc vào mạng xã hội; có kênh riêng mà doanh nghiệp kiểm soát.
+   - Có thể mở rộng sau: chatbot, CRM, chăm sóc khách hàng cũ.
+4. **Đề xuất cải thiện ưu tiên** — 3–5 việc quan trọng nhất, gắn với gói dịch vụ phù hợp. Có thể kèm vài gợi ý khách tự làm được ngay (ví dụ cập nhật Google Business Profile) để tạo thiện cảm.
+
+**Nguyên tắc:**
+
+- Mỗi nhận định có bằng chứng (ảnh chụp, kết quả tìm kiếm, số đo) hoặc ghi rõ là đề xuất/giả định.
+- **Không hứa con số cụ thể** (ví dụ "tăng 30% khách", "lên Top 1 Google") khi chưa có dữ liệu.
+- Không bịa thông tin về doanh nghiệp của khách.
+- Viết ngắn gọn, dễ hiểu cho chủ doanh nghiệp không rành kỹ thuật (1–2 trang).
+
+Báo cáo này dùng làm lý do thuyết phục khi liên hệ lần đầu và làm "quà tặng" khi follow-up (Việc 5).
+
+**Hoàn thành khi:** website BizForge có SEO kỹ thuật đầy đủ và đã khai báo Search Console; mẫu báo cáo "SEO & Cơ hội kinh doanh" (1 bản cho khách đã có web, 1 bản cho khách chưa có web) được Founder duyệt.
 
 ---
 
@@ -120,7 +146,7 @@ Gồm hai phần:
 | Lần | Thời điểm | Nội dung |
 |---|---|---|
 | 1 | Ngày 0 | Giới thiệu ngắn + link prototype |
-| 2 | Ngày 3–4 | Tặng **báo cáo SEO miễn phí** cho doanh nghiệp (từ Việc 3b) |
+| 2 | Ngày 3–4 | Tặng **báo cáo "SEO & Cơ hội kinh doanh" miễn phí** cho doanh nghiệp (từ Việc 3b) |
 | 3 | Ngày 7–10 | Nhắc ngắn, hỏi có muốn điều chỉnh gì trong bản thiết kế |
 | 4 | Ngày 14–21 | Lần cuối, lịch sự; sau đó chuyển trạng thái "Chưa phản hồi" và dừng |
 
