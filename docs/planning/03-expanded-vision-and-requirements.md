@@ -412,6 +412,8 @@ Mọi cam kết thương mại cần được Founder xác nhận.
 
 ## 11. Mô hình kinh doanh và thanh toán
 
+> ⚠️ **Đã được thay thế bởi [`08-commercial-ownership-deployment-model.md`](./08-commercial-ownership-deployment-model.md).** Lưu ý: tài liệu `08` đổi tên — Model B = Thuê (Website-as-a-Service), Model C = Mua đứt (Standalone). Nội dung bên dưới chỉ giữ lại để tham chiếu.
+
 Hỗ trợ ba mô hình kinh doanh.
 
 ### Model A – Thiết kế và vận hành trọn gói
