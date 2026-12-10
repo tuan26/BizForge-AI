@@ -12,7 +12,7 @@
 | # | Việc | Phiên bản đầu (làm gì) | Chưa làm (để sau) | Thời gian |
 |---|---|---|---|---|
 | 1 | Website BizForge | Website tiếng Việt, có đủ thông tin và bảng gói dịch vụ, portfolio concept | Bản tiếng Nhật/Anh, blog, công cụ audit miễn phí | Tuần 1 |
-| 2 | Quét và đánh giá doanh nghiệp | Script quét 1 ngành × 1 thành phố (~100 doanh nghiệp), kiểm tra website, chấm điểm đơn giản, xuất ra bảng tính | Database, dashboard, chạy định kỳ, Creator Discovery | Tuần 2 |
+| 2 | Quét và đánh giá doanh nghiệp | (2a) Quét thăm dò 5–6 ngành, BizForge đề xuất 1–2 ngành tốt nhất; (2b) quét sâu ngành được chọn (~100 doanh nghiệp), kiểm tra website, chấm điểm đơn giản, xuất ra bảng tính | Database, dashboard, chạy định kỳ, Creator Discovery | Tuần 2 |
 | 3 | SEO & phân tích cơ hội kinh doanh | (a) SEO cho website BizForge; (b) báo cáo gửi khách (đã có web hoặc chưa): lỗi SEO, web nên có gì, web mới mang lại gì cho kinh doanh, đề xuất ưu tiên | GEO Monitoring, dịch vụ SEO thuê bao | Tuần 1–2 |
 | 4 | Tạo prototype | Chỉ cho 5 khách điểm cao nhất mà Founder duyệt; homepage Level 1–2; link riêng tư | Website đầy đủ, CMS, 3D, nhiều phương án | Tuần 3 |
 | 5 | Nhắc **Founder** follow-up khi khách không phản hồi | Hệ thống chỉ nhắc Founder; Founder tự nhắc khách. Bảng theo dõi + lịch nhắc + mẫu tin nhắn; lần nhắc thứ 2 tặng báo cáo "SEO & Cơ hội kinh doanh" miễn phí | CRM, gửi tin tự động | Tuần 3–5 |
@@ -57,7 +57,13 @@
 
 **Phạm vi phiên bản đầu:**
 
-1. Founder chọn **1 ngành × 1 thành phố**, ví dụ spa ở TP.HCM hoặc nội thất ở Hà Nội.
+1. **Quét thăm dò ngành (2a)** — theo quyết định của Founder (2026-12-10): BizForge tự đề xuất ngành, Founder không cần chọn trước.
+   - Founder chỉ chọn **thành phố** (nên là nơi Founder có thể gặp khách trực tiếp).
+   - Quét mẫu nhỏ ~20 doanh nghiệp × 5–6 ngành ứng viên (ví dụ: spa/thẩm mỹ, nhà hàng, nội thất, nha khoa, trung tâm giáo dục, khách sạn/homestay).
+   - So sánh theo ngành: % chưa có website, % website kém, mức độ hoạt động (đánh giá gần đây), dấu hiệu khả năng chi trả (giá dịch vụ, số chi nhánh), mức cạnh tranh.
+   - BizForge đề xuất **1–2 ngành** kèm lý do và bằng chứng; Founder duyệt.
+   - Lý do vẫn cần tập trung 1–2 ngành ở giai đoạn đầu: portfolio mẫu, mẫu báo cáo, kịch bản chào hàng phải đúng ngành mới thuyết phục; chi phí API thấp; số liệu đủ để biết cách tiếp cận nào hiệu quả.
+   - Bước 2–6 bên dưới (quét sâu ~100 doanh nghiệp) áp dụng cho ngành được chọn.
 2. Script lấy danh sách doanh nghiệp từ Google Places API, có giới hạn ngân sách. Cần kiểm tra điều khoản lưu trữ dữ liệu của Google.
 3. Với mỗi doanh nghiệp: trạng thái hoạt động, số đánh giá, đánh giá gần nhất, website (có / không / chỉ có mạng xã hội / lỗi).
 4. Nếu có website: chụp màn hình desktop/mobile bằng Playwright, chạy Lighthouse, ghi lại các lỗi chính kèm bằng chứng.
@@ -156,7 +162,7 @@ Tôn trọng khách từ chối: dừng liên hệ ngay khi khách yêu cầu.
 
 ## Founder cần quyết định trước khi bắt đầu
 
-1. Ngành và thành phố đầu tiên.
+1. Thành phố đầu tiên (ngành do BizForge quét thăm dò và đề xuất — Việc 2a).
 2. Giá các gói (Cơ bản / Nâng cao / Cao cấp / Vận hành năm / Mua đứt).
 3. Tên miền và kênh liên hệ (Zalo, điện thoại, email).
 4. Hộ kinh doanh hay công ty; cách xuất hóa đơn.
