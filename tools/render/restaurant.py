@@ -41,10 +41,12 @@ for p in me.polygons: p.use_smooth = True
 assign(rice, grain_m); rice.location = RB
 # tea cup + tea
 TC = (0.30, 0.34, T); c = lathe("cup", [(0,0),(0.08,0),(0.085,0.01),(0.12,0.10),(0.115,0.10),(0.075,0.015),(0,0.015)]); assign(c, white); c.location = TC
-tea = lathe("tea", [(0,0.075),(0.108,0.075)]); assign(tea, mat("tea", (0.80,0.50,0.12), rough=0.0, trans=0.95, ior=1.33)); tea.location = TC
+bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=0.074, radius2=0.1, depth=0.055, location=(TC[0], TC[1], TC[2]+0.0475)); tea = bpy.context.object
+assign(tea, mat("tea", (0.85,0.55,0.18), rough=0.0, trans=1.0, ior=1.33)); smooth(tea, sub=0)
 # sauce dish
 SD = (0.42, -0.05, T); bowl("sauce", SD, 0.11, 0.035, white)
-soy = lathe("soy", [(0,0.034),(0.095,0.034)]); assign(soy, mat("soy", (0.08,0.03,0.01), rough=0.02, coat=1.0)); soy.location = SD
+bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.094, depth=0.008, location=(SD[0], SD[1], SD[2]+0.031)); soy = bpy.context.object
+assign(soy, mat("soy", (0.015,0.006,0.003), rough=0.03, coat=1.0)); smooth(soy, sub=0)
 # chopsticks on a ceramic rest (laid off the tray)
 dark = mat("ebony", (0.10,0.07,0.05), rough=0.35, coat=0.4)
 bpy.ops.mesh.primitive_cube_add(location=(0.72, 0.25, T+0.015)); rest = bpy.context.object; rest.scale = (0.035, 0.07, 0.015)
@@ -56,7 +58,7 @@ SUN = (35, 0, 120)
 sun(SUN, strength=5.0, angle=4.0, color=(1.0,0.88,0.72))
 area((-3, -3, 2.5), (60, 0, -45), size=5, power=110, color=(1.0,0.95,0.9))
 if VAR == "hero":
-    camera((-0.05, -1.75, 0.95), (0.05, 0.02, 0.12), lens=55, fstop=3.5)
+    camera((-0.02, -1.6, 0.78), (0.08, 0.05, 0.14), lens=62, fstop=3.2)
 else:
     camera((-0.25, -1.25, 0.62), (-0.32, 0.12, 0.17), lens=85, fstop=2.2)
 render(OUT)
