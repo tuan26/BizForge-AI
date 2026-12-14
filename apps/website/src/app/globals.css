@@ -18,6 +18,38 @@
   --font-mono: var(--font-jbm), ui-monospace, monospace;
 
   --ease-forge: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ── Design System V2 (light) — see specs/003-website-v2-redesign/design-system-v2.md ── */
+  --color-paper: #ffffff;
+  --color-paper-2: #f8fafc;
+  --color-cloud: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-ink: #111827;
+  --color-ink-2: #334155;
+  --color-muted: #64748b;      /* ≥4.5:1 on paper / paper-2 only */
+  --color-muted-strong: #475569; /* use on cloud */
+  --color-accent: #f97316;      /* brand orange: graphics, dots, focus — never body text (2.8:1) */
+  --color-accent-ink: #c2410c;  /* orange for text/links/buttons on white (5.2:1) */
+  --color-accent-deep: #9a3412;
+  --color-accent-wash: #fff7ed;
+
+  --font-v2: var(--v2-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-v2-display: var(--v2-display, var(--v2-sans)), "Helvetica Neue", Arial, sans-serif;
+
+  --radius-frame: 14px;
+  --radius-device: 34px;
+  --radius-control: 10px;
+
+  --shadow-hair: 0 0 0 1px rgb(15 23 42 / 0.06);
+  --shadow-float: 0 1px 2px rgb(15 23 42 / 0.05), 0 12px 32px -12px rgb(15 23 42 / 0.14);
+  --shadow-device: 0 2px 6px rgb(15 23 42 / 0.05), 0 40px 80px -32px rgb(15 23 42 / 0.32);
+
+  --spacing-section: clamp(5rem, 10vw, 9rem);
+  --spacing-gutter: clamp(1.25rem, 4vw, 3rem);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --breakpoint-3xl: 120rem;
 }
 
 html {
@@ -136,3 +168,31 @@ body {
   10% { opacity: 1; }
   100% { transform: translate(24px, -80vh); opacity: 0; }
 }
+
+/* ── V2 light surfaces: previews live under .v2 and never inherit the V1 dark chrome ── */
+html:has(.v2) { background: var(--color-paper); color: var(--color-ink); }
+body:has(.v2).grain::before { display: none; }
+.v2 {
+  color-scheme: light; /* V1 root sets dark: native checkbox/scrollbar must render light here */
+  --dur-fast: 160ms; --dur-base: 280ms; --dur-slow: 560ms;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-v2);
+  font-feature-settings: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.v2 ::selection { background: var(--color-accent-wash); color: var(--color-accent-deep); }
+.v2 :focus-visible { outline: 2px solid var(--color-accent-ink); outline-offset: 3px; border-radius: 4px; }
+.v2 .tnum { font-variant-numeric: tabular-nums; }
+.v2 h1, .v2 h2, .v2 h3 { font-family: var(--font-v2-display); text-wrap: balance; }
+.v2 p { text-wrap: pretty; }
+/* mockups scale with their frame: every size inside is in cqi */
+.cq { container-type: inline-size; }
+
+/* V2 motion: one authored moment per direction; all killed by prefers-reduced-motion above */
+@keyframes v2-rise { from { opacity: 0; transform: translateY(28px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes v2-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes v2-fade { from { opacity: 0; } to { opacity: 1; } }
+.v2-rise { animation: v2-rise 900ms var(--ease-out-expo) 120ms both; }
+.v2-wipe { animation: v2-wipe 620ms var(--ease-out-expo) both; }
+.v2-fade { animation: v2-fade 420ms ease-out both; }

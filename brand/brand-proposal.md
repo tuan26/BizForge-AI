@@ -1,4 +1,4 @@
-# BizForge: Brand proposal v1
+# BizForge: Brand proposal v1 (ĐÃ THAY THẾ bởi V2, xem brand/v2 và specs/003)
 
 > **Trạng thái:** Founder đã chốt tên, slogan, mascot, màu và tính cách (2026-12-14). Logo có 3 phương án và **chờ Founder chọn**. Tên miền và nhãn hiệu **chưa kiểm tra chính thức** (xem §7).
 

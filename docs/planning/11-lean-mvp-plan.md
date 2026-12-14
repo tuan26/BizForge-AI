@@ -32,7 +32,7 @@ SALES                                        [liên hệ khách đầu tiên ▶
 | WS | Mục tiêu | Deliverables | Trạng thái | Blocker | Chi phí thực tế |
 |---|---|---|---|---|---|
 | WS1 | Chọn phân khúc ưu tiên (doanh nghiệp + creator/cá nhân) bằng dữ liệu | Tool quét `tools/scan`, bảng so sánh, đề xuất | Đang chuẩn bị tool | B1, B2 | 0 |
-| WS2 | Website BizForge cao cấp | `apps/website`, brand, pricing config | **v1 xong local — chờ Founder review** (Lighthouse mobile 94 · A11y 100 · SEO 100 khi indexable; Playwright 16/16) | B3 (để deploy production) | 0 |
+| WS2 | Website BizForge cao cấp | `apps/website`, brand, pricing config | **V1 không duyệt thẩm mỹ → V2 redesign: 3 phương án preview xong, chờ Founder chọn** (specs/003) | B3 (để deploy production) | 0 |
 | WS3 | 2–3 mẫu L1/L2/L3 | `apps/samples` | Chờ phân khúc (WS1) | — | — |
 | WS4 | ~100 khách, top 20 có bằng chứng | `data/prospects` | Chờ WS1 | B1, B2 | — |
 | WS5 | Báo cáo + 2–3 phương án/khách | báo cáo gửi khách + bản nội bộ | Chờ WS4 | — | — |
