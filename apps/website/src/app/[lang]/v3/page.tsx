@@ -37,7 +37,7 @@ export default async function HomeV3() {
         <section className="mx-auto grid max-w-[1360px] items-center gap-14 px-5 pb-24 pt-12 md:px-8 lg:grid-cols-12 lg:gap-10 lg:pb-32 lg:pt-20">
           <div className="lg:col-span-5">
             <p className={eyebrow}>Studio thiết kế website · Việt Nam</p>
-            <h1 className="mt-5 text-[clamp(2.5rem,4.8vw,4.4rem)] font-semibold leading-[1.0] tracking-[-0.035em] [font-variation-settings:'wdth'_90]">
+            <h1 className="mt-5 text-[clamp(2.4rem,4.2vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.022em] [font-variation-settings:'wdth'_96]">
               <span className="block">{brand.h1Lines[0]}</span>
               <span className="block">Kinh doanh <span className="relative whitespace-nowrap">bứt phá.<svg viewBox="0 0 200 12" className="absolute -bottom-1.5 left-0 w-full" aria-hidden><path d="M2 9C50 3 120 2 198 6" stroke="#F97316" strokeWidth="4" fill="none" strokeLinecap="round" /></svg></span></span>
             </h1>

@@ -4,5 +4,7 @@
 - [x] T3 Concept Lặng, Mộc, Sương (`/vi/concepts/*`)
 - [x] T4 Logo V3 (`brand/v3/logo`)
 - [x] T5 Homepage V3 (`/vi/v3`) dùng screenshot thật của concept
-- [ ] T6 Vòng review trực quan 1→n (`research/02-visual-review.md`)
+- [x] T6 Review vòng 1: sửa tràn ngang Mộc, H1 quá chặt, điện thoại che tiêu đề, đưa Sương lên đầu
+- [x] T6b Asset Library tối giản (`assets/library`) + danh sách ảnh ChatGPT (`image-requests.md`)
+- [~] Dừng Blender theo chỉ đạo Founder; 4 ảnh chi tiết đang là bản cắt tạm
 - [ ] T7 Founder duyệt → mới build bản chính thức (Phase 5)

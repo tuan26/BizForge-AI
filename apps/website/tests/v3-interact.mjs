@@ -24,7 +24,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   p = await b.newPage({ viewport: vp });
   await p.goto(`${base}/vi/concepts/moc`, { waitUntil: "networkidle" });
   await p.getByRole("tab", { name: "Xuân" }).click();
-  ok(await p.getByText("Nộm hoa chuối").isVisible(), `${tag} moc season tab`);
+  ok(await p.getByText("Nộm hoa chuối").waitFor({ timeout: 4000 }).then(() => true, () => false), `${tag} moc season tab`);
   await p.getByRole("button", { name: "Thêm một khách" }).click();
   ok((await p.locator("#dat-ban output").textContent()) === "3", `${tag} moc guests stepper`);
   for (let k = 0; k < 6; k++) { // find an available slot
@@ -32,7 +32,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await p.locator("#dat-ban button[aria-pressed]").nth(k + 1).click();
   }
   await p.getByRole("button", { name: "Giữ chỗ" }).click();
-  ok(await p.getByText("Đã giữ chỗ.").isVisible(), `${tag} moc reservation`);
+  ok(await p.getByText("Đã giữ chỗ.").waitFor({ timeout: 4000 }).then(() => true, () => false), `${tag} moc reservation`);
   await p.locator("#dat-ban").screenshot({ path: `${ev}/flow-moc-${tag}.jpg`, type: "jpeg", quality: 80 });
   await p.close();
   // Sương: size → add → drawer → qty
@@ -45,7 +45,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   ok(await p.getByRole("dialog").getByText("1.980.000đ").isVisible(), `${tag} suong cart total 2×990.000`);
   await p.screenshot({ path: `${ev}/flow-suong-${tag}.jpg`, type: "jpeg", quality: 80 });
   await p.keyboard.press("Escape");
-  ok(!(await p.getByRole("dialog").count()), `${tag} suong drawer closes on Escape`);
+  ok(await p.getByRole("dialog").waitFor({ state: "detached", timeout: 4000 }).then(() => true, () => false), `${tag} suong drawer closes on Escape`);
   await p.close();
   // Home V3: hero tabs switch
   p = await b.newPage({ viewport: vp });

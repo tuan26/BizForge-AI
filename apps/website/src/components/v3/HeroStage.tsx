@@ -33,7 +33,7 @@ export function HeroStage({ lang }: { lang: string }) {
             </AnimatePresence>
           </div>
         </div>
-        <div className="absolute -bottom-8 -left-4 hidden w-[23%] overflow-hidden rounded-[22px] bg-white p-1.5 shadow-[0_24px_50px_-20px_rgba(17,24,39,.45)] ring-1 ring-black/10 sm:block lg:-left-10">
+        <div className="absolute -bottom-8 -right-4 hidden w-[21%] overflow-hidden rounded-[22px] bg-white p-1.5 shadow-[0_24px_50px_-20px_rgba(17,24,39,.45)] ring-1 ring-black/10 sm:block lg:-right-8">
           <div className="relative aspect-[390/844] overflow-hidden rounded-[17px] bg-cloud">
             <AnimatePresence initial={false}>
               <motion.img key={c.id} src={`/v3/shots/${c.id}-mobile.webp`} alt="" className="absolute inset-0 size-full object-cover object-top"
@@ -44,7 +44,7 @@ export function HeroStage({ lang }: { lang: string }) {
         <span className="absolute right-3 top-14 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-ink ring-1 ring-black/10">Concept · thương hiệu hư cấu</span>
       </div>
 
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 sm:pl-[22%] lg:pl-[19%]">
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 sm:pr-[22%] lg:pr-[17%]">
         <div role="tablist" aria-label="Chọn mẫu website" className="flex flex-wrap gap-1.5">
           {portfolio.map((p, k) => (
             <button key={p.id} role="tab" aria-selected={k === i} onClick={() => pick(k)}

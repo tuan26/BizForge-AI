@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "cosmetics-hero-001",
+      "file": "files/cosmetics/cosmetics-hero-001.png",
+      "industry": "cosmetics",
+      "type": "hero",
+      "style": "soft natural light, minimal still life",
+      "source": "bizforge-render",
+      "license": "Owned by BizForge (procedural Blender render)",
+      "commercial": true,
+      "aspect": "16:9",
+      "resolution": "1920x1080",
+      "bytes": 2084803,
+      "alt": "Chai serum, hũ kem và chai xịt khoáng trên khối đá travertine, bóng lá trên tường",
+      "added": "2026-12-14",
+      "usage": [
+        {
+          "project": "suong",
+          "date": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "cosmetics-detail-002",
+      "file": "files/cosmetics/cosmetics-detail-002.png",
+      "industry": "cosmetics",
+      "type": "detail",
+      "style": "soft natural light, minimal still life",
+      "source": "bizforge-render",
+      "license": "Owned by BizForge (procedural Blender render)",
+      "commercial": true,
+      "aspect": "4:3",
+      "resolution": "1440x1080",
+      "bytes": 1624051,
+      "alt": "Cận cảnh chai serum thuỷ tinh in chữ Sương",
+      "added": "2026-12-14",
+      "usage": [
+        {
+          "project": "suong",
+          "date": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "spa-hero-001",
+      "file": "files/spa/spa-hero-001.png",
+      "industry": "spa",
+      "type": "hero",
+      "style": "soft natural light, minimal still life",
+      "source": "bizforge-render",
+      "license": "Owned by BizForge (procedural Blender render)",
+      "commercial": true,
+      "aspect": "16:9",
+      "resolution": "1920x1080",
+      "bytes": 2226282,
+      "alt": "Đá bazan xếp chồng, bát gốm trắng, chai tinh dầu hổ phách dưới nắng qua mành",
+      "added": "2026-12-14",
+      "usage": [
+        {
+          "project": "lang-spa",
+          "date": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "restaurant-hero-001",
+      "file": "files/restaurant/restaurant-hero-001.png",
+      "industry": "restaurant",
+      "type": "hero",
+      "style": "soft natural light, minimal still life",
+      "source": "bizforge-render",
+      "license": "Owned by BizForge (procedural Blender render)",
+      "commercial": true,
+      "aspect": "16:9",
+      "resolution": "1920x1080",
+      "bytes": 2294632,
+      "alt": "Bát cơm men ngọc, chén trà, nước chấm trên khay sơn mài đỏ (bản tạm, cần thay)",
+      "added": "2026-12-14",
+      "usage": [
+        {
+          "project": "moc",
+          "date": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}

@@ -11,12 +11,12 @@ let fail = 0;
 const b = await chromium.launch();
 for (const [k, path] of Object.entries(pages)) {
   for (const w of widths) {
-    const p = await b.newPage({ viewport: { width: w, height: w < 500 ? 844 : w < 1100 ? 1024 : w < 1600 ? 900 : 1080 } });
+    const p = await b.newPage({ viewport: { width: w, height: w < 500 ? 844 : w < 1100 ? 1024 : w < 1600 ? 900 : 1080 }, reducedMotion: "reduce" });
     const errs = [];
     p.on("pageerror", (e) => errs.push(e.message));
     p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
     await p.goto(base + path, { waitUntil: "networkidle" });
-    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); } scrollTo(0, 0); });
+    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 350) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 220)); } scrollTo(0, 0); });
     await p.waitForTimeout(1200);
     const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     const robots = await p.locator('meta[name="robots"]').first().getAttribute("content");

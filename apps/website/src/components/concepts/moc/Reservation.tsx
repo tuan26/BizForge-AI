@@ -21,13 +21,13 @@ export function Reservation() {
 
   return (
     <section id="dat-ban" className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
-      <div className="grid gap-10 md:grid-cols-12">
-        <div className="md:col-span-7">
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+        <div className="min-w-0 md:col-span-7">
           <p className={`${label} text-[var(--cx-muted)]`}>Đặt bàn</p>
           <h2 className="serif mt-4 text-[clamp(2rem,3.4vw,3rem)] leading-[1.05]">Giữ chỗ cho tối nay, hoặc tuần sau.</h2>
 
           <div className="mt-10 grid gap-8">
-            <fieldset>
+            <fieldset className="min-w-0">
               <legend className={`${label} text-[var(--cx-muted)]`}>Số khách</legend>
               <div className="mt-3 inline-flex items-center border border-[var(--cx-line)]">
                 <button type="button" aria-label="Bớt một khách" onClick={() => setGuests((g) => Math.max(1, g - 1))} className="size-12 text-[20px] hover:bg-black/5">−</button>
@@ -35,7 +35,7 @@ export function Reservation() {
                 <button type="button" aria-label="Thêm một khách" onClick={() => setGuests((g) => Math.min(8, g + 1))} className="size-12 text-[20px] hover:bg-black/5">+</button>
               </div>
             </fieldset>
-            <fieldset>
+            <fieldset className="min-w-0">
               <legend className={`${label} text-[var(--cx-muted)]`}>Ngày</legend>
               <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
                 {days.map((d, i) => (
@@ -48,7 +48,7 @@ export function Reservation() {
             </fieldset>
             <div className="grid gap-8 sm:grid-cols-2">
               {([["Chỗ ngồi", ["Quầy bếp", "Bàn riêng"], seat, setSeat], ["Lượt", ["18:00", "20:30"], time, setTime]] as const).map(([lg, opts, val, set]) => (
-                <fieldset key={lg}>
+                <fieldset key={lg} className="min-w-0">
                   <legend className={`${label} text-[var(--cx-muted)]`}>{lg}</legend>
                   <div className="mt-3 grid grid-cols-2 border border-[var(--cx-line)]">
                     {opts.map((o) => (
