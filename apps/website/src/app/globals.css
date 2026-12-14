@@ -214,3 +214,9 @@ html.lenis, html.lenis body { height: auto; }
 [data-reveal] { transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
 [data-reveal="out"] { opacity: 0; transform: translateY(18px); }
 @media print { [data-reveal] { opacity: 1 !important; transform: none !important; } }
+
+/* V4 lab (preview only) */
+@keyframes lab-marquee { to { transform: translateX(-50%); } }
+.lab-marquee { animation: lab-marquee 70s linear infinite; }
+.lab-marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .lab-marquee { animation: none; } }

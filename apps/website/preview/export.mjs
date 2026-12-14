@@ -1,9 +1,9 @@
 // Static snapshot of the preview routes from a running `next start` (port 3100) → preview/dist.
 // Server Actions do not exist in the snapshot: the contact form shows its error state there (preview only).
-import { mkdirSync, writeFileSync, cpSync, rmSync } from "node:fs";
+import { mkdirSync, writeFileSync, cpSync, rmSync, readdirSync, readFileSync, statSync } from "node:fs";
 const BASE = process.argv[2] ?? "http://localhost:3100";
 const DIST = new URL("./dist/", import.meta.url).pathname;
-const routes = ["/vi/v3", "/vi/concepts/suong", "/vi/concepts/lang-spa", "/vi/concepts/moc"];
+const routes = ["/vi/v3", "/vi/concepts/suong", "/vi/concepts/lang-spa", "/vi/concepts/moc", "/vi/v4-lab/a", "/vi/v4-lab/b", "/vi/v4-lab/c", "/vi/v4-lab/3d"];
 rmSync(DIST, { recursive: true, force: true }); mkdirSync(DIST, { recursive: true });
 for (const r of routes) {
   const res = await fetch(BASE + r); if (!res.ok) throw new Error(`${r} → ${res.status}`);
@@ -13,4 +13,12 @@ cpSync(new URL("../.next/static", import.meta.url).pathname, DIST + "_next/stati
 for (const d of ["concepts", "v3"]) cpSync(new URL(`../public/${d}`, import.meta.url).pathname, DIST + d, { recursive: true });
 for (const f of ["favicon.ico", "icon.svg"]) { try { const r = await fetch(`${BASE}/${f}`); if (r.ok) writeFileSync(DIST + f, Buffer.from(await r.arrayBuffer())); } catch {} }
 writeFileSync(DIST + "404.html", "<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>404</title><p style=\"font:16px system-ui;padding:40px\">Không có trang này. <a href=\"/vi/v3\">Về BizForge preview</a></p>");
+// Prune _next/static to files reachable from the exported pages (basename closure over HTML/CSS/JS): keeps KV writes low.
+const walk = (d) => readdirSync(d).flatMap((f) => (statSync(d + f).isDirectory() ? walk(d + f + "/") : [d + f]));
+const statics = walk(DIST + "_next/static/"); const base = (f) => f.split("/").pop();
+let text = routes.map((r) => readFileSync(DIST + r.slice(1) + "/index.html", "utf8")).join("\n");
+const keep = new Set(); let grew = true;
+while (grew) { grew = false; for (const f of statics) if (!keep.has(f) && text.includes(base(f))) { keep.add(f); grew = true; if (/\.(js|css)$/.test(f)) text += readFileSync(f, "utf8"); } }
+for (const f of statics) if (!keep.has(f)) rmSync(f);
+console.log("static kept", keep.size, "of", statics.length);
 console.log("done");
