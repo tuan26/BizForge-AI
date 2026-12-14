@@ -1,0 +1,4 @@
+prospect_id,type,name,industry,province_city,website_url,social_urls,business_phone,business_email,review_count,last_review_date,price_level,branches,social_followers,notes
+P-DEMO-1,BUSINESS,Spa Mẫu A (dữ liệu giả để thử),Spa,TP.HCM,,facebook.com/demo zalo.me/0,0280000000,,240,2026-12-01,3,2,8000,DỮ LIỆU MẪU - không phải doanh nghiệp thật
+P-DEMO-2,BUSINESS,Quán Mẫu B (dữ liệu giả để thử),Cà phê,Đà Nẵng,http://localhost:3100/vi/concepts/moc,,,,4,2024-01-01,1,1,,DỮ LIỆU MẪU
+P-DEMO-3,BUSINESS,Nha khoa Mẫu C (dữ liệu giả để thử),Nha khoa,Hà Nội,,,,demo@example.com,,,,,,DỮ LIỆU MẪU - thiếu dữ liệu

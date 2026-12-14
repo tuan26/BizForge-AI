@@ -1,0 +1,14 @@
+{
+  "name": "bizforge-scan",
+  "private": true,
+  "type": "module",
+  "description": "BizForge Business Engine tools: website quality analyzer, opportunity scoring (run locally or in cloud)",
+  "scripts": {
+    "analyze": "node analyze.mjs",
+    "score": "node score.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "lighthouse": "^13.8.0"
+  }
+}

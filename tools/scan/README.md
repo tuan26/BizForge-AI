@@ -1,0 +1,25 @@
+# tools/scan: Business Engine (luồng 1)
+
+Chạy trên máy Founder hoặc trên cloud. Cần Node 20+ và Playwright Chromium (`npx playwright install chromium` nếu máy chưa có).
+
+```bash
+cd tools/scan && npm install
+node analyze.mjs https://website-khach.vn                   # audit 1 website
+node analyze.mjs --csv danh-sach.csv                         # audit theo danh sách (cột website_url, prospect_id)
+node score.mjs danh-sach.csv ../../data/audits/website_audit.csv   # chấm điểm cơ hội, xếp hạng
+npm test
+```
+
+**Kết quả** nằm trong `data/` (không commit, vì chứa dữ liệu khách):
+- `data/audits/<tên-miền>/`: `desktop.jpg`, `mobile.jpg`, `mobile-full.jpg`, `audit.json`.
+- `data/audits/website_audit.csv`: dán vào sheet `Website_Audit` của CRM.
+- `data/opportunity_scoring.csv`: dán vào sheet `Opportunity_Scoring`.
+
+**Nguyên tắc:**
+- Chỉ đọc trang công khai như một người xem bình thường, từng site một.
+- Không gửi form, không đăng nhập, không vượt kiểm tra bot.
+- `visual_score` (0–20) do người xem ảnh chụp chấm. Chưa chấm thì `total_quality_score` để trống.
+- Điểm cơ hội là **thứ tự ưu tiên liên hệ**, không phải xác suất mua. Trọng số nằm ở `config/scoring.json`.
+- Thiếu dữ liệu thì tính nửa điểm và ghi vào `unverified_info`.
+
+**File mẫu:** `examples/prospects.sample.csv` (dữ liệu giả, chỉ để thử).

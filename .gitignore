@@ -5,3 +5,6 @@ node_modules/
 .next/
 .vercel/
 !.env.example
+
+# Business Engine outputs (prospect data, screenshots): local only
+data/

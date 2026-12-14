@@ -239,12 +239,17 @@ Phân bổ: Starter 4, L1 6, L2 5, L3 3, L4 2 (đủ 20). Phủ 20 ngành trong 
 | 8 mẫu ưu tiên | 11–13 ngày |
 | Business Engine, luồng 1 (Analyzer, Scoring, CRM import + Follow-up, Proposal) | 4–5 ngày, chạy song song |
 
-## 12. Tiến độ Business Engine
-Không đổi so với báo cáo trước:
-- **CRM:** xong khung v1.
-- **7 chức năng còn lại:** chưa có code.
-- **Từ bây giờ:** bắt đầu luồng 1 song song (Website Quality Analyzer trước), không phụ thuộc duyệt giao diện.
-- **Blocker còn nguyên:** key YouTube (miễn phí), quyết định thanh toán Google Places, nơi chạy quét website khách.
+## 12. Tiến độ Business Engine (cập nhật 2026-12-14)
+
+| Chức năng | Trạng thái | Ghi chú |
+|---|---|---|
+| Website Quality Analyzer | **Xong v1** (`tools/scan/analyze.mjs`) | Chụp desktop/mobile, Lighthouse mobile, kiểm tra SEO/mobile/chuyển đổi, liệt kê vấn đề bằng lời dễ hiểu, xuất CSV đúng sheet `Website_Audit`. Đã chạy thử trên 3 trang. |
+| Opportunity Scoring | **Xong v1** (`tools/scan/score.mjs`, `config/scoring.json`) | 6 tiêu chí theo CRM, mỗi điểm kèm lý do, thiếu dữ liệu thì ghi "chưa xác minh". 7/7 unit test đạt. |
+| Sales CRM | Khung v1 | Hai CSV trên dán thẳng vào CRM. Còn thiếu: công cụ nhập tự động. |
+| Follow-up Management | Chưa | Việc tiếp theo trong luồng 1 |
+| Proposal Generator | Chưa | Sau Follow-up |
+| Business / Creator Scanner | Chưa | Chờ quyết định key/Places. Trong lúc chờ: Founder nhập tay danh sách theo `tools/scan/examples/prospects.sample.csv` |
+| Prototype Generator | Chưa | Sau khi duyệt giao diện |
 
 ## 13. Quyết định cần Founder
 1. Chọn hướng: A, B, C, hay A+B như khuyến nghị.
