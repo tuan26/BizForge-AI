@@ -1,6 +1,6 @@
 import type { Dictionary } from "@/lib/i18n";
 
-/** Ember sparks: pure CSS, decorative, disabled under reduced motion. */
+/** Copper sparks: pure CSS, decorative, disabled under reduced motion. */
 const sparks = Array.from({ length: 14 }, (_, i) => ({
   left: `${(i * 37) % 100}%`,
   delay: `${(i * 0.73) % 6}s`,
@@ -13,7 +13,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] items-end overflow-hidden pt-28 pb-16 md:pb-24">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -bottom-1/3 left-1/2 h-[70vmax] w-[70vmax] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.28),rgba(200,164,106,0.08)_40%,transparent_68%)] motion-safe:animate-[breathe_7s_ease-in-out_infinite]" />
+        <div className="absolute -bottom-1/3 left-1/2 h-[70vmax] w-[70vmax] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(226,122,63,0.28),rgba(201,162,122,0.08)_40%,transparent_68%)] motion-safe:animate-[breathe_7s_ease-in-out_infinite]" />
         {sparks.map((s, i) => (
           <span key={i} className="spark absolute bottom-0 block bg-ember" style={{ left: s.left, width: s.size, height: s.size, animationDelay: s.delay, animationDuration: s.dur }} />
         ))}
@@ -28,6 +28,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
         <div className="mt-12 grid gap-10 md:grid-cols-12 md:items-end">
           <p className="max-w-xl text-lg leading-relaxed text-bone/75 md:col-span-6 md:text-xl">{h.lead}</p>
           <div className="flex flex-col gap-4 md:col-span-6 md:items-end">
+            <p className="text-lg font-medium text-bone md:text-right"><span aria-hidden className="mr-2 text-ember">◆</span>{h.sales}</p>
             <div className="flex flex-wrap gap-3">
               <a href="#contact" className="group inline-flex items-center gap-3 bg-ember px-6 py-4 font-medium text-soot transition-colors hover:bg-ember-soft">
                 {h.ctaPrimary}<span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>

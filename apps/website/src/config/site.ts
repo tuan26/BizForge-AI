@@ -3,12 +3,13 @@
  * and are hidden in the UI — never replace them with invented data (Constitution II).
  */
 export const site = {
-  brand: "BizForge AI",
+  brand: "BizForge",
   shortName: "BizForge",
-  /** Production URL — set after the Founder confirms the domain. */
+  /** Planned domain: bizforge.io.vn (not purchased/deployed yet — Founder confirms). */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   /** Set to true only after the Founder confirms production launch. */
   indexable: process.env.NEXT_PUBLIC_INDEXABLE === "true",
+  slogan: { intl: "Build Fast. Grow Smart.", vi: "Website khác biệt. Kinh doanh bứt phá.", sales: "Trải nghiệm trước. Quyết định sau." },
   locales: ["vi"] as const,
   plannedLocales: ["ja", "en"] as const,
   defaultLocale: "vi" as const,

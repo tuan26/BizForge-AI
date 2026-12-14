@@ -7,7 +7,7 @@ export function Header({ dict }: { dict: Dictionary }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-bone/10 bg-soot/75 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-5 md:px-10">
-        <a href="#top" aria-label="BizForge AI — về đầu trang"><Logo /></a>
+        <a href="#top" aria-label="BizForge — về đầu trang"><Logo /></a>
         <nav aria-label="Chính" className="hidden items-center gap-8 text-sm text-bone/70 lg:flex">
           {keys.map((k) => (
             <a key={k} href={`#${k}`} className="transition-colors hover:text-bone">{dict.nav[k]}</a>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 96" role="img" aria-label="BizForge – phương án A">
+  <rect width="400" height="96" fill="#19191B"/>
+  <g transform="translate(16 16)">
+    <path d="M27 58C11 58 3 44 7 31 11 18 26 13 33 22c5 7 0 16-8 14-6-1-6-9-1-10-9 4-10 17-1 22 4 2 8 3 11 3z" fill="#E27A3F"/>
+    <path d="M30 59c-3-9 0-21 8-26 4-3 10-2 13 2 4 6 3 16-2 22-2 2-5 2-8 2z" fill="#F6F0E4"/>
+    <path d="M38 33c-2-7 2-14 9-15l2-6 4 6c4 2 6 6 5 10-1 5-6 8-11 8-4 0-7-1-9-3z" fill="#F6F0E4"/>
+    <circle cx="50" cy="24" r="1.8" fill="#19191B"/>
+  </g>
+  <text x="96" y="62" font-family="'Be Vietnam Pro', sans-serif" font-weight="700" font-size="40" letter-spacing="-1.5" fill="#F6F0E4">Biz<tspan fill="#E27A3F">Forge</tspan></text>
+</svg>

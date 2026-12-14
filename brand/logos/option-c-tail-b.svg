@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 96" role="img" aria-label="BizForge – phương án C">
+  <rect width="400" height="96" fill="#19191B"/>
+  <!-- monogram: B whose upper bowl curls out into a squirrel tail -->
+  <path d="M20 14h10v68H20z" fill="#F6F0E4"/>
+  <path d="M30 14h14c10 0 16 6 16 14s-6 14-16 14H30v-8h14c5 0 7-3 7-6s-2-6-7-6H30z" fill="#F6F0E4"/>
+  <path d="M30 46h16c11 0 18 7 18 18s-7 18-18 18H30v-8h16c6 0 9-4 9-10s-3-10-9-10H30z" fill="#F6F0E4"/>
+  <path d="M54 20c8-12 26-10 28 4 2 12-10 18-16 10 6 2 10-4 7-9-4-6-12-4-17 1z" fill="#E27A3F"/>
+  <text x="100" y="62" font-family="'Be Vietnam Pro', sans-serif" font-weight="700" font-size="40" letter-spacing="-1.5" fill="#F6F0E4">BizForge</text>
+</svg>

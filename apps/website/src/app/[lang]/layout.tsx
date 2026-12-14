@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces/opsz.css";
-import "@fontsource/be-vietnam-pro/400.css";
-import "@fontsource/be-vietnam-pro/500.css";
-import "@fontsource/be-vietnam-pro/700.css";
-import "@fontsource-variable/jetbrains-mono/wght.css";
 import "../globals.css";
+import { display, sans, mono } from "../fonts";
 import { lang } from "next/root-params";
 import { site } from "@/config/site";
 import { getDictionary } from "@/lib/i18n";
@@ -33,11 +29,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#12100e", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#19191b", colorScheme: "dark" };
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
-    <html lang={await lang()}>
+    <html lang={await lang()} className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body className="grain antialiased">{children}</body>
     </html>
   );

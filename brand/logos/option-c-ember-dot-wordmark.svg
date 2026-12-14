@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-label="BizForge – phương án C: Ember Dot Wordmark">
-  <title>BizForge – Ember Dot Wordmark</title>
-  <rect width="520" height="120" fill="#12100E"/>
-  <text x="24" y="82" font-family="'Be Vietnam Pro', 'Helvetica Neue', sans-serif" font-size="64" font-weight="700" letter-spacing="-3" fill="#F2ECE2">bızforge</text>
-  <!-- the dot of the i is a molten ember diamond -->
-  <path d="M88 20l8 11-8 11-8-11z" fill="#FF5A1F"/>
-  <rect x="330" y="50" width="56" height="32" fill="none" stroke="#C8A46A" stroke-width="2"/>
-  <text x="358" y="73" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="18" fill="#C8A46A">AI</text>
-</svg>

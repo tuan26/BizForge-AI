@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
-/* BizForge brand tokens — see /brand/brand-proposal.md */
+/* BizForge brand tokens — see /brand/brand-proposal.md
+   soot = graphite black, bone = cream white, ember = copper orange (primary). */
 @theme {
-  --color-soot: #12100e;
-  --color-iron: #24201c;
-  --color-iron-2: #322c26;
-  --color-ash: #9a9085;
-  --color-bone: #f2ece2;
-  --color-ember: #ff5a1f;
-  --color-ember-soft: #ff8a57;
-  --color-brass: #c8a46a;
-  --color-patina: #4f7d72;
+  --color-soot: #19191b;
+  --color-iron: #232326;
+  --color-iron-2: #2f2f33;
+  --color-ash: #a59f95;
+  --color-bone: #f6f0e4;
+  --color-ember: #e27a3f;
+  --color-ember-soft: #f0a46f;
+  --color-brass: #c9a27a;
+  --color-patina: #5f7f74;
 
-  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
-  --font-sans: "Be Vietnam Pro", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-bvp), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jbm), ui-monospace, monospace;
 
   --ease-forge: cubic-bezier(0.22, 1, 0.36, 1);
 }

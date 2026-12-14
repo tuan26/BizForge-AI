@@ -1,0 +1,18 @@
+PASS  375px: / redirects to /vi 
+PASS  375px: no horizontal overflow (0px)
+PASS  375px: one h1 
+PASS  375px: no console errors 
+PASS  768px: / redirects to /vi 
+PASS  768px: no horizontal overflow (0px)
+PASS  768px: one h1 
+PASS  768px: no console errors 
+PASS  1440px: / redirects to /vi 
+PASS  1440px: no horizontal overflow (0px)
+PASS  1440px: one h1 
+PASS  1440px: no console errors 
+PASS  pricing: model toggle updates 
+PASS  json-ld: Organization+Service+FAQPage 
+PASS  form: empty submit shows validation 
+PASS  form: valid submit w/o webhook → honest 'not configured' 
+
+16/16 passed
