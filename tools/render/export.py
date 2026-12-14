@@ -1,6 +1,6 @@
 """PNG masters (tools/render/out) → responsive WebP in apps/website/public/concepts + photos.ts manifest."""
 import json, os, sys
-from PIL import Image
+from PIL import Image, ImageEnhance
 D = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(D, "out")
 DST = os.path.join(D, "../../apps/website/public/concepts"); os.makedirs(DST, exist_ok=True)
 MAN = os.path.join(D, "../../apps/website/src/components/concepts/photos.ts")
@@ -8,6 +8,8 @@ out = {}
 for f in sorted(os.listdir(SRC)):
     if not f.endswith(".png"): continue
     name = f[:-4]; im = Image.open(os.path.join(SRC, f)).convert("RGB"); W, H = im.size
+    if name.startswith("cos-"):  # Founder: Sương looked washed out → deeper blacks, a touch more colour (temporary until ChatGPT assets)
+        im = ImageEnhance.Color(ImageEnhance.Contrast(im.point(lambda v: max(0, int((v - 14) * 1.06)))).enhance(1.12)).enhance(1.12)
     widths = [w for w in (640, 960, 1280, 1920) if w < W] + [W]
     for w in widths:
         im.resize((w, round(H*w/W)), Image.LANCZOS).save(os.path.join(DST, f"{name}-{w}.webp"), "WEBP", quality=82, method=6)

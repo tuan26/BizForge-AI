@@ -4,7 +4,7 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const base = process.argv[2] ?? "http://localhost:3100";
 const ev = "../../specs/004-v3/evidence";
 let fail = 0; const ok = (c, m) => { console.log(`${c ? "PASS" : "FAIL"} ${m}`); if (!c) fail++; };
-const b = await chromium.launch();
+const b0 = await chromium.launch(); const ctx = await b0.newContext(process.env.PW_AUTH ? { httpCredentials: { username: "x", password: process.env.PW_AUTH } } : {}); const b = { newPage: (o) => ctx.newPage().then(async (p) => { if (o?.viewport) await p.setViewportSize(o.viewport); return p; }), close: () => b0.close() };
 for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   const tag = vp.width < 500 ? "mobile" : "desktop";
   let p = await b.newPage({ viewport: vp });

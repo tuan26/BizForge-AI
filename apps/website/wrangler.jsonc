@@ -1,0 +1,12 @@
+{
+  // BizForge PREVIEW on Cloudflare Workers free tier (workers.dev). Not production.
+  // Build: npm run build && npm start (port 3100) → node preview/export.mjs → npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bizforge-preview",
+  "main": "preview/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "preview/dist", "binding": "ASSETS", "run_worker_first": true, "html_handling": "drop-trailing-slash", "not_found_handling": "404-page" },
+  "workers_dev": true,
+  "preview_urls": false
+  // PREVIEW_PASSWORD is a secret: `npx wrangler secret put PREVIEW_PASSWORD` (never committed)
+}

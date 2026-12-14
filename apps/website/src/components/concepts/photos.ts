@@ -6,7 +6,7 @@ export const photos = {
     "widths": [
       620
     ],
-    "color": "#d1cac0"
+    "color": "#cfc5b8"
   },
   "cos-hero": {
     "w": 1920,
@@ -17,7 +17,7 @@ export const photos = {
       1280,
       1920
     ],
-    "color": "#d3cec6"
+    "color": "#d1cabf"
   },
   "cos-mist": {
     "w": 520,
@@ -25,7 +25,7 @@ export const photos = {
     "widths": [
       520
     ],
-    "color": "#d2cec5"
+    "color": "#d0c9bf"
   },
   "cos-serum": {
     "w": 1440,
@@ -36,7 +36,7 @@ export const photos = {
       1280,
       1440
     ],
-    "color": "#ccc5ba"
+    "color": "#cac0b1"
   },
   "res-bowl": {
     "w": 1000,

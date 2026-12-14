@@ -11,7 +11,7 @@ let fail = 0;
 const b = await chromium.launch();
 for (const [k, path] of Object.entries(pages)) {
   for (const w of widths) {
-    const p = await b.newPage({ viewport: { width: w, height: w < 500 ? 844 : w < 1100 ? 1024 : w < 1600 ? 900 : 1080 }, reducedMotion: "reduce" });
+    const p = await b.newPage({ viewport: { width: w, height: w < 500 ? 844 : w < 1100 ? 1024 : w < 1600 ? 900 : 1080 }, reducedMotion: "reduce", ...(process.env.PW_AUTH ? { httpCredentials: { username: "x", password: process.env.PW_AUTH } } : {}) });
     const errs = [];
     p.on("pageerror", (e) => errs.push(e.message));
     p.on("console", (m) => m.type() === "error" && errs.push(m.text()));

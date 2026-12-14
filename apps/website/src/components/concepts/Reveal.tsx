@@ -1,15 +1,31 @@
 "use client";
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
 
-/** Subtle entrance: 18px rise + fade, once. Static for reduced motion. */
+/**
+ * Progressive-enhancement entrance (18px rise + fade, once).
+ * Content is VISIBLE by default: server HTML, no-JS, failed JS, print, and full-page screenshot tools
+ * that capture without scrolling. The effect only arms on the visitor's first scroll, and only for
+ * elements still below the viewport (hiding them is invisible to the visitor). They are revealed by
+ * IntersectionObserver or a scroll position check (covers jumps the observer can miss).
+ * prefers-reduced-motion: never hidden.
+ */
 export function Reveal({ children, delay = 0, className, as = "div" }: { children: React.ReactNode; delay?: number; className?: string; as?: "div" | "li" | "section" }) {
-  const reduce = useReducedMotion();
-  const M = motion[as];
-  if (reduce) return <M className={className}>{children}</M>;
-  return (
-    <M className={className} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
-       viewport={{ once: true, margin: "0px 0px -12% 0px" }} transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}>
-      {children}
-    </M>
-  );
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    let io: IntersectionObserver | undefined; let raf = 0;
+    const show = () => { el.dataset.reveal = "in"; io?.disconnect(); removeEventListener("scroll", check); cancelAnimationFrame(raf); };
+    const check = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => el.getBoundingClientRect().top < innerHeight * 0.95 && show()); };
+    const arm = () => {
+      if (el.getBoundingClientRect().top < innerHeight * 1.05) return; // on or above screen: leave visible
+      el.style.transitionDelay = `${delay}s`; el.dataset.reveal = "out";
+      io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && show(), { rootMargin: "0px 0px -8% 0px" });
+      io.observe(el); addEventListener("scroll", check, { passive: true });
+    };
+    addEventListener("scroll", arm, { passive: true, once: true });
+    return () => { removeEventListener("scroll", arm); io?.disconnect(); removeEventListener("scroll", check); cancelAnimationFrame(raf); };
+  }, [delay]);
+  const Tag = as as "div";
+  return <Tag ref={ref} className={className}>{children}</Tag>;
 }
