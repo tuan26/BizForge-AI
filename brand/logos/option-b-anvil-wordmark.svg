@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-label="BizForge – phương án B: Anvil + Wordmark">
+  <title>BizForge – Anvil Wordmark</title>
+  <rect width="520" height="120" fill="#F2ECE2"/>
+  <!-- anvil symbol: horn + face + waist + base -->
+  <path d="M18 38h62v14H58v10l10 14H30l10-14V52H32c-8 0-14-6-14-14z" fill="#12100E"/>
+  <path d="M26 82h50v10H26z" fill="#12100E"/>
+  <path d="M62 24l5 7-5 7-5-7z" fill="#FF5A1F"/>
+  <text x="100" y="80" font-family="Fraunces, Georgia, serif" font-size="58" font-weight="600" letter-spacing="-1.5" fill="#12100E">BizForge</text>
+  <text x="372" y="80" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="500" fill="#FF5A1F">AI</text>
+</svg>

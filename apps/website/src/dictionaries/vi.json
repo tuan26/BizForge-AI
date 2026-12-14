@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "BizForge AI — Thiết kế website cao cấp cho doanh nghiệp & thương hiệu cá nhân",
+    "description": "BizForge thiết kế website có bản sắc riêng, hiệu năng cao, sẵn sàng cho SEO và tìm kiếm AI. Đánh giá miễn phí, xem bản thiết kế trước khi quyết định."
+  },
+  "nav": { "services": "Dịch vụ", "levels": "Cấp độ", "work": "Portfolio", "pricing": "Bảng giá", "process": "Quy trình", "warranty": "Bảo hành", "contact": "Nhận tư vấn" },
+  "hero": {
+    "eyebrow": "Studio thiết kế website · Việt Nam",
+    "line1": "Rèn website,",
+    "line2": "dựng tăng trưởng.",
+    "lead": "Chúng tôi thiết kế website mang bản sắc riêng của bạn — đẹp, nhanh, dễ quản trị và sẵn sàng để khách hàng tìm thấy trên Google và các công cụ AI.",
+    "ctaPrimary": "Nhận đánh giá miễn phí",
+    "ctaSecondary": "Xem bảng giá",
+    "note": "Bạn xem bản thiết kế chạy thật trước khi quyết định."
+  },
+  "about": {
+    "eyebrow": "01 — Về BizForge",
+    "title": "Không phải template. Mỗi website được rèn cho một thương hiệu.",
+    "body": "BizForge kết hợp quy trình thiết kế của studio với công cụ AI để phân tích thị trường, hiện trạng online và cơ hội của từng khách hàng. AI giúp chúng tôi chuẩn bị nhanh và kỹ; con người quyết định thẩm mỹ, nội dung và chất lượng cuối cùng.",
+    "points": [
+      { "k": "Bằng chứng", "v": "Mọi nhận định trong báo cáo đều có ảnh chụp, số đo hoặc nguồn cụ thể." },
+      { "k": "Bản sắc", "v": "Art direction riêng theo thương hiệu, ngành nghề và khách hàng của bạn." },
+      { "k": "Hiệu năng", "v": "Ưu tiên tốc độ tải, mobile, accessibility và nền tảng kỹ thuật SEO." }
+    ]
+  },
+  "services": {
+    "eyebrow": "02 — Dịch vụ",
+    "title": "Một website, nhiều cách tạo ra giá trị.",
+    "items": [
+      { "t": "Thiết kế website", "d": "Website doanh nghiệp, thương hiệu cá nhân, portfolio, creator media kit." },
+      { "t": "Đánh giá & đề xuất", "d": "Báo cáo hiện trạng, những gì website nên có và cơ hội kinh doanh." },
+      { "t": "SEO · AEO · GEO", "d": "Nền tảng kỹ thuật để được tìm thấy trên Google và trong câu trả lời của AI." },
+      { "t": "CMS dễ dùng", "d": "Tự cập nhật nội dung, hình ảnh, dịch vụ mà không làm vỡ thiết kế." },
+      { "t": "Vận hành & bảo trì", "d": "Hosting, backup, giám sát, cập nhật bảo mật theo gói 1–5 năm." },
+      { "t": "Mở rộng", "d": "Đặt lịch, chatbot, CRM và các dịch vụ số khi bạn sẵn sàng." }
+    ]
+  },
+  "levels": {
+    "eyebrow": "03 — Cấp độ thiết kế",
+    "title": "Chọn đúng cấp độ, không chọn thứ đắt nhất.",
+    "lead": "Không phải website nào cũng cần 3D. Chúng tôi đề xuất cấp độ theo ngành nghề, mục tiêu và ngân sách — và giải thích vì sao.",
+    "pages": "Quy mô",
+    "delivery": "Thời gian",
+    "bestFor": "Phù hợp"
+  },
+  "work": {
+    "eyebrow": "04 — Portfolio",
+    "title": "Concept đang được rèn.",
+    "lead": "BizForge là studio mới. Thay vì trưng bày khách hàng không có thật, chúng tôi xây các website concept để bạn trải nghiệm trực tiếp sự khác biệt giữa các cấp độ.",
+    "badge": "Concept",
+    "soon": "Sắp ra mắt",
+    "items": [
+      { "level": "L1 · Premium Design", "t": "Concept — Dịch vụ chăm sóc sắc đẹp" },
+      { "level": "L2 · Creative Motion", "t": "Concept — Thương hiệu cá nhân / creator" },
+      { "level": "L3 · Selective 3D", "t": "Concept — Sản phẩm trưng bày 3D" }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "05 — Bảng giá",
+    "title": "Giá rõ ràng. Quyền sở hữu rõ ràng.",
+    "draft": "Bản nháp — bảng giá đang chờ duyệt, chưa phải báo giá chính thức.",
+    "modelLabel": "Mô hình",
+    "durationLabel": "Thời hạn vận hành",
+    "years": "năm",
+    "off": "giảm",
+    "contact": "Liên hệ",
+    "designFee": "Phí thiết kế",
+    "firstYearIncluded": "đã gồm vận hành năm đầu",
+    "renewal": "Gia hạn vận hành / năm",
+    "totalFor": "Tổng cho",
+    "setup": "Phí khởi tạo",
+    "free": "Miễn phí",
+    "perMonth": "/ tháng",
+    "minTerm": "Thời hạn thuê tối thiểu",
+    "months": "tháng",
+    "buyout": "Mua đứt, bàn giao độc lập",
+    "vat": "Giá chưa gồm VAT (nếu có), tên miền và dịch vụ bên thứ ba.",
+    "discountNote": "Ưu đãi nhiều năm chỉ áp dụng cho phí vận hành/thuê, không áp dụng cho phí thiết kế."
+  },
+  "models": {
+    "eyebrow": "06 — Mô hình thương mại",
+    "title": "Mua, thuê hay mua đứt — bạn biết mình sở hữu gì.",
+    "pay": "Thanh toán",
+    "own": "Sở hữu",
+    "infra": "Hạ tầng",
+    "leave": "Khi ngừng"
+  },
+  "process": { "eyebrow": "07 — Quy trình", "title": "Xem trước, quyết định sau." },
+  "warranty": { "eyebrow": "08 — Bảo hành & bảo trì", "title": "Phân định rõ để không ai bất ngờ.", "draft": "Chính sách đang hoàn thiện — điều khoản chính thức nằm trong hợp đồng." },
+  "faq": {
+    "eyebrow": "09 — Câu hỏi thường gặp",
+    "title": "Hỏi thẳng, trả lời thẳng.",
+    "items": [
+      { "q": "BizForge có cam kết lên Top Google không?", "a": "Không. Không ai kiểm soát được thứ hạng. Chúng tôi xây nền tảng kỹ thuật SEO/AEO/GEO đúng chuẩn và nội dung hữu ích để tăng khả năng được tìm thấy." },
+      { "q": "Tôi có được xem trước khi trả tiền?", "a": "Có. Với khách hàng phù hợp, chúng tôi làm bản thiết kế đề xuất chạy trực tiếp trên trình duyệt để bạn trải nghiệm trước." },
+      { "q": "Tôi có tự sửa nội dung được không?", "a": "Có. Website có CMS để bạn sửa nội dung, hình ảnh, dịch vụ, bảng giá mà không cần biết lập trình." },
+      { "q": "Website có cần 3D không?", "a": "Phần lớn không. 3D chỉ đáng dùng khi giúp khách hàng hiểu sản phẩm tốt hơn. Chúng tôi sẽ nói thẳng khi không cần." },
+      { "q": "Tôi có nhận mã nguồn không?", "a": "Với mô hình mua đứt (C), có. Với mô hình A, quyền nhận mã nguồn ghi rõ trong hợp đồng. Mô hình thuê (B) mặc định không bàn giao mã nguồn." }
+    ]
+  },
+  "contact": {
+    "eyebrow": "10 — Bắt đầu",
+    "title": "Nhận đánh giá miễn phí cho website hoặc kênh online của bạn.",
+    "lead": "Để lại thông tin, chúng tôi gửi báo cáo ngắn gồm hiện trạng, những gì website nên có và phương án phù hợp.",
+    "name": "Họ tên hoặc tên thương hiệu",
+    "channel": "Zalo, số điện thoại hoặc email",
+    "link": "Website / fanpage hiện tại (nếu có)",
+    "need": "Bạn cần gì?",
+    "needs": ["Website mới", "Làm lại website", "Nhận bản thiết kế đề xuất", "Tư vấn SEO/AEO/GEO", "Khác"],
+    "message": "Mô tả ngắn (không bắt buộc)",
+    "consent": "Tôi đồng ý để BizForge liên hệ lại về yêu cầu này.",
+    "submit": "Gửi yêu cầu",
+    "sending": "Đang gửi…",
+    "ok": "Cảm ơn bạn! Chúng tôi đã nhận yêu cầu và sẽ liên hệ lại.",
+    "notConfigured": "Form đang được kết nối. Vui lòng thử lại sau hoặc liên hệ trực tiếp khi thông tin liên hệ được cập nhật.",
+    "errName": "Vui lòng nhập tên.",
+    "errChannel": "Vui lòng nhập Zalo, số điện thoại hoặc email.",
+    "errConsent": "Vui lòng đồng ý để chúng tôi liên hệ.",
+    "errServer": "Chưa gửi được. Vui lòng thử lại."
+  },
+  "footer": {
+    "tagline": "Rèn website, dựng tăng trưởng.",
+    "updating": "Thông tin pháp lý và liên hệ đang được cập nhật.",
+    "rights": "Bảo lưu mọi quyền."
+  }
+}

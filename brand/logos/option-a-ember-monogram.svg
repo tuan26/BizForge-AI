@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="BizForge – phương án A: Ember Monogram">
+  <title>BizForge – Ember Monogram</title>
+  <rect width="120" height="120" fill="#12100E"/>
+  <!-- B forged from a stem and two folded bars -->
+  <path d="M34 22h10v76H34z" fill="#F2ECE2"/>
+  <path d="M44 22h26l14 14-14 14H44v-9h22l5-5-5-5H44z" fill="#F2ECE2"/>
+  <path d="M44 52h30l16 16-16 16-4 14H44v-9h24l4-5 8-16-8-7H44z" fill="#F2ECE2"/>
+  <!-- ember spark -->
+  <path d="M92 18l6 8-6 8-6-8z" fill="#FF5A1F"/>
+</svg>
