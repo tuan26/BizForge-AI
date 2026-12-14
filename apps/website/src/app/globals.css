@@ -196,3 +196,16 @@ body:has(.v2).grain::before { display: none; }
 .v2-rise { animation: v2-rise 900ms var(--ease-out-expo) 120ms both; }
 .v2-wipe { animation: v2-wipe 620ms var(--ease-out-expo) both; }
 .v2-fade { animation: v2-fade 420ms ease-out both; }
+
+/* ── V3 concept sites: each fictional brand owns its palette/fonts via CSS vars on .cx ── */
+html:has(.cx) { background: var(--cx-bg, #fff); color: var(--cx-ink, #111); }
+body:has(.cx).grain::before { display: none; }
+.cx { color-scheme: light; background: var(--cx-bg); color: var(--cx-ink); font-family: var(--cx-sans); }
+.cx ::selection { background: var(--cx-accent); color: var(--cx-bg); }
+.cx :focus-visible { outline: 2px solid var(--cx-accent); outline-offset: 3px; border-radius: 2px; }
+.cx .serif { font-family: var(--cx-serif); }
+.cx h1, .cx h2, .cx h3 { text-wrap: balance; }
+.cx p { text-wrap: pretty; }
+.cx .tnum { font-variant-numeric: tabular-nums; }
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }

@@ -1,0 +1,24 @@
+# BizForge V3 moodboard — một URL mỗi dòng. Dòng bắt đầu bằng # bị bỏ qua.
+# Nhóm: gallery (chọn site nền trắng, cao cấp) → chụp trang danh sách, rồi mở từng site đạt chuẩn và thêm URL vào đây.
+https://www.awwwards.com/websites/clean/
+https://www.awwwards.com/websites/fashion/
+https://www.cssdesignawards.com/website-gallery
+https://godly.website/
+https://land-book.com/
+https://www.siteinspire.com/websites?categories=1
+https://www.lapa.ninja/
+https://tympanus.net/codrops/hub/
+# Chuẩn mực thương hiệu
+https://www.apple.com/
+https://stripe.com/
+https://www.pentagram.com/
+# Studio Nhật (white space, typography)
+https://www.nendo.jp/en/
+https://www.kenya-hara.com/
+https://www.ndc.co.jp/en/
+https://takram.com/
+# Ngành: spa / nhà hàng / mỹ phẩm (tham khảo art direction, không sao chép)
+https://www.aesop.com/
+https://www.amanresorts.com/
+https://www.noma.dk/
+https://www.byredo.com/
