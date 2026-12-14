@@ -1,20 +1,23 @@
 // BizForge PREVIEW gate (Cloudflare Workers free tier, workers.dev). Not production.
-// Serves the static export in ./dist behind HTTP Basic Auth; every response carries noindex.
+// Static snapshot stored in Workers KV (binding SITE, key = path), behind HTTP Basic Auth; every response is noindex.
+const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", webp: "image/webp", woff2: "font/woff2", svg: "image/svg+xml", ico: "image/x-icon", txt: "text/plain" };
+const NOINDEX = { "X-Robots-Tag": "noindex, nofollow" };
 export default {
   async fetch(req, env) {
     const auth = req.headers.get("authorization") || "";
     let pass = "";
     try { pass = auth.startsWith("Basic ") ? atob(auth.slice(6)).split(":").slice(1).join(":") : ""; } catch {}
-    if (!env.PREVIEW_PASSWORD || pass !== env.PREVIEW_PASSWORD) {
-      return new Response("BizForge preview: cần mật khẩu.", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="BizForge preview", charset="UTF-8"', "X-Robots-Tag": "noindex, nofollow", "Content-Type": "text/plain; charset=utf-8" } });
-    }
-    const url = new URL(req.url);
-    if (url.pathname === "/" || url.pathname === "/vi" || url.pathname === "/vi/") return Response.redirect(`${url.origin}/vi/v3`, 302);
-    if (url.pathname === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { "Content-Type": "text/plain", "X-Robots-Tag": "noindex, nofollow" } });
-    const res = await env.ASSETS.fetch(req);
-    const out = new Response(res.body, res);
-    out.headers.set("X-Robots-Tag", "noindex, nofollow");
-    out.headers.set("Cache-Control", url.pathname.startsWith("/_next/static/") ? "public, max-age=31536000, immutable" : "private, no-store");
-    return out;
+    if (!env.PREVIEW_PASSWORD || pass !== env.PREVIEW_PASSWORD)
+      return new Response("BizForge preview: cần mật khẩu.", { status: 401, headers: { ...NOINDEX, "WWW-Authenticate": 'Basic realm="BizForge preview", charset="UTF-8"', "Content-Type": TYPES.txt } });
+    const url = new URL(req.url); let path = decodeURIComponent(url.pathname);
+    if (path === "/" || path === "/vi" || path === "/vi/") return Response.redirect(`${url.origin}/vi/v3`, 302);
+    if (path === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { ...NOINDEX, "Content-Type": TYPES.txt } });
+    path = path.replace(/\/$/, "");
+    const key = /\.[a-z0-9]+$/i.test(path) ? path.slice(1) : `${path.slice(1)}/index.html`;
+    const body = await env.SITE.get(key, "arrayBuffer");
+    if (!body) return new Response("Không có trang này.", { status: 404, headers: { ...NOINDEX, "Content-Type": TYPES.txt } });
+    const ext = key.split(".").pop();
+    return new Response(body, { headers: { ...NOINDEX, "Content-Type": TYPES[ext] || "application/octet-stream",
+      "Cache-Control": key.startsWith("_next/static/") ? "public, max-age=31536000, immutable" : "private, no-store" } });
   },
 };
