@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { lang } from "next/root-params";
-import { miaDisplay, miaSans } from "../fonts";
+import { miaDisplay, miaSans } from "./fonts";
 import { MiaPage } from "@/components/concepts/mia/MiaPage";
 import { ConceptBadge } from "@/components/concepts/ConceptBadge";
 

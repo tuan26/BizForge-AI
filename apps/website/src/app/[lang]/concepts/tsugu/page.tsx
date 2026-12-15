@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { lang } from "next/root-params";
-import { tsuMincho, tsuGothic, langSans } from "../fonts";
+import { tsuMincho, tsuGothic, langSans } from "./fonts";
 import { TsuguPage } from "@/components/concepts/tsugu/TsuguPage";
 import { ConceptBadge } from "@/components/concepts/ConceptBadge";
 

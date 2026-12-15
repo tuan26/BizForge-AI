@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { lang } from "next/root-params";
-import { hekSans, hekMono } from "../fonts";
+import { hekSans, hekMono } from "./fonts";
 import { HekuraPage } from "@/components/concepts/hekura/HekuraPage";
 import { ConceptBadge } from "@/components/concepts/ConceptBadge";
 

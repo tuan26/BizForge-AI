@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { lang } from "next/root-params";
-import { mocSerif, mocSans } from "../fonts";
+import { mocSerif, mocSans } from "./fonts";
 import { Photo } from "@/components/concepts/Photo";
 import { Reveal } from "@/components/concepts/Reveal";
 import { SmoothScroll } from "@/components/concepts/SmoothScroll";
@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Mộc: Vietnamese Tasting Room (conc
 
 const vars = {
   "--cx-bg": "#F5F0E7", "--cx-ink": "#1C1512", "--cx-muted": "#6E6259", "--cx-accent": "#7A1A14",
-  "--cx-celadon": "#5E7A66", "--cx-line": "rgba(28,21,18,.15)", "--cx-serif": "var(--f-moc-serif)", "--cx-sans": "var(--f-moc-sans)",
+  "--cx-celadon": "#52705B", "--cx-line": "rgba(28,21,18,.15)", "--cx-serif": "var(--f-moc-serif)", "--cx-sans": "var(--f-moc-sans)",
 } as React.CSSProperties;
 const label = "text-[11px] font-medium uppercase tracking-[0.18em] [font-stretch:85%]";
 

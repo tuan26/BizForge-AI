@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { lang } from "next/root-params";
-import { geSans, geSerif } from "../fonts";
+import { geSans, geSerif } from "./fonts";
 import { GheLaPage } from "@/components/concepts/ghela/GheLaPage";
 import { ConceptBadge } from "@/components/concepts/ConceptBadge";
 

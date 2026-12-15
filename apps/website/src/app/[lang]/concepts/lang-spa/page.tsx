@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { lang } from "next/root-params";
-import { langSerif, langSans } from "../fonts";
+import { langSerif, langSans } from "./fonts";
 import { Photo } from "@/components/concepts/Photo";
 import { Reveal } from "@/components/concepts/Reveal";
 import { SmoothScroll } from "@/components/concepts/SmoothScroll";

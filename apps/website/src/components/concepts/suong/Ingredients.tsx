@@ -16,7 +16,7 @@ export function Ingredients() {
     <div className="grid gap-10 md:grid-cols-12">
       <ul className="md:col-span-5" role="tablist" aria-label="Thành phần">
         {items.map((x, k) => (
-          <li key={x.n} className="border-b border-[var(--cx-line)]">
+          <li key={x.n} role="none" className="border-b border-[var(--cx-line)]">
             <button role="tab" aria-selected={k === i} onClick={() => setI(k)} onMouseEnter={() => setI(k)}
               className={`flex w-full items-baseline justify-between py-5 text-left transition-colors ${k === i ? "" : "text-[var(--cx-muted)] hover:text-[var(--cx-ink)]"}`}>
               <span className="serif text-[clamp(1.6rem,2.4vw,2.1rem)]">{x.n}</span><span className="tnum text-[14px]">{x.v}</span>
