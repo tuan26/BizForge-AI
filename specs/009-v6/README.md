@@ -1,11 +1,13 @@
 # BizForge V6 · Giai đoạn 1: Art Direction và Typography
 
-Trạng thái: **chờ Founder chọn hướng và hệ chữ**. Chưa dựng V6 hoàn chỉnh. V5 giữ nguyên để so sánh (không sửa file V5 nào).
+Trạng thái giai đoạn 1: **đã xong**. Founder chọn hướng C + A (70/30) và hệ chữ C. Giai đoạn 2 (trang chủ `/vi/v6`): xem `phase2.md` và `design-system.md`. V5 giữ nguyên để so sánh. File V5 duy nhất được sửa là `LivePreview.tsx`: thêm tham số `home` (mặc định `v5`), V5 vẫn chạy như cũ.
 
 ## Trang xem trực tiếp (preview, có mật khẩu như V3/lab, noindex)
 
 | Trang | Nội dung |
 |---|---|
+| `/vi/v6` | **Trang chủ V6 (giai đoạn 2)** |
+| `/vi/v6/mau/[mã]` | Trang chi tiết mẫu V6 |
 | `/vi/v6/typography` | Typography Lab: 5 phương án A–E trên cùng nội dung, ảnh, bố cục. Chọn bằng nút A–E (hoặc `#a`…`#e` trên URL). |
 | `/vi/v6/typography/compare` | 5 phương án xếp chồng trên cùng 3 dòng để so nhanh. |
 | `/vi/v6/direction/a` | Direction A: Swiss Creative Studio |

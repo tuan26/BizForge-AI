@@ -25,7 +25,7 @@ export function ViewToggle({ view, setView, dark = false }: { view: "desktop" | 
   );
 }
 
-export function LivePreviewDialog({ s, onClose, l }: { s: Sample; onClose: () => void; l: string }) {
+export function LivePreviewDialog({ s, onClose, l, home = "v5" }: { s: Sample; onClose: () => void; l: string; home?: string }) {
   const [view, setView] = useState<"desktop" | "mobile">(typeof window !== "undefined" && innerWidth < 768 ? "mobile" : "desktop");
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -44,7 +44,7 @@ export function LivePreviewDialog({ s, onClose, l }: { s: Sample; onClose: () =>
         </div>
         <div className="flex items-center gap-2">
           <ViewToggle view={view} setView={setView} dark />
-          <a href={`/${l}/v5/mau/${s.code}`} className="hidden min-h-12 items-center rounded-full px-4 text-[14px] ring-1 ring-white/25 hover:bg-white/10 sm:inline-flex">Chi tiết</a>
+          <a href={`/${l}/${home}/mau/${s.code}`} className="hidden min-h-12 items-center rounded-full px-4 text-[14px] ring-1 ring-white/25 hover:bg-white/10 sm:inline-flex">Chi tiết</a>
           <a href={s.href} className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-[var(--or)] px-4 text-[14px] font-semibold text-[var(--ink)]">Mở tab<IconOpen /></a>
         </div>
       </div>

@@ -54,7 +54,14 @@ Lab giữ đủ trục biến thiên (Inter opsz; Bricolage opsz và wdth; Fraun
 - Bricolage: giữ wdth chỉ khi dùng số hẹp; nếu không, bỏ trục này.
 - Chỉ preload font của tiêu đề Hero. Các font khác dùng `display: swap` với fallback đã chỉnh metrics (next/font tự làm).
 
-Các con số sau khi cắt sẽ đo trong giai đoạn 2. Hiện chưa có.
+Giai đoạn 2 (trang `/vi/v6`, Lighthouse): font tổng khoảng 200 KB. Bricolage biến thiên (wght + opsz) khoảng 119 KB gồm Latin, Latin mở rộng và tiếng Việt; Be Vietnam Pro 400/500/600 khoảng 68 KB; Fraunces nghiêng 16 KB.
+
+### Bản cắt Fraunces Italic
+
+Bản Google của Fraunces nghiêng là font biến thiên (khoảng 185 KB cho Latin + tiếng Việt), dù chỉ dùng một độ đậm. V6 dùng bản tự cắt `src/components/v6/site/font/fraunces-italic-vi.woff2` (16 KB):
+- fontTools 4.69: `instantiateVariableFont` tại opsz 96, wght 400, SOFT 50, gộp file Latin và tiếng Việt, rồi subset.
+- Giữ: a–z, A–Z, 0–9, dấu câu, mọi chữ tiếng Việt hoa và thường (kể cả Đ đ). Tính năng: kern, liga, ccmp, locl, mark, mkmk.
+- Giấy phép OFL 1.1 cho phép sửa đổi; ghi chú trong `font/README.md`. Nếu thêm ký tự mới, cắt lại bằng cách trên.
 
 CLS: ba trang direction preload đúng font của route nên CLS = 0. Lab cố ý không preload, nên CLS cao hơn (0,005–0,2). Không lấy số này làm số của trang thật.
 

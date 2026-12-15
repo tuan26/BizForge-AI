@@ -302,3 +302,27 @@ body:has(.v5).grain::before { display: none; }
 .v6-draw { stroke-dasharray: 1; animation: v6-draw 1.2s var(--ease-out) .5s both; }
 @media (prefers-reduced-motion: reduce) { .v6-spin, .v6-spin-fast, .v6-draw { animation: none; } }
 .v6t .t-hero, .v6t .t-sec, .v6t .t-sub { text-wrap: balance; }
+
+/* ---------- V6 site (specs/009-v6/design-system.md): 70% Swiss structure, 30% expressive identity ---------- */
+.v6 { --paper-2: #F7F7F5; --line: #E8E7E2; --line-2: #D4D3CD; font-family: var(--f-b); font-size: 16px; line-height: 1.6; }
+.v6 .h-hero { font-family: var(--f-d); font-weight: 440; font-size: clamp(2.5rem, 6.2vw, 5.5rem); line-height: 1.06; letter-spacing: -0.02em; font-variation-settings: "opsz" 60; }
+.v6 .h-sec { font-family: var(--f-d); font-weight: 440; font-size: clamp(1.95rem, 4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.015em; font-variation-settings: "opsz" 48; }
+.v6 .h-sub { font-family: var(--f-d); font-weight: 500; font-size: clamp(1.3rem, 1.9vw, 1.75rem); line-height: 1.25; letter-spacing: -0.012em; font-variation-settings: "opsz" 32; }
+.v6 .h-card { font-family: var(--f-d); font-weight: 500; font-size: 1.35rem; line-height: 1.25; letter-spacing: -0.01em; font-variation-settings: "opsz" 24; }
+.v6 .num { font-family: var(--f-d); font-weight: 300; letter-spacing: -0.03em; line-height: .9; font-variation-settings: "opsz" 96; font-variant-numeric: lining-nums tabular-nums; }
+.v6 .acc { font-family: var(--f-acc), var(--f-d); font-style: italic; font-weight: 400; letter-spacing: -0.012em; }
+.v6 .lede { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.6; color: var(--ink-2); }
+.v6 .cap { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.v6 .idx { font-size: 13px; font-weight: 500; letter-spacing: .01em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.v6 h1, .v6 h2, .v6 h3 { text-wrap: balance; }
+.v6 p { text-wrap: pretty; }
+.v6 .rise > span { display: block; animation: v5-rise 1s var(--ease-out) both; }
+.v6 .rise > span:nth-child(2) { animation-delay: 90ms; }
+.v6 .rise { overflow: clip; padding-bottom: .12em; margin-bottom: -.12em; }
+.v6 .swash { stroke-dasharray: 1; animation: v6-draw 1.1s var(--ease-out) .55s both; }
+.v6 .curl-turn { transition: transform .6s var(--ease-out); }
+.v6 .group:hover .curl-turn, .v6 .group:focus-visible .curl-turn { transform: rotate(200deg); }
+@keyframes v6-fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes v6-breathe { 50% { opacity: .35; transform: rotate(-12deg) scale(.92); } }
+.v6 .loading-curl { animation: v6-breathe 1.4s var(--ease-io) infinite; }
+@media (prefers-reduced-motion: reduce) { .v6 .rise > span, .v6 .swash, .v6 .loading-curl { animation: none; } .v6 .curl-turn { transition: none; } }
