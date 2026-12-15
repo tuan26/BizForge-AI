@@ -237,3 +237,31 @@ body:has(.v4).grain::before { display: none; }
 .v4-line > span { display: block; animation: v4-line 1s cubic-bezier(.16,1,.3,1) both; }
 .v4-line:nth-child(2) > span { animation-delay: 90ms; }
 @media (prefers-reduced-motion: reduce) { .v4-line > span { animation: none; } }
+
+/* ---------- V5 design system (specs/008-v5/design-system.md) ---------- */
+html:has(.v5) { background: #fff; color: #0E0E0C; }
+body:has(.v5).grain::before { display: none; }
+.v5 { color-scheme: light; background: #fff; color: #0E0E0C; font-family: var(--f-b); -webkit-font-smoothing: antialiased;
+  --ink: #0E0E0C; --ink-2: #3A3A36; --muted: #5E5E58; --line: #E4E3DD; --line-2: #CFCEC7; --paper-2: #F4F3EF; --stage: #EDECE7;
+  --or: #FF5B1F; --or-hover: #FF7440; --or-ink: #CF3E08; --or-wash: #FFEDE5;
+  --ease-out: cubic-bezier(.16,1,.3,1); --ease-io: cubic-bezier(.65,0,.35,1); --t-fast: 160ms; --t-med: 420ms; --t-slow: 900ms; }
+.v5 ::selection { background: var(--or); color: var(--ink); }
+.v5 :focus-visible { outline: 2px solid var(--or-ink); outline-offset: 3px; }
+.v5 h1, .v5 h2, .v5 h3 { text-wrap: balance; }
+.v5 p { text-wrap: pretty; }
+.v5 .tnum { font-variant-numeric: tabular-nums; }
+.v5 .fd { font-family: var(--f-d); font-variation-settings: "opsz" 96; }
+.v5 .fd-x { font-family: var(--f-dx); font-variation-settings: "opsz" 96, "wdth" 75; }
+@keyframes v5-rise { from { transform: translateY(105%); } to { transform: none; } }
+.v5-line { display: block; overflow: clip; padding-bottom: .08em; margin-bottom: -.08em; }
+.v5-line > span { display: block; animation: v5-rise 1.05s var(--ease-out) both; }
+.v5-line:nth-child(2) > span { animation-delay: 80ms; }
+.v5-line:nth-child(3) > span { animation-delay: 160ms; }
+@keyframes v5-up { to { transform: translateY(-50%); } }
+@keyframes v5-down { from { transform: translateY(-50%); } to { transform: none; } }
+.v5-col-up { animation: v5-up var(--dur, 60s) linear infinite; }
+.v5-col-down { animation: v5-down var(--dur, 60s) linear infinite; }
+.v5-wall:hover .v5-col-up, .v5-wall:hover .v5-col-down, .v5-wall:focus-within .v5-col-up, .v5-wall:focus-within .v5-col-down { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .v5-line > span, .v5-col-up, .v5-col-down { animation: none; }
+}

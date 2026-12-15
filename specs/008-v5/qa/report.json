@@ -1,0 +1,294 @@
+{
+ "base": "http://localhost:3100",
+ "at": "2026-12-15T05:33:59.025Z",
+ "layout": [
+  {
+   "page": "v4",
+   "width": 1920,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 8432,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  },
+  {
+   "page": "v4",
+   "width": 1440,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 8392,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  },
+  {
+   "page": "v4",
+   "width": 1280,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 8221,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  },
+  {
+   "page": "v4",
+   "width": 1024,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 8897,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  },
+  {
+   "page": "v4",
+   "width": 768,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 10826,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  },
+  {
+   "page": "v4",
+   "width": 390,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 14136,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  },
+  {
+   "page": "v4",
+   "width": 360,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [
+    "A:",
+    "BUTTON:Ghế Lá",
+    "P:Quán cà phê & đồ uống, Bold Graphic. Thư",
+    "A:Mở bản chạy thật",
+    "P:Mỗi website có art direction riêng theo "
+   ],
+   "height": 14628,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": false
+  },
+  {
+   "page": "v5",
+   "width": 1920,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 15934,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  },
+  {
+   "page": "v5",
+   "width": 1440,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 15790,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  },
+  {
+   "page": "v5",
+   "width": 1280,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 15456,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  },
+  {
+   "page": "v5",
+   "width": 1024,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 15162,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  },
+  {
+   "page": "v5",
+   "width": 768,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 17860,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  },
+  {
+   "page": "v5",
+   "width": 390,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 21558,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  },
+  {
+   "page": "v5",
+   "width": 360,
+   "overflow": 0,
+   "afterFooter": 0,
+   "headerTop": 0,
+   "textOverflow": [],
+   "height": 21995,
+   "consoleErrors": [],
+   "networkErrors": [],
+   "posts": [],
+   "ok": true
+  }
+ ],
+ "links": {},
+ "interact": [
+  {
+   "check": "links",
+   "ok": true,
+   "info": "29 internal links, broken: {}"
+  },
+  {
+   "check": "hero: ArrowRight changes sample",
+   "ok": true,
+   "info": "Mía Mía → Hekura Precision"
+  },
+  {
+   "check": "hero: next button",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "smart match: industry changes result",
+   "ok": true,
+   "info": "Mía Mía → Ghế Lá"
+  },
+  {
+   "check": "showroom: industry chip filters",
+   "ok": true,
+   "info": "8 → 1"
+  },
+  {
+   "check": "showroom: accent-insensitive search",
+   "ok": true,
+   "info": "\"dat lich\" → 2"
+  },
+  {
+   "check": "showroom: empty state",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "showroom: live preview dialog + iframe",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "showroom: dialog closes on Escape",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "CTA: 'Đăng ký thiết kế tương tự' prefills contact",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "form: empty submit shows 3 errors, focuses first",
+   "ok": true,
+   "info": "invalid=3 focus=name"
+  },
+  {
+   "check": "form: no POST sent during tests",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "faq: details opens",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "pricing: model switch, numbers from config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "keyboard: skip link first, focus ring visible",
+   "ok": true,
+   "info": "first=Bỏ qua menu outline=solid"
+  },
+  {
+   "check": "mobile menu: opens, closes on Escape",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "reduced motion: no auto-advance, no infinite animations",
+   "ok": true,
+   "info": "{\"autoAdvance\":false,\"infiniteAnimations\":0}"
+  }
+ ],
+ "axe": {
+  "v4-1440": [],
+  "v4-390": [],
+  "v5-1440": [],
+  "v5-390": [],
+  "v5-detail-1440": [],
+  "v5-detail-390": []
+ },
+ "reducedMotion": {
+  "autoAdvance": false,
+  "infiniteAnimations": 0
+ }
+}

@@ -12,7 +12,7 @@ const models: { id: ModelId; t: string; d: string }[] = [
   { id: "C", t: "Mua đứt, tự vận hành", d: "Nhận toàn bộ mã nguồn, tự thuê máy chủ." },
 ];
 
-export function PricingV4({ l }: { l: string }) {
+export function PricingV4({ l, home = "v4" }: { l: string; home?: string }) {
   const [model, setModel] = useState<ModelId>("A");
   const [dur, setDur] = useState(pricing.durations[0]);
   const current = models.find((m) => m.id === model)!;
@@ -62,7 +62,7 @@ export function PricingV4({ l }: { l: string }) {
                 </ul>
                 {ex.length > 0 && (
                   <p className="mt-4 text-[14px] text-[#5E5E58]">Mẫu cùng mức:{" "}
-                    {ex.map((s, i) => <span key={s.code}>{i > 0 && ", "}<a href={`/${l}/v4/mau/${s.code}`} className="font-medium text-[#CF3E08] underline-offset-4 hover:underline">{s.name}</a></span>)}
+                    {ex.map((s, i) => <span key={s.code}>{i > 0 && ", "}<a href={`/${l}/${home}/mau/${s.code}`} className="font-medium text-[#CF3E08] underline-offset-4 hover:underline">{s.name}</a></span>)}
                   </p>
                 )}
               </div>

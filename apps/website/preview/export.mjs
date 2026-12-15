@@ -5,7 +5,7 @@ const BASE = process.argv[2] ?? "http://localhost:3100";
 const DIST = new URL("./dist/", import.meta.url).pathname;
 // Showroom samples and their detail pages come from the catalog, so new samples are exported automatically.
 const catalog = JSON.parse(readFileSync(new URL("../src/content/showroom.json", import.meta.url), "utf8")).samples.filter((s) => s.status === "live");
-const routes = [...new Set(["/vi/v4", "/vi/v3", ...catalog.map((s) => s.href), ...catalog.map((s) => `/vi/v4/mau/${s.code}`), "/vi/v4-lab/a", "/vi/v4-lab/b", "/vi/v4-lab/c", "/vi/v4-lab/3d"])];
+const routes = [...new Set(["/vi/v5", "/vi/v5/hero/a", "/vi/v5/hero/b", "/vi/v5/hero/c", ...catalog.map((s) => `/vi/v5/mau/${s.code}`), "/vi/v4", "/vi/v3", ...catalog.map((s) => s.href), ...catalog.map((s) => `/vi/v4/mau/${s.code}`), "/vi/v4-lab/a", "/vi/v4-lab/b", "/vi/v4-lab/c", "/vi/v4-lab/3d"])];
 rmSync(DIST, { recursive: true, force: true }); mkdirSync(DIST, { recursive: true });
 for (const r of routes) {
   const res = await fetch(BASE + r); if (!res.ok) throw new Error(`${r} → ${res.status}`);

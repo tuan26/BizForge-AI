@@ -8,12 +8,15 @@ export const display = Fraunces({
   style: ["normal", "italic"],
   variable: "--font-fraunces",
   display: "swap",
+  // Not preloaded: only V1 sections use it; preloading on every route competed with V4/V5 hero images (Lighthouse LCP).
+  preload: false,
 });
 export const sans = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "700"],
   variable: "--font-bvp",
   display: "swap",
+  preload: false,
 });
 export const mono = JetBrains_Mono({
   subsets: ["latin", "vietnamese"],
