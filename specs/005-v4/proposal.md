@@ -219,11 +219,11 @@ Phân bổ: Starter 4, L1 6, L2 5, L3 3, L4 2 (đủ 20). Phủ 20 ngành trong 
 | Codrops | Chưa: bị chặn kiểm tra bot | — | — | Founder gửi link demo cụ thể |
 | Agent Skills (Anthropic Frontend Design, Impeccable, UI UX Pro Max, Vercel) | **Chưa:** nằm ở repo GitHub ngoài phạm vi phiên này | — | — | Founder đồng ý gắn các repo này ở chế độ chỉ đọc (miễn phí), em đọc và áp dụng |
 
-**Lưu ý GSAP:**
-- Gói npm ghi license "Standard no-charge" và trỏ tới gsap.com. Trang đó bị chặn từ cloud nên em **chưa đọc được nguyên văn**.
-- Theo hiểu biết của em, giấy phép cho dùng miễn phí cả thương mại, nhưng hạn chế dùng trong **công cụ dựng web kiểu no-code cạnh tranh với Webflow**.
-- Làm website cho khách thì phù hợp. Nếu sau này BizForge bán công cụ tự dựng web, cần đọc lại giấy phép.
-- Cần Founder hoặc em xác minh nguyên văn trước khi dùng cho khách.
+**GSAP: đã đọc nguyên văn tại gsap.com/standard-license (2026-12-15):**
+- Được dùng miễn phí cho website/ứng dụng thương mại. Khách trả phí một lần để làm website là hợp lệ.
+- Cấm: dùng GSAP trong công cụ dựng animation trực quan không cần code, cạnh tranh với Webflow; không gỡ thông báo bản quyền.
+- Phần tóm tắt ghi: nếu người dùng cuối phải trả phí để truy cập sản phẩm thì cần gói Business. Với website có khu vực thành viên trả phí, kiểm tra lại trước khi dùng.
+- Kết luận: dùng được cho website khách. Prototype Generator chỉ sinh code nội bộ, không bán thành công cụ kéo-thả có GSAP.
 
 **Hiệu năng lab** (bản build, đo bằng Chromium cloud):
 - 0 lỗi console, 0 tràn ngang ở 1440px và 390px.
@@ -250,6 +250,13 @@ Phân bổ: Starter 4, L1 6, L2 5, L3 3, L4 2 (đủ 20). Phủ 20 ngành trong 
 | Proposal Generator | Chưa | Sau Follow-up |
 | Business / Creator Scanner | Chưa | Chờ quyết định key/Places. Trong lúc chờ: Founder nhập tay danh sách theo `tools/scan/examples/prospects.sample.csv` |
 | Prototype Generator | Chưa | Sau khi duyệt giao diện |
+
+## 12b. Cập nhật 2026-12-15 (sau quyết định A+B)
+
+- **Homepage V4** dựng tại `/vi/v4` (noindex, preview có mật khẩu): hero là showroom chạy thật, bộ chọn mẫu (ngành × cảm giác × chức năng → mẫu gần nhất + gói gợi ý), showroom có tìm kiếm và lọc ngành/phong cách/cấp độ/chức năng, xem máy tính/điện thoại, "Đăng ký thiết kế tương tự" điền sẵn vào form. Màu #FF5B1F dùng làm nền nút với chữ đen (6,2:1); chữ cam nhỏ trên nền trắng dùng #CF3E08 (4,8:1). Bỏ chữ nghiêng nhấn một từ, nhãn viết hoa, mũi tên ký tự.
+- **Catalog** `src/content/showroom.ts`: dữ liệu mẫu tách khỏi giao diện, chỉ hiện `status: "live"`. Thêm mẫu mới = thêm một mục.
+- **Chưa nghiệm thu.** Hạn chế em thấy: cả 3 mẫu hiện có cùng tông be/serif nên showroom chưa thể hiện được độ đa dạng; dịch vụ và bảng giá chưa dựng lại (menu "Bảng giá" trỏ về V3, không đổi giá).
+- **Business Scanner V1** + benchmark thật: xem `specs/006-business-scanner/`.
 
 ## 13. Quyết định cần Founder
 1. Chọn hướng: A, B, C, hay A+B như khuyến nghị.

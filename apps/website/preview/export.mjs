@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, cpSync, rmSync, readdirSync, readFileSync, statSync } from "node:fs";
 const BASE = process.argv[2] ?? "http://localhost:3100";
 const DIST = new URL("./dist/", import.meta.url).pathname;
-const routes = ["/vi/v3", "/vi/concepts/suong", "/vi/concepts/lang-spa", "/vi/concepts/moc", "/vi/v4-lab/a", "/vi/v4-lab/b", "/vi/v4-lab/c", "/vi/v4-lab/3d"];
+const routes = ["/vi/v4", "/vi/v3", "/vi/concepts/suong", "/vi/concepts/lang-spa", "/vi/concepts/moc", "/vi/v4-lab/a", "/vi/v4-lab/b", "/vi/v4-lab/c", "/vi/v4-lab/3d"];
 rmSync(DIST, { recursive: true, force: true }); mkdirSync(DIST, { recursive: true });
 for (const r of routes) {
   const res = await fetch(BASE + r); if (!res.ok) throw new Error(`${r} → ${res.status}`);
