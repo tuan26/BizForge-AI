@@ -22,6 +22,25 @@ Mục tiêu (chỉ đạo Founder): ưu tiên template có giấy phép thương
 3. Nguồn chất lượng cao hơn (Webflow Cloneables, Framer Marketplace, HTML5 UP, ThemeWagon) chưa mở được từ cloud. Nhiều template đẹp là **trả phí** (ThemeForest, Framer): cần Founder duyệt trước khi mua.
 4. Cách hiệu quả nhất vẫn là: học bố cục từ site đoạt giải + dùng kỹ thuật có giấy phép (Codrops MIT, Motion, R3F) + tự dựng nội dung và hình bằng code.
 
+## Đợt 2: HTML5 UP (Founder cho mở html5up.net, 2026-12-15)
+
+- Đã tải đủ **44 template** từ nguồn chính thức. Ảnh tổng hợp: `html5up-sheet.jpg`.
+- Giấy phép (trang html5up.net/license): **CC BY 3.0**. Dùng thương mại và sửa tuỳ ý, **bắt buộc ghi công HTML5 UP**. Bản không ghi công (Pixelarity, 19 USD) là trả phí → chưa mua.
+- Ảnh trong bản tải về là ảnh mờ giữ chỗ (ảnh demo gốc từ Unsplash không kèm theo). Icon Font Awesome.
+- Kỹ thuật cũ: 42/44 trang dùng jQuery, 43/44 dùng Font Awesome, phong cách 2014–2019 (gradient, chữ hoa giãn rộng, chữ Source Sans).
+- **Đánh giá:** bố cục rõ, responsive tốt, nhưng thẩm mỹ đã cũ, kém hơn 8 mẫu hiện tại. Không clone nguyên trạng.
+- Có thể dùng **khung bố cục** (dựng lại bằng React và Tailwind, không dùng jQuery, thay toàn bộ chữ và hình, ghi công trong mã nguồn và trang chi tiết mẫu):
+
+| Template | Khung dùng được cho |
+|---|---|
+| Editorial | Tạp chí, blog chuyên gia (thanh bên + bài viết) |
+| Story | Landing một trang dạng kể chuyện (ảnh lớn nửa màn hình) |
+| Paradigm Shift | Studio, kiến trúc (khối chữ lớn + ảnh) |
+| Forty, Multiverse, Lens | Portfolio ảnh, nhiếp ảnh, nội thất |
+| Strata, Read Only | Hồ sơ cá nhân, chuyên gia |
+| Phantom | Danh mục dịch vụ dạng ô màu |
+
 ## Chờ Founder quyết định
-- Mở thêm host HTML5 UP (CC BY 3.0, phải ghi công) và ThemeWagon (giấy phép từng template khác nhau) để kiểm tra tiếp?
+- Có dùng khung bố cục HTML5 UP (phải ghi công HTML5 UP trên mẫu) không?
+- Mở thêm ThemeWagon (giấy phép từng template khác nhau) để kiểm tra tiếp?
 - Có duyệt ngân sách mua template trả phí không?
