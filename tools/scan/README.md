@@ -1,9 +1,14 @@
-# tools/scan: Business Engine (luồng 1)
+# tools/scan: Business Engine (luồng B)
+
+Đặc tả và benchmark: `specs/006-business-scanner/`.
 
 Chạy trên máy Founder hoặc trên cloud. Cần Node 20+ và Playwright Chromium (`npx playwright install chromium` nếu máy chưa có).
 
 ```bash
 cd tools/scan && npm install
+node scan.mjs --industry nha-hang --area "Hoàn Kiếm, Hà Nội" --limit 100 --check-web   # quét OSM (miễn phí)
+node scan.mjs --industry spa --provider csv --file danh-sach-tay.csv                       # nhập tay
+node proposal.mjs ../../data/scans/<run>/prospects.csv --top 5                             # bản nháp đề xuất nội bộ
 node analyze.mjs https://website-khach.vn                   # audit 1 website
 node analyze.mjs --csv danh-sach.csv                         # audit theo danh sách (cột website_url, prospect_id)
 node score.mjs danh-sach.csv ../../data/audits/website_audit.csv   # chấm điểm cơ hội, xếp hạng

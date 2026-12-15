@@ -1,0 +1,13 @@
+{
+  "_note": "Industry → OSM tags. 'label' feeds scoring.json business_value (diacritic-insensitive match).",
+  "nha-hang":   { "label": "Nhà hàng",   "osm": [["amenity","restaurant"]] },
+  "ca-phe":     { "label": "Cà phê",     "osm": [["amenity","cafe"]] },
+  "spa":        { "label": "Spa",        "osm": [["leisure","spa"],["shop","beauty"],["amenity","spa"]] },
+  "nha-khoa":   { "label": "Nha khoa",   "osm": [["amenity","dentist"],["healthcare","dentist"]] },
+  "phong-kham": { "label": "Phòng khám", "osm": [["amenity","clinic"],["healthcare","clinic"],["amenity","doctors"]] },
+  "noi-that":   { "label": "Nội thất",   "osm": [["shop","furniture"],["shop","interior_decoration"]] },
+  "my-pham":    { "label": "Mỹ phẩm",    "osm": [["shop","cosmetics"],["shop","perfumery"]] },
+  "thoi-trang": { "label": "Thời trang", "osm": [["shop","clothes"],["shop","boutique"]] },
+  "khach-san":  { "label": "Khách sạn",  "osm": [["tourism","hotel"],["tourism","guest_house"]] },
+  "ngoai-ngu":  { "label": "Ngoại ngữ",  "osm": [["amenity","language_school"]] }
+}

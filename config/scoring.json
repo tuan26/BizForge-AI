@@ -1,10 +1,10 @@
 {
-  "version": "opp-1.0",
+  "version": "opp-1.1",
   "note": "Heuristic priority score 0–100 for choosing whom to contact first. NOT a purchase probability. Founder may tune any value.",
   "unknown_credit": 0.5,
-  "activity": { "max": 20, "recency_days": [[30, 10], [90, 6], [365, 3]], "reviews": [[100, 10], [30, 6], [10, 3]] },
+  "activity": { "max": 20, "evidence_no_reviews": 14, "recency_days": [[30, 10], [90, 6], [365, 3]], "reviews": [[100, 10], [30, 6], [10, 3]] },
   "ability_to_pay": { "max": 20, "price_level": { "1": 5, "2": 10, "3": 15, "4": 20 }, "multi_branch_bonus": 5 },
-  "website_need": { "max": 20, "status": { "NOT_FOUND": 20, "SOCIAL_ONLY": 18, "BROKEN": 18, "OUTDATED": 14 }, "active_min": 2 },
+  "website_need": { "max": 20, "status": { "NOT_FOUND": 20, "SOCIAL_ONLY": 18, "BROKEN": 18, "OUTDATED": 14 }, "active_min": 2, "not_found_unconfirmed": 14 },
   "business_value": { "max": 15, "default": 8, "industry": {
     "nha khoa": 15, "phong kham": 14, "noi that": 15, "kien truc": 14, "bat dong san": 15, "khach san": 12, "resort": 13,
     "spa": 12, "tham my": 13, "my pham": 11, "giao duc": 10, "ngoai ngu": 10, "san xuat": 14, "nha hang": 9, "ca phe": 6, "thoi trang": 9, "du lich": 11 } },

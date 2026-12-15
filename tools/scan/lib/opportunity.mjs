@@ -14,7 +14,9 @@ export function scoreProspect(p, audit, cfg, now = new Date()) {
 
   // Activity
   const reviews = num(p.review_count); const last = p.last_review_date ? new Date(p.last_review_date) : null;
-  let act; if (reviews == null && !last) { unknown.push("Chưa có số đánh giá / ngày đánh giá gần nhất"); act = part("activity", half(cfg.activity.max), "chưa có dữ liệu"); }
+  let act; if (reviews == null && !last && p.activity_status === "POSSIBLY_CLOSED") act = part("activity", 0, "có dấu hiệu đã đóng cửa");
+  else if (reviews == null && !last && p.activity_status === "ACTIVE_EVIDENCE") { unknown.push("Chưa có số đánh giá"); act = part("activity", cfg.activity.evidence_no_reviews, "có bằng chứng hoạt động có ngày, chưa có số đánh giá"); }
+  else if (reviews == null && !last) { unknown.push("Chưa có số đánh giá / ngày đánh giá gần nhất"); act = part("activity", half(cfg.activity.max), "chưa có dữ liệu"); }
   else { const days = last ? Math.round((now - last) / 864e5) : null;
     const a1 = days == null ? half(10) : tierDays(days, cfg.activity.recency_days), a2 = reviews == null ? half(10) : tier(reviews, cfg.activity.reviews);
     if (days == null) unknown.push("Chưa có ngày đánh giá gần nhất"); if (reviews == null) unknown.push("Chưa có số đánh giá");
@@ -27,8 +29,14 @@ export function scoreProspect(p, audit, cfg, now = new Date()) {
   pay = part("ability_to_pay", pay, `mức giá ${pl ?? "?"}, ${br ?? "?"} chi nhánh`);
 
   // Website need (from the analyzer)
-  const st = audit?.website_status || (p.website_url ? null : "NOT_FOUND");
-  let need; if (!st) { unknown.push("Chưa audit website"); need = part("website_need", half(cfg.website_need.max), "chưa audit"); }
+  // website_presence (from scan.mjs): NOT_FOUND_IN_SOURCES / SOCIAL_ONLY_IN_SOURCES mean "chưa tìm thấy", not "không có";
+  // only NONE_CONFIRMED (Founder checked by hand) earns the full NOT_FOUND points.
+  const pres = p.website_presence || "";
+  const unconfirmed = !p.website_url && /_IN_SOURCES$/.test(pres);
+  const st = audit?.website_status || (p.website_url || unconfirmed ? null : "NOT_FOUND");
+  let need; if (unconfirmed) { unknown.push("Chưa xác nhận doanh nghiệp không có website (chỉ là chưa tìm thấy trong nguồn đã quét)");
+    need = part("website_need", cfg.website_need.not_found_unconfirmed, pres === "SOCIAL_ONLY_IN_SOURCES" ? "chỉ thấy mạng xã hội, chưa thấy website" : "chưa tìm thấy website"); }
+  else if (!st) { unknown.push("Chưa audit website"); need = part("website_need", half(cfg.website_need.max), "chưa audit"); }
   else if (cfg.website_need.status[st] != null) need = part("website_need", cfg.website_need.status[st], `website ${st}`);
   else { const auto = num(audit?.auto_score_without_visual); const v = auto == null ? half(cfg.website_need.max) : Math.max(cfg.website_need.active_min, cfg.website_need.max * (1 - auto / 80));
     need = part("website_need", v, `website đang hoạt động, điểm tự động ${auto ?? "?"}/80`); }

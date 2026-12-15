@@ -6,6 +6,8 @@
   "scripts": {
     "analyze": "node analyze.mjs",
     "score": "node score.mjs",
+    "scan": "node scan.mjs",
+    "proposal": "node proposal.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
