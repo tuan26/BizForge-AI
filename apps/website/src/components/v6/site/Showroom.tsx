@@ -189,7 +189,7 @@ export function ShowroomV6({ l }: { l: string }) {
         </div>
       </div>
       <p className="mt-5 text-[14.5px] text-[var(--muted)]" aria-live="polite">
-        {list.length} mẫu{list.every((s) => s.kind === "concept") && <> · {kinds.concept}</>}
+        {list.length} mẫu{list.every((s) => s.kind === "concept") ? <> · {kinds.concept}</> : <> · {list.filter((s) => s.kind === "concept").length} concept, {list.filter((s) => s.kind === "licensed-template").length} template có giấy phép do BizForge tuỳ biến</>}
         {any && <> · <button type="button" onClick={reset} className="underline underline-offset-4 hover:text-[var(--ink)]">Xoá bộ lọc</button></>}
       </p>
       {list.length === 0 ? (

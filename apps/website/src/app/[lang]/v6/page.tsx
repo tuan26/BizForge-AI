@@ -75,7 +75,7 @@ export default async function HomeV6() {
             <h2 id="sr-title" className="h-sec lg:col-span-6">Website chạy thật, <span className="font-[300]">bấm thử được.</span></h2>
             <div className="flex items-end gap-4 lg:col-span-3 lg:justify-end">
               <span className="num text-[88px] md:text-[112px]" aria-hidden>{String(live.length).padStart(2, "0")}</span>
-              <p className="cap max-w-[20ch] pb-2">mẫu Concept do BizForge thiết kế. Không phải khách hàng thật.</p>
+              <p className="cap max-w-[22ch] pb-2">mẫu demo: concept và template có giấy phép, do BizForge làm. Không phải khách hàng thật.</p>
             </div>
           </div>
           <div className={wrap}><ShowroomV6 l={l} /></div>
