@@ -4,7 +4,7 @@ const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript", css: "t
 const NOINDEX = { "X-Robots-Tag": "noindex, nofollow" };
 // Founder 2026-12-15: Homepage V4, its sample pages and their assets are open without a password (still noindex).
 // V3, V4 lab and anything else stay behind Basic Auth.
-const PUBLIC = /^\/(?:$|vi\/?$|vi\/v4(?:\/|$)|vi\/concepts\/|_next\/|showroom\/|v3\/shots\/|concepts\/|favicon\.ico$|icon\.svg$|robots\.txt$)/;
+const PUBLIC = /^\/(?:$|vi\/?$|vi\/v[45](?:\/|$)|vi\/concepts\/|_next\/|showroom\/|v3\/shots\/|concepts\/|favicon\.ico$|icon\.svg$|robots\.txt$)/;
 export default {
   async fetch(req, env) {
     const auth = req.headers.get("authorization") || "";
