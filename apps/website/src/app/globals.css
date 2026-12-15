@@ -265,3 +265,40 @@ body:has(.v5).grain::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .v5-line > span, .v5-col-up, .v5-col-down { animation: none; }
 }
+
+/* ---------- V6 Typography Lab + Art Direction concepts (specs/009-v6). Experiments only; V5 untouched. ---------- */
+.v6t { --h: var(--f-bvp); --b: var(--f-inter); --acc: var(--h); --acc-style: normal; --acc-w: 300; --acc-vs: normal; --acc-track: inherit; --acc-color: var(--muted);
+  --hero-size: 96px; --hero-w: 600; --hero-lh: 1.04; --hero-track: -0.03em; --hero-vs: normal;
+  --sec-size: 60px; --sec-w: 500; --sec-lh: 1.06; --sec-track: -0.025em; --sec-vs: normal;
+  --sub-w: 500; --sub-track: -0.01em; --body-size: 17px; --body-lh: 1.62; --btn-w: 600;
+  --num-f: var(--h); --num-w: 300; --num-vs: normal; --num-track: -0.04em;
+  font-family: var(--b); }
+.v6t[data-o="b"] { --h: var(--f-manrope); --b: var(--f-bvp); --hero-size: 100px; --hero-lh: 1.02; --hero-track: -0.042em; --sec-track: -0.032em; --body-lh: 1.66; --acc-w: 300; }
+.v6t[data-o="c"] { --h: var(--f-brico); --b: var(--f-bvp); --hero-size: 104px; --hero-lh: 1; --hero-track: -0.035em; --hero-vs: "opsz" 96, "wdth" 100;
+  --sec-w: 450; --sec-vs: "opsz" 72, "wdth" 88; --sec-track: -0.02em; --acc-w: 300; --acc-vs: "opsz" 96, "wdth" 100;
+  --num-w: 300; --num-vs: "opsz" 96, "wdth" 75; --num-track: -0.02em; --body-lh: 1.66; }
+.v6t[data-o="d"] { --h: var(--f-bvp); --b: var(--f-bvp); --hero-w: 500; --hero-track: -0.032em; --sec-w: 500; --sec-size: 56px;
+  --acc: var(--f-fraunces); --acc-style: italic; --acc-w: 380; --acc-vs: "opsz" 144, "SOFT" 60; --acc-track: -0.015em; --acc-color: var(--ink);
+  --num-f: var(--f-fraunces); --num-w: 300; --num-vs: "opsz" 144, "SOFT" 30; --num-track: -0.03em; --body-lh: 1.66; }
+.v6t[data-o="e"] { --h: var(--f-brico); --b: var(--f-bvp); --hero-size: 104px; --hero-lh: 1; --hero-track: -0.035em; --hero-vs: "opsz" 96, "wdth" 100;
+  --sec-w: 450; --sec-vs: "opsz" 72, "wdth" 88; --sec-track: -0.02em;
+  --acc: var(--f-fraunces); --acc-style: italic; --acc-w: 360; --acc-vs: "opsz" 144, "SOFT" 60; --acc-track: -0.01em; --acc-color: var(--ink);
+  --num-f: var(--f-fraunces); --num-w: 300; --num-vs: "opsz" 144, "SOFT" 30; --num-track: -0.03em; --body-lh: 1.66; }
+.v6t .t-hero { font-family: var(--h); font-size: clamp(2.7rem, 7.2vw, var(--hero-size)); font-weight: var(--hero-w); line-height: var(--hero-lh); letter-spacing: var(--hero-track); font-variation-settings: var(--hero-vs); }
+.v6t .t-sec { font-family: var(--h); font-size: clamp(2.1rem, 4.4vw, var(--sec-size)); font-weight: var(--sec-w); line-height: var(--sec-lh); letter-spacing: var(--sec-track); font-variation-settings: var(--sec-vs); }
+.v6t .t-sub { font-family: var(--h); font-size: clamp(1.4rem, 2vw, 28px); font-weight: var(--sub-w); line-height: 1.22; letter-spacing: var(--sub-track); font-variation-settings: var(--sec-vs); }
+.v6t .t-acc { font-family: var(--acc); font-style: var(--acc-style); font-weight: var(--acc-w); font-variation-settings: var(--acc-vs); letter-spacing: var(--acc-track); color: var(--acc-color); }
+.v6t .t-body { font-size: var(--body-size); line-height: var(--body-lh); }
+.v6t .t-cap { font-size: 13.5px; line-height: 1.45; letter-spacing: 0.005em; }
+.v6t .t-label { font-size: 12.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.v6t .t-btn { font-family: var(--b); font-size: 15px; font-weight: var(--btn-w); letter-spacing: -0.005em; }
+.v6t .t-num { font-family: var(--num-f); font-weight: var(--num-w); font-variation-settings: var(--num-vs); letter-spacing: var(--num-track); line-height: .9; font-variant-numeric: lining-nums tabular-nums; }
+.v6t h1, .v6t h2, .v6t h3 { text-wrap: balance; }
+.v6t p { text-wrap: pretty; }
+@keyframes v6-spin { to { transform: rotate(360deg); } }
+.v6-spin { animation: v6-spin 24s linear infinite; }
+.v6-spin-fast { animation: v6-spin 1.6s var(--ease-io) infinite; }
+@keyframes v6-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.v6-draw { stroke-dasharray: 1; animation: v6-draw 1.2s var(--ease-out) .5s both; }
+@media (prefers-reduced-motion: reduce) { .v6-spin, .v6-spin-fast, .v6-draw { animation: none; } }
+.v6t .t-hero, .v6t .t-sec, .v6t .t-sub { text-wrap: balance; }
