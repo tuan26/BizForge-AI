@@ -257,6 +257,7 @@ Phân bổ: Starter 4, L1 6, L2 5, L3 3, L4 2 (đủ 20). Phủ 20 ngành trong 
 - **Catalog** `src/content/showroom.ts`: dữ liệu mẫu tách khỏi giao diện, chỉ hiện `status: "live"`. Thêm mẫu mới = thêm một mục.
 - **Chưa nghiệm thu.** Hạn chế em thấy: cả 3 mẫu hiện có cùng tông be/serif nên showroom chưa thể hiện được độ đa dạng; dịch vụ và bảng giá chưa dựng lại (menu "Bảng giá" trỏ về V3, không đổi giá).
 - **Business Scanner V1** + benchmark thật: xem `specs/006-business-scanner/`.
+- **Reference-driven Design** (Founder điều chỉnh 2026-12-15): Reference Library 41 site, 5 mẫu thử mới, Showroom 8 mẫu đọc từ `showroom.json`, trang chi tiết `/vi/v4/mau/<mã>`. Xem `specs/007-reference-library/`.
 
 ## 13. Quyết định cần Founder
 1. Chọn hướng: A, B, C, hay A+B như khuyến nghị.

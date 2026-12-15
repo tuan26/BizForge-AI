@@ -3,14 +3,16 @@
 import { mkdirSync, writeFileSync, cpSync, rmSync, readdirSync, readFileSync, statSync } from "node:fs";
 const BASE = process.argv[2] ?? "http://localhost:3100";
 const DIST = new URL("./dist/", import.meta.url).pathname;
-const routes = ["/vi/v4", "/vi/v3", "/vi/concepts/suong", "/vi/concepts/lang-spa", "/vi/concepts/moc", "/vi/v4-lab/a", "/vi/v4-lab/b", "/vi/v4-lab/c", "/vi/v4-lab/3d"];
+// Showroom samples and their detail pages come from the catalog, so new samples are exported automatically.
+const catalog = JSON.parse(readFileSync(new URL("../src/content/showroom.json", import.meta.url), "utf8")).samples.filter((s) => s.status === "live");
+const routes = [...new Set(["/vi/v4", "/vi/v3", ...catalog.map((s) => s.href), ...catalog.map((s) => `/vi/v4/mau/${s.code}`), "/vi/v4-lab/a", "/vi/v4-lab/b", "/vi/v4-lab/c", "/vi/v4-lab/3d"])];
 rmSync(DIST, { recursive: true, force: true }); mkdirSync(DIST, { recursive: true });
 for (const r of routes) {
   const res = await fetch(BASE + r); if (!res.ok) throw new Error(`${r} → ${res.status}`);
   const dir = DIST + r.slice(1); mkdirSync(dir, { recursive: true }); writeFileSync(dir + "/index.html", await res.text()); console.log("page", r);
 }
 cpSync(new URL("../.next/static", import.meta.url).pathname, DIST + "_next/static", { recursive: true });
-for (const d of ["concepts", "v3"]) cpSync(new URL(`../public/${d}`, import.meta.url).pathname, DIST + d, { recursive: true });
+for (const d of ["concepts", "v3", "showroom"]) cpSync(new URL(`../public/${d}`, import.meta.url).pathname, DIST + d, { recursive: true });
 for (const f of ["favicon.ico", "icon.svg"]) { try { const r = await fetch(`${BASE}/${f}`); if (r.ok) writeFileSync(DIST + f, Buffer.from(await r.arrayBuffer())); } catch {} }
 writeFileSync(DIST + "404.html", "<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>404</title><p style=\"font:16px system-ui;padding:40px\">Không có trang này. <a href=\"/vi/v3\">Về BizForge preview</a></p>");
 // Prune _next/static to files reachable from the exported pages (basename closure over HTML/CSS/JS): keeps KV writes low.

@@ -7,11 +7,17 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseCsv } from "./lib/csv.mjs";
 import { domainKey, fold } from "./lib/dedupe.mjs";
+import { pickSamples as pick } from "./lib/samples.mjs";
 const argv = process.argv.slice(2); const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
 const top = +opt("--top", 5), auditsDir = opt("--audits", join(import.meta.dirname, "../../data/audits"));
 const file = argv[0]; if (!file) { console.error("node proposal.mjs <prospects.csv> [--top 5]"); process.exit(1); }
 const rows = parseCsv(readFileSync(file, "utf8")).sort((a, b) => +a.rank - +b.rank).slice(0, top);
 const outDir = join(dirname(file), "proposals"); mkdirSync(outDir, { recursive: true });
+// Showroom catalog shared with the website: pick samples by industry (then by level) for each prospect.
+const catalog = JSON.parse(readFileSync(join(import.meta.dirname, "../../apps/website/src/content/showroom.json"), "utf8")).samples.filter((s) => s.status === "live");
+const PREVIEW = "https://bizforge-preview.bizforge-preview.workers.dev";
+const pickSamples = (industry, n) => pick(catalog, industry, n);
+
 
 const PRESENCE = {
   FOUND: "Có website trong nguồn dữ liệu", FOUND_UNMATCHED: "Có URL nhưng nội dung trang không khớp tên/SĐT (cần kiểm tra)",
@@ -65,7 +71,8 @@ ${(p.unverified_info || "").split("; ").filter(Boolean).map((u) => `- ${u}`).joi
 ## Hướng đề xuất
 ${ideas.map((o) => `- ${o}`).join("\n")}
 - Mức gợi ý ban đầu: **${fit[0]}**. Giá theo bảng giá khi Founder đã chốt (hiện chưa chốt).
-- Mẫu tham khảo: chọn trong Showroom mẫu concept cùng ngành, ghi rõ là concept.
+${pickSamples(p.industry).map((s) => `- Mẫu gợi ý để cho khách xem: **${s.code} ${s.name}** (${s.industry}, ${s.style}, concept): ${PREVIEW}/vi/v4/mau/${s.code}`).join("\n")}
+- Preview có mật khẩu: chỉ gửi link khi Founder đã quyết định liên hệ.
 
 ## Nguồn bằng chứng
 ${(p.evidence_urls || "").split(" ").filter(Boolean).map((u) => `- ${u} (lấy lúc ${p.retrieved_at})`).join("\n")}

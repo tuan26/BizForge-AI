@@ -26,21 +26,22 @@ function Filter({ label, value, options, onChange, render = (v: string) => v }: 
 function Card({ s, view }: { s: Sample; view: "desktop" | "mobile" }) {
   return (
     <motion.article layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }} className="group">
-      <a href={s.href} className={`relative block overflow-hidden rounded-[12px] bg-[#F3F3F0] ring-1 ring-black/[.05] ${view === "desktop" ? "aspect-[16/10]" : "aspect-[16/10] px-[30%] pt-5"}`}>
+      <a href={`/vi/v4/mau/${s.code}`} className={`relative block overflow-hidden rounded-[12px] bg-[#F3F3F0] ring-1 ring-black/[.05] ${view === "desktop" ? "aspect-[16/10]" : "aspect-[16/10] px-[30%] pt-5"}`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- static preview export */}
         <img src={view === "desktop" ? s.shots.desktop : s.shots.mobile} alt={`Website concept ${s.name} trên ${view === "desktop" ? "máy tính" : "điện thoại"}`} loading="lazy" decoding="async"
           className={`h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.025] ${view === "mobile" ? "rounded-t-[14px] shadow-[0_12px_32px_-12px_rgba(14,14,12,.4)]" : ""}`} />
-        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-medium text-[#0E0E0C]">Concept</span>
+        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-medium text-[#0E0E0C]">{s.kind === "client" ? "Dự án khách hàng" : s.kind === "licensed-template" ? "Template tuỳ biến" : "Concept"}</span>
       </a>
       <div className="mt-4 flex items-start justify-between gap-4">
         <div>
-          <h3 className="text-[20px] font-medium tracking-[-0.02em]">{s.name}</h3>
+          <h3 className="text-[20px] font-medium tracking-[-0.02em]"><a href={`/vi/v4/mau/${s.code}`} className="hover:underline hover:decoration-[#FF5B1F] hover:underline-offset-4">{s.name}</a> <span className="tnum align-middle text-[12px] font-normal text-[#76756E]">{s.code}</span></h3>
           <p className="mt-0.5 text-[14px] text-[#5E5E58]">{s.industry}, {s.style}</p>
         </div>
         <p className="shrink-0 rounded-full border border-[#DCDBD5] px-2.5 py-1 text-[12px] text-[#3A3A36]">{levels[s.level].name}</p>
       </div>
       <p className="mt-3 text-[14px] text-[#3A3A36]">{s.functions.join(", ")}</p>
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-medium">
+        <a href={`/vi/v4/mau/${s.code}`} className="underline decoration-[#DCDBD5] decoration-2 underline-offset-[5px] hover:decoration-[#FF5B1F]">Chi tiết</a>
         <a href={s.href} className="inline-flex items-center gap-1 underline decoration-[#DCDBD5] decoration-2 underline-offset-[5px] transition-colors hover:decoration-[#FF5B1F]">Mở website<IconOpen /></a>
         <button type="button" onClick={() => registerInterest(`Mẫu tương tự ${s.name}`)} className="text-[#CF3E08] underline decoration-[#CF3E08]/30 decoration-2 underline-offset-[5px] hover:decoration-[#CF3E08]">Đăng ký thiết kế tương tự</button>
       </div>
@@ -56,7 +57,7 @@ export function Showroom() {
   const list = useMemo(() => {
     const t = fold(q.trim());
     return live.filter((s) => (!ind || s.industry === ind) && (!sty || s.style === sty) && (!lvl || s.level === lvl) && (!fn || s.functions.includes(fn))
-      && (!t || fold([s.name, s.industry, s.style, s.summary, ...s.functions].join(" ")).includes(t)));
+      && (!t || fold([s.code, s.name, s.industry, s.style, s.summary, ...s.functions].join(" ")).includes(t)));
   }, [q, ind, sty, lvl, fn]);
   const any = q || ind || sty || lvl || fn;
   const reset = () => { setQ(""); setInd(""); setSty(""); setLvl(""); setFn(""); };

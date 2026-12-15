@@ -5,8 +5,8 @@ import { IconClose } from "./icons";
 import { INTEREST_EVENT } from "./interest";
 
 /** Contact form that remembers which sample the visitor asked about ("Đăng ký thiết kế tương tự"). */
-export function ContactV4() {
-  const [interest, setInterest] = useState("");
+export function ContactV4({ initial = "" }: { initial?: string }) {
+  const [interest, setInterest] = useState(initial);
   useEffect(() => {
     const on = (e: Event) => setInterest((e as CustomEvent<string>).detail);
     addEventListener(INTEREST_EVENT, on); return () => removeEventListener(INTEREST_EVENT, on);

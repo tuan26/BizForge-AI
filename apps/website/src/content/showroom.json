@@ -1,0 +1,337 @@
+{
+ "_doc": "BizForge Showroom catalog. Read by the website (src/content/showroom.ts) and by Business Engine tools (tools/scan/proposal.mjs). kind: concept = brand and site invented and built by BizForge; licensed-template = built on a template whose licence allows commercial customisation; client = real client project (none yet). Third-party reference sites never appear here: they live in specs/007-reference-library/references.json.",
+ "samples": [
+  {
+   "code": "BF-DRINK-001",
+   "slug": "mia-mia",
+   "name": "Mía Mía",
+   "kind": "concept",
+   "industry": "Quán cà phê & đồ uống",
+   "style": "Bold Graphic",
+   "level": "l2",
+   "functions": [
+    "Bán sản phẩm online",
+    "Giỏ hàng",
+    "Đổi vị đổi màu",
+    "Đặt sỉ"
+   ],
+   "feel": [
+    "Táo bạo, nổi bật",
+    "Vui, sáng tạo"
+   ],
+   "summary": "Thương hiệu nước mía đóng chai: chọn vị là cả trang đổi màu, chai xoay theo chuột, giỏ hàng trượt.",
+   "href": "/vi/concepts/mia-mia",
+   "shots": {
+    "desktop": "/showroom/BF-DRINK-001/desktop.webp",
+    "mobile": "/showroom/BF-DRINK-001/mobile.webp"
+   },
+   "palette": [
+    "#C6F04F",
+    "#FFD23F",
+    "#FF9EC0",
+    "#0E2A12"
+   ],
+   "type": "Unbounded + Nunito",
+   "tech": [
+    "Next.js",
+    "Motion",
+    "SVG"
+   ],
+   "status": "live",
+   "featured": true,
+   "added": "2026-12-15",
+   "references": [
+    "REF-002",
+    "REF-003",
+    "REF-006"
+   ]
+  },
+  {
+   "code": "BF-CORP-001",
+   "slug": "hekura",
+   "name": "Hekura Precision",
+   "kind": "concept",
+   "industry": "Sản xuất & B2B",
+   "style": "Industrial Corporate",
+   "level": "l3",
+   "functions": [
+    "Nhận báo giá",
+    "Mô hình 3D sản phẩm",
+    "Giới thiệu năng lực"
+   ],
+   "feel": [
+    "Chuyên nghiệp, tin cậy"
+   ],
+   "summary": "Xưởng gia công CNC: chi tiết máy 3D xoay và tách lớp, bảng năng lực, form gửi bản vẽ xin báo giá.",
+   "href": "/vi/concepts/hekura",
+   "shots": {
+    "desktop": "/showroom/BF-CORP-001/desktop.webp",
+    "mobile": "/showroom/BF-CORP-001/mobile.webp"
+   },
+   "palette": [
+    "#EEF0F3",
+    "#0B1220",
+    "#2340FF",
+    "#FF4D2E"
+   ],
+   "type": "Space Grotesk + JetBrains Mono",
+   "tech": [
+    "Next.js",
+    "Three.js",
+    "React Three Fiber",
+    "Motion"
+   ],
+   "status": "live",
+   "featured": true,
+   "added": "2026-12-15",
+   "references": [
+    "REF-030",
+    "REF-029",
+    "REF-031"
+   ]
+  },
+  {
+   "code": "BF-JAPAN-001",
+   "slug": "tsugu",
+   "name": "TSUGU 継",
+   "kind": "concept",
+   "industry": "Doanh nghiệp Nhật",
+   "style": "Japanese Typographic",
+   "level": "l1",
+   "functions": [
+    "Song ngữ",
+    "Giới thiệu dịch vụ",
+    "Nhận báo giá"
+   ],
+   "feel": [
+    "Chuyên nghiệp, tin cậy",
+    "Sang trọng, tinh tế"
+   ],
+   "summary": "Công ty tư vấn Nhật: tiếng Nhật chữ dọc, chuyển sang tiếng Việt một chạm, chữ 継 khổng lồ màu son.",
+   "href": "/vi/concepts/tsugu",
+   "shots": {
+    "desktop": "/showroom/BF-JAPAN-001/desktop.webp",
+    "mobile": "/showroom/BF-JAPAN-001/mobile.webp"
+   },
+   "palette": [
+    "#FFFFFF",
+    "#141414",
+    "#D7261E"
+   ],
+   "type": "Shippori Mincho + Zen Kaku Gothic",
+   "tech": [
+    "Next.js",
+    "Motion"
+   ],
+   "status": "live",
+   "featured": true,
+   "added": "2026-12-15",
+   "references": [
+    "REF-022",
+    "REF-035",
+    "REF-013"
+   ]
+  },
+  {
+   "code": "BF-EDU-001",
+   "slug": "hat-chu",
+   "name": "Hạt Chữ",
+   "kind": "concept",
+   "industry": "Giáo dục & ngoại ngữ",
+   "style": "Playful Colorful",
+   "level": "starter",
+   "functions": [
+    "Đặt lịch hẹn",
+    "Đăng ký học thử",
+    "Giới thiệu dịch vụ"
+   ],
+   "feel": [
+    "Vui, sáng tạo",
+    "Ấm áp, gần gũi"
+   ],
+   "summary": "Trung tâm tiếng Anh cho trẻ: chữ cái kéo thả được, ba lớp theo tuổi, chọn ngày giờ học thử.",
+   "href": "/vi/concepts/hat-chu",
+   "shots": {
+    "desktop": "/showroom/BF-EDU-001/desktop.webp",
+    "mobile": "/showroom/BF-EDU-001/mobile.webp"
+   },
+   "palette": [
+    "#6C3BFF",
+    "#C6F432",
+    "#FFD84D",
+    "#FF8A3D"
+   ],
+   "type": "Lexend + Patrick Hand",
+   "tech": [
+    "Next.js",
+    "Motion"
+   ],
+   "status": "live",
+   "featured": true,
+   "added": "2026-12-15",
+   "references": [
+    "REF-040",
+    "REF-041",
+    "REF-039"
+   ]
+  },
+  {
+   "code": "BF-3D-001",
+   "slug": "ghe-la",
+   "name": "Ghế Lá",
+   "kind": "concept",
+   "industry": "Nội thất",
+   "style": "3D Product Configurator",
+   "level": "l3",
+   "functions": [
+    "Bán sản phẩm online",
+    "Cấu hình sản phẩm 3D",
+    "Tính giá tức thì"
+   ],
+   "feel": [
+    "Thư thái, tự nhiên",
+    "Sang trọng, tinh tế"
+   ],
+   "summary": "Ghế thư giãn tuỳ chỉnh: đổi vải, gỗ, chiều cao chân trên mô hình 3D, giá cập nhật ngay.",
+   "href": "/vi/concepts/ghe-la",
+   "shots": {
+    "desktop": "/showroom/BF-3D-001/desktop.webp",
+    "mobile": "/showroom/BF-3D-001/mobile.webp"
+   },
+   "palette": [
+    "#E8ECE5",
+    "#1E2A22",
+    "#8FA57A",
+    "#C9A06A"
+   ],
+   "type": "Plus Jakarta Sans + Literata",
+   "tech": [
+    "Next.js",
+    "Three.js",
+    "React Three Fiber"
+   ],
+   "status": "live",
+   "featured": true,
+   "added": "2026-12-15",
+   "references": [
+    "REF-032",
+    "REF-033",
+    "REF-021"
+   ]
+  },
+  {
+   "code": "BF-BEAUTY-001",
+   "slug": "suong",
+   "name": "Sương",
+   "kind": "concept",
+   "industry": "Mỹ phẩm",
+   "style": "Luxury Editorial",
+   "level": "l1",
+   "functions": [
+    "Bán sản phẩm online",
+    "Giỏ hàng",
+    "Thành phần & nồng độ"
+   ],
+   "feel": [
+    "Sang trọng, tinh tế",
+    "Thư thái, tự nhiên"
+   ],
+   "summary": "Cửa hàng ba sản phẩm: chọn dung tích, thêm vào giỏ, xem thành phần rõ ràng.",
+   "href": "/vi/concepts/suong",
+   "shots": {
+    "desktop": "/v3/shots/suong-desktop.webp",
+    "mobile": "/v3/shots/suong-mobile.webp"
+   },
+   "palette": [
+    "#FFFFFF",
+    "#EEEDE8",
+    "#8C6B3F"
+   ],
+   "type": "Cormorant Garamond + Hanken Grotesk",
+   "tech": [
+    "Next.js",
+    "Motion"
+   ],
+   "status": "live",
+   "featured": false,
+   "added": "2026-12-08",
+   "references": []
+  },
+  {
+   "code": "BF-SPA-001",
+   "slug": "lang-spa",
+   "name": "Lặng",
+   "kind": "concept",
+   "industry": "Spa & wellness",
+   "style": "Organic Premium",
+   "level": "l1",
+   "functions": [
+    "Đặt lịch hẹn",
+    "Bảng liệu trình",
+    "Giới thiệu dịch vụ"
+   ],
+   "feel": [
+    "Thư thái, tự nhiên",
+    "Ấm áp, gần gũi"
+   ],
+   "summary": "Khách chọn liệu trình và giữ lịch trong ba bước, không cần nhắn tin hỏi giá.",
+   "href": "/vi/concepts/lang-spa",
+   "shots": {
+    "desktop": "/v3/shots/spa-desktop.webp",
+    "mobile": "/v3/shots/spa-mobile.webp"
+   },
+   "palette": [
+    "#F4EEE6",
+    "#8A5636",
+    "#221E1A"
+   ],
+   "type": "Newsreader + Be Vietnam Pro",
+   "tech": [
+    "Next.js",
+    "Motion"
+   ],
+   "status": "live",
+   "featured": false,
+   "added": "2026-12-08",
+   "references": []
+  },
+  {
+   "code": "BF-FOOD-001",
+   "slug": "moc",
+   "name": "Mộc",
+   "kind": "concept",
+   "industry": "Nhà hàng",
+   "style": "Food Storytelling",
+   "level": "l1",
+   "functions": [
+    "Đặt bàn",
+    "Thực đơn theo mùa",
+    "Giới thiệu dịch vụ"
+   ],
+   "feel": [
+    "Ấm áp, gần gũi",
+    "Sang trọng, tinh tế"
+   ],
+   "summary": "Thực đơn theo mùa đọc như tạp chí, đặt bàn có tạm tính và số chỗ còn lại.",
+   "href": "/vi/concepts/moc",
+   "shots": {
+    "desktop": "/v3/shots/moc-desktop.webp",
+    "mobile": "/v3/shots/moc-mobile.webp"
+   },
+   "palette": [
+    "#F5F0E7",
+    "#7A1A14",
+    "#5E7A66"
+   ],
+   "type": "Noto Serif Display + Archivo",
+   "tech": [
+    "Next.js",
+    "Motion"
+   ],
+   "status": "live",
+   "featured": false,
+   "added": "2026-12-08",
+   "references": []
+  }
+ ]
+}

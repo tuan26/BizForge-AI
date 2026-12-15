@@ -74,3 +74,11 @@ test("scoring: 'not found in sources' is not treated as confirmed no-website", (
   assert.match(unconfirmed.unverified_info, /Chưa xác nhận/);
   assert.equal(scoreProspect({ ...base, activity_status: "POSSIBLY_CLOSED" }, null, cfg, now).activity, 0);
 });
+
+test("showroom sample picker prefers same then adjacent industry", async () => {
+  const { pickSamples } = await import("../lib/samples.mjs");
+  const cat = [{ code: "A", industry: "Mỹ phẩm" }, { code: "B", industry: "Quán cà phê & đồ uống", featured: true }, { code: "C", industry: "Nhà hàng" }, { code: "D", industry: "Sản xuất & B2B" }];
+  assert.deepEqual(pickSamples(cat, "Nhà hàng").map((s) => s.code), ["C", "B"]);
+  assert.deepEqual(pickSamples(cat, "Nha khoa", 1).map((s) => s.code), ["B"]); // no dental sample: falls back to featured
+  assert.equal(pickSamples(cat, "Spa")[0].code, "A");
+});

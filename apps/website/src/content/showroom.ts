@@ -1,16 +1,30 @@
 /**
- * Showroom catalog. One entry per concept website. Built to hold hundreds of entries:
- * filters, search and the selector all derive from this data, nothing is hard-coded in components.
- * Only `status: "live"` entries are shown publicly. Every entry is a fictional brand (Concept), never a real client.
+ * Showroom catalog API. Data lives in showroom.json (shared with tools/scan). Everything on the homepage
+ * (hero reel, selector, filters, detail pages) derives from it, so adding a sample = adding one JSON entry + screenshots.
+ * Only `status: "live"` entries are public. No entry may claim to be a client project unless kind === "client".
  */
+import data from "./showroom.json";
+
 export type Level = "starter" | "l1" | "l2" | "l3" | "l4";
+export type Kind = "concept" | "licensed-template" | "client";
 export type Sample = {
-  slug: string; name: string; industry: string; style: string; level: Level;
-  functions: string[]; feel: string[]; summary: string;
-  href: string; shots: { desktop: string; mobile: string };
-  status: "live" | "draft"; concept: true;
+  code: string; slug: string; name: string; kind: Kind; industry: string; style: string; level: Level;
+  functions: string[]; feel: string[]; summary: string; href: string; shots: { desktop: string; mobile: string };
+  palette: string[]; type: string; tech: string[]; status: "live" | "draft"; featured?: boolean; added: string;
+  references: string[]; credit?: string;
 };
 
+export const samples = data.samples as Sample[];
+export const live = samples.filter((s) => s.status === "live");
+export const featured = (() => { const f = live.filter((s) => s.featured); return f.length ? f : live; })();
+export const newest = [...live].sort((a, b) => b.added.localeCompare(a.added));
+export const byCode = (code: string) => live.find((s) => s.code.toLowerCase() === code.toLowerCase());
+
+export const kinds: Record<Kind, string> = {
+  concept: "Concept do BizForge phát triển",
+  "licensed-template": "Template có giấy phép, BizForge tuỳ biến",
+  client: "Dự án khách hàng",
+};
 export const levels: Record<Level, { name: string; note: string }> = {
   starter: { name: "Starter", note: "Website gọn, ra mắt nhanh" },
   l1: { name: "L1 Premium Design", note: "Thiết kế riêng, chức năng bán hàng/đặt lịch" },
@@ -19,39 +33,13 @@ export const levels: Record<Level, { name: string; note: string }> = {
   l4: { name: "L4 Immersive 3D", note: "Trải nghiệm 3D toàn trang" },
 };
 
-/** Canonical industry list (Diversity Matrix, specs/005-v4/proposal.md §6). Selector shows all of them, even without a live sample yet. */
-export const industries = [
-  "Mỹ phẩm", "Spa & wellness", "Nhà hàng", "Quán cà phê", "Nha khoa & phòng khám", "Sản xuất & B2B", "Doanh nghiệp Nhật",
-  "Nội thất", "Thời trang", "Creator & KOL", "Bất động sản", "Khách sạn & resort", "Kiến trúc", "Giáo dục & ngoại ngữ",
-  "Du lịch", "Công nghệ", "Chuyên gia cá nhân",
-];
+/** Canonical industry list for the selector: catalog industries first, then the rest of the Diversity Matrix. */
+const matrix = ["Mỹ phẩm", "Spa & wellness", "Nhà hàng", "Quán cà phê & đồ uống", "Nha khoa & phòng khám", "Sản xuất & B2B", "Doanh nghiệp Nhật",
+  "Nội thất", "Thời trang", "Creator & KOL", "Bất động sản", "Khách sạn & resort", "Kiến trúc", "Giáo dục & ngoại ngữ", "Du lịch", "Công nghệ", "Chuyên gia cá nhân"];
+export const industries = [...new Set([...live.map((s) => s.industry), ...matrix])];
 export const feels = ["Sang trọng, tinh tế", "Ấm áp, gần gũi", "Thư thái, tự nhiên", "Chuyên nghiệp, tin cậy", "Táo bạo, nổi bật", "Vui, sáng tạo"];
-export const needs = ["Bán sản phẩm online", "Đặt lịch hẹn", "Đặt bàn", "Giới thiệu dịch vụ", "Nhận báo giá", "Song ngữ"];
+export const needs = [...new Set(["Bán sản phẩm online", "Đặt lịch hẹn", "Đặt bàn", "Giới thiệu dịch vụ", "Nhận báo giá", "Song ngữ", ...live.flatMap((s) => s.functions)])];
 
-export const samples: Sample[] = [
-  {
-    slug: "suong", name: "Sương", industry: "Mỹ phẩm", style: "Luxury Editorial", level: "l1",
-    functions: ["Bán sản phẩm online", "Giỏ hàng", "Thành phần & nồng độ"], feel: ["Sang trọng, tinh tế", "Thư thái, tự nhiên"],
-    summary: "Cửa hàng ba sản phẩm: chọn dung tích, thêm vào giỏ, xem thành phần rõ ràng.",
-    href: "/vi/concepts/suong", shots: { desktop: "/v3/shots/suong-desktop.webp", mobile: "/v3/shots/suong-mobile.webp" }, status: "live", concept: true,
-  },
-  {
-    slug: "lang-spa", name: "Lặng", industry: "Spa & wellness", style: "Organic Premium", level: "l1",
-    functions: ["Đặt lịch hẹn", "Bảng liệu trình", "Giới thiệu dịch vụ"], feel: ["Thư thái, tự nhiên", "Ấm áp, gần gũi"],
-    summary: "Khách chọn liệu trình và giữ lịch trong ba bước, không cần nhắn tin hỏi giá.",
-    href: "/vi/concepts/lang-spa", shots: { desktop: "/v3/shots/spa-desktop.webp", mobile: "/v3/shots/spa-mobile.webp" }, status: "live", concept: true,
-  },
-  {
-    slug: "moc", name: "Mộc", industry: "Nhà hàng", style: "Food Storytelling", level: "l1",
-    functions: ["Đặt bàn", "Thực đơn theo mùa", "Giới thiệu dịch vụ"], feel: ["Ấm áp, gần gũi", "Sang trọng, tinh tế"],
-    summary: "Thực đơn theo mùa đọc như tạp chí, đặt bàn có tạm tính và số chỗ còn lại.",
-    href: "/vi/concepts/moc", shots: { desktop: "/v3/shots/moc-desktop.webp", mobile: "/v3/shots/moc-mobile.webp" }, status: "live", concept: true,
-  },
-];
-
-export const live = samples.filter((s) => s.status === "live");
-
-/** Score a sample against visitor choices; used by the selector. Industry match dominates, then needs, then feel. */
 export function match(s: Sample, q: { industry?: string; feel?: string; need?: string }) {
   let score = 0; const why: string[] = [];
   if (q.industry && s.industry === q.industry) { score += 6; why.push("cùng ngành"); }
