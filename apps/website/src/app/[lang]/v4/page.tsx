@@ -9,6 +9,8 @@ import { HeroReel } from "@/components/v4/HeroReel";
 import { Selector } from "@/components/v4/Selector";
 import { Showroom } from "@/components/v4/Showroom";
 import { ContactV4 } from "@/components/v4/Contact";
+import { ServicesV4 } from "@/components/v4/Services";
+import { PricingV4 } from "@/components/v4/Pricing";
 
 // Homepage V4 (direction A+B) for Founder review. Preview only: never indexed. V3 stays at /[lang]/v3 for rollback.
 export const metadata: Metadata = { title: "BizForge: Website khác biệt. Kinh doanh bứt phá.", robots: { index: false, follow: false } };
@@ -62,6 +64,14 @@ export default async function HomeV4() {
           <Showroom />
         </section>
 
+        <section id="dich-vu" className="mx-auto max-w-[1400px] scroll-mt-16 border-t border-[#E7E6E1] px-5 py-24 md:px-10 md:py-32">
+          <div className="mb-16 grid gap-6 md:grid-cols-12 md:items-end">
+            <h2 className={`${h2} max-w-[14ch] md:col-span-7`}>Một website làm việc thay bạn.</h2>
+            <p className="text-[16px] leading-relaxed text-[#3A3A36] md:col-span-4 md:col-start-9">Thiết kế, lập trình, tên miền, hosting và bảo trì. Một đầu mối cho toàn bộ phần kỹ thuật.</p>
+          </div>
+          <ServicesV4 />
+        </section>
+
         <section id="quy-trinh" className="scroll-mt-16 border-t border-[#E7E6E1] bg-[#F6F6F3]">
           <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
             <h2 className={`${h2} max-w-[16ch]`}>Xem bản mẫu trước, quyết định sau.</h2>
@@ -77,7 +87,12 @@ export default async function HomeV4() {
           </div>
         </section>
 
-        <section id="lien-he" className="mx-auto grid max-w-[1400px] scroll-mt-16 gap-12 px-5 py-24 md:grid-cols-12 md:px-10 md:py-32">
+        <section id="bang-gia" className="mx-auto max-w-[1400px] scroll-mt-16 px-5 py-24 md:px-10 md:py-32">
+          <h2 className={`${h2} max-w-[16ch]`}>Chọn quy mô, xem giá ngay.</h2>
+          <div className="mt-12"><PricingV4 l={l} /></div>
+        </section>
+
+        <section id="lien-he" className="mx-auto grid max-w-[1400px] scroll-mt-16 gap-12 border-t border-[#E7E6E1] px-5 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-5">
             <h2 className={h2}>{brand.ctaPrimary}</h2>
             <p className="mt-6 max-w-[30rem] text-[17px] leading-relaxed text-[#3A3A36]">Để lại vài dòng về doanh nghiệp của bạn. BizForge xem website hoặc fanpage hiện tại rồi hẹn buổi trao đổi ngắn.</p>

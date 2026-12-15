@@ -61,7 +61,7 @@ export function Selector() {
               <p className="mt-2 text-[28px] font-medium tracking-[-0.02em] text-white">{best.s.name} <span className="text-white/50">· {best.s.industry}</span></p>
               <p className="mt-2 max-w-[34rem] text-[16px] leading-relaxed text-white/75">{best.s.summary}{best.why.length > 0 && ` Phù hợp vì ${best.why.join(", ")}.`}</p>
               <dl className="mt-6 grid max-w-[34rem] grid-cols-2 gap-6 text-[14px]">
-                <div><dt className="text-white/55">Gói gợi ý</dt><dd className="mt-1 text-white">{levels[best.s.level].name}</dd></div>
+                <div><dt className="text-white/55">Gói gợi ý</dt><dd className="mt-1"><a href="#bang-gia" className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">{levels[best.s.level].name}</a></dd></div>
                 <div><dt className="text-white/55">Phong cách</dt><dd className="mt-1 text-white">{best.s.style}</dd></div>
               </dl>
               <div className="mt-8 flex flex-wrap gap-3">

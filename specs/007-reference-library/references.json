@@ -1,5 +1,5 @@
 {
- "version": "refs-0.1",
+ "version": "refs-0.2",
  "updated": "2026-12-15",
  "note": "Tham khảo nội bộ. Ảnh thu nhỏ lấy từ CSS Design Awards, chỉ dùng nghiên cứu, không đăng công khai. ux_score để trống vì chưa mở được website gốc từ môi trường cloud.",
  "references": [
@@ -1702,6 +1702,2880 @@
    "effort_days_estimate": 3,
    "status": "Đã phân loại từ ảnh thu nhỏ",
    "source": "CSS Design Awards https://www.cssdesignawards.com/sites/living-alphabet/50572/"
+  },
+  {
+   "id": "REF-042",
+   "name": "TAKE A DRINK",
+   "url": "https://takeadrink.com/",
+   "industry": "Quán cà phê & đồ uống",
+   "country": "chưa xác định",
+   "style": "Vintage collage, sepia",
+   "screenshots": {
+    "thumb": "thumbs/REF-042.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#C3B5A8",
+    "#736251",
+    "#FDFDFD",
+    "#EDEAE6",
+    "#FFFFFF"
+   ],
+   "typography": "Display cổ điển + sans",
+   "layout": "Ảnh ghép thủ công + sản phẩm",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "ecommerce",
+    "svg"
+   ],
+   "notable_functions": "Bán rượu online",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/take-a-drink/50857/"
+  },
+  {
+   "id": "REF-043",
+   "name": "Hote Du Tasso",
+   "url": "https://www.hoteldutassosorrento.com",
+   "industry": "Nhà hàng",
+   "country": "Ý",
+   "style": "Gallery tối giản, cây xanh",
+   "screenshots": {
+    "thumb": "thumbs/REF-043.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#FAF8F3",
+    "#C2C2BF",
+    "#FFFFFF",
+    "#6B7B54",
+    "#FEFFFE"
+   ],
+   "typography": "Serif mảnh in hoa",
+   "layout": "Ảnh kiến trúc + khoảng trắng lớn",
+   "animation": [
+    "parallax",
+    "scroll"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "parallax",
+    "scroll",
+    "typographic"
+   ],
+   "notable_functions": "Giới thiệu không gian",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/hote-du-tasso/50794/"
+  },
+  {
+   "id": "REF-044",
+   "name": "Nama",
+   "url": "https://namawell.com/",
+   "industry": "Thương mại điện tử",
+   "country": "Mỹ",
+   "style": "Sản phẩm xanh đậm, sáng",
+   "screenshots": {
+    "thumb": "thumbs/REF-044.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#FFFFFF",
+    "#3D6C4E",
+    "#E5E7E2",
+    "#385D40",
+    "#7F906E"
+   ],
+   "typography": "Sans tròn",
+   "layout": "Sản phẩm + điện thoại",
+   "animation": [
+    "video/sound"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "colorful",
+    "ecommerce",
+    "video/sound"
+   ],
+   "notable_functions": "Bán máy ép",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/nama/50771/"
+  },
+  {
+   "id": "REF-045",
+   "name": "Lajoya",
+   "url": "https://lajoya-foods.com/en",
+   "industry": "Nhà hàng",
+   "country": "chưa xác định",
+   "style": "Brutalist nhiều màu",
+   "screenshots": {
+    "thumb": "thumbs/REF-045.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#542228",
+    "#F3EBB7",
+    "#7EC28B",
+    "#CC81E7",
+    "#6C666A"
+   ],
+   "typography": "Sans đậm",
+   "layout": "Lưới ô màu chồng ảnh",
+   "animation": [
+    "parallax"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "colorful",
+    "parallax",
+    "typographic"
+   ],
+   "notable_functions": "Menu, sự kiện",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 3,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 3,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/lajoya/50576/"
+  },
+  {
+   "id": "REF-046",
+   "name": "King River Wagyu",
+   "url": "https://kingriver.com.au/",
+   "industry": "Nhà hàng",
+   "country": "Úc",
+   "style": "Điện ảnh, tối, cao bồi",
+   "screenshots": {
+    "thumb": "thumbs/REF-046.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#1A140E",
+    "#2E281D",
+    "#050504",
+    "#43372B",
+    "#785F50"
+   ],
+   "typography": "Sans in hoa nhỏ",
+   "layout": "Ảnh full-bleed tối",
+   "animation": [
+    "animated",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "animated",
+    "photographic",
+    "webgl"
+   ],
+   "notable_functions": "Câu chuyện nguồn gốc",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/king-river-wagyu/50474/"
+  },
+  {
+   "id": "REF-047",
+   "name": "Carnilove",
+   "url": "https://carnilove.ashfall.studio/",
+   "industry": "Thương mại điện tử",
+   "country": "chưa xác định",
+   "style": "Ảnh đời thường ấm",
+   "screenshots": {
+    "thumb": "thumbs/REF-047.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#B18D6B",
+    "#734528",
+    "#CFB090",
+    "#FAEDDA",
+    "#EBD6BB"
+   ],
+   "typography": "Condensed đậm",
+   "layout": "Ảnh bàn làm việc + tiêu đề",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "ecommerce"
+   ],
+   "notable_functions": "Bán sản phẩm",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/carnilove/50460/"
+  },
+  {
+   "id": "REF-048",
+   "name": "Yaas Energy!",
+   "url": "https://yaas-energy.com/",
+   "industry": "Quán cà phê & đồ uống",
+   "country": "chưa xác định",
+   "style": "Pop art, lon nhân vật",
+   "screenshots": {
+    "thumb": "thumbs/REF-048.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#1C2316",
+    "#4E422A",
+    "#9A8169",
+    "#C2B5B0",
+    "#F8D8B1"
+   ],
+   "typography": "Display nghệ thuật",
+   "layout": "Ảnh sản phẩm ngoài trời",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "colorful",
+    "responsive"
+   ],
+   "notable_functions": "Ra mắt sản phẩm",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/yaas-energy/50353/"
+  },
+  {
+   "id": "REF-049",
+   "name": "Studenterkilden",
+   "url": "https://studenterkilden.dk/en",
+   "industry": "Nhà hàng",
+   "country": "Đan Mạch",
+   "style": "Sạch, chữ đen cực lớn",
+   "screenshots": {
+    "thumb": "thumbs/REF-049.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#FDFDFD",
+    "#3A4B21",
+    "#020302",
+    "#A4A872",
+    "#FCFFFC"
+   ],
+   "typography": "Serif đậm lớn",
+   "layout": "Tiêu đề lớn + ảnh rừng",
+   "animation": [
+    "parallax"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "minimal",
+    "parallax",
+    "typographic"
+   ],
+   "notable_functions": "Đặt bàn, sự kiện",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 1.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/studenterkilden/50276/"
+  },
+  {
+   "id": "REF-050",
+   "name": "Dairy Food Bulgaria",
+   "url": "https://dairyfoodbg.com",
+   "industry": "Sản xuất & B2B",
+   "country": "Bulgaria",
+   "style": "Minh hoạ 3D đảo nổi",
+   "screenshots": {
+    "thumb": "thumbs/REF-050.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#726C49",
+    "#F3F4F4",
+    "#FDFEFC",
+    "#F9FBFA",
+    "#CBC4AF"
+   ],
+   "typography": "Sans",
+   "layout": "Hero minh hoạ 3D",
+   "animation": [
+    "animated",
+    "scroll",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "animated",
+    "scroll",
+    "webgl"
+   ],
+   "notable_functions": "Giới thiệu nhà máy",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 3,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/dairy-food-bulgaria/50495/"
+  },
+  {
+   "id": "REF-051",
+   "name": "A Journey of Wonder",
+   "url": "https://d3m0q7z5oju837.cloudfront.net/#/",
+   "industry": "Thời trang",
+   "country": "chưa xác định",
+   "style": "Minh hoạ màu nước, vàng",
+   "screenshots": {
+    "thumb": "thumbs/REF-051.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#D9C9B1",
+    "#EAE1D4",
+    "#AC946E",
+    "#F9F0E9",
+    "#F1E9DF"
+   ],
+   "typography": "Serif",
+   "layout": "Hero minh hoạ lễ hội",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "ecommerce",
+    "illustrated"
+   ],
+   "notable_functions": "Chiến dịch mùa lễ",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 3,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 3,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/a-journey-of-wonder/50986/"
+  },
+  {
+   "id": "REF-052",
+   "name": "Shackleton",
+   "url": "https://shackleton.com/",
+   "industry": "Thời trang",
+   "country": "Anh",
+   "style": "Outdoor điện ảnh",
+   "screenshots": {
+    "thumb": "thumbs/REF-052.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#090D12",
+    "#475866",
+    "#2C343B",
+    "#757A8A",
+    "#B5A1A2"
+   ],
+   "typography": "Sans",
+   "layout": "Chân dung full-bleed hoàng hôn",
+   "animation": [
+    "fullscreen"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "ecommerce",
+    "fullscreen",
+    "grid"
+   ],
+   "notable_functions": "Bán áo khoác",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/shackleton/50976/"
+  },
+  {
+   "id": "REF-053",
+   "name": "Atelier Migliore",
+   "url": "https://www.ateliermigliore.com/en/",
+   "industry": "Thời trang",
+   "country": "Ý",
+   "style": "Moodboard đen trắng",
+   "screenshots": {
+    "thumb": "thumbs/REF-053.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#202020",
+    "#A7A7A7",
+    "#707070",
+    "#C1C1C1",
+    "#D0D0D0"
+   ],
+   "typography": "Serif chạy ngang",
+   "layout": "Bảng ghim ảnh",
+   "animation": [
+    "animated",
+    "video/sound"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "photographic",
+    "video/sound"
+   ],
+   "notable_functions": "Dịch vụ thiết kế thời trang",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/atelier-migliore/50635/"
+  },
+  {
+   "id": "REF-054",
+   "name": "Atticus Finch Clothing",
+   "url": "https://atticusfinchclothing.com.au/",
+   "industry": "Thời trang",
+   "country": "chưa xác định",
+   "style": "Catalogue lưới sạch",
+   "screenshots": {
+    "thumb": "thumbs/REF-054.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#E7E7E7",
+    "#F6F5F5",
+    "#E3DEDA",
+    "#706A69",
+    "#E6E7E6"
+   ],
+   "typography": "Sans nhỏ",
+   "layout": "Lưới sản phẩm nhiều ô",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "ecommerce",
+    "minimal",
+    "responsive"
+   ],
+   "notable_functions": "E-commerce",
+   "aesthetic_score": 6,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/atticus-finch-clothing/50602/"
+  },
+  {
+   "id": "REF-055",
+   "name": "Beamroom",
+   "url": "https://beamroom.com/?ref=css",
+   "industry": "Thời trang",
+   "country": "chưa xác định",
+   "style": "Lifestyle ấm",
+   "screenshots": {
+    "thumb": "thumbs/REF-055.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#F1F0E8",
+    "#B9AF90",
+    "#321B12",
+    "#4D3521",
+    "#7B6449"
+   ],
+   "typography": "Sans",
+   "layout": "Ảnh lifestyle + menu",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "ecommerce",
+    "photographic"
+   ],
+   "notable_functions": "Bán kính mắt",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/beamroom/50407/"
+  },
+  {
+   "id": "REF-056",
+   "name": "TIGRIS",
+   "url": "https://tigris.lorolabs.ai/",
+   "industry": "Thời trang",
+   "country": "chưa xác định",
+   "style": "Trang sức đỏ rượu, minh hoạ vàng",
+   "screenshots": {
+    "thumb": "thumbs/REF-056.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#27070D",
+    "#1F050A",
+    "#35101E",
+    "#2F0D18",
+    "#9E7550"
+   ],
+   "typography": "Serif trang trí",
+   "layout": "Minh hoạ trung tâm",
+   "animation": [
+    "animated",
+    "scroll",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "animated",
+    "scroll",
+    "webgl"
+   ],
+   "notable_functions": "Bộ sưu tập trang sức",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/tigris/50234/"
+  },
+  {
+   "id": "REF-057",
+   "name": "Their Nibs",
+   "url": "https://www.theirnibs.com/",
+   "industry": "Thời trang",
+   "country": "Anh",
+   "style": "Trẻ em, pastel",
+   "screenshots": {
+    "thumb": "thumbs/REF-057.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#F9EFE5",
+    "#E6D3C6",
+    "#FDFAF7",
+    "#8C7B6F",
+    "#F3EFEC"
+   ],
+   "typography": "Serif + sans",
+   "layout": "Lưới sản phẩm pastel",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "ecommerce",
+    "photographic"
+   ],
+   "notable_functions": "E-commerce đồ trẻ em",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/their-nibs/49972/"
+  },
+  {
+   "id": "REF-058",
+   "name": "The Tuscan Journey Begins",
+   "url": "https://weekend-mm-2026-pasticcino-bag-master.monogrid.io/en/ ",
+   "industry": "Du lịch",
+   "country": "chưa xác định",
+   "style": "Poster vintage",
+   "screenshots": {
+    "thumb": "thumbs/REF-058.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#8B6749",
+    "#A68465",
+    "#4C3829",
+    "#DFDBC6",
+    "#CBB99D"
+   ],
+   "typography": "Display chữ biến dạng",
+   "layout": "Poster du lịch + sọc",
+   "animation": [
+    "animated",
+    "video/sound"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "illustrated",
+    "video/sound"
+   ],
+   "notable_functions": "Chiến dịch",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 3,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/the-tuscan-journey-begins/49764/"
+  },
+  {
+   "id": "REF-059",
+   "name": "Patrick Ta",
+   "url": "https://patrickta.com/",
+   "industry": "Mỹ phẩm",
+   "country": "Mỹ",
+   "style": "Beauty hồng phấn",
+   "screenshots": {
+    "thumb": "thumbs/REF-059.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#DB8F90",
+    "#E09B9B",
+    "#6A4543",
+    "#DDB7B7",
+    "#E9E3E3"
+   ],
+   "typography": "Sans in hoa",
+   "layout": "Hero người mẫu + sản phẩm",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "colorful",
+    "ecommerce",
+    "responsive"
+   ],
+   "notable_functions": "Bán mỹ phẩm",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/patrick-ta/49653/"
+  },
+  {
+   "id": "REF-060",
+   "name": "Dolce&Gabbana Beauty Gift Finder",
+   "url": "https://beautytools.dolcegabbana.com/gift-finder ",
+   "industry": "Mỹ phẩm",
+   "country": "Ý",
+   "style": "Luxury beauty, ruy băng",
+   "screenshots": {
+    "thumb": "thumbs/REF-060.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#CAC4B5",
+    "#EEEBE5",
+    "#DED9CE",
+    "#6E6961",
+    "#F9F7F3"
+   ],
+   "typography": "Serif + logo",
+   "layout": "Sản phẩm bay + ruy băng",
+   "animation": [
+    "liquid"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "liquid",
+    "minimal",
+    "responsive"
+   ],
+   "notable_functions": "Quà tặng",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 3,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/dolce-gabbana-beauty-gift-finder/49576/"
+  },
+  {
+   "id": "REF-061",
+   "name": "Isaac Ely",
+   "url": "https://isaacely.com/",
+   "industry": "Thời trang",
+   "country": "chưa xác định",
+   "style": "Tailoring tối, sang",
+   "screenshots": {
+    "thumb": "thumbs/REF-061.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#01070B",
+    "#8A8981",
+    "#383632",
+    "#06090C",
+    "#010408"
+   ],
+   "typography": "Serif in hoa",
+   "layout": "Ảnh khung hẹp giữa nền tối",
+   "animation": [
+    "animated",
+    "parallax"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "parallax",
+    "typographic"
+   ],
+   "notable_functions": "Đặt lịch may",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/isaac-ely/49450/"
+  },
+  {
+   "id": "REF-062",
+   "name": "Andie Swim",
+   "url": "https://andieswim.com/",
+   "industry": "Thời trang",
+   "country": "Mỹ",
+   "style": "Đồ bơi, biển",
+   "screenshots": {
+    "thumb": "thumbs/REF-062.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#88654B",
+    "#4A3828",
+    "#E3CCBD",
+    "#C8AB92",
+    "#EEE6E1"
+   ],
+   "typography": "Serif",
+   "layout": "Chia đôi ảnh",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "ecommerce",
+    "photographic",
+    "typographic"
+   ],
+   "notable_functions": "E-commerce",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/andie-swim/49349/"
+  },
+  {
+   "id": "REF-063",
+   "name": "Marion Parke",
+   "url": "https://marionparke.com/",
+   "industry": "Thời trang",
+   "country": "Mỹ",
+   "style": "Giày, xám nhạt",
+   "screenshots": {
+    "thumb": "thumbs/REF-063.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#A79896",
+    "#E4E0DD",
+    "#E6E2DF",
+    "#D1C7C2",
+    "#EDE9E6"
+   ],
+   "typography": "Serif nhỏ",
+   "layout": "Sản phẩm trôi giữa nền",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "ecommerce",
+    "photographic",
+    "typographic"
+   ],
+   "notable_functions": "E-commerce",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/marion-parke/49262/"
+  },
+  {
+   "id": "REF-064",
+   "name": "Vivian Rosenthal",
+   "url": "https://vivianrosenthal.com/",
+   "industry": "Chuyên gia cá nhân",
+   "country": "chưa xác định",
+   "style": "Chân dung điện ảnh, chữ lớn",
+   "screenshots": {
+    "thumb": "thumbs/REF-064.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#797D7F",
+    "#BCBEC1",
+    "#27221B",
+    "#3A3223",
+    "#494033"
+   ],
+   "typography": "Serif cao",
+   "layout": "Ảnh phong cảnh + tên lớn",
+   "animation": [
+    "scroll",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "scroll",
+    "typographic",
+    "webgl"
+   ],
+   "notable_functions": "Personal brand",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/vivian-rosenthal/50995/"
+  },
+  {
+   "id": "REF-065",
+   "name": "Techdow USA",
+   "url": "https://techdowusa.com/",
+   "industry": "Sản xuất & B2B",
+   "country": "Mỹ",
+   "style": "Dược phẩm xanh dương",
+   "screenshots": {
+    "thumb": "thumbs/REF-065.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#0176C1",
+    "#C6DDEC",
+    "#1C91D2",
+    "#0071BD",
+    "#1076BB"
+   ],
+   "typography": "Sans",
+   "layout": "Hero xanh + phân tử",
+   "animation": [
+    "fullscreen"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "fullscreen",
+    "responsive"
+   ],
+   "notable_functions": "Giới thiệu B2B",
+   "aesthetic_score": 6,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/techdow-usa/50952/"
+  },
+  {
+   "id": "REF-066",
+   "name": "Nova Pharmaceuticals",
+   "url": "https://novapharm.com.au/",
+   "industry": "Công nghệ",
+   "country": "chưa xác định",
+   "style": "Biotech, chân dung",
+   "screenshots": {
+    "thumb": "thumbs/REF-066.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#120C0D",
+    "#D9DFEB",
+    "#DDE4EE",
+    "#DBE1EC",
+    "#73788D"
+   ],
+   "typography": "Sans",
+   "layout": "Ảnh chân dung + viên nang",
+   "animation": [
+    "animated",
+    "scroll",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "animated",
+    "scroll",
+    "webgl"
+   ],
+   "notable_functions": "Giới thiệu công ty",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/nova-pharmaceuticals/50876/"
+  },
+  {
+   "id": "REF-067",
+   "name": "Studio Angelucci",
+   "url": "https://www.studiodentisticodrangelucci.it/",
+   "industry": "Chuyên gia cá nhân",
+   "country": "Ý",
+   "style": "Màn hình trong màn hình",
+   "screenshots": {
+    "thumb": "thumbs/REF-067.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#929292",
+    "#FFFFFF",
+    "#C2C2C2",
+    "#5F5F5F",
+    "#FEFFFF"
+   ],
+   "typography": "Sans",
+   "layout": "Màn hình máy tính 3D",
+   "animation": [
+    "animated",
+    "scroll"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "scroll",
+    "typographic"
+   ],
+   "notable_functions": "Portfolio",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/studio-angelucci/50545/"
+  },
+  {
+   "id": "REF-068",
+   "name": "Blandina Manifesto",
+   "url": "https://manifesto.blandina.org",
+   "industry": "Spa & wellness",
+   "country": "chưa xác định",
+   "style": "Cam đất, vòng tròn",
+   "screenshots": {
+    "thumb": "thumbs/REF-068.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#280C03",
+    "#601F06",
+    "#B53404",
+    "#913711",
+    "#B64010"
+   ],
+   "typography": "Display mảnh lớn",
+   "layout": "Ba vòng tròn tương tác",
+   "animation": [
+    "scroll",
+    "video/sound"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "one page",
+    "scroll",
+    "video/sound"
+   ],
+   "notable_functions": "Coaching",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/blandina-manifesto/50466/"
+  },
+  {
+   "id": "REF-069",
+   "name": "Atmospherik",
+   "url": "https://atmospherik.ai",
+   "industry": "Công nghệ",
+   "country": "chưa xác định",
+   "style": "Robot 3D, tối",
+   "screenshots": {
+    "thumb": "thumbs/REF-069.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#244B5B",
+    "#010E14",
+    "#6A8FA0",
+    "#182936",
+    "#07222D"
+   ],
+   "typography": "Sans lớn",
+   "layout": "Nhân vật 3D",
+   "animation": [
+    "animated",
+    "scroll",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "animated",
+    "scroll",
+    "webgl"
+   ],
+   "notable_functions": "Agency",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 3,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 4,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/atmospherik/50399/"
+  },
+  {
+   "id": "REF-070",
+   "name": "PREMEDIA",
+   "url": "https://premediatrial.com/",
+   "industry": "Nha khoa & phòng khám",
+   "country": "chưa xác định",
+   "style": "Y tế sạch, xanh dương",
+   "screenshots": {
+    "thumb": "thumbs/REF-070.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#477A9D",
+    "#1F4B6D",
+    "#8BA6B1",
+    "#FFFFFF",
+    "#D4DDDE"
+   ],
+   "typography": "Serif + sans",
+   "layout": "Ảnh bác sĩ + CTA",
+   "animation": [
+    "fullscreen"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "fullscreen",
+    "minimal",
+    "svg"
+   ],
+   "notable_functions": "Tìm cơ sở, đăng ký",
+   "aesthetic_score": 6,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 1.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/premedia/50352/"
+  },
+  {
+   "id": "REF-071",
+   "name": "Living with IBD",
+   "url": "https://www.livingwithibd.com",
+   "industry": "Nha khoa & phòng khám",
+   "country": "chưa xác định",
+   "style": "Y tế thân thiện, xanh trời",
+   "screenshots": {
+    "thumb": "thumbs/REF-071.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#E1FAFE",
+    "#2A1719",
+    "#2345A6",
+    "#5E3B27",
+    "#7F9BAE"
+   ],
+   "typography": "Sans",
+   "layout": "Chân dung + thẻ thông tin",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "colorful",
+    "photographic"
+   ],
+   "notable_functions": "Hướng dẫn bệnh nhân",
+   "aesthetic_score": 6,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/living-with-ibd/49667/"
+  },
+  {
+   "id": "REF-072",
+   "name": "E-commerce — Beauty In Stem",
+   "url": "https://beautyinstem.com/",
+   "industry": "Mỹ phẩm",
+   "country": "Hàn Quốc",
+   "style": "Skincare Hàn, sáng",
+   "screenshots": {
+    "thumb": "thumbs/REF-072.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#D1CAC7",
+    "#FFFDFE",
+    "#AC8779",
+    "#FDFCFB",
+    "#F9F7F7"
+   ],
+   "typography": "Serif + sans",
+   "layout": "Chân dung cười + sản phẩm",
+   "animation": [
+    "animated",
+    "parallax"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "ecommerce",
+    "parallax"
+   ],
+   "notable_functions": "E-commerce",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/e-commerce-beauty-in-stem/49449/"
+  },
+  {
+   "id": "REF-073",
+   "name": "A Better Lou",
+   "url": "https://abetterlou.com",
+   "industry": "Nha khoa & phòng khám",
+   "country": "Mỹ",
+   "style": "Y học nam giới, nâu tối",
+   "screenshots": {
+    "thumb": "thumbs/REF-073.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#050101",
+    "#1A0904",
+    "#391A0A",
+    "#934D23",
+    "#6E3415"
+   ],
+   "typography": "Sans",
+   "layout": "Ảnh phân tử tối",
+   "animation": [
+    "fullscreen",
+    "scroll"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "fullscreen",
+    "minimal",
+    "scroll"
+   ],
+   "notable_functions": "Đặt tư vấn",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/a-better-lou/49314/"
+  },
+  {
+   "id": "REF-074",
+   "name": "ORDR",
+   "url": "https://www.ordrhealth.com",
+   "industry": "Spa & wellness",
+   "country": "chưa xác định",
+   "style": "Tạp chí sức khoẻ, vintage",
+   "screenshots": {
+    "thumb": "thumbs/REF-074.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#F7F7F7",
+    "#626261",
+    "#FBFBFB",
+    "#F9F9F9",
+    "#DAD9D7"
+   ],
+   "typography": "Display serif lớn",
+   "layout": "Báo cũ + minh hoạ",
+   "animation": [
+    "animated",
+    "parallax"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "parallax",
+    "typographic"
+   ],
+   "notable_functions": "Nội dung, bản tin",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/ordr/49254/"
+  },
+  {
+   "id": "REF-075",
+   "name": "BBF",
+   "url": "https://bbf.com/",
+   "industry": "Bất động sản",
+   "country": "chưa xác định",
+   "style": "Toà tháp xanh trời",
+   "screenshots": {
+    "thumb": "thumbs/REF-075.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#4D6E75",
+    "#38342D",
+    "#9AA9AE",
+    "#708990",
+    "#BBC0C2"
+   ],
+   "typography": "Sans nhỏ",
+   "layout": "Ảnh kiến trúc nghiêng",
+   "animation": [
+    "parallax"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "minimal",
+    "parallax",
+    "photographic"
+   ],
+   "notable_functions": "Dự án",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/bbf/51037/"
+  },
+  {
+   "id": "REF-076",
+   "name": "Pyzhevsky",
+   "url": "https://pyzhevsky.estate/",
+   "industry": "Bất động sản",
+   "country": "chưa xác định",
+   "style": "Tối, sang, chân dung",
+   "screenshots": {
+    "thumb": "thumbs/REF-076.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#191714",
+    "#302D29",
+    "#57524E",
+    "#4A4641",
+    "#857F79"
+   ],
+   "typography": "Serif in hoa",
+   "layout": "Khung tối + phối cảnh",
+   "animation": [
+    "animated",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "animated",
+    "minimal",
+    "webgl"
+   ],
+   "notable_functions": "Dự án cao cấp",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/pyzhevsky/51020/"
+  },
+  {
+   "id": "REF-077",
+   "name": "FATKIN",
+   "url": "https://www.fatkin.co.uk/",
+   "industry": "Bất động sản",
+   "country": "chưa xác định",
+   "style": "Mockup thiết bị",
+   "screenshots": {
+    "thumb": "thumbs/REF-077.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#CAC9BE",
+    "#4F4B44",
+    "#AEA48E",
+    "#EAEAE3",
+    "#E6E6DF"
+   ],
+   "typography": "Sans",
+   "layout": "Laptop + điện thoại trên bàn",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "grid",
+    "minimal",
+    "typographic"
+   ],
+   "notable_functions": "Bán căn hộ",
+   "aesthetic_score": 6,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/fatkin/50979/"
+  },
+  {
+   "id": "REF-078",
+   "name": "Embankment 8",
+   "url": "https://www.embankment8.com/en/",
+   "industry": "Bất động sản",
+   "country": "chưa xác định",
+   "style": "Hoàng hôn, serif nghiêng",
+   "screenshots": {
+    "thumb": "thumbs/REF-078.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#574C3F",
+    "#3A2D21",
+    "#D2CABC",
+    "#908479",
+    "#F0E3CE"
+   ],
+   "typography": "Serif nghiêng",
+   "layout": "Phối cảnh full-bleed",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "minimal",
+    "photographic"
+   ],
+   "notable_functions": "Dự án",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/embankment-8/50953/"
+  },
+  {
+   "id": "REF-079",
+   "name": "Infinity",
+   "url": "https://infinity9.com",
+   "industry": "Công nghệ",
+   "country": "chưa xác định",
+   "style": "Fintech kem + nghệ thuật",
+   "screenshots": {
+    "thumb": "thumbs/REF-079.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#FEFBF6",
+    "#523734",
+    "#FDFAF5",
+    "#DEDACE",
+    "#FFFEF9"
+   ],
+   "typography": "Serif + sans",
+   "layout": "Chữ trái, minh hoạ phải",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "illustrated",
+    "typographic"
+   ],
+   "notable_functions": "Đầu tư",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/infinity/50941/"
+  },
+  {
+   "id": "REF-080",
+   "name": "CIELIA COMPASS",
+   "url": "https://www.cielia.com/m/special/compass/",
+   "industry": "Doanh nghiệp Nhật",
+   "country": "Nhật Bản",
+   "style": "Minh hoạ Nhật, la bàn",
+   "screenshots": {
+    "thumb": "thumbs/REF-080.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#B3D0D4",
+    "#C2DDDC",
+    "#9DB0AE",
+    "#D9E5E0",
+    "#F5F7F1"
+   ],
+   "typography": "Chữ condensed lớn",
+   "layout": "Minh hoạ nhân vật + la bàn",
+   "animation": [
+    "animated",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "animated",
+    "illustrated",
+    "webgl"
+   ],
+   "notable_functions": "Thương hiệu nhà ở",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 3,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/cielia-compass/50932/"
+  },
+  {
+   "id": "REF-081",
+   "name": "Groupe Shapiro",
+   "url": "https://www.groupeshapiro.com",
+   "industry": "Bất động sản",
+   "country": "Mỹ",
+   "style": "Corporate, ảnh flycam",
+   "screenshots": {
+    "thumb": "thumbs/REF-081.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#323638",
+    "#191D20",
+    "#6C6B69",
+    "#52524E",
+    "#92918F"
+   ],
+   "typography": "Sans đậm in hoa",
+   "layout": "Ảnh đô thị + tiêu đề",
+   "animation": [
+    "video/sound"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "flat design",
+    "responsive",
+    "video/sound"
+   ],
+   "notable_functions": "Danh mục BĐS",
+   "aesthetic_score": 6,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/groupe-shapiro/50819/"
+  },
+  {
+   "id": "REF-082",
+   "name": "Make Design",
+   "url": "https://makedesign.tech",
+   "industry": "Kiến trúc",
+   "country": "chưa xác định",
+   "style": "Kim loại 3D, vàng",
+   "screenshots": {
+    "thumb": "thumbs/REF-082.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#EEEDE9",
+    "#716F6B",
+    "#AFA891",
+    "#F9F9F7",
+    "#E9D79D"
+   ],
+   "typography": "Sans",
+   "layout": "Vật thể 3D + nhãn vàng",
+   "animation": [
+    "animated",
+    "scroll"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "one page",
+    "scroll"
+   ],
+   "notable_functions": "Công cụ cho chủ đầu tư",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 3.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/make-design/50643/"
+  },
+  {
+   "id": "REF-083",
+   "name": "Bedford Square",
+   "url": "https://bedfordsquarebk.com/",
+   "industry": "Bất động sản",
+   "country": "chưa xác định",
+   "style": "Phối cảnh + chữ trắng",
+   "screenshots": {
+    "thumb": "thumbs/REF-083.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#787675",
+    "#3B3A38",
+    "#9EA8B9",
+    "#C3CCDC",
+    "#EDEDEC"
+   ],
+   "typography": "Serif in hoa",
+   "layout": "Toà nhà + khung chữ",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "flat design",
+    "minimal",
+    "photographic"
+   ],
+   "notable_functions": "Dự án",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/bedford-square/50478/"
+  },
+  {
+   "id": "REF-084",
+   "name": "Stellar Management",
+   "url": "https://www.stellarmanagement.com",
+   "industry": "Bất động sản",
+   "country": "Mỹ",
+   "style": "New York, tiêu đề nghiêng",
+   "screenshots": {
+    "thumb": "thumbs/REF-084.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#3F352E",
+    "#12100F",
+    "#6A6B68",
+    "#8A9190",
+    "#B6B6AE"
+   ],
+   "typography": "Sans + serif nghiêng",
+   "layout": "Ảnh thành phố + tiêu đề",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "minimal",
+    "photographic"
+   ],
+   "notable_functions": "Cho thuê",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/stellar-management/50425/"
+  },
+  {
+   "id": "REF-085",
+   "name": "Concrete Management",
+   "url": "https://www.concretemanagement.ch/fr",
+   "industry": "Bất động sản",
+   "country": "Pháp",
+   "style": "Pháp, đen + nội thất",
+   "screenshots": {
+    "thumb": "thumbs/REF-085.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#6F6B68",
+    "#141416",
+    "#939290",
+    "#4B4035",
+    "#121112"
+   ],
+   "typography": "Serif lớn",
+   "layout": "Chia khối ảnh + số liệu",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "minimal"
+   ],
+   "notable_functions": "Quản lý BĐS",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/concrete-management/50248/"
+  },
+  {
+   "id": "REF-086",
+   "name": "Bali Property & Hotel Investment",
+   "url": "https://natureinvestment.group/",
+   "industry": "Bất động sản",
+   "country": "Indonesia",
+   "style": "Nhiệt đới, xanh rừng",
+   "screenshots": {
+    "thumb": "thumbs/REF-086.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#DEDDD9",
+    "#41463D",
+    "#8F9683",
+    "#F7F7F7",
+    "#E8E7E5"
+   ],
+   "typography": "Sans",
+   "layout": "Ảnh rừng + nhiều trang",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "illustrated",
+    "typographic"
+   ],
+   "notable_functions": "Đầu tư khách sạn",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/bali-property-hotel-investment/50216/"
+  },
+  {
+   "id": "REF-087",
+   "name": "Gibraltar Lighthouse",
+   "url": "https://gibraltarlighthouse.com/",
+   "industry": "Du lịch",
+   "country": "chưa xác định",
+   "style": "Ngọn hải đăng, biển",
+   "screenshots": {
+    "thumb": "thumbs/REF-087.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#8AA5C1",
+    "#23394E",
+    "#192F44",
+    "#676B77",
+    "#423A43"
+   ],
+   "typography": "Serif",
+   "layout": "Ảnh full-bleed + CTA đỏ",
+   "animation": [
+    "video/sound"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "responsive",
+    "typographic",
+    "video/sound"
+   ],
+   "notable_functions": "Bán vé",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/gibraltar-lighthouse/51040/"
+  },
+  {
+   "id": "REF-088",
+   "name": "Avra Collection",
+   "url": "https://www.avracollection.gr/",
+   "industry": "Khách sạn & resort",
+   "country": "chưa xác định",
+   "style": "Đen trắng + lá vàng",
+   "screenshots": {
+    "thumb": "thumbs/REF-088.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#7E7C7B",
+    "#9A9996",
+    "#54504F",
+    "#B3B1AC",
+    "#D8D7D4"
+   ],
+   "typography": "Serif in hoa lớn",
+   "layout": "Tiêu đề chồng ảnh",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "minimal",
+    "photographic",
+    "typographic"
+   ],
+   "notable_functions": "Bộ sưu tập villa",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/avra-collection/51029/"
+  },
+  {
+   "id": "REF-089",
+   "name": "LiveDGAP",
+   "url": "https://livedgap.com",
+   "industry": "Khách sạn & resort",
+   "country": "chưa xác định",
+   "style": "Sang trọng tối",
+   "screenshots": {
+    "thumb": "thumbs/REF-089.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#131218",
+    "#0A0A0C",
+    "#927858",
+    "#372C23",
+    "#CBB69E"
+   ],
+   "typography": "Serif",
+   "layout": "Điện thoại + ảnh",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "minimal",
+    "photographic",
+    "typographic"
+   ],
+   "notable_functions": "Dịch vụ concierge",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/livedgap/50965/"
+  },
+  {
+   "id": "REF-090",
+   "name": "Route 66 - Centennial",
+   "url": "https://www.expedia.com/route66/",
+   "industry": "Du lịch",
+   "country": "Mỹ",
+   "style": "Poster sa mạc",
+   "screenshots": {
+    "thumb": "thumbs/REF-090.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#775846",
+    "#4D3A34",
+    "#AC9B95",
+    "#9D837A",
+    "#CDC1AF"
+   ],
+   "typography": "Display đậm",
+   "layout": "Ảnh 3D xe + tiêu đề",
+   "animation": [
+    "animated",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "animated",
+    "typographic",
+    "webgl"
+   ],
+   "notable_functions": "Chiến dịch",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 3,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 3,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/route-66-centennial/50708/"
+  },
+  {
+   "id": "REF-091",
+   "name": "BFS LOUNGE SHIP",
+   "url": "https://www.bluefrontshibaura.com/lp/bfs-lounge-ship/",
+   "industry": "Du lịch",
+   "country": "Nhật Bản",
+   "style": "Biển xanh, du thuyền",
+   "screenshots": {
+    "thumb": "thumbs/REF-091.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#3283C4",
+    "#4A9DD7",
+    "#1B5B91",
+    "#79A9D3",
+    "#B3CDE6"
+   ],
+   "typography": "Sans đậm in hoa",
+   "layout": "Ảnh tốc độ + tiêu đề",
+   "animation": [
+    "animated",
+    "scroll"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "photographic",
+    "scroll"
+   ],
+   "notable_functions": "Đặt tour tàu",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/bfs-lounge-ship/50695/"
+  },
+  {
+   "id": "REF-092",
+   "name": "Red Dot Tours",
+   "url": "https://www.reddottours.com/",
+   "industry": "Du lịch",
+   "country": "chưa xác định",
+   "style": "Flycam nghệ thuật, xanh đậm",
+   "screenshots": {
+    "thumb": "thumbs/REF-092.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#060701",
+    "#1B2F22",
+    "#121A0D",
+    "#364B3B",
+    "#7E7962"
+   ],
+   "typography": "Serif nghiêng",
+   "layout": "Ảnh trên cao + chữ trắng",
+   "animation": [
+    "video/sound"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "photographic",
+    "typographic",
+    "video/sound"
+   ],
+   "notable_functions": "Tour",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/red-dot-tours/50626/"
+  },
+  {
+   "id": "REF-093",
+   "name": "Q'in Saba Italy Travel",
+   "url": "https://www.qinsaba.com",
+   "industry": "Du lịch",
+   "country": "Ý",
+   "style": "Ý sáng, kem",
+   "screenshots": {
+    "thumb": "thumbs/REF-093.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#F0EEE2",
+    "#8D6747",
+    "#EFEAE0",
+    "#D7CBBC",
+    "#F3F0E5"
+   ],
+   "typography": "Serif",
+   "layout": "Chia đôi chữ/ảnh",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "photographic",
+    "typographic"
+   ],
+   "notable_functions": "Thiết kế hành trình",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/qin-saba-italy-travel/50541/"
+  },
+  {
+   "id": "REF-094",
+   "name": "Alpine Guides (Aoraki)",
+   "url": "https://www.alpineguides.co.nz",
+   "industry": "Du lịch",
+   "country": "New Zealand",
+   "style": "Núi tuyết",
+   "screenshots": {
+    "thumb": "thumbs/REF-094.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#F0F3F5",
+    "#323844",
+    "#B8C0C9",
+    "#7C8694",
+    "#556881"
+   ],
+   "typography": "Sans đậm",
+   "layout": "Ảnh full-bleed + tab",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "photographic",
+    "responsive"
+   ],
+   "notable_functions": "Khoá học leo núi",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/alpine-guides-aoraki/50410/"
+  },
+  {
+   "id": "REF-095",
+   "name": "Navtec",
+   "url": "https://navtec.com/",
+   "industry": "Du lịch",
+   "country": "Mỹ",
+   "style": "Hẻm núi đỏ",
+   "screenshots": {
+    "thumb": "thumbs/REF-095.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#845B4D",
+    "#092F3B",
+    "#8D9AB4",
+    "#0C3442",
+    "#4C231B"
+   ],
+   "typography": "Sans",
+   "layout": "Ảnh + hộp xanh đậm",
+   "animation": [
+    "animated",
+    "scroll"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "photographic",
+    "scroll"
+   ],
+   "notable_functions": "Đặt tour",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/navtec/50350/"
+  },
+  {
+   "id": "REF-096",
+   "name": "Columbus Travel",
+   "url": "https://columbus-travel.com/",
+   "industry": "Du lịch",
+   "country": "chưa xác định",
+   "style": "Mây trời, kính",
+   "screenshots": {
+    "thumb": "thumbs/REF-096.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#DBE1E2",
+    "#CAC8C1",
+    "#878B91",
+    "#E7E8E2",
+    "#F5F2EA"
+   ],
+   "typography": "Sans mảnh giãn",
+   "layout": "Card nổi trên ảnh trời",
+   "animation": [
+    "animated",
+    "scroll"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "responsive",
+    "scroll"
+   ],
+   "notable_functions": "Đặt tour",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/columbus-travel/50195/"
+  },
+  {
+   "id": "REF-097",
+   "name": "Safeer",
+   "url": "https://safeertemplate.webflow.io/",
+   "industry": "Du lịch",
+   "country": "chưa xác định",
+   "style": "Sa mạc, carousel",
+   "screenshots": {
+    "thumb": "thumbs/REF-097.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#595C5B",
+    "#6D8389",
+    "#1F1F1E",
+    "#99A8AA",
+    "#CAD6DB"
+   ],
+   "typography": "Sans",
+   "layout": "Carousel ảnh cong",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "photographic",
+    "responsive"
+   ],
+   "notable_functions": "Tour",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/safeer/50189/"
+  },
+  {
+   "id": "REF-098",
+   "name": "HMG",
+   "url": "https://hmgbedtextiel.nl/en/",
+   "industry": "Nội thất",
+   "country": "chưa xác định",
+   "style": "Chăn gối trên mây, trắng",
+   "screenshots": {
+    "thumb": "thumbs/REF-098.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#E7E1E4",
+    "#E5DAD9",
+    "#FAEDDF",
+    "#F3E7E0",
+    "#A58591"
+   ],
+   "typography": "Serif nghiêng",
+   "layout": "Sản phẩm 3D trên mây",
+   "animation": [
+    "scroll",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "responsive",
+    "scroll",
+    "webgl"
+   ],
+   "notable_functions": "Bán chăn nệm",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 3,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/hmg/51088/"
+  },
+  {
+   "id": "REF-099",
+   "name": "The Honnomushi Cat Bookshop",
+   "url": "https://honnomushicatbooks.com",
+   "industry": "Thương mại điện tử",
+   "country": "Nhật Bản",
+   "style": "Hiệu sách hồng, vui",
+   "screenshots": {
+    "thumb": "thumbs/REF-099.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#FEEDF6",
+    "#FFFEFD",
+    "#786B78",
+    "#E0D8DC",
+    "#FDFDFC"
+   ],
+   "typography": "Serif đậm",
+   "layout": "Sách bay quanh tiêu đề",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "ecommerce",
+    "illustrated",
+    "responsive"
+   ],
+   "notable_functions": "Bán sách",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/the-honnomushi-cat-bookshop/51028/"
+  },
+  {
+   "id": "REF-100",
+   "name": "DesignPlus - The Xmas Edit",
+   "url": "https://xmas.designplus.gr/",
+   "industry": "Nội thất",
+   "country": "Hy Lạp",
+   "style": "Cửa gỗ mở, lễ hội",
+   "screenshots": {
+    "thumb": "thumbs/REF-100.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#5B361B",
+    "#25180E",
+    "#805834",
+    "#AF7C4B",
+    "#D2A36C"
+   ],
+   "typography": "Sans đậm",
+   "layout": "Ảnh 3D cánh cửa",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "ecommerce",
+    "one page"
+   ],
+   "notable_functions": "Bán đồ nội thất",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 3,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/designplus-the-xmas-edit/50994/"
+  },
+  {
+   "id": "REF-101",
+   "name": "Srut",
+   "url": "https://thefinestpour.com",
+   "industry": "Quán cà phê & đồ uống",
+   "country": "chưa xác định",
+   "style": "Rượu whisky ánh hổ phách",
+   "screenshots": {
+    "thumb": "thumbs/REF-101.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#33190F",
+    "#1B110D",
+    "#773711",
+    "#562811",
+    "#986E59"
+   ],
+   "typography": "Sans mảnh",
+   "layout": "Macro sản phẩm tối",
+   "animation": [
+    "parallax",
+    "scroll",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "parallax",
+    "scroll",
+    "webgl"
+   ],
+   "notable_functions": "Sản phẩm cao cấp",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/srut/50861/"
+  },
+  {
+   "id": "REF-102",
+   "name": "The Print Bar",
+   "url": "https://theprintbar.gr/en/",
+   "industry": "Thương mại điện tử",
+   "country": "Hy Lạp",
+   "style": "E-commerce in ấn, đỏ",
+   "screenshots": {
+    "thumb": "thumbs/REF-102.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#484A43",
+    "#F6F5F2",
+    "#C4B3AB",
+    "#FBFBF9",
+    "#FEFEFE"
+   ],
+   "typography": "Sans đậm",
+   "layout": "Hero sản phẩm + CTA",
+   "animation": [],
+   "three_d": false,
+   "features_tags": [
+    "ecommerce",
+    "minimal",
+    "photographic"
+   ],
+   "notable_functions": "Đặt in sticker",
+   "aesthetic_score": 6,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/the-print-bar/50856/"
+  },
+  {
+   "id": "REF-103",
+   "name": "Infinity Socks",
+   "url": "https://theinfinitysocks.com/",
+   "industry": "Thời trang",
+   "country": "chưa xác định",
+   "style": "Thể thao tối, chữ cực lớn",
+   "screenshots": {
+    "thumb": "thumbs/REF-103.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#342E23",
+    "#141511",
+    "#60513B",
+    "#907857",
+    "#DCBD8B"
+   ],
+   "typography": "Condensed đậm",
+   "layout": "Tiêu đề tràn + sản phẩm",
+   "animation": [
+    "animated",
+    "scroll",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "animated",
+    "scroll",
+    "webgl"
+   ],
+   "notable_functions": "E-commerce",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/infinity-socks/50747/"
+  },
+  {
+   "id": "REF-104",
+   "name": "Junsan Law Firm: Legal Archive",
+   "url": "https://junsan.observerdesign.com/",
+   "industry": "Chuyên gia cá nhân",
+   "country": "chưa xác định",
+   "style": "Hộp lưu trữ pháp lý, trắng",
+   "screenshots": {
+    "thumb": "thumbs/REF-104.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#FFFFFF",
+    "#5B4E45",
+    "#E2DFDB",
+    "#FFFFFE",
+    "#FEFFFF"
+   ],
+   "typography": "Serif",
+   "layout": "Hộp tài liệu 3D",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "responsive",
+    "typographic"
+   ],
+   "notable_functions": "Văn phòng luật",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/junsan-law-firm-legal-archive/51068/"
+  },
+  {
+   "id": "REF-105",
+   "name": "Yamama Software",
+   "url": "https://www.yamamasoftware.com",
+   "industry": "Công nghệ",
+   "country": "Ả Rập Saudi",
+   "style": "SaaS sáng, sơ đồ",
+   "screenshots": {
+    "thumb": "thumbs/REF-105.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#FCFCFC",
+    "#ECEEF3",
+    "#F9F9FB",
+    "#696E99",
+    "#FBFCFC"
+   ],
+   "typography": "Sans",
+   "layout": "Sơ đồ nút + CTA",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "minimal",
+    "responsive"
+   ],
+   "notable_functions": "Giới thiệu phần mềm",
+   "aesthetic_score": 6,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/yamama-software/51007/"
+  },
+  {
+   "id": "REF-106",
+   "name": "Maison MG",
+   "url": "https://www.maisonmg.events/en/",
+   "industry": "Thời trang",
+   "country": "chưa xác định",
+   "style": "Váy cưới, trắng",
+   "screenshots": {
+    "thumb": "thumbs/REF-106.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#DBD7CD",
+    "#A48471",
+    "#CCC1B4",
+    "#E6DFD5",
+    "#E7E6E0"
+   ],
+   "typography": "Serif in hoa",
+   "layout": "Chân dung + logo",
+   "animation": [
+    "animated",
+    "video/sound"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "typographic",
+    "video/sound"
+   ],
+   "notable_functions": "Đặt lịch thử váy",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/maison-mg/50933/"
+  },
+  {
+   "id": "REF-107",
+   "name": "Pedagogia Parma",
+   "url": "https://pedagogiaparma.it/en/",
+   "industry": "Giáo dục & ngoại ngữ",
+   "country": "Ý",
+   "style": "Minh hoạ trẻ em, sách",
+   "screenshots": {
+    "thumb": "thumbs/REF-107.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#F1F0EC",
+    "#EEF0EE",
+    "#DDD6D5",
+    "#F5F3EE",
+    "#F3F0EC"
+   ],
+   "typography": "Serif + nghiêng màu",
+   "layout": "Cuốn sách mở + chữ",
+   "animation": [
+    "animated",
+    "fullscreen"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "fullscreen",
+    "illustrated"
+   ],
+   "notable_functions": "Giáo dục",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/pedagogia-parma/50930/"
+  },
+  {
+   "id": "REF-108",
+   "name": "Sonder Tattoo Studio",
+   "url": "https://www.sondertattoolondon.com/",
+   "industry": "Spa & wellness",
+   "country": "chưa xác định",
+   "style": "Hồng nhạt, chữ serif khổng lồ",
+   "screenshots": {
+    "thumb": "thumbs/REF-108.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#F7E4E8",
+    "#F5E4E7",
+    "#E1CBCF",
+    "#F8E6E9",
+    "#F8E4E8"
+   ],
+   "typography": "Serif đậm lớn",
+   "layout": "Logo tràn + hoa văn",
+   "animation": [
+    "animated",
+    "parallax"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "illustrated",
+    "parallax"
+   ],
+   "notable_functions": "Đặt lịch xăm",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/sonder-tattoo-studio/50910/"
+  },
+  {
+   "id": "REF-109",
+   "name": "Window to Mars",
+   "url": "https://www.windowtomars.com/",
+   "industry": "Công nghệ",
+   "country": "chưa xác định",
+   "style": "Không gian, hành tinh",
+   "screenshots": {
+    "thumb": "thumbs/REF-109.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#58372D",
+    "#070503",
+    "#C4856A",
+    "#321C14",
+    "#1A100C"
+   ],
+   "typography": "Sans",
+   "layout": "Hành tinh 3D + nhãn",
+   "animation": [
+    "fullscreen",
+    "webgl"
+   ],
+   "three_d": true,
+   "features_tags": [
+    "fullscreen",
+    "photographic",
+    "webgl"
+   ],
+   "notable_functions": "Trải nghiệm giáo dục",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 3,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 3.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/window-to-mars/50690/"
+  },
+  {
+   "id": "REF-110",
+   "name": "PodPolite",
+   "url": "https://www.podpolite.com",
+   "industry": "Creator & KOL",
+   "country": "chưa xác định",
+   "style": "Podcast, chân dung",
+   "screenshots": {
+    "thumb": "thumbs/REF-110.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#FFFFFF",
+    "#232F26",
+    "#485849",
+    "#FEFFFF",
+    "#CFCECA"
+   ],
+   "typography": "Serif lớn",
+   "layout": "Chữ trái, ảnh phải",
+   "animation": [
+    "animated",
+    "video/sound"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "typographic",
+    "video/sound"
+   ],
+   "notable_functions": "Podcast",
+   "aesthetic_score": 7,
+   "ux_score": null,
+   "commercial_fit": 5,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/podpolite/50622/"
+  },
+  {
+   "id": "REF-111",
+   "name": "YOYU DESIGN",
+   "url": "https://en.yoyu.design/",
+   "industry": "Giáo dục & ngoại ngữ",
+   "country": "Nhật Bản",
+   "style": "Pixel art Nhật, vui",
+   "screenshots": {
+    "thumb": "thumbs/REF-111.jpg",
+    "desktop": null,
+    "mobile": null,
+    "full": null
+   },
+   "colors": [
+    "#FCFCFC",
+    "#FAFAFA",
+    "#FEFEFE",
+    "#969C9B",
+    "#FAFCFC"
+   ],
+   "typography": "Chữ Nhật + pixel",
+   "layout": "Nhân vật pixel",
+   "animation": [
+    "animated"
+   ],
+   "three_d": false,
+   "features_tags": [
+    "animated",
+    "illustrated",
+    "minimal"
+   ],
+   "notable_functions": "Tuyển sinh",
+   "aesthetic_score": 8,
+   "ux_score": null,
+   "commercial_fit": 4,
+   "license": "Website bên thứ ba, không có giấy phép tái sử dụng",
+   "clone_rights": "Không: chỉ tham khảo bố cục, kỹ thuật, art direction",
+   "effort_days_estimate": 2.5,
+   "status": "Đã phân loại từ ảnh thu nhỏ",
+   "source": "CSS Design Awards https://www.cssdesignawards.com/sites/yoyu-design/50378/"
   }
  ]
 }

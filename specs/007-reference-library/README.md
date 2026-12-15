@@ -15,7 +15,7 @@ Cập nhật 2026-12-15. Founder đổi phương pháp: tìm website đẹp đan
 
 | Nguồn | Kết quả |
 |---|---|
-| CSS Design Awards | ✅ Đọc được, robots cho phép. Lấy 144 site đoạt giải theo 8 ngành, chọn 41 |
+| CSS Design Awards | ✅ Đọc được, robots cho phép. Lấy 144 site đoạt giải theo 8 ngành, chọn 111 (đợt 1: 41, đợt 2 ngày 15/12: 70) |
 | Studio Showcase (Nhật), MONA | ✅ Đã dùng ở V4 research |
 | Awwwards, Land-book, Lapa Ninja, SiteInspire, Codrops site, Godly | ❌ Chặn bot (403/429) hoặc chuyển sang host khác. Không vượt |
 | HTML5 UP, ThemeWagon, Webflow Cloneables, Framer Marketplace, One Page Love | ⏸ Host chưa nằm trong danh sách mạng cho phép |
@@ -40,7 +40,7 @@ Cập nhật 2026-12-15. Founder đổi phương pháp: tìm website đẹp đan
 
 ## 4. Reference Library
 
-`references.json`: 41 mục (REF-001 … REF-041), 18 ngành, 11 site có WebGL. Mỗi mục có: URL, ngành, quốc gia (khi xác định được), phong cách, màu chủ đạo (trích tự động từ ảnh), typography, layout, hiệu ứng (tag CSSDA), chức năng, điểm thẩm mỹ, mức phù hợp thương mại, giấy phép, quyền clone, công ước tính, trạng thái.
+`references.json`: 111 mục (REF-001 … REF-111), 18 ngành, 24 site có WebGL/3D. Ngành còn mỏng: Kiến trúc (2), Creator (2), Chuyên gia (4); CSSDA không có trang lọc riêng cho nha khoa hay quán cà phê Việt Nam. Mỗi mục có: URL, ngành, quốc gia (khi xác định được), phong cách, màu chủ đạo (trích tự động từ ảnh), typography, layout, hiệu ứng (tag CSSDA), chức năng, điểm thẩm mỹ, mức phù hợp thương mại, giấy phép, quyền clone, công ước tính, trạng thái.
 
 Chưa có: ảnh desktop/mobile/toàn trang chụp từ site gốc (cloud không mở được site gốc) và `ux_score`. Chụp trên máy Founder: `node tools/refs/capture.mjs` (xem phần 6).
 
