@@ -62,3 +62,4 @@ label.check { display: inline-flex; gap: 6px; align-items: center; }
 @media (max-width: 700px) { main { padding: 12px; } .hide-sm { display: none; } dl.kv { grid-template-columns: 1fr; } .shots { grid-template-columns: 1fr; } }
 .scroll { overflow-x: auto; }
 @media (max-width: 700px) { .top { gap: 8px; } .local { display: none; } }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

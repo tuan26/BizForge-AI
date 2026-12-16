@@ -38,11 +38,14 @@ export function ContactV5({ initial = "", t = contactVi, lang = "vi", vocab = {}
     setErr(next);
     const first = (["name", "channel", "consent"] as const).find((k) => next[k]);
     if (first) { (form.current?.elements.namedItem(first) as HTMLElement | null)?.focus(); return; }
-    if (location.hostname.endsWith(".workers.dev") || location.hostname === "localhost") { setStatus("preview"); return; }
+    // The static preview (workers.dev) has no server: say so instead of sending. Elsewhere the server decides
+    // (no webhook configured → "preview" message, nothing stored).
+    if (location.hostname.endsWith(".workers.dev")) { setStatus("preview"); return; }
     const out = new FormData();
     out.set("name", v("name")); out.set("channel", v("channel")); out.set("link", v("link")); out.set("consent", "on");
-    out.set("need", (interest || "Nhận bản thiết kế mẫu").slice(0, 80));
-    out.set("message", [`Doanh nghiệp: ${v("business") || "-"}`, `Lĩnh vực: ${v("industry") || "-"}`, `Ngôn ngữ trang: ${lang}`, v("message")].filter(Boolean).join("\n"));
+    out.set("need", (interest || "Nhận bản thiết kế mẫu").slice(0, 120));
+    out.set("business", v("business")); out.set("industry", v("industry")); out.set("message", v("message"));
+    out.set("page_lang", lang); out.set("page_path", location.pathname);
     out.set("company_website", v("company_website"));
     setStatus("sending");
     try { const r = await submitContact({ status: "idle" }, out); setStatus(r.status === "ok" ? "ok" : r.status === "not-configured" ? "preview" : "error"); }

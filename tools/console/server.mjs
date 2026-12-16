@@ -61,6 +61,24 @@ function run(kind, script, args, label) {
   jobs.set(id, job); return job;
 }
 
+// ---------- website leads (Google Sheet via the Apps Script in tools/crm-webhook) ----------
+// Configured locally only: env LEADS_URL + LEADS_TOKEN, or data/console/leads-config.json {"url","token"} (data/ is gitignored).
+// Read-only here: the Founder updates pipeline_stage / notes in the Sheet. The last good copy is cached for offline viewing.
+const LEADS_CACHE = join(STATE, "leads-cache.json");
+const leadsConfig = () => { const f = readJson(join(STATE, "leads-config.json"), {}); return { url: process.env.LEADS_URL || f.url || "", token: process.env.LEADS_TOKEN || f.token || "" }; };
+const leadsHostOk = (u) => { try { const h = new URL(u); return (h.protocol === "https:" && h.hostname === "script.google.com") || (h.protocol === "http:" && ["127.0.0.1", "localhost"].includes(h.hostname)); } catch { return false; } };
+async function fetchLeads() {
+  const { url, token } = leadsConfig(); const cache = readJson(LEADS_CACHE, null);
+  if (!url || !token) return { configured: false, leads: cache?.leads ?? [], fetched_at: cache?.fetched_at ?? null };
+  if (!leadsHostOk(url)) return { configured: true, error: "LEADS_URL phải là https://script.google.com/... (hoặc máy local khi thử)", leads: cache?.leads ?? [], fetched_at: cache?.fetched_at ?? null };
+  try {
+    const u = new URL(url); u.searchParams.set("token", token); u.searchParams.set("limit", "300");
+    const r = await fetch(u, { redirect: "follow", signal: AbortSignal.timeout(15000) }); const j = await r.json();
+    if (!j.ok) throw new Error(j.error === "read_disabled" ? "Apps Script chưa bật ALLOW_READ=yes" : j.error === "unauthorized" ? "Sai token" : String(j.error));
+    const out = { fetched_at: new Date().toISOString(), leads: j.leads }; writeFileSync(LEADS_CACHE, JSON.stringify(out)); return { configured: true, ...out };
+  } catch (e) { return { configured: true, error: `Không tải được: ${e.message}`, leads: cache?.leads ?? [], fetched_at: cache?.fetched_at ?? null }; }
+}
+
 // ---------- HTTP ----------
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".md": "text/markdown; charset=utf-8" };
 const send = (res, code, body, type = "application/json; charset=utf-8", extra = {}) => { res.writeHead(code, { "content-type": type, "cache-control": "no-store", "x-content-type-options": "nosniff", ...extra }); res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body)); };
@@ -83,7 +101,8 @@ const server = createServer(async (req, res) => {
           approved: c.filter((x) => STAGES.indexOf(x.pipeline_stage) >= 2 && !["LOST", "NO_RESPONSE"].includes(x.pipeline_stage)).length,
           contacted: c.filter((x) => STAGES.indexOf(x.pipeline_stage) >= 4 && x.pipeline_stage !== "NO_RESPONSE" && x.pipeline_stage !== "LOST").length,
           won: c.filter((x) => x.pipeline_stage === "WON").length, followups_due: c.filter((x) => x.next_follow_up && x.next_follow_up <= new Date().toISOString().slice(0, 10)).length,
-          samples: cat.filter((s) => s.status === "live").length, references: references().length } });
+          samples: cat.filter((s) => s.status === "live").length, references: references().length,
+          leads: (readJson(LEADS_CACHE, {}).leads ?? []).length, leads_new: (readJson(LEADS_CACHE, {}).leads ?? []).filter((l) => l.pipeline_stage === "RESPONDED").length } });
     }
     let m;
     if ((m = path.match(/^\/api\/scans\/([^/]+)\/prospects$/)) && safeId(m[1])) {
@@ -129,6 +148,7 @@ const server = createServer(async (req, res) => {
     }
     if ((m = path.match(/^\/api\/jobs\/(\d+)$/))) { const j = jobs.get(m[1]); return j ? send(res, 200, j) : send(res, 404, { error: "no job" }); }
     if (path === "/api/jobs") return send(res, 200, [...jobs.values()].reverse().map(({ log, ...j }) => ({ ...j, last: log.at(-1) })));
+    if (path === "/api/leads") return send(res, 200, await fetchLeads());
     if (path === "/api/samples") return send(res, 200, catalog());
     if (path === "/api/references") return send(res, 200, references());
     if (path.startsWith("/files/audits/")) { // audit screenshots only

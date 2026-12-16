@@ -15,7 +15,7 @@ const L = {
 const S = { ov: null, scan: null, rows: [], q: "", f: { web: "", contact: "", check: "", stage: "" }, sort: ["rank", 1], sel: null, samples: null };
 
 // ---------- router ----------
-const views = { dashboard, scan: scanView, prospects, pipeline, samples: samplesView, library };
+const views = { dashboard, scan: scanView, prospects, leads: leadsView, pipeline, samples: samplesView, library };
 async function route() {
   const v = (location.hash.slice(1) || "dashboard").split("/")[0];
   document.querySelectorAll(".top nav a").forEach((a) => a.hash === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -38,7 +38,7 @@ async function dashboard() {
   <div class="grid">
     ${kpi(t.candidates, "ứng viên (đã lọc trùng)")}${kpi(t.reviewed, "giữ lại để xem")}${kpi(`${t.checked}`, "Founder đã kiểm tra")}${kpi(acc, "độ chính xác dữ liệu (theo Founder)")}
     ${kpi(t.approved, "Founder đã chọn")}${kpi(t.contacted, "đã liên hệ")}${kpi(t.won, "ký được")}${kpi(t.followups_due, "cần theo dõi hôm nay")}
-    ${kpi(t.samples, "mẫu đang hiển thị")}${kpi(t.references, "website tham khảo")}
+    ${kpi(t.leads_new, "khách website chờ xử lý")}${kpi(t.samples, "mẫu đang hiển thị")}${kpi(t.references, "website tham khảo")}
   </div>
   ${s ? `<h2>Lần quét gần nhất</h2><div class="card"><dl class="kv">
     <dt>Ngành · khu vực</dt><dd>${esc(S.ov.industries[s.industry]?.label ?? s.industry)} · ${esc(s.area)}</dd>
@@ -202,3 +202,25 @@ async function library() {
 }
 
 route();
+
+// ---------- website leads ----------
+async function leadsView() {
+  $("#view").innerHTML = `<h1>Khách liên hệ</h1><p class="sub">Khách tự gửi form trên website BizForge. Dữ liệu nằm trong Google Sheet (tab <code>Inbound_Leads</code>); Console chỉ đọc. Cập nhật trạng thái và ghi chú trong Sheet.</p><p class="mute">Đang tải…</p>`;
+  const d = await api("/api/leads");
+  const when = d.fetched_at ? new Date(d.fetched_at).toLocaleString("vi-VN") : "chưa lần nào";
+  const head = `<h1>Khách liên hệ</h1><p class="sub">Khách tự gửi form trên website BizForge. Dữ liệu nằm trong Google Sheet (tab <code>Inbound_Leads</code>); Console chỉ đọc. Cập nhật trạng thái và ghi chú trong Sheet.</p>
+    <div class="bar"><button id="leadsReload" type="button">Tải lại</button><span class="small mute">Cập nhật lần cuối: ${esc(when)} · ${d.leads.length} khách</span></div>`;
+  const warn = !d.configured ? `<div class="note">Chưa kết nối. Làm theo <code>tools/crm-webhook/README.md</code> (bước 5), rồi chạy lại Console với <code>LEADS_URL</code> và <code>LEADS_TOKEN</code>, hoặc tạo file <code>data/console/leads-config.json</code>.</div>`
+    : d.error ? `<div class="note">${esc(d.error)}. Đang hiện bản lưu gần nhất.</div>` : "";
+  const rows = d.leads.map((l) => `<tr>
+    <td class="small">${esc(l.received_at ? new Date(l.received_at).toLocaleString("vi-VN") : "")}<br><span class="mute">${esc(l.lead_id)}</span></td>
+    <td><b>${esc(l.name)}</b><br>${esc(l.contact)}</td>
+    <td>${esc(l.business || "–")}<br><span class="small mute">${esc(l.industry || "")}</span></td>
+    <td>${esc(l.interest || "–")}${l.link ? `<br><span class="small">${link(l.link)}</span>` : ""}</td>
+    <td class="small">${esc(l.page_lang || "")} ${esc(l.page_path || "")}</td>
+    <td>${esc(L.stage[l.pipeline_stage] ?? l.pipeline_stage ?? "")}</td>
+    <td class="small">${l.message ? `<details><summary>Xem</summary>${esc(l.message)}</details>` : "–"}${l.founder_notes ? `<p class="mute">${esc(l.founder_notes)}</p>` : ""}</td></tr>`).join("");
+  $("#view").innerHTML = head + warn + (d.leads.length ? `<div class="scroll"><table><caption class="vh">Khách liên hệ qua website</caption><thead><tr><th scope="col">Nhận lúc</th><th scope="col">Người liên hệ</th><th scope="col">Doanh nghiệp</th><th scope="col">Quan tâm</th><th scope="col">Trang</th><th scope="col">Trạng thái</th><th scope="col">Lời nhắn</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    : d.configured && !d.error ? `<div class="note">Chưa có khách nào gửi form.</div>` : "");
+  $("#leadsReload").addEventListener("click", leadsView);
+}
