@@ -10,6 +10,7 @@
     "proposal": "node proposal.mjs",
     "offer": "node offer.mjs",
     "prototype": "node prototype.mjs",
+    "creators": "node creators.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {

@@ -67,11 +67,15 @@ async function scanView() {
     <label class="check"><input type="checkbox" name="checkWeb"> Mở thử website (chậm hơn)</label>
     <button class="primary">Bắt đầu quét</button>
   </form>
+  <div class="card" style="margin-top:12px"><b>Quét creator YouTube</b><p class="small mute">Tìm kênh theo chủ đề, đọc số người đăng ký, video mới nhất, link và email kênh tự ghi công khai. Dùng YouTube Data API miễn phí (khoảng 150/10.000 đơn vị mỗi lần 50 kênh). Dữ liệu cần làm mới hoặc xoá sau 30 ngày.</p>
+    ${S.ov.youtube_key ? "" : `<p class="note small">Chưa có API key. Tạo miễn phí trong Google Cloud Console (bật YouTube Data API v3, tạo API key, không cần thanh toán), rồi lưu vào <code>data/console/youtube-key.txt</code> hoặc biến <code>YOUTUBE_API_KEY</code>.</p>`}
+    <form id="crForm" class="bar"><label>Chủ đề <input name="query" required minlength="2" maxlength="80" placeholder="VD: nấu ăn, review mỹ phẩm, du lịch" size="30"></label><label>Số kênh <input name="limit" type="number" min="5" max="150" value="50" style="width:80px"></label><button ${S.ov.youtube_key ? "" : "disabled"}>Quét creator</button></form></div>
   <div class="card" style="margin-top:12px"><b>Phân tích một website</b><p class="small mute">Chụp màn hình desktop/mobile, Lighthouse, đánh giá chuyển đổi. Kết quả lưu trong data/audits.</p>
     <form id="anForm" class="bar"><input name="url" type="url" required placeholder="https://..." size="40"><label class="check"><input type="checkbox" name="fast"> Bỏ Lighthouse (nhanh)</label><button>Phân tích</button></form></div>
   <h2>Tiến trình</h2><div id="job"></div>
   <h2>Các việc đã chạy</h2>${jobs.length ? `<table><thead><tr><th>#</th><th>Việc</th><th>Trạng thái</th><th>Dòng cuối</th></tr></thead><tbody>${jobs.map((j) => `<tr data-job="${j.id}"><td>${j.id}</td><td>${esc(j.label)}</td><td><span class="pill ${j.status === "done" ? "OK" : j.status === "failed" ? "LOST" : ""}">${esc(j.status)}</span></td><td class="small">${esc(j.last)}</td></tr>`).join("")}</tbody></table>` : `<p class="mute">Chưa có.</p>`}`;
   $("#scanForm").onsubmit = async (e) => { e.preventDefault(); const f = new FormData(e.target); try { watch(await api("/api/jobs/scan", { industry: f.get("industry"), area: f.get("area"), limit: +f.get("limit"), checkWeb: !!f.get("checkWeb") })); } catch (x) { toast(x.message); } };
+  $("#crForm").onsubmit = async (e) => { e.preventDefault(); const f = new FormData(e.target); try { watch(await api("/api/jobs/creators", { query: f.get("query"), limit: +f.get("limit") })); } catch (x) { toast(x.message); } };
   $("#anForm").onsubmit = async (e) => { e.preventDefault(); const f = new FormData(e.target); try { watch(await api("/api/jobs/analyze", { url: f.get("url"), fast: !!f.get("fast") })); } catch (x) { toast(x.message); } };
   $("#view").querySelectorAll("tr[data-job]").forEach((tr) => (tr.onclick = async () => watch(await api("/api/jobs/" + tr.dataset.job))));
 }

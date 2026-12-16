@@ -189,7 +189,7 @@ const server = createServer(async (req, res) => {
   try {
     if (path === "/api/overview") {
       const all = scans(), c = Object.values(crm()), cat = catalog();
-      return send(res, 200, { scans: all, industries: industries(), stages: STAGES, checks: CHECKS,
+      return send(res, 200, { scans: all, industries: industries(), stages: STAGES, checks: CHECKS, youtube_key: !!(process.env.YOUTUBE_API_KEY || existsSync(join(STATE, "youtube-key.txt"))),
         totals: { candidates: all.reduce((s, x) => s + (x.unique || 0), 0), reviewed: all.reduce((s, x) => s + (x.kept_for_review || 0), 0),
           checked: c.filter((x) => x.founder_check).length, checked_ok: c.filter((x) => x.founder_check === "OK").length,
           approved: c.filter((x) => STAGES.indexOf(x.pipeline_stage) >= 2 && !["LOST", "NO_RESPONSE"].includes(x.pipeline_stage)).length,
@@ -249,6 +249,11 @@ const server = createServer(async (req, res) => {
       const limit = Math.max(5, Math.min(500, +b.limit || 100));
       const args = ["--industry", b.industry, "--area", area, "--limit", String(limit), ...(b.checkWeb ? ["--check-web"] : [])];
       return send(res, 200, run("scan", "scan.mjs", args, `Quét ${ind[b.industry].label ?? b.industry} · ${area}`));
+    }
+    if (path === "/api/jobs/creators" && req.method === "POST") { // YouTube creators (free API key, see tools/scan/lib/providers/youtube.mjs)
+      const b = await body(req), q = String(b.query ?? "").trim(); if (q.length < 2 || q.length > 80) return bad(res, "Chủ đề 2–80 ký tự");
+      const limit = Math.max(5, Math.min(150, +b.limit || 50));
+      return send(res, 200, run("scan", "creators.mjs", ["--query", q, "--limit", String(limit)], `Quét creator YouTube · ${q}`));
     }
     if (path === "/api/jobs/analyze" && req.method === "POST") {
       const b = await body(req); let u; try { u = new URL(b.url); } catch { return bad(res, "URL không hợp lệ"); }

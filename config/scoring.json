@@ -10,5 +10,11 @@
     "spa": 12, "tham my": 13, "my pham": 11, "giao duc": 10, "ngoai ngu": 10, "san xuat": 14, "nha hang": 9, "ca phe": 6, "thoi trang": 9, "du lich": 11 } },
   "decision_maker_access": { "max": 15, "business_phone": 5, "zalo": 4, "business_email": 3, "facebook": 3 },
   "upsell_potential": { "max": 10, "multi_branch": 4, "booking_or_shop_industry": 3, "social_followers_5k": 3,
-    "booking_or_shop_industries": ["nha khoa", "phong kham", "spa", "tham my", "nha hang", "khach san", "resort", "my pham", "thoi trang", "du lich", "giao duc", "ngoai ngu"] }
+    "booking_or_shop_industries": ["nha khoa", "phong kham", "spa", "tham my", "nha hang", "khach san", "resort", "my pham", "thoi trang", "du lich", "giao duc", "ngoai ngu"] },
+  "creator": { "note": "Creator Scanner weights (0–100). Bands are [minimum, points], first match wins.",
+    "activity": { "max": 25, "recency_days": [[30, 25], [90, 18], [180, 8], [365, 3]] },
+    "audience": { "max": 25, "hidden": 6, "subscribers": [[1000000, 10], [300000, 20], [50000, 25], [10000, 16], [1000, 8], [0, 2]] },
+    "website_need": { "NOT_FOUND_IN_SOURCES": 25, "SOCIAL_ONLY_IN_SOURCES": 22, "FOUND": 8 },
+    "commercial": { "max": 15, "sells": 8, "business_contact": 7 },
+    "reach": { "email": 10, "social_only": 4 } }
 }
