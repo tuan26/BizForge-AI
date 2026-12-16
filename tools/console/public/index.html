@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BizForge Console</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <strong class="brand">BizForge <span>Console</span></strong>
+  <nav aria-label="Mục chính">
+    <a href="#dashboard">Tổng quan</a>
+    <a href="#scan">Quét khách hàng</a>
+    <a href="#prospects">Danh sách</a>
+    <a href="#pipeline">Bán hàng</a>
+    <a href="#samples">Mẫu</a>
+    <a href="#library">Thư viện tham khảo</a>
+  </nav>
+  <span class="local" title="Server chỉ nghe trên 127.0.0.1">Chỉ chạy trên máy này</span>
+</header>
+<main id="view" tabindex="-1"></main>
+<aside id="drawer" class="drawer" hidden aria-label="Chi tiết doanh nghiệp"></aside>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

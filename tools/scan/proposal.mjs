@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Proposal Generator V1: one internal brief per prospect, built only from saved evidence (scan + optional analyzer audit).
-//   node proposal.mjs data/scans/<run>/prospects.csv [--top 5] [--audits data/audits]
+//   node proposal.mjs data/scans/<run>/prospects.csv [--top 5 | --ids P-1,P-2] [--audits data/audits]
 // Output: data/scans/<run>/proposals/<prospect_id>.md. Status DRAFT: Founder verifies, edits and decides whether to contact.
 // No prices: the price list is still pending Founder approval. No claims of rankings, traffic or revenue.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
@@ -9,14 +9,16 @@ import { parseCsv } from "./lib/csv.mjs";
 import { domainKey, fold } from "./lib/dedupe.mjs";
 import { pickSamples as pick } from "./lib/samples.mjs";
 const argv = process.argv.slice(2); const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
-const top = +opt("--top", 5), auditsDir = opt("--audits", join(import.meta.dirname, "../../data/audits"));
+const ids = opt("--ids", ""), chosen = opt("--samples", ""), top = +opt("--top", 5), auditsDir = opt("--audits", join(import.meta.dirname, "../../data/audits"));
 const file = argv[0]; if (!file) { console.error("node proposal.mjs <prospects.csv> [--top 5]"); process.exit(1); }
-const rows = parseCsv(readFileSync(file, "utf8")).sort((a, b) => +a.rank - +b.rank).slice(0, top);
+const all = parseCsv(readFileSync(file, "utf8")).sort((a, b) => +a.rank - +b.rank);
+const rows = ids ? all.filter((r) => ids.split(",").includes(r.prospect_id)) : all.slice(0, top);
 const outDir = join(dirname(file), "proposals"); mkdirSync(outDir, { recursive: true });
 // Showroom catalog shared with the website: pick samples by industry (then by level) for each prospect.
 const catalog = JSON.parse(readFileSync(join(import.meta.dirname, "../../apps/website/src/content/showroom.json"), "utf8")).samples.filter((s) => s.status === "live");
 const PREVIEW = "https://bizforge-preview.bizforge-preview.workers.dev";
-const pickSamples = (industry, n) => pick(catalog, industry, n);
+// --samples CODE,CODE: samples the Founder chose (e.g. in the Management Console); otherwise pick by industry.
+const pickSamples = (industry, n = 2) => chosen ? catalog.filter((s) => chosen.split(",").includes(s.code)) : pick(catalog, industry, n);
 
 
 const PRESENCE = {
@@ -38,7 +40,8 @@ for (const p of rows) {
   const obs = [];
   obs.push(`Website: ${PRESENCE[p.website_presence] || p.website_presence}${p.website_url ? ` (${p.website_url})` : ""}.`);
   if (p.website_check === "NOT_CHECKED" && p.website_url) obs.push("Website chưa được mở kiểm tra (môi trường quét không truy cập được). Cần chạy `analyze.mjs` trên máy Founder.");
-  if (audit) obs.push(...(audit.key_issues || []).slice(0, 5).map((i) => `${i.issue}${i.evidence ? ` (bằng chứng: ${i.evidence})` : ""}`));
+  // audit.json = { facts, row }: issues live in row._detail.issues ({ text })
+  if (audit) obs.push(...(audit.row?._detail?.issues || []).slice(0, 5).map((i) => i.text));
   if (!p.business_phone && !p.business_email) obs.push("Chưa thấy số điện thoại hoặc email công khai trong nguồn đã quét.");
   if (!p.opening_hours) obs.push("Nguồn bản đồ chưa có giờ mở cửa.");
   const ideas = [];
@@ -71,7 +74,7 @@ ${(p.unverified_info || "").split("; ").filter(Boolean).map((u) => `- ${u}`).joi
 ## Hướng đề xuất
 ${ideas.map((o) => `- ${o}`).join("\n")}
 - Mức gợi ý ban đầu: **${fit[0]}**. Giá theo bảng giá khi Founder đã chốt (hiện chưa chốt).
-${pickSamples(p.industry).map((s) => `- Mẫu gợi ý để cho khách xem: **${s.code} ${s.name}** (${s.industry}, ${s.style}, concept): ${PREVIEW}/vi/v4/mau/${s.code}`).join("\n")}
+${pickSamples(p.industry).map((s) => `- Mẫu gợi ý để cho khách xem: **${s.code} ${s.name}** (${s.industry}, ${s.style}, ${s.kind === "licensed-template" ? "template có giấy phép, BizForge tuỳ biến" : "concept"}): ${PREVIEW}/vi/v6/mau/${s.code}`).join("\n")}
 - Preview có mật khẩu: chỉ gửi link khi Founder đã quyết định liên hệ.
 
 ## Nguồn bằng chứng
