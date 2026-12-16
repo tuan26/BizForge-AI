@@ -13,7 +13,7 @@ Only runs on this machine (listens on 127.0.0.1 and rejects other hosts/origins)
 | Quét khách hàng | Industry + area → OSM scan with live log; analyze one website | `tools/scan/scan.mjs`, `analyze.mjs` |
 | Danh sách | Filter/sort/search, detail with evidence, score reasons, unverified items, Founder check, sample picking, internal proposal draft, customer proposal (HTML + PDF, draft or final), CSV export | prospects.csv, evidence.jsonl, `proposal.mjs` / `offer.mjs --ids --samples [--final]` |
 | Khách liên hệ | Website form submissions, read-only (stage/notes are edited in the Google Sheet); last copy cached for offline | `tools/crm-webhook` Apps Script `doGet`, config `LEADS_URL`/`LEADS_TOKEN` or `data/console/leads-config.json` |
-| Bán hàng | Pipeline by stage (crm/schema.md enum), follow-up dates, contact log | crm.json |
+| Bán hàng | Sales CRM across all scans + website leads ("Đưa vào CRM"): KPIs, funnel, board (drag to change stage) or list, deal panel (contact person, decision maker, planned level, Founder-typed value, lost reason, notes), contact log as `Sales_Activities` rows (channel, summary, response, outcome), CSV export of deals and activities | crm.json (+ leads-cache.json) |
 | Nhắc việc | Follow-ups across all scans: overdue / today / next 7 days / open without a date, website leads not handled; +3/+7 days, Done; `.ics` download (8:30 alarm). Stage → Đã liên hệ without a date sets +3 days; Ký được/Mất/Không phản hồi clear it | crm.json, leads-cache.json |
 | Mẫu / Thư viện | Showroom catalog, 111 references | showroom.json, references.json |
 

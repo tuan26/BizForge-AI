@@ -54,21 +54,46 @@ function prospects(scanId) {
 // Dates are the Founder's local calendar days (the Console runs on his machine), stored as YYYY-MM-DD.
 const DAY = 864e5, isoDay = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 10), addDays = (n) => isoDay(Date.now() + n * DAY);
 const STAGE_VI = { DISCOVERED: "Mới tìm thấy", QUALIFIED: "Đủ điều kiện", APPROVED_BY_FOUNDER: "Founder đã chọn", PROTOTYPE_READY: "Có bản mẫu", CONTACTED: "Đã liên hệ", RESPONDED: "Đã phản hồi", NEGOTIATION: "Đang thương lượng", WON: "Ký được", LOST: "Mất", NO_RESPONSE: "Không phản hồi" };
+const CHANNELS = ["ZALO", "PHONE", "EMAIL", "FACEBOOK", "INSTAGRAM", "TIKTOK", "WEBSITE_FORM", "MEET", "OTHER"], YES_NO = ["YES", "NO", "UNKNOWN"], LEVELS = ["", "STARTER", "L1", "L2", "L3", "L4"];
 const OPEN = ["APPROVED_BY_FOUNDER", "PROTOTYPE_READY", "CONTACTED", "RESPONDED", "NEGOTIATION"];
 // Default next follow-up when a stage changes and the Founder gave no date. Closed stages clear the date.
 const AUTO_FU = { CONTACTED: 3, RESPONDED: 2, NEGOTIATION: 3 }, CLOSED = ["WON", "LOST", "NO_RESPONSE"];
+// One loader for prospect rows of every scan, so deals and reminders can show names without re-reading CSVs per entry.
+const LEAD = "_lead"; // pseudo scan id for website-form leads moved into the CRM: key "_lead/<lead_id>"
+function prospectIndex() {
+  const names = {};
+  return (scan, id) => { if (scan === LEAD) return null; if (!(scan in names)) { const f = join(SCANS, scan, "prospects.csv"); names[scan] = existsSync(f) ? Object.fromEntries(parseCsv(readFileSync(f, "utf8")).map((r) => [r.prospect_id, r])) : {}; } return names[scan][id]; };
+}
+function dealOf(key, st, idx) {
+  const [scan, id] = key.split("/"), r = idx(scan, id) ?? {}, snap = st.snapshot ?? {};
+  const last = [...(st.history ?? [])].reverse().find((h) => h.note), stageAt = [...(st.history ?? [])].reverse().find((h) => h.stage)?.at;
+  return { key, scan, id, source: scan === LEAD ? "WEBSITE_FORM" : "SCAN", name: r.name ?? snap.name ?? id, industry: r.industry ?? snap.industry ?? "",
+    phone: r.business_phone ?? "", address: r.address ?? "", website: r.website_url ?? snap.link ?? "", score: r.total_score ?? "", lead: scan === LEAD ? snap : undefined,
+    stage: st.pipeline_stage ?? "DISCOVERED", stage_since: stageAt ?? st.updated_at ?? "", date: st.next_follow_up ?? "", notes: st.notes ?? "",
+    contact_person: st.contact_person ?? "", contact_info: st.contact_info ?? "", decision_maker: st.decision_maker ?? "UNKNOWN", design_level: st.design_level ?? "",
+    est_value: st.est_value ?? null, lost_reason: st.lost_reason ?? "", activities: st.activities ?? [], history: st.history ?? [],
+    last_note: last?.note ?? "", last_at: last?.at ?? st.updated_at ?? "", updated_at: st.updated_at ?? "" };
+}
 function followups() {
-  const c = crm(), names = {}, today = isoDay(Date.now()), week = addDays(7);
-  const nameOf = (scan, id) => { if (!(scan in names)) { const f = join(SCANS, scan, "prospects.csv"); names[scan] = existsSync(f) ? Object.fromEntries(parseCsv(readFileSync(f, "utf8")).map((r) => [r.prospect_id, r])) : {}; } return names[scan][id]; };
-  const items = Object.entries(c).map(([key, st]) => { const [scan, id] = key.split("/"); const r = nameOf(scan, id) ?? {};
-    const last = [...(st.history ?? [])].reverse().find((h) => h.note);
-    return { key, scan, id, name: r.name ?? id, phone: r.business_phone ?? "", stage: st.pipeline_stage ?? "DISCOVERED", date: st.next_follow_up ?? "", notes: st.notes ?? "", last_note: last?.note ?? "", last_at: last?.at ?? st.updated_at ?? "" }; });
+  const c = crm(), idx = prospectIndex(), today = isoDay(Date.now()), week = addDays(7);
+  const items = Object.entries(c).map(([key, st]) => dealOf(key, st, idx));
   const dated = items.filter((i) => i.date).sort((a, b) => a.date.localeCompare(b.date));
-  const leads = (readJson(LEADS_CACHE, {}).leads ?? []).filter((l) => l.pipeline_stage === "RESPONDED");
+  const leads = (readJson(LEADS_CACHE, {}).leads ?? []).filter((l) => l.pipeline_stage === "RESPONDED" && !c[`${LEAD}/${l.lead_id}`]);
   return { today, overdue: dated.filter((i) => i.date < today), today_items: dated.filter((i) => i.date === today), week: dated.filter((i) => i.date > today && i.date <= week),
     later: dated.filter((i) => i.date > week), undated: items.filter((i) => !i.date && OPEN.includes(i.stage)),
     leads: leads.map((l) => ({ lead_id: l.lead_id, name: l.name, contact: l.contact, business: l.business, interest: l.interest, received_at: l.received_at })) };
 }
+// Sales CRM: every CRM entry past "Mới tìm thấy" (or with any Founder input), plus website leads not yet moved in.
+function deals() {
+  const c = crm(), idx = prospectIndex();
+  const list = Object.entries(c).map(([key, st]) => dealOf(key, st, idx)).filter((d) => d.stage !== "DISCOVERED" || d.activities.length || d.est_value != null);
+  const leads = (readJson(LEADS_CACHE, {}).leads ?? []).filter((l) => !c[`${LEAD}/${l.lead_id}`] && !["WON", "LOST", "NO_RESPONSE"].includes(l.pipeline_stage));
+  return { today: isoDay(Date.now()), deals: list, leads_not_in_crm: leads };
+}
+const DEAL_COLS = ["key", "source", "name", "industry", "stage", "stage_since", "date", "contact_person", "contact_info", "decision_maker", "design_level", "est_value", "lost_reason", "notes", "activities_count", "last_activity_at", "last_activity"];
+const dealsCsv = () => toCsv(DEAL_COLS, deals().deals.map((d) => ({ ...d, activities_count: d.activities.length, last_activity_at: d.activities.at(-1)?.contacted_at ?? "", last_activity: d.activities.at(-1)?.summary ?? "" })));
+const ACT_COLS = ["activity_id", "deal_key", "contacted_at", "channel", "reached_decision_maker", "summary", "customer_response", "outcome"];
+const activitiesCsv = () => toCsv(ACT_COLS, deals().deals.flatMap((d) => d.activities.map((a) => ({ ...a, deal_key: d.key }))));
 const icsText = (s) => String(s).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\r?\n/g, "\\n");
 const icsFold = (l) => { const out = []; let b = Buffer.from(l); while (b.length > 74) { let n = 74; while ((b[n] & 0xc0) === 0x80) n--; out.push(b.subarray(0, n).toString()); b = Buffer.concat([Buffer.from(" "), b.subarray(n)]); } out.push(b.toString()); return out.join("\r\n"); };
 function followupsIcs() {
@@ -155,6 +180,21 @@ const server = createServer(async (req, res) => {
       if (b.notes !== undefined) cur.notes = String(b.notes).slice(0, 4000);
       if (b.next_follow_up !== undefined) { if (b.next_follow_up && !/^\d{4}-\d{2}-\d{2}$/.test(b.next_follow_up)) return bad(res, "date"); cur.next_follow_up = b.next_follow_up; }
       if (b.chosen_samples !== undefined) { const ok = new Set(catalog().map((s) => s.code)); cur.chosen_samples = [].concat(b.chosen_samples).filter((x) => ok.has(x)).slice(0, 4); }
+      const txt = (v, n) => String(v ?? "").trim().slice(0, n);
+      if (b.contact_person !== undefined) cur.contact_person = txt(b.contact_person, 120);
+      if (b.contact_info !== undefined) cur.contact_info = txt(b.contact_info, 160);
+      if (b.lost_reason !== undefined) cur.lost_reason = txt(b.lost_reason, 300);
+      if (b.decision_maker !== undefined) { if (!YES_NO.includes(b.decision_maker)) return bad(res, "decision_maker"); cur.decision_maker = b.decision_maker; }
+      if (b.design_level !== undefined) { if (!LEVELS.includes(b.design_level)) return bad(res, "level"); cur.design_level = b.design_level; }
+      if (b.est_value !== undefined) { if (b.est_value === "" || b.est_value === null) delete cur.est_value; else { const v = Math.round(+b.est_value); if (!(v >= 0 && v <= 1e11)) return bad(res, "value"); cur.est_value = v; } }
+      if (b.activity) { // Sales_Activities row (crm/schema.md): what the Founder did himself, outside the Console
+        const a = b.activity; if (!CHANNELS.includes(a.channel)) return bad(res, "channel");
+        if (a.outcome && !STAGES.includes(a.outcome)) return bad(res, "outcome"); if (!txt(a.summary, 1000)) return bad(res, "summary");
+        cur.activities ??= []; const n = Object.values(c).reduce((m, x) => m + (x.activities?.length ?? 0), 0) + 1;
+        cur.activities.push({ activity_id: `SA-${String(n).padStart(4, "0")}`, contacted_at: at, channel: a.channel, reached_decision_maker: YES_NO.includes(a.reached_decision_maker) ? a.reached_decision_maker : "UNKNOWN",
+          summary: txt(a.summary, 1000), customer_response: txt(a.customer_response, 1000), outcome: a.outcome ?? "" });
+        if (a.outcome && a.outcome !== cur.pipeline_stage) { b.pipeline_stage = a.outcome; cur.history.push({ at, stage: a.outcome }); cur.pipeline_stage = a.outcome; }
+      }
       if (b.snooze_days !== undefined) { const n = +b.snooze_days; if (!(n >= 1 && n <= 60)) return bad(res, "days"); cur.next_follow_up = addDays(n); }
       if (b.done) { cur.next_follow_up = ""; }
       if (b.pipeline_stage !== undefined && b.next_follow_up === undefined && b.snooze_days === undefined) { // stage change without a date from the Founder
@@ -195,6 +235,18 @@ const server = createServer(async (req, res) => {
     }
     if ((m = path.match(/^\/api\/jobs\/(\d+)$/))) { const j = jobs.get(m[1]); return j ? send(res, 200, j) : send(res, 404, { error: "no job" }); }
     if (path === "/api/jobs") return send(res, 200, [...jobs.values()].reverse().map(({ log, ...j }) => ({ ...j, last: log.at(-1) })));
+    if (path === "/api/deals") return send(res, 200, deals());
+    if (path === "/api/deals.csv") return send(res, 200, dealsCsv(), "text/csv; charset=utf-8", { "content-disposition": 'attachment; filename="bizforge-deals.csv"' });
+    if (path === "/api/activities.csv") return send(res, 200, activitiesCsv(), "text/csv; charset=utf-8", { "content-disposition": 'attachment; filename="bizforge-sales-activities.csv"' });
+    if (path === "/api/deals/from-lead" && req.method === "POST") { // copy a website lead (from the cached Sheet read) into the local CRM
+      const b = await body(req); if (!safeId(b.lead_id)) return bad(res, "id");
+      const l = (readJson(LEADS_CACHE, {}).leads ?? []).find((x) => x.lead_id === b.lead_id); if (!l) return send(res, 404, { error: "Không thấy khách này trong bản lưu, bấm Tải lại ở mục Khách liên hệ" });
+      const c = crm(), key = `${LEAD}/${l.lead_id}`; if (c[key]) return send(res, 200, c[key]);
+      const at = new Date().toISOString(), t = (v, n) => String(v ?? "").slice(0, n);
+      c[key] = { snapshot: { name: t(l.business || l.name, 160), person: t(l.name, 120), contact: t(l.contact, 160), industry: t(l.industry, 120), link: t(l.link, 300), interest: t(l.interest, 200), message: t(l.message, 2000), received_at: l.received_at, page_lang: l.page_lang },
+        contact_person: t(l.name, 120), contact_info: t(l.contact, 160), pipeline_stage: "RESPONDED", next_follow_up: isoDay(Date.now()), history: [{ at, stage: "RESPONDED" }, { at, note: `Nhận từ form website (${l.lead_id})` }], updated_at: at };
+      saveCrm(c); return send(res, 200, c[key]);
+    }
     if (path === "/api/followups") return send(res, 200, followups());
     if (path === "/api/followups.ics") return send(res, 200, followupsIcs(), "text/calendar; charset=utf-8", { "content-disposition": 'attachment; filename="bizforge-theo-doi.ics"' });
     if (path === "/api/leads") return send(res, 200, await fetchLeads());

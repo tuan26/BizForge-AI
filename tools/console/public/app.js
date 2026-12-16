@@ -112,6 +112,7 @@ async function prospects() {
   $("#q").oninput = (e) => { S.q = e.target.value; draw(); };
   $("#view").querySelectorAll("[data-f]").forEach((s) => (s.onchange = () => { S.f[s.dataset.f] = s.value; draw(); }));
   draw();
+  if (S.pending) { const k = S.pending; S.pending = null; openDrawer(k, draw); } // opened from the Sales CRM
 }
 
 // ---------- detail drawer ----------
@@ -174,19 +175,97 @@ const offerLinks = (p) => { const u = `/api/scans/${encodeURIComponent(p.scan)}/
 function closeDrawer() { const d = $("#drawer"); if (!d.hidden) { d.hidden = true; const k = S.sel; S.sel = null; document.querySelector(`tr[data-key="${CSS.escape(k ?? "")}"]`)?.classList.remove("sel"); } }
 addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 
-// ---------- pipeline ----------
+// ---------- sales CRM ----------
+// Deals = CRM entries past "Mới tìm thấy" from every scan, plus website leads the Founder moved in. Values are what the Founder types (no price list yet).
+const BOARD = ["QUALIFIED", "APPROVED_BY_FOUNDER", "PROTOTYPE_READY", "CONTACTED", "RESPONDED", "NEGOTIATION"], CLOSED_ST = ["WON", "LOST", "NO_RESPONSE"];
+const CH = { ZALO: "Zalo", PHONE: "Điện thoại", EMAIL: "Email", MEET: "Gặp trực tiếp", FACEBOOK: "Facebook", INSTAGRAM: "Instagram", TIKTOK: "TikTok", WEBSITE_FORM: "Form website", OTHER: "Khác" };
+const YN = { UNKNOWN: "Chưa rõ", YES: "Có", NO: "Không" };
+const LV = { "": "Chưa chọn", STARTER: "Starter", L1: "L1 Premium Design", L2: "L2 Creative Motion", L3: "L3 Selective 3D", L4: "L4 Immersive 3D" };
+const LOST = ["Chưa có nhu cầu", "Giá cao so với ngân sách", "Đã có đơn vị làm", "Không liên lạc được", "Đã đóng cửa", "Không phải người quyết định"];
+const vnd = (n) => (n == null || n === "" ? "–" : Number(n).toLocaleString("vi-VN") + " đ");
+const dmy = (d) => (d ? String(d).slice(0, 10).split("-").reverse().join("/") : "–");
+const daysSince = (iso) => (iso ? Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 864e5)) : null);
+const SS = { q: "", src: "", mode: "board" };
+
 async function pipeline() {
-  await loadRows();
-  const today = new Date().toISOString().slice(0, 10);
-  const active = S.rows.filter((p) => p.pipeline_stage !== "DISCOVERED" || p.founder_check || p.next_follow_up || p.crm_notes);
-  const due = active.filter((p) => p.next_follow_up && p.next_follow_up <= today).sort((a, b) => a.next_follow_up.localeCompare(b.next_follow_up));
-  $("#view").innerHTML = `<h1>Bán hàng</h1><p class="sub">Các doanh nghiệp Founder đã kiểm tra hoặc đã đưa vào quy trình. Bấm thẻ để cập nhật.</p><div class="bar">${scanPicker()}</div>
-  <h2>Cần theo dõi (đến hạn)</h2>${due.length ? `<ul>${due.map((p) => `<li><a href="#" data-key="${esc(p.key)}">${esc(p.name)}</a> · ${esc(p.next_follow_up)} · ${esc(L.stage[p.pipeline_stage])}</li>`).join("")}</ul>` : `<p class="mute">Không có.</p>`}
-  <h2>Theo giai đoạn</h2><div class="cols">${Object.entries(L.stage).map(([k, v]) => { const ps = active.filter((p) => p.pipeline_stage === k); return `<section class="lane"><h3>${esc(v)} (${ps.length})</h3>${ps.map((p) => `<div class="card" data-key="${esc(p.key)}" tabindex="0"><b>${esc(p.name)}</b><div class="small mute">${esc(p.total_score)} điểm${p.next_follow_up ? " · hẹn " + esc(p.next_follow_up) : ""}</div></div>`).join("")}</section>`; }).join("")}</div>
-  ${active.length ? "" : `<div class="note">Chưa có doanh nghiệp nào trong quy trình. Mở <a href="#prospects">Danh sách</a>, kiểm tra và chuyển giai đoạn.</div>`}`;
-  bindScanPicker(pipeline);
-  $("#view").querySelectorAll("[data-key]").forEach((el) => { const go = (e) => { e.preventDefault(); openDrawer(el.dataset.key, () => {}); }; el.onclick = go; el.onkeydown = (e) => e.key === "Enter" && go(e); });
+  const d = await api("/api/deals"), today = d.today;
+  const open = d.deals.filter((x) => BOARD.includes(x.stage)), won = d.deals.filter((x) => x.stage === "WON"), closed = d.deals.filter((x) => CLOSED_ST.includes(x.stage));
+  const valued = open.filter((x) => x.est_value != null), due = open.filter((x) => x.date && x.date <= today);
+  const rate = closed.length ? Math.round((100 * won.length) / closed.length) + "%" : "chưa có";
+  const funnel = [...BOARD, ...CLOSED_ST].map((k) => [k, d.deals.filter((x) => x.stage === k).length]), max = Math.max(1, ...funnel.map(([, n]) => n));
+  $("#view").innerHTML = `<h1>Bán hàng</h1><p class="sub">Mọi cơ hội bán hàng, gộp các lần quét và khách từ form website. Đưa một ứng viên vào đây bằng cách chuyển giai đoạn trong <a href="#prospects">Danh sách</a> (ví dụ “Founder đã chọn”). Console không liên hệ ai; Founder tự liên hệ rồi ghi lại.</p>
+  <div class="grid">${kpi(open.length, "cơ hội đang mở")}${kpi(valued.length ? vnd(valued.reduce((s, x) => s + x.est_value, 0)) : "–", `giá trị dự kiến (${valued.length}/${open.length} cơ hội có số, Founder tự nhập)`)}
+    ${kpi(due.length, "cần theo dõi (đến hạn)")}${kpi(won.length, "ký được")}${kpi(rate, "tỉ lệ ký / cơ hội đã đóng")}</div>
+  <h2>Phễu</h2><table class="funnel"><caption class="vh">Số cơ hội theo giai đoạn</caption><tbody>${funnel.map(([k, n]) => `<tr><th scope="row">${esc(L.stage[k])}</th><td><span class="fbar ${CLOSED_ST.includes(k) ? k : ""}" style="width:${(100 * n) / max}%"></span></td><td class="num">${n}</td></tr>`).join("")}</tbody></table>
+  ${d.leads_not_in_crm.length ? `<h2>Khách website chưa đưa vào CRM (${d.leads_not_in_crm.length})</h2><ul class="leadlist">${d.leads_not_in_crm.map((l) => `<li><b>${esc(l.business || l.name)}</b> · ${esc(l.name)} · ${esc(l.contact)}${l.interest ? ` · ${esc(l.interest)}` : ""} <span class="small mute">${esc(l.lead_id)}</span> <button data-lead="${esc(l.lead_id)}">Đưa vào CRM</button></li>`).join("")}</ul>` : ""}
+  <h2>Cơ hội</h2><div class="bar"><input id="dq" type="search" placeholder="Tìm tên, người liên hệ, ghi chú" value="${esc(SS.q)}" aria-label="Tìm cơ hội">
+    <select id="dsrc" aria-label="Nguồn"><option value="">Nguồn: tất cả</option><option value="SCAN" ${SS.src === "SCAN" ? "selected" : ""}>Từ quét</option><option value="WEBSITE_FORM" ${SS.src === "WEBSITE_FORM" ? "selected" : ""}>Từ form website</option></select>
+    <div role="group" aria-label="Kiểu xem" class="seg"><button data-mode="board" aria-pressed="${SS.mode === "board"}">Bảng</button><button data-mode="list" aria-pressed="${SS.mode === "list"}">Danh sách</button></div>
+    <a href="/api/deals.csv" download>Xuất CSV cơ hội</a><a href="/api/activities.csv" download>Xuất CSV hoạt động</a></div><div id="deals"></div>`;
+  const draw = () => {
+    const q = SS.q.toLowerCase(), list = d.deals.filter((x) => (!SS.src || x.source === SS.src) && (!q || `${x.name} ${x.contact_person} ${x.notes} ${x.id}`.toLowerCase().includes(q)));
+    const card = (x) => `<div class="card deal${x.date && x.date < today && BOARD.includes(x.stage) ? " late" : ""}" draggable="true" data-deal="${esc(x.key)}" tabindex="0" role="button">
+      <b>${esc(x.name)}</b>${x.source === "WEBSITE_FORM" ? ' <span class="pill">form</span>' : ""}<div class="small mute">${x.est_value != null ? esc(vnd(x.est_value)) + " · " : ""}${x.design_level ? esc(x.design_level) + " · " : ""}${x.date ? "hẹn " + esc(dmy(x.date)) : "chưa hẹn"}</div>
+      ${x.contact_person ? `<div class="small">${esc(x.contact_person)}</div>` : ""}<div class="small mute">${daysSince(x.stage_since) ?? "?"} ngày ở giai đoạn này</div></div>`;
+    $("#deals").innerHTML = !list.length ? `<div class="note">Chưa có cơ hội nào${d.deals.length ? " khớp bộ lọc" : ". Mở Danh sách, kiểm tra ứng viên và chuyển sang “Founder đã chọn”"}.</div>`
+      : SS.mode === "board" ? `<div class="cols board">${[...BOARD, ...CLOSED_ST].map((k) => { const ps = list.filter((x) => x.stage === k); return `<section class="lane" data-lane="${k}" aria-label="${esc(L.stage[k])}"><h3>${esc(L.stage[k])} (${ps.length})</h3>${ps.map(card).join("")}</section>`; }).join("")}</div><p class="small mute">Kéo thẻ sang cột khác để đổi giai đoạn, hoặc mở thẻ để cập nhật.</p>`
+      : `<div class="scroll"><table><caption class="vh">Danh sách cơ hội</caption><thead><tr><th scope="col">Cơ hội</th><th scope="col">Giai đoạn</th><th scope="col">Giá trị dự kiến</th><th scope="col">Hẹn</th><th scope="col" class="hide-sm">Người liên hệ</th><th scope="col" class="hide-sm">Hoạt động gần nhất</th></tr></thead><tbody>
+        ${list.sort((a, b) => (a.date || "9").localeCompare(b.date || "9")).map((x) => `<tr data-deal="${esc(x.key)}" tabindex="0" class="${x.date && x.date < today && BOARD.includes(x.stage) ? "late" : ""}"><td><b>${esc(x.name)}</b><div class="small mute">${x.source === "WEBSITE_FORM" ? "Form website" : esc(x.id)}</div></td><td class="small">${esc(L.stage[x.stage])}</td><td class="small">${esc(vnd(x.est_value))}</td><td class="small">${esc(dmy(x.date))}</td><td class="small hide-sm">${esc(x.contact_person || "–")}</td><td class="small hide-sm">${esc(x.activities.at(-1)?.summary ?? "–")}</td></tr>`).join("")}</tbody></table></div>`;
+    $("#deals").querySelectorAll("[data-deal]").forEach((el) => { const go = (e) => { e.preventDefault(); openDeal(d.deals.find((x) => x.key === el.dataset.deal)); }; el.onclick = go; el.onkeydown = (e) => (e.key === "Enter" || e.key === " ") && go(e);
+      el.ondragstart = (e) => e.dataTransfer.setData("text/plain", el.dataset.deal); });
+    $("#deals").querySelectorAll("[data-lane]").forEach((lane) => { lane.ondragover = (e) => { e.preventDefault(); lane.classList.add("over"); }; lane.ondragleave = () => lane.classList.remove("over");
+      lane.ondrop = async (e) => { e.preventDefault(); lane.classList.remove("over"); const key = e.dataTransfer.getData("text/plain"), x = d.deals.find((y) => y.key === key); if (!x || x.stage === lane.dataset.lane) return;
+        await saveDeal(x, { pipeline_stage: lane.dataset.lane }, `→ ${L.stage[lane.dataset.lane]}`); if (lane.dataset.lane === "LOST" && !x.lost_reason) openDeal({ ...x, stage: "LOST" }); }; });
+  };
+  $("#dq").oninput = (e) => { SS.q = e.target.value; draw(); };
+  $("#dsrc").onchange = (e) => { SS.src = e.target.value; draw(); };
+  $("#view").querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { SS.mode = b.dataset.mode; pipeline(); }));
+  $("#view").querySelectorAll("[data-lead]").forEach((b) => (b.onclick = async () => { try { await api("/api/deals/from-lead", { lead_id: b.dataset.lead }); toast("Đã đưa vào CRM"); pipeline(); } catch (e) { toast(e.message); } }));
+  draw();
 }
+async function saveDeal(x, patch, msg = "Đã lưu") {
+  const [scan, id] = x.key.split("/"); try { const st = await api("/api/crm", { scan, id, ...patch }); toast(msg); if (location.hash.startsWith("#pipeline")) await pipeline(); return st; } catch (e) { toast(e.message); }
+}
+function openDeal(x) {
+  if (!x) return; S.sel = x.key; const d = $("#drawer"), lead = x.lead;
+  const opt = (map, v) => Object.entries(map).map(([k, t]) => `<option value="${esc(k)}" ${k === (v ?? "") ? "selected" : ""}>${esc(t)}</option>`).join("");
+  const timeline = [...x.activities.map((a) => ({ at: a.contacted_at, html: `<b>${esc(CH[a.channel] ?? a.channel)}</b>${a.reached_decision_maker === "YES" ? " · gặp người quyết định" : ""}: ${esc(a.summary)}${a.customer_response ? `<div class="mute">Khách: ${esc(a.customer_response)}</div>` : ""}${a.outcome ? ` <span class="pill">${esc(L.stage[a.outcome])}</span>` : ""}` })),
+    ...x.history.map((h) => ({ at: h.at, html: esc(h.stage ? "→ " + L.stage[h.stage] : h.note) }))].sort((a, b) => b.at.localeCompare(a.at));
+  d.innerHTML = `<button class="close" aria-label="Đóng">Đóng ✕</button>
+  <p class="small mute">${x.source === "WEBSITE_FORM" ? `Khách từ form website · ${esc(x.id)}` : `${esc(x.id)} · ${esc(x.scan)}${x.score ? ` · ${esc(x.score)} điểm` : ""}`}</p><h1>${esc(x.name)}</h1>
+  <dl class="kv">${x.industry ? `<dt>Ngành</dt><dd>${esc(x.industry)}</dd>` : ""}${x.address ? `<dt>Địa chỉ</dt><dd>${esc(x.address)}</dd>` : ""}${x.phone ? `<dt>ĐT công khai</dt><dd>${esc(x.phone)}</dd>` : ""}${x.website ? `<dt>Website</dt><dd>${link(x.website)}</dd>` : ""}
+    ${lead ? `<dt>Khách nhập</dt><dd>${esc(lead.person)} · ${esc(lead.contact)}${lead.interest ? `<br>Quan tâm: ${esc(lead.interest)}` : ""}${lead.message ? `<br><span class="mute">${esc(lead.message)}</span>` : ""}<br><span class="small mute">Gửi lúc ${esc(lead.received_at ? new Date(lead.received_at).toLocaleString("vi-VN") : "")} · trang ${esc(lead.page_lang ?? "")}</span></dd>` : ""}</dl>
+  ${x.source === "SCAN" ? `<p><a href="#prospects" id="toProspect">Hồ sơ quét, bằng chứng, đề xuất →</a></p>` : ""}
+  <h2>Cơ hội</h2><form id="dealForm" class="form2">
+    <label>Giai đoạn <select name="pipeline_stage">${opt(L.stage, x.stage)}</select></label>
+    <label>Theo dõi lại <input type="date" name="next_follow_up" value="${esc(x.date)}"></label>
+    <label>Người liên hệ <input name="contact_person" maxlength="120" value="${esc(x.contact_person)}" placeholder="Tên, vai trò"></label>
+    <label>Liên hệ <input name="contact_info" maxlength="160" value="${esc(x.contact_info)}" placeholder="Zalo/SĐT/email người đó"></label>
+    <label>Là người quyết định? <select name="decision_maker">${opt(YN, x.decision_maker)}</select></label>
+    <label>Gói dự kiến <select name="design_level">${opt(LV, x.design_level)}</select></label>
+    <label>Giá trị dự kiến (đ) <input name="est_value" type="number" min="0" step="100000" inputmode="numeric" value="${esc(x.est_value ?? "")}" placeholder="Founder tự nhập"></label>
+    <label class="lostr" ${x.stage === "LOST" ? "" : "hidden"}>Lý do mất <input name="lost_reason" list="lostList" maxlength="300" value="${esc(x.lost_reason)}"></label>
+    <datalist id="lostList">${LOST.map((r) => `<option value="${esc(r)}">`).join("")}</datalist>
+    <label class="wide">Ghi chú <textarea name="notes" rows="3">${esc(x.notes)}</textarea></label>
+    <div class="wide bar"><button class="primary">Lưu</button><span class="small mute">Giá trị chỉ để Founder theo dõi, không phải báo giá.</span></div></form>
+  <h2>Ghi một lần liên hệ</h2><form id="actForm" class="form2">
+    <label>Kênh <select name="channel">${opt(CH, "ZALO")}</select></label>
+    <label>Gặp người quyết định? <select name="reached_decision_maker">${opt(YN, "UNKNOWN")}</select></label>
+    <label class="wide">Đã trao đổi gì <textarea name="summary" rows="2" required maxlength="1000"></textarea></label>
+    <label class="wide">Khách phản hồi <textarea name="customer_response" rows="2" maxlength="1000"></textarea></label>
+    <label>Kết quả <select name="outcome"><option value="">Giữ giai đoạn</option>${opt(Object.fromEntries(Object.entries(L.stage).filter(([k]) => k !== "DISCOVERED")), "")}</select></label>
+    <div class="bar"><button class="primary">Ghi</button></div></form>
+  <h2>Lịch sử</h2>${timeline.length ? `<ul class="reasons small timeline">${timeline.map((t) => `<li><span class="mute">${esc(new Date(t.at).toLocaleString("vi-VN"))}</span><br>${t.html}</li>`).join("")}</ul>` : `<p class="mute small">Chưa có.</p>`}`;
+  d.hidden = false; $(".close", d).focus(); $(".close", d).onclick = closeDrawer;
+  const F = $("#dealForm", d);
+  F.pipeline_stage.onchange = () => { F.querySelector(".lostr").hidden = F.pipeline_stage.value !== "LOST"; };
+  F.onsubmit = async (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(F)); if (v.next_follow_up === x.date) delete v.next_follow_up; if (v.pipeline_stage === x.stage) delete v.pipeline_stage;
+    const st = await saveDeal(x, v); if (st) reopen(x.key); };
+  $("#actForm", d).onsubmit = async (e) => { e.preventDefault(); const a = Object.fromEntries(new FormData(e.target)); if (!a.outcome) delete a.outcome;
+    const st = await saveDeal(x, { activity: a }, "Đã ghi"); if (st) reopen(x.key); };
+  $("#toProspect") && ($("#toProspect").onclick = (e) => { e.preventDefault(); S.scan = x.scan; S.pending = x.key; location.hash = "#prospects"; });
+}
+async function reopen(key) { const d = await api("/api/deals"); const x = d.deals.find((y) => y.key === key); if (x) openDeal(x); else closeDrawer(); }
 
 // ---------- samples & library ----------
 async function samplesView() {
@@ -246,5 +325,7 @@ async function followupsView() {
   const act = async (key, patch, msg) => { const [scan, id] = key.split("/"); try { await api("/api/crm", { scan, id, ...patch }); toast(msg); followupsView(); } catch (e) { toast(e.message); } };
   $("#view").querySelectorAll("[data-snooze]").forEach((b) => (b.onclick = () => act(b.dataset.key, { snooze_days: +b.dataset.snooze, log: `Đã theo dõi, hẹn lại sau ${b.dataset.snooze} ngày` }, `Đã hẹn lại sau ${b.dataset.snooze} ngày`)));
   $("#view").querySelectorAll("[data-done]").forEach((b) => (b.onclick = () => act(b.dataset.done, { done: true, log: "Đã theo dõi xong" }, "Đã bỏ hẹn")));
-  $("#view").querySelectorAll("[data-open]").forEach((b) => (b.onclick = async () => { S.scan = b.dataset.open.split("/")[0]; await loadRows(); openDrawer(b.dataset.open, followupsView); }));
+  $("#view").querySelectorAll("[data-open]").forEach((b) => (b.onclick = async () => { const k = b.dataset.open, scan = k.split("/")[0];
+    if (scan === "_lead") return openDeal((await api("/api/deals")).deals.find((x) => x.key === k)); // website lead: deal panel
+    S.scan = scan; await loadRows(); openDrawer(k, followupsView); }));
 }
