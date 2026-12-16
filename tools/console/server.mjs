@@ -6,7 +6,7 @@
 // with field names from crm/schema.md so it can move to SQLite/PostgreSQL later. Nothing is sent to any business.
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
-import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, statSync, renameSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, statSync, renameSync, unlinkSync } from "node:fs";
 import { join, resolve, extname, sep } from "node:path";
 import { parseCsv, toCsv } from "../scan/lib/csv.mjs";
 import { pickSamples } from "../scan/lib/samples.mjs";
@@ -333,6 +333,24 @@ const server = createServer(async (req, res) => {
     if ((m = path.match(/^\/files\/contracts\/(C-\d{4})\.(html|pdf)$/))) {
       const f = join(STATE, "contracts", `${m[1]}.${m[2]}`); if (!existsSync(f)) return send(res, 404, "not found", "text/plain");
       return send(res, 200, readFileSync(f), m[2] === "pdf" ? "application/pdf" : TYPES[".html"], m[2] === "html" ? { "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'" } : {});
+    }
+    // Settings: local config files in data/console (gitignored). Secrets are write-only: the API never returns them.
+    if (path === "/api/settings" && req.method === "GET") {
+      const contact = readJson(join(STATE, "contact.json"), {}), lc = leadsConfig();
+      return send(res, 200, { contact, contact_ok: !!(contact.phone || contact.email || contact.zalo), youtube_key: !!(process.env.YOUTUBE_API_KEY || existsSync(join(STATE, "youtube-key.txt"))),
+        youtube_from_env: !!process.env.YOUTUBE_API_KEY, leads_url: lc.url, leads_token: !!lc.token, leads_from_env: !!(process.env.LEADS_URL || process.env.LEADS_TOKEN) });
+    }
+    if (path === "/api/settings" && req.method === "POST") {
+      const b = await body(req), t = (v, n) => String(v ?? "").trim().slice(0, n);
+      if (b.contact) { const keys = ["brand", "contact_name", "role", "phone", "zalo", "email", "website", "legal_name", "tax_id", "address"]; const cur = readJson(join(STATE, "contact.json"), {});
+        for (const k of keys) if (b.contact[k] !== undefined) cur[k] = t(b.contact[k], k === "address" ? 300 : 160);
+        if (cur.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cur.email)) return bad(res, "Email không hợp lệ");
+        writeFileSync(join(STATE, "contact.json"), JSON.stringify(cur, null, 1)); }
+      if (b.youtube_key !== undefined) { const k = t(b.youtube_key, 100); if (k && !/^[\w-]{20,100}$/.test(k)) return bad(res, "API key không đúng dạng"); const f = join(STATE, "youtube-key.txt");
+        if (k) writeFileSync(f, k, { mode: 0o600 }); else if (existsSync(f)) unlinkSync(f); }
+      if (b.leads) { const cur = readJson(join(STATE, "leads-config.json"), {}); if (b.leads.url !== undefined) { const u = t(b.leads.url, 300); if (u && !leadsHostOk(u)) return bad(res, "URL phải là https://script.google.com/..."); cur.url = u; }
+        if (b.leads.token) cur.token = t(b.leads.token, 200); writeFileSync(join(STATE, "leads-config.json"), JSON.stringify(cur, null, 1), { mode: 0o600 }); }
+      return send(res, 200, { ok: true });
     }
     if (path === "/api/followups") return send(res, 200, followups());
     if (path === "/api/followups.ics") return send(res, 200, followupsIcs(), "text/calendar; charset=utf-8", { "content-disposition": 'attachment; filename="bizforge-theo-doi.ics"' });

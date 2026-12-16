@@ -15,7 +15,7 @@ const L = {
 const S = { ov: null, scan: null, rows: [], q: "", f: { web: "", contact: "", check: "", stage: "" }, sort: ["rank", 1], sel: null, samples: null };
 
 // ---------- router ----------
-const views = { dashboard, scan: scanView, prospects, leads: leadsView, pipeline, followups: followupsView, customers: customersView, samples: samplesView, library };
+const views = { dashboard, scan: scanView, prospects, leads: leadsView, pipeline, followups: followupsView, customers: customersView, settings: settingsView, samples: samplesView, library };
 async function route() {
   const v = (location.hash.slice(1) || "dashboard").split("/")[0];
   document.querySelectorAll(".top nav a").forEach((a) => a.hash === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -49,7 +49,8 @@ async function dashboard() {
   <h2>Việc cần làm tiếp</h2><ol>
     <li>Mở <a href="#prospects">Danh sách</a>, kiểm tra 20 ứng viên đầu: đúng tên, còn mở, website đúng.</li>
     <li>Với doanh nghiệp có website: bấm <b>Phân tích website</b> để chụp màn hình và đo chất lượng.</li>
-    <li>Chọn mẫu phù hợp và tạo đề xuất. Founder tự liên hệ và ghi kết quả vào mục <a href="#pipeline">Bán hàng</a>.</li>
+    <li>Chọn mẫu, dựng bản demo và tạo đề xuất. Founder tự liên hệ và ghi kết quả vào mục <a href="#pipeline">Bán hàng</a>.</li>
+    <li>Điền thông tin liên hệ, YouTube key, kết nối Sheet trong <a href="#settings">Cài đặt</a> (một lần).</li>
   </ol>`;
 }
 const kpi = (v, l) => `<div class="card kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
@@ -418,4 +419,31 @@ function openCustomer(c, meta) {
   const today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   d.querySelectorAll("[data-paid]").forEach((b) => (b.onclick = () => post({ list: "payments", item_id: b.dataset.paid, item: { paid_at: today } }, "Đã ghi nhận thu tiền")));
   d.querySelectorAll("[data-renewed]").forEach((b) => (b.onclick = () => post({ list: "renewals", item_id: b.dataset.renewed, item: { status: "Đã gia hạn" } }, "Đã ghi nhận gia hạn")));
+}
+
+// ---------- settings (local files in data/console, never committed) ----------
+async function settingsView() {
+  const st = await api("/api/settings"), c = st.contact, ok = (b) => `<span class="pill ${b ? "OK" : "LOST"}">${b ? "Đã có" : "Chưa có"}</span>`;
+  const f = (k, label, ph = "", type = "text") => `<label>${label}<input name="${k}" type="${type}" value="${esc(c[k] ?? "")}" placeholder="${esc(ph)}"></label>`;
+  $("#view").innerHTML = `<h1>Cài đặt</h1><p class="sub">Lưu trong <code>data/console</code> trên máy này, không đưa lên GitHub, không gửi đi đâu. Khoá và token chỉ ghi, Console không hiện lại.</p>
+  <h2>Việc còn thiếu</h2><ul class="steps">
+    <li>${ok(st.contact_ok)} Thông tin liên hệ BizForge (cần cho bản đề xuất chính thức và hợp đồng)</li>
+    <li>${ok(st.youtube_key)} YouTube API key (cho Quét creator)</li>
+    <li>${ok(st.leads_url && st.leads_token)} Kết nối Google Sheet khách liên hệ (đọc form website)</li></ul>
+  <h2>Liên hệ BizForge</h2><p class="small mute">Hiện ở chân bản đề xuất gửi khách và trong hợp đồng nháp. Để trống mục nào thì mục đó không hiện. Chỉ điền thông tin thật.</p>
+  <form id="ctForm" class="form2">${f("brand", "Thương hiệu", "BizForge")}${f("contact_name", "Người liên hệ")}${f("role", "Chức danh", "Founder")}${f("phone", "Điện thoại", "", "tel")}${f("zalo", "Zalo")}${f("email", "Email", "", "email")}
+    ${f("website", "Website")}${f("legal_name", "Tên pháp nhân")}${f("tax_id", "Mã số thuế")}<label class="wide">Địa chỉ<input name="address" value="${esc(c.address ?? "")}"></label>
+    <div class="bar wide"><button class="primary">Lưu liên hệ</button></div></form>
+  <h2>YouTube API key</h2><p class="small mute">Tạo miễn phí: Google Cloud Console → tạo dự án → bật “YouTube Data API v3” → Credentials → Create API key (không cần bật thanh toán). Nên giới hạn key chỉ cho YouTube Data API.</p>
+  ${st.youtube_from_env ? `<p class="note small">Đang dùng key từ biến môi trường YOUTUBE_API_KEY.</p>` : ""}
+  <form id="ytForm" class="bar"><input name="key" type="password" autocomplete="off" placeholder="${st.youtube_key ? "Đã lưu (nhập để thay)" : "Dán API key"}" aria-label="YouTube API key" size="44"><button class="primary">Lưu key</button>${st.youtube_key && !st.youtube_from_env ? `<button type="button" id="ytDel">Xoá key</button>` : ""}</form>
+  <h2>Google Sheet khách liên hệ</h2><p class="small mute">Làm theo <code>tools/crm-webhook/README.md</code>: dán URL Web app (<code>…/exec</code>) và TOKEN đã đặt trong Script properties, bật <code>ALLOW_READ=yes</code>.</p>
+  ${st.leads_from_env ? `<p class="note small">Đang dùng LEADS_URL / LEADS_TOKEN từ biến môi trường.</p>` : ""}
+  <form id="ldForm" class="form2"><label>URL Web app<input name="url" type="url" value="${esc(st.leads_url)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label>Token<input name="token" type="password" autocomplete="off" placeholder="${st.leads_token ? "Đã lưu (nhập để thay)" : "TOKEN"}"></label><div class="bar wide"><button class="primary">Lưu kết nối</button><a href="#leads">Thử tải khách liên hệ</a></div></form>`;
+  const save = async (b, msg) => { try { await api("/api/settings", b); toast(msg); settingsView(); } catch (e) { toast(e.message); } };
+  $("#ctForm").onsubmit = (e) => { e.preventDefault(); save({ contact: Object.fromEntries(new FormData(e.target)) }, "Đã lưu liên hệ"); };
+  $("#ytForm").onsubmit = (e) => { e.preventDefault(); const k = new FormData(e.target).get("key").trim(); if (k) save({ youtube_key: k }, "Đã lưu key"); };
+  $("#ytDel") && ($("#ytDel").onclick = () => confirm("Xoá YouTube API key khỏi máy này?") && save({ youtube_key: "" }, "Đã xoá key"));
+  $("#ldForm").onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); save({ leads: { url: v.url, ...(v.token ? { token: v.token } : {}) } }, "Đã lưu kết nối"); };
 }
