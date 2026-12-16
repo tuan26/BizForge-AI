@@ -15,7 +15,7 @@ const L = {
 const S = { ov: null, scan: null, rows: [], q: "", f: { web: "", contact: "", check: "", stage: "" }, sort: ["rank", 1], sel: null, samples: null };
 
 // ---------- router ----------
-const views = { dashboard, scan: scanView, prospects, leads: leadsView, pipeline, samples: samplesView, library };
+const views = { dashboard, scan: scanView, prospects, leads: leadsView, pipeline, followups: followupsView, samples: samplesView, library };
 async function route() {
   const v = (location.hash.slice(1) || "dashboard").split("/")[0];
   document.querySelectorAll(".top nav a").forEach((a) => a.hash === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -37,7 +37,7 @@ async function dashboard() {
   <h1>Tổng quan</h1><p class="sub">Số liệu thật từ các lần quét trong <code>data/scans</code>. Ứng viên chưa phải khách hàng tiềm năng đã xác minh cho tới khi Founder kiểm tra.</p>
   <div class="grid">
     ${kpi(t.candidates, "ứng viên (đã lọc trùng)")}${kpi(t.reviewed, "giữ lại để xem")}${kpi(`${t.checked}`, "Founder đã kiểm tra")}${kpi(acc, "độ chính xác dữ liệu (theo Founder)")}
-    ${kpi(t.approved, "Founder đã chọn")}${kpi(t.contacted, "đã liên hệ")}${kpi(t.won, "ký được")}${kpi(t.followups_due, "cần theo dõi hôm nay")}
+    ${kpi(t.approved, "Founder đã chọn")}${kpi(t.contacted, "đã liên hệ")}${kpi(t.won, "ký được")}<a class="kpi-link" href="#followups">${kpi(t.followups_due, "cần theo dõi (đến hạn)")}</a>
     ${kpi(t.leads_new, "khách website chờ xử lý")}${kpi(t.samples, "mẫu đang hiển thị")}${kpi(t.references, "website tham khảo")}
   </div>
   ${s ? `<h2>Lần quét gần nhất</h2><div class="card"><dl class="kv">
@@ -146,6 +146,8 @@ async function openDrawer(key, redraw) {
   <div class="chips">${live.map((s) => `<label class="check pill"><input type="checkbox" value="${esc(s.code)}" ${(chosen.length ? chosen : p.suggested.slice(0, 2)).includes(s.code) ? "checked" : ""}> ${esc(s.name)}${p.suggested.includes(s.code) ? " ★" : ""}</label>`).join("")}</div>
   <div class="bar" style="margin-top:8px"><button id="saveSamples">Lưu lựa chọn mẫu</button><button id="propose" class="primary">Tạo đề xuất</button>${p.proposal ? `<button id="viewProp">Xem đề xuất</button>` : ""}</div>
   <div id="prop"></div>
+  <h2>Bản gửi khách</h2><p class="small mute">1–2 trang A4 (HTML + PDF), không có giá, không có điểm nội bộ. Mặc định là bản nháp có chữ “BẢN NHÁP”; bản chính thức cần thông tin liên hệ trong <code>data/console/contact.json</code>.</p>
+  <div class="bar"><button id="offer">Tạo bản nháp</button><button id="offerFinal">Tạo bản chính thức</button><span id="offerLinks">${offerLinks(p)}</span></div>
   <h2>Bán hàng</h2><div class="bar"><label>Giai đoạn <select id="stage">${Object.entries(L.stage).map(([k, v]) => `<option value="${k}" ${p.pipeline_stage === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
     <label>Theo dõi lại <input id="fu" type="date" value="${esc(p.next_follow_up)}"></label></div>
   <label>Ghi chú<br><textarea id="notes" rows="3" style="width:100%">${esc(p.crm_notes)}</textarea></label>
@@ -160,11 +162,15 @@ async function openDrawer(key, redraw) {
   $("#propose").onclick = async () => { await save({ chosen_samples: picked() }, "Đang tạo đề xuất"); watch(await api("/api/jobs/proposal", { scan: p.scan, id: p.prospect_id }), async (j) => { if (j.status === "done") { p.proposal = true; showProp(); } }); };
   const showProp = async () => { $("#prop").innerHTML = `<div class="md">${esc(await api(`/api/scans/${encodeURIComponent(p.scan)}/proposals/${encodeURIComponent(p.prospect_id)}`))}</div><p class="small mute">Bản nháp để Founder đọc và sửa. Không tự gửi cho khách.</p>`; };
   $("#viewProp") && ($("#viewProp").onclick = showProp);
+  const offer = async (final) => { await save({ chosen_samples: picked() }, "Đang tạo bản gửi khách"); watch(await api("/api/jobs/offer", { scan: p.scan, id: p.prospect_id, final }), async (j) => { if (j.status === "done") { await loadRows(); Object.assign(p, S.rows.find((r) => r.key === key) ?? {}); $("#offerLinks").innerHTML = offerLinks(p); } }); };
+  $("#offer").onclick = () => offer(false); $("#offerFinal").onclick = () => offer(true);
   $("#analyze") && ($("#analyze").onclick = async () => watch(await api("/api/jobs/analyze", { url: safeUrl(p.website_url) }), async (j) => { if (j.status === "done") { await loadRows(); openDrawer(key, redraw); } }));
-  $("#saveCrm").onclick = () => save({ pipeline_stage: $("#stage").value, next_follow_up: $("#fu").value, notes: $("#notes").value });
+  // Send the date only if the Founder changed it, so the server can apply its default (stage change → auto follow-up date).
+  $("#saveCrm").onclick = async () => { const fu = $("#fu").value; await save({ pipeline_stage: $("#stage").value, notes: $("#notes").value, ...(fu !== p.next_follow_up ? { next_follow_up: fu } : {}) }); $("#fu").value = p.next_follow_up; };
   $("#logBtn").onclick = async () => { const t = $("#logTxt").value.trim(); if (!t) return; await save({ log: t }, "Đã ghi"); openDrawer(key, redraw); };
   redraw?.();
 }
+const offerLinks = (p) => { const u = `/api/scans/${encodeURIComponent(p.scan)}/offers/${encodeURIComponent(p.prospect_id)}`; return p.offer ? `<a href="${u}.html" target="_blank" rel="noopener">Xem HTML</a>${p.offer_pdf ? ` · <a href="${u}.pdf" target="_blank" rel="noopener">Mở PDF</a>` : ""}` : ""; };
 function closeDrawer() { const d = $("#drawer"); if (!d.hidden) { d.hidden = true; const k = S.sel; S.sel = null; document.querySelector(`tr[data-key="${CSS.escape(k ?? "")}"]`)?.classList.remove("sel"); } }
 addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 
@@ -223,4 +229,22 @@ async function leadsView() {
   $("#view").innerHTML = head + warn + (d.leads.length ? `<div class="scroll"><table><caption class="vh">Khách liên hệ qua website</caption><thead><tr><th scope="col">Nhận lúc</th><th scope="col">Người liên hệ</th><th scope="col">Doanh nghiệp</th><th scope="col">Quan tâm</th><th scope="col">Trang</th><th scope="col">Trạng thái</th><th scope="col">Lời nhắn</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : d.configured && !d.error ? `<div class="note">Chưa có khách nào gửi form.</div>` : "");
   $("#leadsReload").addEventListener("click", leadsView);
+}
+
+// ---------- follow-up reminders ----------
+async function followupsView() {
+  const f = await api("/api/followups"), dmy = (d) => d.split("-").reverse().join("/");
+  const row = (i) => `<tr><td><b>${esc(i.name)}</b><div class="small mute">${esc(i.id)}<span class="hide-sm"> · ${esc(i.scan)}</span></div></td><td class="small">${esc(L.stage[i.stage] ?? i.stage)}</td>
+    <td class="small">${i.date ? esc(dmy(i.date)) : "–"}</td><td class="small hide-sm">${esc(i.last_note || i.notes || "–")}${i.last_at ? `<div class="mute">${esc(i.last_at.slice(0, 10).split("-").reverse().join("/"))}</div>` : ""}</td>
+    <td><div class="bar acts"><button data-open="${esc(i.key)}">Mở</button><button data-snooze="3" data-key="${esc(i.key)}" aria-label="Hẹn lại sau 3 ngày: ${esc(i.name)}">+3 ngày</button><button data-snooze="7" data-key="${esc(i.key)}" aria-label="Hẹn lại sau 7 ngày: ${esc(i.name)}">+7 ngày</button>${i.date ? `<button data-done="${esc(i.key)}" aria-label="Đã theo dõi xong: ${esc(i.name)}">Xong</button>` : ""}</div></td></tr>`;
+  const table = (title, list, empty) => `<h2>${title} (${list.length})</h2>${list.length ? `<div class="scroll"><table><caption class="vh">${title}</caption><thead><tr><th scope="col">Doanh nghiệp</th><th scope="col">Giai đoạn</th><th scope="col">Hẹn</th><th scope="col" class="hide-sm">Lần trước</th><th scope="col">Thao tác</th></tr></thead><tbody>${list.map(row).join("")}</tbody></table></div>` : `<p class="mute">${empty}</p>`}`;
+  $("#view").innerHTML = `<h1>Nhắc việc</h1><p class="sub">Lịch theo dõi của Founder, gộp mọi lần quét. Console chỉ nhắc, không gửi tin nhắn hay email cho ai. Khi chuyển sang “Đã liên hệ” mà chưa đặt ngày, Console tự hẹn sau 3 ngày; “Ký được/Mất/Không phản hồi” thì bỏ hẹn.</p>
+    <div class="bar"><a href="/api/followups.ics" download>Tải file lịch (.ics)</a><span class="small mute">Nhập vào lịch điện thoại để có nhắc lúc 8:30 sáng. File có tên doanh nghiệp và SĐT công khai; nếu nhập vào lịch online thì dữ liệu nằm trên dịch vụ đó.</span></div>
+    ${table("Quá hạn", f.overdue, "Không có.")}${table("Hôm nay", f.today_items, "Không có.")}${table("7 ngày tới", f.week, "Không có.")}
+    ${table("Đang mở nhưng chưa hẹn ngày", f.undated, "Không có.")}${f.later.length ? table("Sau 7 ngày", f.later, "") : ""}
+    <h2>Khách website chưa xử lý (${f.leads.length})</h2>${f.leads.length ? `<ul>${f.leads.map((l) => `<li><b>${esc(l.name)}</b> · ${esc(l.contact)}${l.business ? ` · ${esc(l.business)}` : ""}${l.interest ? ` · ${esc(l.interest)}` : ""} <span class="small mute">${esc(l.received_at ? new Date(l.received_at).toLocaleString("vi-VN") : "")} · ${esc(l.lead_id)}</span></li>`).join("")}</ul><p class="small mute">Cập nhật trạng thái trong Google Sheet, rồi bấm Tải lại ở mục <a href="#leads">Khách liên hệ</a>.</p>` : `<p class="mute">Không có (hoặc chưa kết nối Sheet).</p>`}`;
+  const act = async (key, patch, msg) => { const [scan, id] = key.split("/"); try { await api("/api/crm", { scan, id, ...patch }); toast(msg); followupsView(); } catch (e) { toast(e.message); } };
+  $("#view").querySelectorAll("[data-snooze]").forEach((b) => (b.onclick = () => act(b.dataset.key, { snooze_days: +b.dataset.snooze, log: `Đã theo dõi, hẹn lại sau ${b.dataset.snooze} ngày` }, `Đã hẹn lại sau ${b.dataset.snooze} ngày`)));
+  $("#view").querySelectorAll("[data-done]").forEach((b) => (b.onclick = () => act(b.dataset.done, { done: true, log: "Đã theo dõi xong" }, "Đã bỏ hẹn")));
+  $("#view").querySelectorAll("[data-open]").forEach((b) => (b.onclick = async () => { S.scan = b.dataset.open.split("/")[0]; await loadRows(); openDrawer(b.dataset.open, followupsView); }));
 }

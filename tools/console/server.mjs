@@ -45,8 +45,39 @@ function prospects(scanId) {
     return { ...r, key, scan: scanId, pipeline_stage: st.pipeline_stage ?? "DISCOVERED", crm_notes: st.notes ?? "", next_follow_up: st.next_follow_up ?? "",
       founder_check: st.founder_check ?? r.founder_check ?? "", chosen_samples: st.chosen_samples ?? [], history: st.history ?? [],
       evidence: ev[r.prospect_id]?.evidence ?? [], audit: audit && { host, ...audit.row, _detail: undefined, issues: audit.row?._detail?.issues?.map((i) => i.text) ?? [] },
-      proposal: existsSync(join(dir, "proposals", r.prospect_id + ".md")) };
+      proposal: existsSync(join(dir, "proposals", r.prospect_id + ".md")), offer: existsSync(join(dir, "proposals", r.prospect_id + ".client.html")),
+      offer_pdf: existsSync(join(dir, "proposals", r.prospect_id + ".client.pdf")) };
   });
+}
+
+// ---------- follow-ups (reminders for the Founder; nothing is sent to anyone) ----------
+// Dates are the Founder's local calendar days (the Console runs on his machine), stored as YYYY-MM-DD.
+const DAY = 864e5, isoDay = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 10), addDays = (n) => isoDay(Date.now() + n * DAY);
+const STAGE_VI = { DISCOVERED: "Mới tìm thấy", QUALIFIED: "Đủ điều kiện", APPROVED_BY_FOUNDER: "Founder đã chọn", PROTOTYPE_READY: "Có bản mẫu", CONTACTED: "Đã liên hệ", RESPONDED: "Đã phản hồi", NEGOTIATION: "Đang thương lượng", WON: "Ký được", LOST: "Mất", NO_RESPONSE: "Không phản hồi" };
+const OPEN = ["APPROVED_BY_FOUNDER", "PROTOTYPE_READY", "CONTACTED", "RESPONDED", "NEGOTIATION"];
+// Default next follow-up when a stage changes and the Founder gave no date. Closed stages clear the date.
+const AUTO_FU = { CONTACTED: 3, RESPONDED: 2, NEGOTIATION: 3 }, CLOSED = ["WON", "LOST", "NO_RESPONSE"];
+function followups() {
+  const c = crm(), names = {}, today = isoDay(Date.now()), week = addDays(7);
+  const nameOf = (scan, id) => { if (!(scan in names)) { const f = join(SCANS, scan, "prospects.csv"); names[scan] = existsSync(f) ? Object.fromEntries(parseCsv(readFileSync(f, "utf8")).map((r) => [r.prospect_id, r])) : {}; } return names[scan][id]; };
+  const items = Object.entries(c).map(([key, st]) => { const [scan, id] = key.split("/"); const r = nameOf(scan, id) ?? {};
+    const last = [...(st.history ?? [])].reverse().find((h) => h.note);
+    return { key, scan, id, name: r.name ?? id, phone: r.business_phone ?? "", stage: st.pipeline_stage ?? "DISCOVERED", date: st.next_follow_up ?? "", notes: st.notes ?? "", last_note: last?.note ?? "", last_at: last?.at ?? st.updated_at ?? "" }; });
+  const dated = items.filter((i) => i.date).sort((a, b) => a.date.localeCompare(b.date));
+  const leads = (readJson(LEADS_CACHE, {}).leads ?? []).filter((l) => l.pipeline_stage === "RESPONDED");
+  return { today, overdue: dated.filter((i) => i.date < today), today_items: dated.filter((i) => i.date === today), week: dated.filter((i) => i.date > today && i.date <= week),
+    later: dated.filter((i) => i.date > week), undated: items.filter((i) => !i.date && OPEN.includes(i.stage)),
+    leads: leads.map((l) => ({ lead_id: l.lead_id, name: l.name, contact: l.contact, business: l.business, interest: l.interest, received_at: l.received_at })) };
+}
+const icsText = (s) => String(s).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\r?\n/g, "\\n");
+const icsFold = (l) => { const out = []; let b = Buffer.from(l); while (b.length > 74) { let n = 74; while ((b[n] & 0xc0) === 0x80) n--; out.push(b.subarray(0, n).toString()); b = Buffer.concat([Buffer.from(" "), b.subarray(n)]); } out.push(b.toString()); return out.join("\r\n"); };
+function followupsIcs() {
+  const f = followups(), stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const ev = [...f.overdue, ...f.today_items, ...f.week, ...f.later].map((i) => { const d = i.date.replace(/-/g, ""), next = new Date(Date.parse(i.date) + DAY).toISOString().slice(0, 10).replace(/-/g, "");
+    return ["BEGIN:VEVENT", `UID:${i.key.replace(/[^\w.-]/g, "_")}-${d}@bizforge-console`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${next}`,
+      `SUMMARY:${icsText(`Theo dõi: ${i.name}`)}`, `DESCRIPTION:${icsText(`Giai đoạn: ${STAGE_VI[i.stage] ?? i.stage}${i.phone ? ` · ĐT ${i.phone}` : ""}${i.last_note ? ` · Lần trước: ${i.last_note}` : ""}`)}`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT8H30M", `DESCRIPTION:${icsText(`Theo dõi: ${i.name}`)}`, "END:VALARM", "END:VEVENT"]; }).flat();
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BizForge//Console//VI", "CALSCALE:GREGORIAN", "X-WR-CALNAME:BizForge theo dõi khách", ...ev, "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
 }
 
 // ---------- jobs (scripts run as child processes, never through a shell) ----------
@@ -100,7 +131,7 @@ const server = createServer(async (req, res) => {
           checked: c.filter((x) => x.founder_check).length, checked_ok: c.filter((x) => x.founder_check === "OK").length,
           approved: c.filter((x) => STAGES.indexOf(x.pipeline_stage) >= 2 && !["LOST", "NO_RESPONSE"].includes(x.pipeline_stage)).length,
           contacted: c.filter((x) => STAGES.indexOf(x.pipeline_stage) >= 4 && x.pipeline_stage !== "NO_RESPONSE" && x.pipeline_stage !== "LOST").length,
-          won: c.filter((x) => x.pipeline_stage === "WON").length, followups_due: c.filter((x) => x.next_follow_up && x.next_follow_up <= new Date().toISOString().slice(0, 10)).length,
+          won: c.filter((x) => x.pipeline_stage === "WON").length, followups_due: c.filter((x) => x.next_follow_up && x.next_follow_up <= isoDay(Date.now())).length,
           samples: cat.filter((s) => s.status === "live").length, references: references().length,
           leads: (readJson(LEADS_CACHE, {}).leads ?? []).length, leads_new: (readJson(LEADS_CACHE, {}).leads ?? []).filter((l) => l.pipeline_stage === "RESPONDED").length } });
     }
@@ -124,6 +155,12 @@ const server = createServer(async (req, res) => {
       if (b.notes !== undefined) cur.notes = String(b.notes).slice(0, 4000);
       if (b.next_follow_up !== undefined) { if (b.next_follow_up && !/^\d{4}-\d{2}-\d{2}$/.test(b.next_follow_up)) return bad(res, "date"); cur.next_follow_up = b.next_follow_up; }
       if (b.chosen_samples !== undefined) { const ok = new Set(catalog().map((s) => s.code)); cur.chosen_samples = [].concat(b.chosen_samples).filter((x) => ok.has(x)).slice(0, 4); }
+      if (b.snooze_days !== undefined) { const n = +b.snooze_days; if (!(n >= 1 && n <= 60)) return bad(res, "days"); cur.next_follow_up = addDays(n); }
+      if (b.done) { cur.next_follow_up = ""; }
+      if (b.pipeline_stage !== undefined && b.next_follow_up === undefined && b.snooze_days === undefined) { // stage change without a date from the Founder
+        if (CLOSED.includes(b.pipeline_stage)) cur.next_follow_up = "";
+        else if (AUTO_FU[b.pipeline_stage] && !cur.next_follow_up) { cur.next_follow_up = addDays(AUTO_FU[b.pipeline_stage]); cur.auto_follow_up = true; }
+      }
       if (b.log) cur.history.push({ at, note: String(b.log).slice(0, 500) });
       cur.updated_at = at; c[key] = cur; saveCrm(c); return send(res, 200, cur);
     }
@@ -146,8 +183,20 @@ const server = createServer(async (req, res) => {
       const args = [join(SCANS, b.scan, "prospects.csv"), "--ids", b.id, ...(st?.chosen_samples?.length ? ["--samples", st.chosen_samples.join(",")] : [])];
       return send(res, 200, run("proposal", "proposal.mjs", args, `Đề xuất ${b.id}`));
     }
+    if (path === "/api/jobs/offer" && req.method === "POST") { // customer-facing HTML + PDF (draft unless final)
+      const b = await body(req); if (!safeId(b.scan) || !safeId(b.id)) return bad(res, "id");
+      const st = crm()[`${b.scan}/${b.id}`];
+      const args = [join(SCANS, b.scan, "prospects.csv"), "--ids", b.id, ...(st?.chosen_samples?.length ? ["--samples", st.chosen_samples.join(",")] : []), ...(b.final ? ["--final"] : [])];
+      return send(res, 200, run("offer", "offer.mjs", args, `Bản gửi khách ${b.id}${b.final ? " (chính thức)" : " (nháp)"}`));
+    }
+    if ((m = path.match(/^\/api\/scans\/([^/]+)\/offers\/([^/]+)\.(html|pdf)$/)) && safeId(m[1]) && safeId(m[2])) {
+      const f = join(SCANS, m[1], "proposals", `${m[2]}.client.${m[3]}`); if (!existsSync(f)) return send(res, 404, { error: "chưa có" });
+      return send(res, 200, readFileSync(f), m[3] === "pdf" ? "application/pdf" : TYPES[".html"], m[3] === "pdf" ? { "content-disposition": `inline; filename="${m[2]}-de-xuat.pdf"` } : { "content-security-policy": "default-src 'none'; img-src data:; style-src 'unsafe-inline'" });
+    }
     if ((m = path.match(/^\/api\/jobs\/(\d+)$/))) { const j = jobs.get(m[1]); return j ? send(res, 200, j) : send(res, 404, { error: "no job" }); }
     if (path === "/api/jobs") return send(res, 200, [...jobs.values()].reverse().map(({ log, ...j }) => ({ ...j, last: log.at(-1) })));
+    if (path === "/api/followups") return send(res, 200, followups());
+    if (path === "/api/followups.ics") return send(res, 200, followupsIcs(), "text/calendar; charset=utf-8", { "content-disposition": 'attachment; filename="bizforge-theo-doi.ics"' });
     if (path === "/api/leads") return send(res, 200, await fetchLeads());
     if (path === "/api/samples") return send(res, 200, catalog());
     if (path === "/api/references") return send(res, 200, references());

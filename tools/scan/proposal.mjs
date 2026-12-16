@@ -6,8 +6,9 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseCsv } from "./lib/csv.mjs";
-import { domainKey, fold } from "./lib/dedupe.mjs";
+import { domainKey } from "./lib/dedupe.mjs";
 import { pickSamples as pick } from "./lib/samples.mjs";
+import { fitFor, isTouristArea } from "./lib/fit.mjs";
 const argv = process.argv.slice(2); const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
 const ids = opt("--ids", ""), chosen = opt("--samples", ""), top = +opt("--top", 5), auditsDir = opt("--audits", join(import.meta.dirname, "../../data/audits"));
 const file = argv[0]; if (!file) { console.error("node proposal.mjs <prospects.csv> [--top 5]"); process.exit(1); }
@@ -27,16 +28,11 @@ const PRESENCE = {
   NONE_CONFIRMED: "Founder đã xác nhận chưa có website",
 };
 const ACT = { ACTIVE_EVIDENCE: "Có bằng chứng hoạt động có ngày", SOME_SIGNS: "Có một số dấu hiệu, chưa đủ để khẳng định đang hoạt động", UNVERIFIED: "Chưa xác minh", POSSIBLY_CLOSED: "Có dấu hiệu đã đóng cửa" };
-// Starting suggestion by industry; Founder adjusts. Level names only (prices pending approval).
-const FIT = { "nha hang": ["L1 Premium Design", "thực đơn có ảnh, đặt bàn, bản đồ, song ngữ Việt–Anh cho khách du lịch"],
-  spa: ["L1 Premium Design", "bảng dịch vụ, đặt lịch, ảnh không gian"], "nha khoa": ["L1 Premium Design", "dịch vụ, đội ngũ, đặt lịch khám, câu hỏi thường gặp"],
-  "noi that": ["L2 Creative Motion", "bộ sưu tập dự án, xem sản phẩm, đặt lịch tư vấn"] };
-
 for (const p of rows) {
-  const ind = fold(p.industry); const fit = Object.entries(FIT).find(([k]) => ind.includes(k))?.[1] || ["Starter hoặc L1", "trang giới thiệu, dịch vụ, liên hệ"];
+  const fit = fitFor(p.industry);
   const host = domainKey(p.website_url); const auditPath = host && join(auditsDir, host, "audit.json");
   const audit = auditPath && existsSync(auditPath) ? JSON.parse(readFileSync(auditPath, "utf8")) : null;
-  const tourist = /[a-z]/i.test(p.name) && /hoan kiem|pho co|old quarter/i.test(fold(p.address + " " + p.province_city));
+  const tourist = isTouristArea(p);
   const obs = [];
   obs.push(`Website: ${PRESENCE[p.website_presence] || p.website_presence}${p.website_url ? ` (${p.website_url})` : ""}.`);
   if (p.website_check === "NOT_CHECKED" && p.website_url) obs.push("Website chưa được mở kiểm tra (môi trường quét không truy cập được). Cần chạy `analyze.mjs` trên máy Founder.");

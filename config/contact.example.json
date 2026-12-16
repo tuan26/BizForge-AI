@@ -1,0 +1,13 @@
+{
+  "_note": "Copy to data/console/contact.json (gitignored) and fill in. Used in the footer of customer proposals (tools/scan/offer.mjs). Leave a field empty to hide it. Never put made-up details here.",
+  "brand": "BizForge",
+  "contact_name": "",
+  "role": "",
+  "phone": "",
+  "zalo": "",
+  "email": "",
+  "website": "",
+  "legal_name": "",
+  "tax_id": "",
+  "address": ""
+}
