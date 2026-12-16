@@ -428,6 +428,403 @@
       "references": [],
       "credit": "Bố cục dựa trên template Paradigm Shift của HTML5 UP (html5up.net), giấy phép CC BY 3.0. BizForge viết lại bằng React, thay toàn bộ nội dung và hình.",
       "hero": 7
+    },
+    {
+      "code": "BF-DENTAL-001",
+      "slug": "ma-dental",
+      "name": "Mạ Dental",
+      "kind": "concept",
+      "industry": "Nha khoa & phòng khám",
+      "style": "Calm Clinical",
+      "level": "l1",
+      "functions": [
+        "Đặt lịch hẹn",
+        "Bảng giá dịch vụ",
+        "Giới thiệu dịch vụ"
+      ],
+      "feel": [
+        "Chuyên nghiệp, tin cậy",
+        "Thư thái, tự nhiên"
+      ],
+      "summary": "Phòng khám nha khoa gia đình: bảng giá công khai theo nhóm dịch vụ, bốn bước của lần khám đầu, đặt lịch theo dịch vụ, ngày và giờ còn trống.",
+      "href": "/vi/concepts/ma-dental",
+      "shots": {
+        "desktop": "/showroom/BF-DENTAL-001/desktop.webp",
+        "mobile": "/showroom/BF-DENTAL-001/mobile.webp"
+      },
+      "palette": [
+        "#F3F7F5",
+        "#0F5C5A",
+        "#CFE6DF",
+        "#FF7A59"
+      ],
+      "type": "Manrope + Fraunces",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-FASHION-001",
+      "slug": "vai-tho",
+      "name": "Vải Thô",
+      "kind": "concept",
+      "industry": "Thời trang",
+      "style": "Bold Editorial",
+      "level": "l2",
+      "functions": [
+        "Bán sản phẩm online",
+        "Gợi ý size",
+        "Giỏ hàng"
+      ],
+      "feel": [
+        "Táo bạo, nổi bật",
+        "Thư thái, tự nhiên"
+      ],
+      "summary": "Thương hiệu linen may tại Việt Nam: đổi màu từng món, gợi ý size theo chiều cao và cân nặng, túi đồ trượt ra. Quần áo vẽ bằng code.",
+      "href": "/vi/concepts/vai-tho",
+      "shots": {
+        "desktop": "/showroom/BF-FASHION-001/desktop.webp",
+        "mobile": "/showroom/BF-FASHION-001/mobile.webp"
+      },
+      "palette": [
+        "#EDE8DF",
+        "#1B1A17",
+        "#A3360A",
+        "#6B7451"
+      ],
+      "type": "Bricolage Grotesque + Mulish",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-STAY-001",
+      "slug": "nha-may",
+      "name": "Nhà Mây",
+      "kind": "concept",
+      "industry": "Khách sạn & resort",
+      "style": "Soft Romantic",
+      "level": "l2",
+      "functions": [
+        "Đặt phòng",
+        "Tính giá tức thì",
+        "Giới thiệu dịch vụ"
+      ],
+      "feel": [
+        "Thư thái, tự nhiên",
+        "Ấm áp, gần gũi"
+      ],
+      "summary": "Homestay ba phòng trên đồi Đà Lạt: đồi núi vẽ bằng code trôi theo cuộn trang, chọn phòng, chọn ngày đến và đi, tổng tiền tính ngay kể cả phụ thu cuối tuần.",
+      "href": "/vi/concepts/nha-may",
+      "shots": {
+        "desktop": "/showroom/BF-STAY-001/desktop.webp",
+        "mobile": "/showroom/BF-STAY-001/mobile.webp"
+      },
+      "palette": [
+        "#F2EEE8",
+        "#3F5A4A",
+        "#DCE3E4",
+        "#C98B6B"
+      ],
+      "type": "Playfair Display + Josefin Sans",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-PRO-001",
+      "slug": "so-gon",
+      "name": "Sổ Gọn",
+      "kind": "concept",
+      "industry": "Chuyên gia cá nhân",
+      "style": "Ledger Clean",
+      "level": "starter",
+      "functions": [
+        "Tính giá tức thì",
+        "Đặt lịch hẹn",
+        "Giới thiệu dịch vụ"
+      ],
+      "feel": [
+        "Chuyên nghiệp, tin cậy"
+      ],
+      "summary": "Kế toán độc lập cho hộ kinh doanh và công ty nhỏ: tính phí hằng tháng theo loại hình, số hoá đơn và nhân viên; đặt cuộc gọi tư vấn 20 phút.",
+      "href": "/vi/concepts/so-gon",
+      "shots": {
+        "desktop": "/showroom/BF-PRO-001/desktop.webp",
+        "mobile": "/showroom/BF-PRO-001/mobile.webp"
+      },
+      "palette": [
+        "#FBFAF6",
+        "#14213D",
+        "#1D4ED8",
+        "#FDE68A"
+      ],
+      "type": "Onest + Roboto Slab",
+      "tech": [
+        "Next.js",
+        "Motion"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-REAL-001",
+      "slug": "ngo-nang",
+      "name": "Ngõ Nắng",
+      "kind": "concept",
+      "industry": "Bất động sản",
+      "style": "Sunny Modern",
+      "level": "l1",
+      "functions": [
+        "Lọc tin đăng",
+        "Tính khoản vay",
+        "Đặt lịch hẹn"
+      ],
+      "feel": [
+        "Chuyên nghiệp, tin cậy",
+        "Ấm áp, gần gũi"
+      ],
+      "summary": "Môi giới căn hộ nhỏ: lọc theo quận, số phòng, ngân sách; bản đồ vẽ minh hoạ đổi theo bộ lọc; tính tiền trả góp mỗi tháng; hẹn xem nhà.",
+      "href": "/vi/concepts/ngo-nang",
+      "shots": {
+        "desktop": "/showroom/BF-REAL-001/desktop.webp",
+        "mobile": "/showroom/BF-REAL-001/mobile.webp"
+      },
+      "palette": [
+        "#FFFDF7",
+        "#1A1A1A",
+        "#FFC83D",
+        "#7A4F00"
+      ],
+      "type": "Epilogue + Fira Sans",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-CREATOR-001",
+      "slug": "chao-nho",
+      "name": "Chảo Nhỏ",
+      "kind": "concept",
+      "industry": "Creator & KOL",
+      "style": "Playful Bold",
+      "level": "l1",
+      "functions": [
+        "Media kit",
+        "Nhận báo giá",
+        "Giới thiệu dịch vụ"
+      ],
+      "feel": [
+        "Vui, sáng tạo",
+        "Ấm áp, gần gũi"
+      ],
+      "summary": "Kênh nấu ăn tại nhà: tường video với ảnh món vẽ bằng code, media kit cho nhãn hàng (ô số để trống, website thật lấy số liệu kênh thật), chọn gói hợp tác và gửi đề nghị.",
+      "href": "/vi/concepts/chao-nho",
+      "shots": {
+        "desktop": "/showroom/BF-CREATOR-001/desktop.webp",
+        "mobile": "/showroom/BF-CREATOR-001/mobile.webp"
+      },
+      "palette": [
+        "#FFF6E9",
+        "#2B1B12",
+        "#C23C14",
+        "#FFD25E"
+      ],
+      "type": "Grandstander + Be Vietnam Pro",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-TRAVEL-001",
+      "slug": "loi-mon",
+      "name": "Lối Mòn",
+      "kind": "concept",
+      "industry": "Du lịch",
+      "style": "Rugged Signage",
+      "level": "l2",
+      "functions": [
+        "Lịch trình tour",
+        "Tính giá tức thì",
+        "Đặt chỗ"
+      ],
+      "feel": [
+        "Táo bạo, nổi bật",
+        "Thư thái, tự nhiên"
+      ],
+      "summary": "Tour đi bộ ba ngày ở vùng núi phía Bắc: bản đồ tự vẽ đường đi của từng ngày, lịch trình chi tiết, giá giảm theo số người, chọn ngày khởi hành.",
+      "href": "/vi/concepts/loi-mon",
+      "shots": {
+        "desktop": "/showroom/BF-TRAVEL-001/desktop.webp",
+        "mobile": "/showroom/BF-TRAVEL-001/mobile.webp"
+      },
+      "palette": [
+        "#F1EDE4",
+        "#1E2620",
+        "#B23A1E",
+        "#5E7A4C"
+      ],
+      "type": "Barlow Condensed + Bitter",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-TECH-001",
+      "slug": "kho-nho",
+      "name": "Kho Nhỏ",
+      "kind": "concept",
+      "industry": "Công nghệ",
+      "style": "SaaS Clean",
+      "level": "l1",
+      "functions": [
+        "Dùng thử phần mềm",
+        "Bảng giá dịch vụ",
+        "Giới thiệu dịch vụ"
+      ],
+      "feel": [
+        "Chuyên nghiệp, tin cậy"
+      ],
+      "summary": "Phần mềm quản lý kho cho cửa hàng nhỏ: giao diện sản phẩm bấm thử được (bán một món, kho tự trừ, cảnh báo sắp hết), bảng giá đổi tháng/năm, đăng ký dùng thử.",
+      "href": "/vi/concepts/kho-nho",
+      "shots": {
+        "desktop": "/showroom/BF-TECH-001/desktop.webp",
+        "mobile": "/showroom/BF-TECH-001/mobile.webp"
+      },
+      "palette": [
+        "#FFFFFF",
+        "#0B1220",
+        "#4F46E5",
+        "#EEF2FF"
+      ],
+      "type": "Montserrat + JetBrains Mono",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-BAKERY-001",
+      "slug": "bot-bo",
+      "name": "Bột & Bơ",
+      "kind": "concept",
+      "industry": "Tiệm bánh",
+      "style": "Sweet Editorial",
+      "level": "l2",
+      "functions": [
+        "Tự thiết kế sản phẩm",
+        "Tính giá tức thì",
+        "Đặt hàng trước"
+      ],
+      "feel": [
+        "Ấm áp, gần gũi",
+        "Vui, sáng tạo"
+      ],
+      "summary": "Tiệm bánh kem đặt trước: chọn cỡ, cốt, màu kem, trang trí và dòng chữ; chiếc bánh vẽ bằng code đổi theo từng lựa chọn, giá cập nhật ngay, chọn ngày nhận.",
+      "href": "/vi/concepts/bot-bo",
+      "shots": {
+        "desktop": "/showroom/BF-BAKERY-001/desktop.webp",
+        "mobile": "/showroom/BF-BAKERY-001/mobile.webp"
+      },
+      "palette": [
+        "#FBF3EA",
+        "#3A2418",
+        "#B4475A",
+        "#F7C6C7"
+      ],
+      "type": "Alegreya + Dancing Script",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-FIT-001",
+      "slug": "nhip",
+      "name": "Nhịp",
+      "kind": "concept",
+      "industry": "Thể thao & fitness",
+      "style": "Condensed Calm",
+      "level": "l1",
+      "functions": [
+        "Lịch lớp",
+        "Đặt lịch hẹn",
+        "Bảng giá dịch vụ"
+      ],
+      "feel": [
+        "Thư thái, tự nhiên",
+        "Táo bạo, nổi bật"
+      ],
+      "summary": "Studio pilates và yoga: lịch lớp cả tuần lọc theo loại lớp và trình độ, số chỗ còn lại từng lớp, gói tập và đặt buổi đầu.",
+      "href": "/vi/concepts/nhip",
+      "shots": {
+        "desktop": "/showroom/BF-FIT-001/desktop.webp",
+        "mobile": "/showroom/BF-FIT-001/mobile.webp"
+      },
+      "palette": [
+        "#F4F4F0",
+        "#111111",
+        "#2D6A4F",
+        "#D8F36A"
+      ],
+      "type": "Oswald + Pathway Extreme",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
     }
   ]
 }
