@@ -10,6 +10,8 @@ import { fmt, tr, type V6Dict } from "@/i18n/v6/util";
 export type ShowT = Pick<V6Dict, "showroom" | "preview" | "vocab" | "levelNames" | "locale" | "samples">;
 
 const PAGE = 12;
+/** Phones: a compact two-column grid that starts with 6 samples (V6.1: the showroom was 5,000 px tall on mobile). */
+const MPAGE = 6;
 /** Cards in the first rows load immediately (no grey boxes on first view); the rest load lazily. */
 const EAGER = 4;
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
@@ -87,25 +89,25 @@ function Select({ label, all, value, options, onChange, render = (v: string) => 
   );
 }
 
-function Card({ s, w, i, view, l, onPreview, t }: { s: Sample; w: number; i: number; view: "desktop" | "mobile"; l: string; onPreview: () => void; t: ShowT }) {
+function Card({ s, w, i, view, l, onPreview, t, mHidden }: { s: Sample; w: number; i: number; view: "desktop" | "mobile"; l: string; onPreview: () => void; t: ShowT; mHidden: boolean }) {
   const lead = w >= 8, S = t.showroom;
   return (
-    <article className={`group ${span[w]}`}>
-      <div className={`relative overflow-hidden rounded-[4px] ring-1 ring-black/[.06] ${w === 12 ? "aspect-[16/10] lg:aspect-[21/9]" : lead ? "aspect-[16/10]" : w === 6 ? "aspect-[16/10.5]" : "aspect-[4/3.1]"}`}>
+    <article className={`group ${span[w]} ${mHidden ? "max-md:hidden" : ""}`}>
+      <div className={`relative overflow-hidden rounded-[4px] ring-1 ring-black/[.06] max-md:!aspect-[4/3.2] ${w === 12 ? "aspect-[16/10] lg:aspect-[21/9]" : lead ? "aspect-[16/10]" : w === 6 ? "aspect-[16/10.5]" : "aspect-[4/3.1]"}`}>
         <Shot s={s} view={view} eager={i < EAGER} t={t} />
-        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[12.5px] font-medium">{S.badge[s.kind]}</span>
+        <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[11.5px] font-medium md:left-3 md:top-3 md:px-2.5 md:py-1 md:text-[12.5px]">{S.badge[s.kind]}</span>
         <div className="absolute inset-x-3 bottom-3 hidden translate-y-2 gap-2 opacity-0 transition-[opacity,transform] duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 lg:flex">
           <button type="button" onClick={onPreview} className="min-h-11 rounded-full bg-[var(--ink)] px-4 text-[14px] font-medium text-white">{S.live}</button>
           <a href={s.href} className="inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-4 text-[14px] font-medium">{S.open}<IconOpen /></a>
         </div>
       </div>
-      <div className="mt-4 grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-t border-[var(--ink)] pt-3">
-        <h3 className={lead ? "h-sub" : "h-card"}><a href={`/${l}/v6/mau/${s.code}`} className="underline-offset-[5px] hover:underline hover:decoration-[var(--or)] hover:decoration-2">{s.name}</a></h3>
-        <span className="idx">{s.code}</span>
-        <p className="col-span-2 mt-1 text-[14.5px] text-[var(--ink-2)]">{tr(t, s.industry)} · {s.style} · {t.levelNames[s.level]}</p>
-        {lead && <p className="col-span-2 mt-2 max-w-[56ch] text-[15px] text-[var(--muted)]">{t.samples[s.code]?.summary ?? s.summary}</p>}
+      <div className="mt-3 grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-t border-[var(--ink)] pt-2.5 md:mt-4 md:pt-3">
+        <h3 className={`${lead ? "h-sub" : "h-card"} max-md:!text-[16px] max-md:!leading-tight`}><a href={`/${l}/v6/mau/${s.code}`} className="underline-offset-[5px] hover:underline hover:decoration-[var(--or)] hover:decoration-2">{s.name}</a></h3>
+        <span className="idx max-md:hidden">{s.code}</span>
+        <p className="col-span-2 mt-1 text-[13px] text-[var(--ink-2)] md:text-[14.5px]">{tr(t, s.industry)}<span className="max-md:hidden"> · {s.style} · {t.levelNames[s.level]}</span></p>
+        {lead && <p className="col-span-2 mt-2 max-md:hidden max-w-[56ch] text-[15px] text-[var(--muted)]">{t.samples[s.code]?.summary ?? s.summary}</p>}
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 max-md:hidden">
         <button type="button" onClick={onPreview} className="min-h-11 text-[14.5px] font-medium underline underline-offset-4 lg:hidden">{S.live}</button>
         <a href={s.href} className="inline-flex min-h-11 items-center gap-1 text-[14.5px] font-medium underline underline-offset-4 lg:hidden">{S.open}<IconOpen /></a>
         <button type="button" onClick={() => registerInterest(fmt(S.similarInterest, { name: s.name }))} className="group/b inline-flex min-h-11 items-center gap-1.5 text-[14.5px] font-medium">
@@ -143,7 +145,7 @@ export function ShowroomV6({ l, t }: { l: string; t: ShowT }) {
   const S = t.showroom, L = (x: string) => tr(t, x);
   const [ind, setInd] = useState(""); const [q, setQ] = useState(""); const [sty, setSty] = useState(""); const [lvl, setLvl] = useState(""); const [fn, setFn] = useState("");
   const [view, setView] = useState<"desktop" | "mobile">("desktop"); const [mode, setMode] = useState<"grid" | "index">("grid");
-  const [shown, setShown] = useState(PAGE); const [preview, setPreview] = useState<Sample | null>(null);
+  const [shown, setShown] = useState(PAGE); const [mShown, setMShown] = useState(MPAGE); const [fOpen, setFOpen] = useState(false); const [preview, setPreview] = useState<Sample | null>(null);
   const opts = useMemo(() => {
     const byLabel = (a: string[]) => uniq(a).sort((x, y) => tr(t, x).localeCompare(tr(t, y), t.locale));
     return { ind: byLabel(live.map((s) => s.industry)), sty: byLabel(live.map((s) => s.style)), fn: byLabel(live.flatMap((s) => s.functions)), lvl: (Object.keys(levels) as Level[]).filter((x) => live.some((s) => s.level === x)) };
@@ -152,10 +154,11 @@ export function ShowroomV6({ l, t }: { l: string; t: ShowT }) {
     const k = fold(q.trim());
     const r = live.filter((s) => (!ind || s.industry === ind) && (!sty || s.style === sty) && (!lvl || s.level === lvl) && (!fn || s.functions.includes(fn))
       && (!k || fold([s.code, s.name, s.industry, L(s.industry), s.style, s.summary, t.samples[s.code]?.summary ?? "", ...s.functions, ...s.functions.map(L)].join(" ")).includes(k)));
-    return [...r].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.added.localeCompare(a.added));
+    return [...r].sort((a, b) => (a.hero ?? 99) - (b.hero ?? 99) || b.added.localeCompare(a.added));
   }, [q, ind, sty, lvl, fn, t]); // eslint-disable-line react-hooks/exhaustive-deps
   const any = q || ind || sty || lvl || fn;
-  const reset = () => { setQ(""); setInd(""); setSty(""); setLvl(""); setFn(""); setShown(PAGE); };
+  const reset = () => { setQ(""); setInd(""); setSty(""); setLvl(""); setFn(""); setShown(PAGE); setMShown(MPAGE); };
+  const nf = [sty, lvl, fn].filter(Boolean).length;
   const ws = widths(Math.min(shown, list.length));
   return (
     <div>
@@ -176,6 +179,11 @@ export function ShowroomV6({ l, t }: { l: string; t: ShowT }) {
           <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setShown(PAGE); }} placeholder={S.searchPh}
             className="h-12 w-full border-b border-[var(--line-2)] bg-transparent pl-7 pr-2 text-[15px] placeholder:text-[#76756E] focus:border-[var(--ink)] focus:outline-none" />
         </label>
+        <button type="button" onClick={() => setFOpen((o) => !o)} aria-expanded={fOpen} aria-controls="sr-filters" className="col-span-2 flex min-h-11 items-center justify-between border-b border-[var(--line-2)] text-[15px] md:hidden">
+          <span>{S.filters}{nf > 0 && <span className="ml-2 rounded-full bg-[var(--ink)] px-2 py-0.5 text-[12px] text-white">{nf}</span>}</span>
+          <IconChevron className={`size-4 transition-transform ${fOpen ? "rotate-180" : ""}`} />
+        </button>
+        <div id="sr-filters" className={`col-span-2 grid-cols-2 gap-x-5 gap-y-2 md:contents ${fOpen ? "grid" : "hidden"}`}>
         <Select label={S.style} all={fmt(S.allOf, { label: S.style })} value={sty} options={opts.sty} onChange={(v) => { setSty(v); setShown(PAGE); }} />
         <Select label={S.level} all={fmt(S.allOf, { label: S.level })} value={lvl} options={opts.lvl} onChange={(v) => { setLvl(v); setShown(PAGE); }} render={(v) => t.levelNames[v]} />
         <Select label={S.fn} all={fmt(S.allOf, { label: S.fn })} value={fn} options={opts.fn} onChange={(v) => { setFn(v); setShown(PAGE); }} render={L} />
@@ -194,6 +202,7 @@ export function ShowroomV6({ l, t }: { l: string; t: ShowT }) {
             </div>
           )}
         </div>
+        </div>
       </div>
       <p className="mt-5 text-[14.5px] text-[var(--muted)]" aria-live="polite">
         {fmt(S.count, { n: list.length })} · {list.every((s) => s.kind === "concept") ? S.allConcept : fmt(S.mixed, { c: list.filter((s) => s.kind === "concept").length, t: list.filter((s) => s.kind === "licensed-template").length })}
@@ -209,12 +218,15 @@ export function ShowroomV6({ l, t }: { l: string; t: ShowT }) {
       ) : mode === "index" ? (
         <IndexList list={list} l={l} onPreview={setPreview} t={t} />
       ) : (
-        <div className="mt-8 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
-          {list.slice(0, shown).map((s, i) => <Card key={s.code} s={s} w={ws[i]} i={i} view={view} l={l} onPreview={() => setPreview(s)} t={t} />)}
+        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 md:mt-8 md:gap-x-6 md:gap-y-14 lg:grid-cols-12">
+          {list.slice(0, shown).map((s, i) => <Card key={s.code} s={s} w={ws[i]} i={i} view={view} l={l} onPreview={() => setPreview(s)} t={t} mHidden={i >= mShown} />)}
         </div>
       )}
+      {mode === "grid" && list.length > mShown && (
+        <div className="mt-10 text-center md:hidden"><button type="button" onClick={() => { setMShown((n) => n + MPAGE); setShown((n) => Math.max(n, mShown + MPAGE)); }} className="min-h-12 rounded-full px-7 text-[15px] font-medium ring-1 ring-[var(--ink)]">{fmt(S.more, { n: Math.min(MPAGE, list.length - mShown) })}</button></div>
+      )}
       {mode === "grid" && list.length > shown && (
-        <div className="mt-14 text-center"><button type="button" onClick={() => setShown((n) => n + PAGE)} className="min-h-12 rounded-full px-7 text-[15px] font-medium ring-1 ring-[var(--ink)] hover:bg-[var(--ink)] hover:text-white">{fmt(S.more, { n: Math.min(PAGE, list.length - shown) })}</button></div>
+        <div className="mt-14 text-center max-md:hidden"><button type="button" onClick={() => setShown((n) => n + PAGE)} className="min-h-12 rounded-full px-7 text-[15px] font-medium ring-1 ring-[var(--ink)] hover:bg-[var(--ink)] hover:text-white">{fmt(S.more, { n: Math.min(PAGE, list.length - shown) })}</button></div>
       )}
       {preview && <LivePreviewDialog s={preview} l={l} home="v6" onClose={() => setPreview(null)} t={t.preview} />}
     </div>

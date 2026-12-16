@@ -325,6 +325,11 @@ body:has(.v5).grain::before { display: none; }
 @keyframes v6-fadein { from { opacity: 0; } to { opacity: 1; } }
 @keyframes v6-breathe { 50% { opacity: .35; transform: rotate(-12deg) scale(.92); } }
 .v6 .loading-curl { animation: v6-breathe 1.4s var(--ease-io) infinite; }
+/* Consultation section tones (V6.1: the Founder asked to test a light version against the dark one). */
+.cs-dark { --c-fg: #fff; --c-t2: rgba(255,255,255,.72); --c-t3: rgba(255,255,255,.6); --c-line: rgba(255,255,255,.12); --c-line2: rgba(255,255,255,.2);
+  --c-chip: rgba(255,255,255,.07); --c-ring: rgba(255,255,255,.1); --c-ring2: rgba(255,255,255,.3); --c-hover: rgba(255,255,255,.1); --c-acc: var(--or); }
+.cs-light { --c-fg: #0E0E0C; --c-t2: #3D3D38; --c-t3: #62615B; --c-line: #E1E0DA; --c-line2: #CFCEC7;
+  --c-chip: #fff; --c-ring: #D6D5CE; --c-ring2: #B4B3AB; --c-hover: rgba(14,14,12,.05); --c-acc: var(--or-ink); }
 /* Japanese (/ja/v6): Latin keeps Bricolage / Be Vietnam Pro; kana and kanji use Noto Sans JP (loaded on /ja only).
    No negative tracking or italics on Japanese; phrase-aware line breaks (word-break: auto-phrase) and strict kinsoku. */
 .v6:lang(ja) { font-family: var(--f-b), var(--f-ja), sans-serif; line-height: 1.8; line-break: strict; word-break: auto-phrase; }

@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { animate, useMotionValue, useReducedMotion } from "motion/react";
-import { featured, type Sample } from "@/content/showroom";
+import { heroReel, type Sample } from "@/content/showroom";
 import { registerInterest } from "@/components/v4/interest";
 import { IconOpen } from "@/components/v4/icons";
 import { fmt, tr, type V6Dict } from "@/i18n/v6/util";
@@ -19,12 +19,14 @@ const place = (d: number) => {
     transform: `translate(-50%,-50%) rotateY(${(d * STEP).toFixed(3)}deg) translateZ(calc(var(--w) * -1.45)) scale(${(1 - Math.min(1, a) * 0.06).toFixed(4)})`,
     opacity: a > 2.2 ? 0 : a > 1.6 ? (2.2 - a) / 0.6 : 1,
     visibility: (a > 2.2 ? "hidden" : "visible") as "hidden" | "visible",
+    // Far-away cards leave layout entirely: with 10 samples their 3D boxes otherwise widen the page on phones.
+    display: a > 2.6 ? "none" : "block",
     zIndex: String(100 - Math.round(a * 10)),
     dim: Math.min(0.42, a * 0.3),
   };
 };
 
-export function StageV6({ items = featured, l, t }: { items?: Sample[]; l: string; t: Pick<V6Dict, "stage" | "vocab" | "showroom"> }) {
+export function StageV6({ items = heroReel, l, t }: { items?: Sample[]; l: string; t: Pick<V6Dict, "stage" | "vocab" | "showroom"> }) {
   const T = t.stage, L = (x: string) => tr(t, x);
   const n = items.length;
   const reduce = useReducedMotion();
@@ -38,7 +40,7 @@ export function StageV6({ items = featured, l, t }: { items?: Sample[]; l: strin
   const drag = useRef<{ x: number; p: number; moved: boolean } | null>(null);
 
   useEffect(() => pos.on("change", (p) => {
-    refs.current.forEach((el, i) => { if (!el) return; const s = place(wrap(i - p, n)); el.style.transform = s.transform; el.style.opacity = String(s.opacity); el.style.visibility = s.visibility; el.style.zIndex = s.zIndex; const v = dims.current[i]; if (v) v.style.opacity = String(s.dim); });
+    refs.current.forEach((el, i) => { if (!el) return; const s = place(wrap(i - p, n)); el.style.transform = s.transform; el.style.opacity = String(s.opacity); el.style.visibility = s.visibility; el.style.display = s.display; el.style.zIndex = s.zIndex; const v = dims.current[i]; if (v) v.style.opacity = String(s.dim); });
     setActive(((Math.round(p) % n) + n) % n);
   }), [pos, n]);
 

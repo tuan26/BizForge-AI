@@ -44,7 +44,8 @@
         "REF-002",
         "REF-003",
         "REF-006"
-      ]
+      ],
+      "hero": 6
     },
     {
       "code": "BF-CORP-001",
@@ -88,7 +89,8 @@
         "REF-030",
         "REF-029",
         "REF-031"
-      ]
+      ],
+      "hero": 2
     },
     {
       "code": "BF-JAPAN-001",
@@ -134,7 +136,8 @@
       "langs": [
         "ja",
         "vi"
-      ]
+      ],
+      "hero": 9
     },
     {
       "code": "BF-EDU-001",
@@ -177,7 +180,8 @@
         "REF-040",
         "REF-041",
         "REF-039"
-      ]
+      ],
+      "hero": 4
     },
     {
       "code": "BF-3D-001",
@@ -221,7 +225,8 @@
         "REF-032",
         "REF-033",
         "REF-021"
-      ]
+      ],
+      "hero": 8
     },
     {
       "code": "BF-BEAUTY-001",
@@ -259,7 +264,8 @@
       "status": "live",
       "featured": false,
       "added": "2026-12-08",
-      "references": []
+      "references": [],
+      "hero": 3
     },
     {
       "code": "BF-SPA-001",
@@ -297,7 +303,8 @@
       "status": "live",
       "featured": false,
       "added": "2026-12-08",
-      "references": []
+      "references": [],
+      "hero": 5
     },
     {
       "code": "BF-FOOD-001",
@@ -335,7 +342,8 @@
       "status": "live",
       "featured": false,
       "added": "2026-12-08",
-      "references": []
+      "references": [],
+      "hero": 1
     },
     {
       "code": "BF-CRAFT-001",
@@ -376,7 +384,8 @@
       "featured": false,
       "added": "2026-12-15",
       "references": [],
-      "credit": "Bố cục dựa trên template Story của HTML5 UP (html5up.net), giấy phép CC BY 3.0. BizForge viết lại bằng React, thay toàn bộ nội dung và hình."
+      "credit": "Bố cục dựa trên template Story của HTML5 UP (html5up.net), giấy phép CC BY 3.0. BizForge viết lại bằng React, thay toàn bộ nội dung và hình.",
+      "hero": 10
     },
     {
       "code": "BF-ARCH-001",
@@ -417,7 +426,8 @@
       "featured": false,
       "added": "2026-12-15",
       "references": [],
-      "credit": "Bố cục dựa trên template Paradigm Shift của HTML5 UP (html5up.net), giấy phép CC BY 3.0. BizForge viết lại bằng React, thay toàn bộ nội dung và hình."
+      "credit": "Bố cục dựa trên template Paradigm Shift của HTML5 UP (html5up.net), giấy phép CC BY 3.0. BizForge viết lại bằng React, thay toàn bộ nội dung và hình.",
+      "hero": 7
     }
   ]
 }

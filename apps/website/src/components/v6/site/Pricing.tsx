@@ -15,7 +15,7 @@ export function PricingV6({ l, t }: { l: string; t: Pick<V6Dict, "pricing"> }) {
   const [dur, setDur] = useState(pricing.durations[0]);
   const current = models.find((m) => m.id === model)!;
   return (
-    <div>
+    <div className="min-w-0">
       <div className="grid gap-6 border-b border-[var(--line-2)] lg:grid-cols-12 lg:items-end">
         <div className="flex flex-wrap gap-x-7 lg:col-span-7" role="radiogroup" aria-label={P.how}>
           {models.map((m) => (
@@ -36,6 +36,42 @@ export function PricingV6({ l, t }: { l: string; t: Pick<V6Dict, "pricing"> }) {
         )}
       </div>
       <p className="mt-4 text-[15px] text-[var(--muted)]">{current.d}</p>
+
+      {/* V6.1: compare all levels side by side first (Founder: packages were hard to compare); full detail per level follows. */}
+      <div className="mt-8">
+        <p className="cap mb-2 md:hidden" aria-hidden>{P.compare.scroll}</p>
+        <div className="-mx-5 overflow-x-auto px-5 [contain:paint] md:mx-0 md:px-0" tabIndex={0} role="region" aria-label={P.compare.caption}>
+          <table className="w-full min-w-[760px] border-collapse text-left text-[14.5px]">
+            <caption className="sr-only">{P.compare.caption}</caption>
+            <thead>
+              <tr className="border-b border-[var(--ink)]">
+                <th scope="col" className="sticky left-0 z-[1] w-[19%] bg-white py-3 pr-4 align-bottom font-normal text-[var(--muted)]"><span className="sr-only">{P.compare.caption}</span></th>
+                {pricing.levels.map((lv) => <th key={lv.id} scope="col" className="px-3 py-3 align-bottom"><span className="idx block">{lv.code}</span><span className="h-card mt-1 block !text-[1.1rem]">{P.levels[lv.id].name}</span></th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {P.compare.rows.map((r) => (
+                <tr key={r.k} className="border-b border-[var(--line)]">
+                  <th scope="row" className="sticky left-0 z-[1] bg-white py-3 pr-4 align-top font-normal text-[var(--muted)]">{r.k}</th>
+                  {pricing.levels.map((lv) => { const v = r.v[lv.id]; return (
+                    <td key={lv.id} className="px-3 py-3 align-top">
+                      {typeof v === "boolean"
+                        ? <span className={`inline-flex items-center gap-1.5 ${v ? "" : "text-[var(--muted)]"}`}><span aria-hidden className={`grid size-5 place-items-center rounded-full ${v ? "bg-[var(--ink)] text-white" : "ring-1 ring-[var(--line-2)]"}`}><svg viewBox="0 0 24 24" className="size-3 fill-none stroke-current stroke-[3]"><path d={v ? "m5 12 5 5 9-10" : "M7 12h10"} /></svg></span><span className="sr-only">{v ? P.compare.yes : P.compare.no}</span></span>
+                        : v}
+                    </td>); })}
+                </tr>
+              ))}
+              <tr>
+                <th scope="row" className="sticky left-0 z-[1] bg-white py-4 pr-4 align-top font-normal text-[var(--muted)]">{P.compare.price}</th>
+                {pricing.levels.map((lv) => { const q = quoteOnly ? null : quote(lv, model, dur.years, dur.discount); return (
+                  <td key={lv.id} className="px-3 py-4 align-top">
+                    {q ? <><span className="font-[family-name:var(--f-d)] text-[1.15rem] font-[500] tabular-nums">{q.main}</span>{q.unit && <span className="block text-[13px] text-[var(--muted)]">{q.unit}</span>}</> : <span className="text-[14px]">{P.compare.quote}</span>}
+                  </td>); })}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
       <div className="mt-8 border-b border-[var(--line-2)]" aria-live="polite">
         {pricing.levels.map((lv) => {

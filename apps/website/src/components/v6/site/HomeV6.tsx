@@ -33,7 +33,8 @@ const Mark2 = ({ n, t, dark = false }: { n: string; t: string; dark?: boolean })
 );
 
 /** `fontClass`: extra font variables (the Japanese font, passed only by the /ja route tree so VI/EN never load its CSS). */
-export async function HomeV6({ l, fontClass = "" }: { l: string; fontClass?: string }) {
+export async function HomeV6({ l, fontClass = "", consultTone = "light" }: { l: string; fontClass?: string; consultTone?: "light" | "dark" }) {
+  const dark = consultTone === "dark";
   const t = getV6(l), S = t.sec;
   // Structured data: only facts that are true today (no address, phone, ratings or reviews).
   const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: site.brand, url: `${site.url}/${l}/v6`, inLanguage: l, description: t.meta.description, publisher: { "@type": "Organization", name: site.brand, slogan: t.hero.kicker } };
@@ -69,12 +70,12 @@ export async function HomeV6({ l, fontClass = "" }: { l: string; fontClass?: str
         </section>
 
         {/* 01 Consultation */}
-        <section id="tu-van" aria-labelledby="tv-title" className="scroll-mt-16 bg-[var(--ink)] text-white">
+        <section id="tu-van" aria-labelledby="tv-title" className={`scroll-mt-16 ${dark ? "cs-dark bg-[var(--ink)] text-white" : "cs-light border-y border-[var(--line)] bg-[var(--paper-2)]"}`}>
           <div className={`${grid} gap-y-6 py-24 md:py-28`}>
-            <Mark2 n="01" t={S.consult.mark} dark />
+            <Mark2 n="01" t={S.consult.mark} dark={dark} />
             <div className="lg:col-span-9">
               <h2 id="tv-title" className="h-sec max-w-[18ch]">{S.consult.title}</h2>
-              <p className="lede mt-5 max-w-[52ch] !text-white/70">{S.consult.lede}</p>
+              <p className={`lede mt-5 max-w-[52ch] ${dark ? "!text-white/70" : ""}`}>{S.consult.lede}</p>
             </div>
             <div className="mt-12 lg:col-span-12"><ConsultV6 l={l} t={{ consult: t.consult, vocab: t.vocab, levelNames: t.levelNames, locale: t.locale }} /></div>
           </div>
@@ -102,7 +103,7 @@ export async function HomeV6({ l, fontClass = "" }: { l: string; fontClass?: str
               <span className="block"><span className="acc">{S.why.b1}</span>{l === "ja" ? "" : " "}{S.why.b2}</span>
             </h2>
             <p className="lede mt-4 max-w-[54ch] lg:col-span-6 lg:col-start-4">{S.why.lede}</p>
-            <div className="mt-14 lg:col-span-9 lg:col-start-4"><ServicesV6 t={t.services} /></div>
+            <div className="mt-14 lg:col-span-9 lg:col-start-4"><ServicesV6 t={t.services} art={t.servicesArt} /></div>
           </div>
         </section>
 
@@ -126,7 +127,7 @@ export async function HomeV6({ l, fontClass = "" }: { l: string; fontClass?: str
               <h2 id="pg-title" className="h-sec max-w-[20ch]">{S.pricing.title} <span className="font-[300]">{S.pricing.light}</span></h2>
               {(!pricing.approved || t.pricing.mode === "quote") && <p role="note" className="mt-5 inline-block rounded-full bg-[var(--or-wash)] px-4 py-2 text-[14px] text-[#8F2C05]">{S.pricing.draft}</p>}
             </div>
-            <div className="mt-10 lg:col-span-12"><PricingV6 l={l} t={{ pricing: t.pricing }} /></div>
+            <div className="mt-10 min-w-0 lg:col-span-12"><PricingV6 l={l} t={{ pricing: t.pricing }} /></div>
           </div>
         </section>
 

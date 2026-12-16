@@ -14,11 +14,15 @@ export type Sample = {
   references: string[]; credit?: string;
   /** Languages the demo site itself is written in (default ["vi"]). The showroom pages around it are VI/EN/JA. */
   langs?: string[];
+  /** Position in the V6 hero reel (1 = first). Order alternates loud and calm palettes so no single sample dominates. */
+  hero?: number;
 };
 
 export const samples = data.samples as Sample[];
 export const live = samples.filter((s) => s.status === "live");
 export const featured = (() => { const f = live.filter((s) => s.featured); return f.length ? f : live; })();
+/** V6 hero reel: every sample with a `hero` position, in that order (falls back to `featured`). */
+export const heroReel = (() => { const h = live.filter((s) => s.hero).sort((a, b) => a.hero! - b.hero!); return h.length ? h : featured; })();
 export const newest = [...live].sort((a, b) => b.added.localeCompare(a.added));
 export const byCode = (code: string) => live.find((s) => s.code.toLowerCase() === code.toLowerCase());
 

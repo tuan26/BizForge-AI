@@ -119,6 +119,7 @@ export const en: V6Dict = {
     similarInterest: "Similar to {name}",
     cols: { code: "Code", name: "Sample", industry: "Industry", style: "Style", level: "Package" },
     view: "View",
+    filters: "Filters",
   },
   preview: {
     dialog: "Live preview of {name}",
@@ -154,6 +155,14 @@ export const en: V6Dict = {
     { t: "Designed for your brand", d: "Colours, type and layout follow your story. We do not reuse one template for every client." },
     { t: "One contact for everything technical", d: "Domain, hosting, security, backups. You focus on selling; BizForge handles the rest." },
   ],
+  servicesArt: {
+    booking: { title: "Book a visit", ok: "Hold this slot", toast: "New booking" },
+    search: { label: "Search results", title: "Lặng Spa · Book a treatment", ai: "AI assistants cite your website" },
+    speed: { label: "Speed measured before handover", mobile: "Mobile" },
+    cms: { field: "Opening hours", value: "9:00–21:00", photo: "Header photo", save: "Save" },
+    brand: { label: "Your own colours and type" },
+    tech: ["Domain", "Hosting", "SSL", "Backups"],
+  },
   faq: [
     ["Is the prototype free?", "We build the working prototype free of charge for businesses that are a good fit. You view it on your own phone, give feedback, and pay nothing until you like it."],
     ["How long does a website take?", "It depends on the package: Starter 3–5 days; L1 7–10 days; L2 10–15 days; L3 15–25 days; L4 by project. Timing starts once you approve the prototype and send all content."],
@@ -179,6 +188,23 @@ export const en: V6Dict = {
     note: "International quotes are prepared per project in USD and list exactly what is included.",
     quote: "Contact us for a quote",
     quoteSub: "Prepared per project",
+    compare: {
+      caption: "Compare packages at a glance",
+      scroll: "Swipe to see all 5 packages →",
+      price: "Price",
+      yes: "Yes",
+      no: "No",
+      quote: "On quote",
+      rows: [
+        { k: "Best for", v: { starter: "Freelancers, small shops", l1: "Spas, restaurants, consultants", l2: "Beauty and interior brands, creators", l3: "Furniture, manufacturing, premium products", l4: "Launches, campaigns" } },
+        { k: "Pages", v: { starter: "1–3", l1: "4–6", l2: "6–10", l3: "6–12", l4: "By project" } },
+        { k: "Timeline", v: { starter: "3–5 days", l1: "7–10 days", l2: "10–15 days", l3: "15–25 days", l4: "By project" } },
+        { k: "Design", v: { starter: "BizForge framework", l1: "Custom", l2: "Custom", l3: "Custom", l4: "By project" } },
+        { k: "Edit content yourself (CMS)", v: { starter: false, l1: true, l2: true, l3: true, l4: true } },
+        { k: "Storytelling motion", v: { starter: false, l1: false, l2: true, l3: true, l4: true } },
+        { k: "3D", v: { starter: false, l1: false, l2: false, l3: "1–2 experiences", l4: "Full page" } },
+      ],
+    },
     levels: {
       starter: { name: "Starter", summary: "A clean, polished website to look professional on Google.", bestFor: "Freelancers, small shops, experts just starting out", includes: ["Layout on the BizForge framework", "Responsive", "Basic technical SEO", "Contact form, chat button"], pages: "1–3 pages", delivery: "3–5 days" },
       l1: { name: "Premium Design", summary: "Your own art direction, refined typography, a layout with intent.", bestFor: "Spas, restaurants, personal brands, consultants", includes: ["Brand DNA and design direction", "4–6 pages", "CMS for content", "SEO/AEO/GEO technical foundation"], pages: "4–6 pages", delivery: "7–10 days" },

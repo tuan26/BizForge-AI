@@ -127,6 +127,7 @@ export const vi = {
     similarInterest: "Mẫu tương tự {name}",
     cols: { code: "Mã", name: "Tên mẫu", industry: "Ngành", style: "Phong cách", level: "Gói" },
     view: "Xem",
+    filters: "Bộ lọc",
   },
   preview: previewVi,
   process: {
@@ -144,6 +145,15 @@ export const vi = {
     m4: { title: "Bàn giao", rows: ["Kiểm thử máy tính, điện thoại", "Đo tốc độ tải trang", "Tài khoản đứng tên bạn"] },
   },
   services: benefits,
+  /** Words inside the six service illustrations (fictional examples, no real data). */
+  servicesArt: {
+    booking: { title: "Đặt lịch", ok: "Giữ lịch", toast: "Có lượt đặt mới" },
+    search: { label: "Kết quả tìm kiếm", title: "Lặng Spa · Đặt lịch liệu trình", ai: "Trợ lý AI trích dẫn website của bạn" },
+    speed: { label: "Đo tốc độ trước bàn giao", mobile: "Điện thoại" },
+    cms: { field: "Giờ mở cửa", value: "9:00–21:00", photo: "Ảnh đầu trang", save: "Lưu" },
+    brand: { label: "Màu và chữ của riêng bạn" },
+    tech: ["Tên miền", "Hosting", "SSL", "Sao lưu"],
+  },
   faq: [
     ["Bản thiết kế mẫu có mất phí không?", "Bản mẫu chạy thật được làm miễn phí với khách phù hợp. Bạn xem trên điện thoại của mình, góp ý, và chưa ưng thì chưa trả tiền."],
     ["Mất bao lâu để có website?", `Tuỳ gói: ${delivery}. Thời gian tính từ khi bạn duyệt bản mẫu và gửi đủ nội dung.`],
@@ -170,6 +180,24 @@ export const vi = {
     note: "Giảm giá nhiều năm chỉ áp dụng cho phí vận hành và phí thuê. Giá chưa gồm VAT (nếu có), tên miền và dịch vụ bên thứ ba.",
     quote: "Liên hệ để nhận báo giá",
     quoteSub: "",
+    /** Side-by-side comparison (values mirror each level's `includes` in src/config/pricing.ts; no new promises). */
+    compare: {
+      caption: "So sánh nhanh các gói",
+      scroll: "Vuốt ngang để xem đủ 5 gói →",
+      price: "Giá",
+      yes: "Có",
+      no: "Không",
+      quote: "Báo giá riêng",
+      rows: [
+        { k: "Hợp với", v: Object.fromEntries(pricing.levels.map((l) => [l.id, l.bestFor])) },
+        { k: "Số trang", v: Object.fromEntries(pricing.levels.map((l) => [l.id, l.pages])) },
+        { k: "Thời gian", v: Object.fromEntries(pricing.levels.map((l) => [l.id, l.delivery])) },
+        { k: "Thiết kế", v: { starter: "Bộ khung BizForge", l1: "Thiết kế riêng", l2: "Thiết kế riêng", l3: "Thiết kế riêng", l4: "Theo dự án" } },
+        { k: "Tự sửa nội dung (CMS)", v: { starter: false, l1: true, l2: true, l3: true, l4: true } },
+        { k: "Chuyển động kể chuyện", v: { starter: false, l1: false, l2: true, l3: true, l4: true } },
+        { k: "3D", v: { starter: false, l1: false, l2: false, l3: "1–2 trải nghiệm", l4: "Toàn trang" } },
+      ] as { k: string; v: Record<string, string | boolean> }[],
+    },
     levels: Object.fromEntries(pricing.levels.map((l) => [l.id, { name: l.name, summary: l.summary, bestFor: l.bestFor, includes: l.includes, pages: l.pages, delivery: l.delivery }])) as Record<string, { name: string; summary: string; bestFor: string; includes: string[]; pages: string; delivery: string }>,
   },
   contact: contactVi,

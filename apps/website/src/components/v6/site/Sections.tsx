@@ -1,10 +1,10 @@
-import { live } from "@/content/showroom";
+import { heroReel } from "@/content/showroom";
 import type { V6Dict } from "@/i18n/v6/util";
 import { Curl } from "./Curl";
 
 /* ---------------- Process: four steps side by side (desktop) / compact stack (mobile). No scroll-jacking. ---------------- */
 type PT = V6Dict["process"];
-const ex = live.find((x) => x.featured) ?? live[0];
+const ex = heroReel[0];
 
 function Mini({ i, t }: { i: number; t: PT }) {
   if (i === 0) return (
@@ -68,21 +68,67 @@ export function ProcessV6({ t }: { t: PT }) {
 export const ProcessHint = ({ t }: { t: PT }) => <p className="cap mt-4 md:hidden" aria-hidden>{t.hint}</p>;
 
 /* ---------------- Services: what the owner gets (approved V2/V3 copy), Swiss two-column index ---------------- */
-const icons = [
-  "M8 2v3M16 2v3M3.5 9h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5Z M8 14l2.5 2.5L16 11",
-  "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z M20.5 20.5 16 16",
-  "M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5Z M11 18.5h2",
-  "M4 20h4L19 9l-4-4L4 16v4Z M13.5 6.5l4 4",
-  "M12 3a9 9 0 1 0 0 18c1.2 0 1.5-.8 1.5-1.6 0-1.2-1-1.4-1-2.4s.8-1.5 2-1.5h2A3.5 3.5 0 0 0 21 12a9 9 0 0 0-9-9Z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01",
-  "M12 2.5 4.5 5.5v6c0 4.5 3.2 8.3 7.5 10 4.3-1.7 7.5-5.5 7.5-10v-6L12 2.5Z M9 12l2 2 4-4",
-];
-export function ServicesV6({ t }: { t: V6Dict["services"] }) {
+type Art = V6Dict["servicesArt"];
+const tick = <svg viewBox="0 0 24 24" aria-hidden className="size-2.5 fill-none stroke-current stroke-[3.5]"><path d="m5 12 5 5 9-10" /></svg>;
+/** V6.1: one small illustration per service (Founder: services needed visuals). Drawn in code, fictional example content. */
+function ServiceArt({ i, a }: { i: number; a: Art }) {
+  const box = "relative h-[132px] overflow-hidden rounded-[6px] bg-[var(--paper-2)] p-4 text-[12.5px] ring-1 ring-[var(--line)]";
+  if (i === 0) return (
+    <div className={box} aria-hidden>
+      <p className="font-medium">{a.booking.title}</p>
+      <div className="mt-2.5 flex gap-1.5">{["9:00", "10:30", "14:00", "16:30"].map((x, n) => <span key={x} className={`rounded-full px-2.5 py-1 tabular-nums ${n === 1 ? "bg-[var(--ink)] text-white" : "bg-white ring-1 ring-[var(--line-2)]"}`}>{x}</span>)}</div>
+      <span className="mt-3 inline-block rounded-full bg-[var(--or)] px-3 py-1.5 font-semibold">{a.booking.ok}</span>
+      <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 shadow-[0_6px_16px_-8px_rgba(14,14,12,.35)]"><i className="size-1.5 rounded-full bg-[var(--or)]" />{a.booking.toast}</span>
+    </div>
+  );
+  if (i === 1) return (
+    <div className={box} aria-hidden>
+      <p className="text-[var(--muted)]">{a.search.label}</p>
+      <div className="mt-2 rounded-[4px] bg-white p-2.5 ring-1 ring-[var(--line)]">
+        <p className="text-[11.5px] text-[var(--muted)]">lặng.concept</p>
+        <p className="mt-0.5 font-medium text-[#1A47B8]">{a.search.title}</p>
+        <div className="mt-1.5 h-1.5 w-11/12 rounded-full bg-[var(--line)]" />
+      </div>
+      <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 ring-1 ring-[var(--line-2)]"><svg viewBox="0 0 24 24" className="size-3 fill-[var(--or)]"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" /></svg>{a.search.ai}</p>
+    </div>
+  );
+  if (i === 2) return (
+    <div className={`${box} flex items-end gap-5`} aria-hidden>
+      <div className="h-[118px] w-[58px] shrink-0 translate-y-6 rounded-[12px] border-[4px] border-[var(--ink)] bg-white p-1.5"><div className="h-2 w-2/3 rounded bg-[var(--line-2)]" /><div className="mt-1.5 h-8 rounded bg-[var(--or-wash)]" /><div className="mt-1.5 h-1 rounded bg-[var(--line)]" /><div className="mt-1 h-1 w-4/5 rounded bg-[var(--line)]" /></div>
+      <div className="mb-1 flex-1">
+        <p className="text-[var(--muted)]">{a.speed.label}</p>
+        <svg viewBox="0 0 120 64" className="mt-1 h-[64px]"><path d="M10 58a50 50 0 0 1 100 0" fill="none" stroke="var(--line-2)" strokeWidth="9" strokeLinecap="round" /><path d="M10 58a50 50 0 0 1 88-32" fill="none" stroke="var(--ink)" strokeWidth="9" strokeLinecap="round" /><path d="M60 58 92 30" stroke="var(--or)" strokeWidth="3.5" strokeLinecap="round" /><circle cx="60" cy="58" r="5" fill="var(--ink)" /></svg>
+      </div>
+    </div>
+  );
+  if (i === 3) return (
+    <div className={box} aria-hidden>
+      <div className="flex gap-3">
+        <div className="flex-1"><p className="text-[var(--muted)]">{a.cms.field}</p><p className="mt-1 rounded-[4px] bg-white px-2.5 py-1.5 tabular-nums ring-2 ring-[var(--ink)]">{a.cms.value}<span className="ml-0.5 inline-block h-3.5 w-px translate-y-0.5 animate-pulse bg-[var(--ink)]" /></p></div>
+        <div className="w-[38%]"><p className="text-[var(--muted)]">{a.cms.photo}</p><div className="mt-1 h-[34px] rounded-[4px] bg-[linear-gradient(135deg,#E9DFD0,#C9B79C)]" /></div>
+      </div>
+      <span className="mt-3 inline-block rounded-full bg-[var(--ink)] px-3 py-1.5 font-medium text-white">{a.cms.save}</span>
+    </div>
+  );
+  if (i === 4) return (
+    <div className={`${box} flex items-center gap-4`} aria-hidden>
+      <span className="font-[family-name:var(--f-acc)] text-[64px] italic leading-none">Aa</span>
+      <div className="flex-1"><p className="text-[var(--muted)]">{a.brand.label}</p><div className="mt-2 flex">{["#0E0E0C", "#52705B", "#E9DFD0", "#FF5B1F", "#6C3BFF"].map((c) => <i key={c} className="-mr-2 size-8 rounded-full ring-2 ring-[var(--paper-2)]" style={{ background: c }} />)}</div></div>
+    </div>
+  );
   return (
-    <ul className="grid border-t border-[var(--ink)] md:grid-cols-2 md:gap-x-10">
+    <div className={`${box} grid grid-cols-2 content-center gap-2`} aria-hidden>
+      {a.tech.map((x) => <p key={x} className="flex items-center gap-2 rounded-[4px] bg-white px-2.5 py-2 ring-1 ring-[var(--line)]"><span className="grid size-4 place-items-center rounded-full bg-[var(--ink)] text-white">{tick}</span>{x}</p>)}
+    </div>
+  );
+}
+export function ServicesV6({ t, art }: { t: V6Dict["services"]; art: Art }) {
+  return (
+    <ul className="grid gap-x-10 gap-y-12 border-t border-[var(--ink)] pt-10 md:grid-cols-2">
       {t.map((b, i) => (
-        <li key={b.t} className="grid grid-cols-[40px_1fr] gap-x-4 border-b border-[var(--line)] py-6">
-          <svg viewBox="0 0 24 24" aria-hidden className="mt-1 size-6 fill-none stroke-[var(--ink)] stroke-[1.5] [stroke-linecap:round] [stroke-linejoin:round]"><path d={icons[i % icons.length]} /></svg>
-          <div><h3 className="h-card !text-[1.2rem]">{b.t}</h3><p className="mt-1.5 max-w-[46ch] text-[15px] text-[var(--ink-2)]">{b.d}</p></div>
+        <li key={b.t}>
+          <ServiceArt i={i} a={art} />
+          <h3 className="h-card mt-5 !text-[1.2rem]">{b.t}</h3><p className="mt-1.5 max-w-[46ch] text-[15px] text-[var(--ink-2)]">{b.d}</p>
         </li>
       ))}
     </ul>
