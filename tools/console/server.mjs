@@ -46,7 +46,7 @@ function prospects(scanId) {
       founder_check: st.founder_check ?? r.founder_check ?? "", chosen_samples: st.chosen_samples ?? [], history: st.history ?? [],
       evidence: ev[r.prospect_id]?.evidence ?? [], audit: audit && { host, ...audit.row, _detail: undefined, issues: audit.row?._detail?.issues?.map((i) => i.text) ?? [] },
       proposal: existsSync(join(dir, "proposals", r.prospect_id + ".md")), offer: existsSync(join(dir, "proposals", r.prospect_id + ".client.html")),
-      offer_pdf: existsSync(join(dir, "proposals", r.prospect_id + ".client.pdf")) };
+      offer_pdf: existsSync(join(dir, "proposals", r.prospect_id + ".client.pdf")), prototype: readJson(join(dir, "prototypes", r.prospect_id, "prototype.json"), null) };
   });
 }
 
@@ -232,6 +232,20 @@ const server = createServer(async (req, res) => {
     if ((m = path.match(/^\/api\/scans\/([^/]+)\/offers\/([^/]+)\.(html|pdf)$/)) && safeId(m[1]) && safeId(m[2])) {
       const f = join(SCANS, m[1], "proposals", `${m[2]}.client.${m[3]}`); if (!existsSync(f)) return send(res, 404, { error: "chưa có" });
       return send(res, 200, readFileSync(f), m[3] === "pdf" ? "application/pdf" : TYPES[".html"], m[3] === "pdf" ? { "content-disposition": `inline; filename="${m[2]}-de-xuat.pdf"` } : { "content-security-policy": "default-src 'none'; img-src data:; style-src 'unsafe-inline'" });
+    }
+    if (path === "/api/jobs/prototype" && req.method === "POST") { // personalised demo from a concept sample (tools/scan/prototype.mjs)
+      const b = await body(req); if (!safeId(b.scan) || !safeId(b.id)) return bad(res, "id");
+      if (!catalog().some((s) => s.code === b.sample && s.status === "live" && s.href.startsWith("/vi/concepts/"))) return bad(res, "Mẫu không hợp lệ");
+      const brand = String(b.brand ?? "").trim(); if (brand.length > 40 || /[\u0000-\u001f<>]/.test(brand)) return bad(res, "Tên ngắn tối đa 40 ký tự");
+      if (b.accent && !/^#[0-9a-f]{6}$/i.test(b.accent)) return bad(res, "Màu không hợp lệ");
+      const args = [join(SCANS, b.scan, "prospects.csv"), "--id", b.id, "--sample", b.sample, ...(brand ? ["--brand", brand] : []), ...(b.accent ? ["--accent", b.accent] : [])];
+      return send(res, 200, run("prototype", "prototype.mjs", args, `Bản demo ${b.id} (${b.sample})`));
+    }
+    if ((m = path.match(/^\/files\/proto\/([^/]+)\/([^/]+)\/(desktop|mobile|desktop-full|mobile-full)\.jpg$/)) && safeId(m[1]) && safeId(m[2])) {
+      const f = join(SCANS, m[1], "prototypes", m[2], m[3] + ".jpg"); return existsSync(f) ? send(res, 200, readFileSync(f), TYPES[".jpg"]) : send(res, 404, "not found", "text/plain");
+    }
+    if ((m = path.match(/^\/files\/proto\/([^/]+)\/([^/]+)\/demo\.mhtml$/)) && safeId(m[1]) && safeId(m[2])) { // download: open in Chrome/Edge
+      const f = join(SCANS, m[1], "prototypes", m[2], "demo.mhtml"); return existsSync(f) ? send(res, 200, readFileSync(f), "multipart/related", { "content-disposition": `attachment; filename="${m[2]}-demo.mhtml"` }) : send(res, 404, "not found", "text/plain");
     }
     if ((m = path.match(/^\/api\/jobs\/(\d+)$/))) { const j = jobs.get(m[1]); return j ? send(res, 200, j) : send(res, 404, { error: "no job" }); }
     if (path === "/api/jobs") return send(res, 200, [...jobs.values()].reverse().map(({ log, ...j }) => ({ ...j, last: log.at(-1) })));

@@ -147,6 +147,13 @@ async function openDrawer(key, redraw) {
   <div class="chips">${live.map((s) => `<label class="check pill"><input type="checkbox" value="${esc(s.code)}" ${(chosen.length ? chosen : p.suggested.slice(0, 2)).includes(s.code) ? "checked" : ""}> ${esc(s.name)}${p.suggested.includes(s.code) ? " ★" : ""}</label>`).join("")}</div>
   <div class="bar" style="margin-top:8px"><button id="saveSamples">Lưu lựa chọn mẫu</button><button id="propose" class="primary">Tạo đề xuất</button>${p.proposal ? `<button id="viewProp">Xem đề xuất</button>` : ""}</div>
   <div id="prop"></div>
+  <h2>Bản demo cho khách (prototype)</h2><p class="small mute">Dựng nhanh một mẫu concept với tên và màu của khách, chụp màn hình máy tính và điện thoại. Chỉ lưu trên máy này; nội dung, giá, ảnh vẫn là minh hoạ và có nhãn “Bản demo đề xuất”.</p>
+  <form id="protoForm" class="form2">
+    <label>Mẫu <select name="sample">${live.filter((s) => s.href.startsWith("/vi/concepts/")).map((s) => `<option value="${esc(s.code)}" ${(p.prototype?.sample ?? (chosen[0] || p.suggested[0])) === s.code ? "selected" : ""}>${esc(s.name)} · ${esc(s.industry)}</option>`).join("")}</select></label>
+    <label>Tên hiển thị <input name="brand" maxlength="40" value="${esc(p.prototype?.brand ?? "")}" placeholder="Để trống: tự rút gọn từ tên"></label>
+    <fieldset class="accent"><legend>Màu chính</legend><label class="check"><input type="checkbox" name="useAccent" ${p.prototype?.accent ? "checked" : ""}> Đổi màu</label><input type="color" name="accent" value="${esc(p.prototype?.accent ?? "#8A3B12")}" aria-label="Chọn màu chính"></fieldset>
+    <div class="bar" style="align-self:end;margin:0"><button class="primary">Tạo bản demo</button></div></form>
+  <div id="protoOut">${protoOut(p)}</div>
   <h2>Bản gửi khách</h2><p class="small mute">1–2 trang A4 (HTML + PDF), không có giá, không có điểm nội bộ. Mặc định là bản nháp có chữ “BẢN NHÁP”; bản chính thức cần thông tin liên hệ trong <code>data/console/contact.json</code>.</p>
   <div class="bar"><button id="offer">Tạo bản nháp</button><button id="offerFinal">Tạo bản chính thức</button><span id="offerLinks">${offerLinks(p)}</span></div>
   <h2>Bán hàng</h2><div class="bar"><label>Giai đoạn <select id="stage">${Object.entries(L.stage).map(([k, v]) => `<option value="${k}" ${p.pipeline_stage === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
@@ -164,6 +171,11 @@ async function openDrawer(key, redraw) {
   const showProp = async () => { $("#prop").innerHTML = `<div class="md">${esc(await api(`/api/scans/${encodeURIComponent(p.scan)}/proposals/${encodeURIComponent(p.prospect_id)}`))}</div><p class="small mute">Bản nháp để Founder đọc và sửa. Không tự gửi cho khách.</p>`; };
   $("#viewProp") && ($("#viewProp").onclick = showProp);
   const offer = async (final) => { await save({ chosen_samples: picked() }, "Đang tạo bản gửi khách"); watch(await api("/api/jobs/offer", { scan: p.scan, id: p.prospect_id, final }), async (j) => { if (j.status === "done") { await loadRows(); Object.assign(p, S.rows.find((r) => r.key === key) ?? {}); $("#offerLinks").innerHTML = offerLinks(p); } }); };
+  $("#protoForm").onsubmit = async (e) => { e.preventDefault(); const f = new FormData(e.target);
+    watch(await api("/api/jobs/prototype", { scan: p.scan, id: p.prospect_id, sample: f.get("sample"), brand: f.get("brand"), accent: f.get("useAccent") ? f.get("accent") : "" }),
+      async (j) => { if (j.status === "done") { await loadRows(); Object.assign(p, S.rows.find((r) => r.key === key) ?? {}); $("#protoOut").innerHTML = protoOut(p); bindProto(); } }); };
+  const bindProto = () => $("#protoReady") && ($("#protoReady").onclick = async () => { await save({ pipeline_stage: "PROTOTYPE_READY" }, "Đã chuyển sang “Có bản mẫu”"); await loadRows(); openDrawer(key, redraw); });
+  bindProto();
   $("#offer").onclick = () => offer(false); $("#offerFinal").onclick = () => offer(true);
   $("#analyze") && ($("#analyze").onclick = async () => watch(await api("/api/jobs/analyze", { url: safeUrl(p.website_url) }), async (j) => { if (j.status === "done") { await loadRows(); openDrawer(key, redraw); } }));
   // Send the date only if the Founder changed it, so the server can apply its default (stage change → auto follow-up date).
@@ -171,6 +183,12 @@ async function openDrawer(key, redraw) {
   $("#logBtn").onclick = async () => { const t = $("#logTxt").value.trim(); if (!t) return; await save({ log: t }, "Đã ghi"); openDrawer(key, redraw); };
   redraw?.();
 }
+const protoOut = (p) => { const t = p.prototype; if (!t) return ""; const u = `/files/proto/${encodeURIComponent(p.scan)}/${encodeURIComponent(p.prospect_id)}`, v = Date.parse(t.generated_at) || 0;
+  return `<div class="proto"><img src="${u}/desktop.jpg?v=${v}" alt="Bản demo trên máy tính"><img src="${u}/mobile.jpg?v=${v}" alt="Bản demo trên điện thoại"></div>
+  <p class="small">“${esc(t.brand)}” từ mẫu ${esc(t.sample_name)} · ${esc(new Date(t.generated_at).toLocaleString("vi-VN"))} · thay ${t.replaced.names} lần tên${t.accent ? `, màu chính → <span class="swatch" style="background:${esc(t.accent)}"></span> ${esc(t.accent)}` : ""}</p>
+  ${t.warnings.length ? `<ul class="reasons small warn">${t.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
+  <div class="bar"><a href="${u}/desktop-full.jpg?v=${v}" target="_blank" rel="noopener">Cả trang (máy tính)</a><a href="${u}/mobile-full.jpg?v=${v}" target="_blank" rel="noopener">Cả trang (điện thoại)</a><a href="${u}/demo.mhtml" download>Tải bản xem được (.mhtml)</a>
+  ${p.pipeline_stage !== "PROTOTYPE_READY" ? `<button id="protoReady" type="button">Chuyển sang “Có bản mẫu”</button>` : ""}</div>`; };
 const offerLinks = (p) => { const u = `/api/scans/${encodeURIComponent(p.scan)}/offers/${encodeURIComponent(p.prospect_id)}`; return p.offer ? `<a href="${u}.html" target="_blank" rel="noopener">Xem HTML</a>${p.offer_pdf ? ` · <a href="${u}.pdf" target="_blank" rel="noopener">Mở PDF</a>` : ""}` : ""; };
 function closeDrawer() { const d = $("#drawer"); if (!d.hidden) { d.hidden = true; const k = S.sel; S.sel = null; document.querySelector(`tr[data-key="${CSS.escape(k ?? "")}"]`)?.classList.remove("sel"); } }
 addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });

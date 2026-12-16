@@ -81,13 +81,17 @@ for (const p of rows) {
   const host = domainKey(p.website_url), adir = host && join(auditsDir, host);
   const raw = adir && existsSync(join(adir, "audit.json")) ? readJson(join(adir, "audit.json"), null) : null;
   const audit = raw && { host, audited_at: raw.row?.audited_at, issues: (raw.row?._detail?.issues ?? []).map((i) => i.text) };
-  const samples = (chosen ? catalog.filter((s) => chosen.split(",").includes(s.code)) : pickSamples(catalog, p.industry, 2)).slice(0, 2);
+  const pdir = join(dirname(file), "prototypes", p.prospect_id), proto = readJson(join(pdir, "prototype.json"), null);
+  const samples = (chosen ? catalog.filter((s) => chosen.split(",").includes(s.code)) : pickSamples(catalog, p.industry, 3)).filter((s) => s.code !== proto?.sample).slice(0, proto ? 1 : 2);
   const sampleHtml = samples.map((s) => {
     const url = PUBLIC.test(s.href) ? PREVIEW + s.href : ""; const img = dataUri(join(ROOT, "apps/website/public", s.shots.desktop), "image/webp");
     return `<figure>${img ? `<img src="${img}" alt="Ảnh chụp mẫu ${esc(s.name)}">` : ""}<figcaption><b>${esc(s.name)}</b> · ${esc(s.industry)} · ${esc(s.style)}<br>
       <span class="mute">${s.kind === "licensed-template" ? "Template có giấy phép, BizForge tuỳ biến." : "Bản concept do BizForge thiết kế, thương hiệu hư cấu, không phải khách hàng thật."}</span>
       ${url ? `<br><a href="${esc(url)}">${esc(url.replace(/^https:\/\//, ""))}</a>` : ""}</figcaption></figure>`;
   }).join("");
+  // Personalised demo from prototype.mjs, if the Founder made one: shown first, labelled as a quick sketch.
+  const protoHtml = proto ? `<section class="keep"><h2>Phác thảo nhanh cho ${esc(proto.brand)}</h2><p class="lead">Dựng từ mẫu ${esc(proto.sample_name)} với tên${proto.accent ? " và màu" : ""} của ${esc(p.name)}, để anh/chị hình dung. Nội dung, giá và hình ảnh trong ảnh là minh hoạ; website thật sẽ làm theo thông tin của anh/chị.</p>
+    <div class="proto"><img src="${dataUri(join(pdir, "desktop.jpg"), "image/jpeg")}" alt="Phác thảo trên máy tính"><img src="${dataUri(join(pdir, "mobile.jpg"), "image/jpeg")}" alt="Phác thảo trên điện thoại"></div></section>` : "";
   const shots = audit ? ["desktop", "mobile"].map((k) => dataUri(join(adir, `${k}.jpg`), "image/jpeg")).filter(Boolean) : [];
 
   const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đề xuất website · ${esc(p.name)}</title>
@@ -102,7 +106,8 @@ h1{font-size:19pt;line-height:1.2;margin:0 0 4px;color:#111827}h2{font-size:12.5
 body.is-draft::before{content:"BẢN NHÁP";position:fixed;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:88pt;font-weight:800;color:rgba(220,38,38,.07);z-index:-1;white-space:nowrap}
 .miss{color:#b91c1c;background:#fee2e2;padding:0 4px;border-radius:3px}
 .shots{display:flex;gap:8px;margin:8px 0;align-items:flex-start}.shots img{border:1px solid #e5e7eb;border-radius:4px;max-height:52mm;width:auto;max-width:100%}
-.samples{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0;break-inside:avoid}figure img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid #e5e7eb;border-radius:6px}
+.proto{display:grid;grid-template-columns:3.2fr 1fr;gap:10px;align-items:start;break-inside:avoid}.proto img{width:100%;border:1px solid #e5e7eb;border-radius:6px}
+.keep{break-inside:avoid}.samples{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0;break-inside:avoid}figure img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid #e5e7eb;border-radius:6px}
 figcaption{font-size:9pt;margin-top:4px}a{color:#c2410c;word-break:break-all}.mute{color:#6b7280}
 .box{background:#fff7ed;border-radius:8px;padding:10px 12px;break-inside:avoid}ol{margin:0;padding-left:18px}
 .note{font-size:8.5pt;color:#6b7280;margin-top:14px}footer{margin-top:16px;border-top:1px solid #e5e7eb;padding-top:8px;font-size:9pt;color:#374151}
@@ -115,7 +120,8 @@ ${final ? "" : `<div class="draft"><b>Bản nháp nội bộ.</b> Founder kiểm
 <h2>Điều chúng tôi quan sát được</h2><ul>${observations(p, audit).map((o) => `<li>${o}</li>`).join("")}</ul>
 ${shots.length ? `<div class="shots">${shots.map((s, i) => `<img src="${s}" alt="${i ? "Điện thoại" : "Máy tính"}: ảnh chụp website hiện tại">`).join("")}</div>` : ""}
 <h2>Hướng đề xuất</h2><ul>${ideas(p, fit).map((o) => `<li>${o}</li>`).join("")}</ul>
-${samples.length ? `<h2>Mẫu tham khảo</h2><p class="lead">Để anh/chị hình dung phong cách. Website thật sẽ làm theo thương hiệu, màu sắc và nội dung của ${esc(p.name)}.</p><div class="samples">${sampleHtml}</div>` : ""}
+${protoHtml}
+${samples.length ? `<section class="keep"><h2>${proto ? "Mẫu tham khảo khác" : "Mẫu tham khảo"}</h2><p class="lead">Để anh/chị hình dung phong cách. Website thật sẽ làm theo thương hiệu, màu sắc và nội dung của ${esc(p.name)}.</p><div class="samples">${sampleHtml}</div></section>` : ""}
 <h2>Gói gợi ý và chi phí</h2><div class="box">Gói gợi ý ban đầu: <b>${esc(fit[0])}</b>. Chi phí BizForge báo sau khi trao đổi nhu cầu cụ thể (số trang, chức năng, ngôn ngữ). Báo giá gửi bằng văn bản trước khi anh/chị quyết định.</div>
 <h2>Bước tiếp theo</h2><ol><li>Trao đổi ngắn 15–20 phút (gọi hoặc gặp) để hiểu nhu cầu.</li><li>BizForge gửi phạm vi công việc và báo giá.</li><li>Anh/chị quyết định. Không có ràng buộc nào trước khi ký.</li></ol>
 <p class="note">Quan sát dựa trên thông tin công khai tại ngày ${esc(dateVi)}; có thể chưa đầy đủ. BizForge không cam kết thứ hạng trên Google hay việc được công cụ AI giới thiệu. Nếu anh/chị không muốn nhận thêm thông tin, chỉ cần báo lại, chúng tôi sẽ không liên hệ nữa.</p>

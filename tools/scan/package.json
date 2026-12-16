@@ -9,6 +9,7 @@
     "scan": "node scan.mjs",
     "proposal": "node proposal.mjs",
     "offer": "node offer.mjs",
+    "prototype": "node prototype.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {

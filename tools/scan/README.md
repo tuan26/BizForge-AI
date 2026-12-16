@@ -9,6 +9,7 @@ cd tools/scan && npm install
 node scan.mjs --industry nha-hang --area "Hoàn Kiếm, Hà Nội" --limit 100 --check-web   # quét OSM (miễn phí)
 node scan.mjs --industry spa --provider csv --file danh-sach-tay.csv                       # nhập tay
 node proposal.mjs ../../data/scans/<run>/prospects.csv --top 5                             # bản nháp đề xuất nội bộ
+node prototype.mjs ../../data/scans/<run>/prospects.csv --id P-1 --sample BF-FOOD-001 [--brand "Tên"] [--accent #8A3B12]  # bản demo theo tên/màu khách
 node offer.mjs ../../data/scans/<run>/prospects.csv --ids P-1 [--final]                  # bản gửi khách HTML + PDF (cần data/console/contact.json cho --final)
 node analyze.mjs https://website-khach.vn                   # audit 1 website
 node analyze.mjs --csv danh-sach.csv                         # audit theo danh sách (cột website_url, prospect_id)
