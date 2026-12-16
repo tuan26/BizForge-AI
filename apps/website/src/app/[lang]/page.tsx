@@ -1,4 +1,4 @@
-import { lang } from "next/root-params";
+import { lang } from "@/lib/root-lang";
 import { site } from "@/config/site";
 import { getDictionary } from "@/lib/i18n";
 import { Section } from "@/components/ui/Section";

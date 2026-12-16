@@ -1,0 +1,37 @@
+/** Vietnamese UI strings shared with V5 components (client-safe: no config imports). Part of the V6 dictionary. */
+export const previewVi = {
+  dialog: "Xem trực tiếp {name}",
+  close: "Đóng",
+  detail: "Chi tiết",
+  tab: "Mở tab",
+  frame: "Bản chạy thật của mẫu {name}",
+  desktop: "Máy tính",
+  mobile: "Điện thoại",
+  full: "Mở toàn màn hình",
+  note: "Bản chạy thật, bấm và cuộn được ngay trong khung. Thương hiệu giả định (Concept), dữ liệu mẫu.",
+  demoLang: "Ngôn ngữ của website demo: {x}.",
+};
+
+export const contactVi = {
+  errName: "Nhập tên để BizForge biết gọi bạn là gì.",
+  errChannel: "Cần Zalo, số điện thoại hoặc email để gửi bản mẫu.",
+  errConsent: "Cần đồng ý để BizForge được liên hệ.",
+  ok: "Đã nhận. BizForge sẽ liên hệ lại với bạn trong giờ làm việc.",
+  interest: "Mẫu quan tâm:",
+  clearInterest: "Bỏ chọn mẫu",
+  name: "Tên của bạn",
+  business: "Tên doanh nghiệp",
+  industry: "Lĩnh vực kinh doanh",
+  industryPh: "Chọn lĩnh vực",
+  other: "Khác",
+  channel: "Zalo, số điện thoại hoặc email",
+  link: "Website hoặc fanpage hiện tại",
+  linkPh: "facebook.com/… hoặc tenmien.vn",
+  optional: "(không bắt buộc)",
+  message: "Bạn muốn website giúp gì?",
+  consent: "Tôi đồng ý để BizForge liên hệ về yêu cầu này.",
+  sending: "Đang gửi…",
+  submit: "Nhận bản thiết kế mẫu miễn phí",
+  preview: "Đây là bản xem trước: form chưa kết nối nên thông tin chưa được gửi.",
+  error: "Chưa gửi được. Thử lại sau ít phút.",
+};

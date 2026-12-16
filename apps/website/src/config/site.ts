@@ -10,8 +10,8 @@ export const site = {
   /** Set to true only after the Founder confirms production launch. */
   indexable: process.env.NEXT_PUBLIC_INDEXABLE === "true",
   slogan: { intl: "Build Fast. Grow Smart.", vi: "Website khác biệt. Kinh doanh bứt phá.", sales: "Trải nghiệm trước. Quyết định sau." },
-  locales: ["vi"] as const,
-  plannedLocales: ["ja", "en"] as const,
+  /** URL languages. Only V6 has EN/JA; older previews and concepts are Vietnamese-only (src/lib/vi-only.ts). */
+  locales: ["vi", "en", "ja"] as const,
   defaultLocale: "vi" as const,
   contact: {
     zalo: null as string | null,

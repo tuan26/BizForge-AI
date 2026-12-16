@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { lang } from "next/root-params";
+import { lang } from "@/lib/root-lang";
 import { display, body } from "@/components/v5/fonts";
 import { V5Header, V5Footer } from "@/components/v5/Shell";
 import { DetailPreview } from "@/components/v5/DetailPreview";

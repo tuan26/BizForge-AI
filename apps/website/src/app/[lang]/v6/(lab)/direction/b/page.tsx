@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { lang } from "next/root-params";
+import { lang } from "@/lib/root-lang";
 import { DirB } from "@/components/v6/direction/DirB";
 import { DirNav } from "@/components/v6/direction/DirNav";
 import { dBvp,dFraunces } from "@/components/v6/direction/fonts";

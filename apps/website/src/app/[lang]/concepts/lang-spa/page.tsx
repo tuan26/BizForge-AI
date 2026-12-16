@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { lang } from "next/root-params";
+import { lang } from "@/lib/root-lang";
 import { langSerif, langSans } from "./fonts";
 import { Photo } from "@/components/concepts/Photo";
 import { Reveal } from "@/components/concepts/Reveal";

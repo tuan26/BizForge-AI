@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { lang } from "next/root-params";
+import { lang } from "@/lib/root-lang";
 import { TypeLab } from "@/components/v6/TypeLab";
 import { OPTS } from "@/components/v6/opts";
 

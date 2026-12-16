@@ -4,6 +4,7 @@ import { animate, useMotionValue, useReducedMotion } from "motion/react";
 import { featured, type Sample } from "@/content/showroom";
 import { registerInterest } from "@/components/v4/interest";
 import { IconOpen } from "@/components/v4/icons";
+import { fmt, tr, type V6Dict } from "@/i18n/v6/util";
 
 /**
  * Hero A+C: running samples on a concave CSS-3D wall around the visitor (A: depth, parallax) that the visitor
@@ -23,7 +24,8 @@ const place = (d: number) => {
   };
 };
 
-export function StageV6({ items = featured, l }: { items?: Sample[]; l: string }) {
+export function StageV6({ items = featured, l, t }: { items?: Sample[]; l: string; t: Pick<V6Dict, "stage" | "vocab" | "showroom"> }) {
+  const T = t.stage, L = (x: string) => tr(t, x);
   const n = items.length;
   const reduce = useReducedMotion();
   const pos = useMotionValue(0);
@@ -75,7 +77,7 @@ export function StageV6({ items = featured, l }: { items?: Sample[]; l: string }
   const s = items[active];
   return (
     <div onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
-      <div role="region" aria-roledescription="carousel" aria-label="Mẫu website chạy thật" tabIndex={0}
+      <div role="region" aria-roledescription="carousel" aria-label={T.region} tabIndex={0}
         onKeyDown={(e) => { if (e.key === "ArrowRight") { setTouched(true); go(active + 1); } if (e.key === "ArrowLeft") { setTouched(true); go(active - 1); } }}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
         className="relative h-[calc(var(--w)*0.78)] cursor-grab touch-pan-y select-none overflow-x-clip [--w:min(84vw,900px)] active:cursor-grabbing md:h-[calc(var(--w)*0.74)]"
@@ -89,7 +91,7 @@ export function StageV6({ items = featured, l }: { items?: Sample[]; l: string }
                   <div ref={(el) => { dims.current[i] = el; }} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-white" style={{ opacity: Math.min(0.42, Math.abs(wrap(i, n)) * 0.3) }} />
                   <div className="flex items-center gap-1.5 border-b border-[#EEEDE8] px-3 py-2" aria-hidden>{[0, 1, 2].map((d) => <i key={d} className="size-[7px] rounded-full bg-[#DEDDD7]" />)}<span className="ml-3 truncate text-[11px] text-[#6B6B65]">{x.name.toLowerCase().replace(/\s+/g, "")}.concept</span></div>
                   {/* eslint-disable-next-line @next/next/no-img-element -- static preview export, pre-sized webp */}
-                  <img src={x.shots.desktop} alt={i === active ? `Website concept ${x.name}, ngành ${x.industry}` : ""} draggable={false}
+                  <img src={x.shots.desktop} alt={i === active ? fmt(T.alt, { name: x.name, industry: L(x.industry) }) : ""} draggable={false}
                     className="aspect-[16/10] w-full object-cover object-top" loading={i < 2 || i === n - 1 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async" />
                 </div>
                 <div className={`absolute -bottom-[6%] right-[-3%] w-[21%] overflow-hidden rounded-[16px] bg-[#0E0E0C] p-[4px] shadow-[0_30px_50px_-20px_rgba(14,14,12,.6)] transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`} style={{ transform: "translateZ(70px)" }}>
@@ -104,24 +106,24 @@ export function StageV6({ items = featured, l }: { items?: Sample[]; l: string }
 
       <div className="mx-auto mt-8 flex max-w-[1440px] flex-col gap-6 px-5 md:px-10 lg:flex-row lg:items-end lg:justify-between">
         <div aria-live="polite">
-          <p className="idx">{s.code} · {s.industry} · Concept</p>
+          <p className="idx">{s.code} · {L(s.industry)} · {t.showroom.badge[s.kind]}</p>
           <p className="h-sub mt-1 !text-[clamp(1.6rem,2.6vw,2.25rem)]">{s.name}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a href={s.href} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#2a2a27]">Mở website<IconOpen /></a>
-            <a href={`/${l}/v6/mau/${s.code}`} className="rounded-full px-5 py-3 text-[15px] font-medium ring-1 ring-[var(--line-2)] transition-colors hover:bg-[var(--paper-2)]">Chi tiết mẫu</a>
-            <button type="button" onClick={() => registerInterest(s.name)} className="rounded-full px-5 py-3 text-[15px] font-medium underline decoration-[var(--or)] decoration-2 underline-offset-[6px] hover:decoration-[var(--ink)]">Đăng ký thiết kế tương tự</button>
+            <a href={s.href} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#2a2a27]">{T.open}<IconOpen /></a>
+            <a href={`/${l}/v6/mau/${s.code}`} className="rounded-full px-5 py-3 text-[15px] font-medium ring-1 ring-[var(--line-2)] transition-colors hover:bg-[var(--paper-2)]">{T.detail}</a>
+            <button type="button" onClick={() => registerInterest(s.name)} className="rounded-full px-5 py-3 text-[15px] font-medium underline decoration-[var(--or)] decoration-2 underline-offset-[6px] hover:decoration-[var(--ink)]">{T.similar}</button>
           </div>
         </div>
         <div className="flex flex-col gap-3 lg:items-end">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Chọn ngành">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={T.industries}>
             {industries.map(([ind, i]) => (
               <button key={ind} type="button" aria-pressed={s.industry === ind} onClick={() => { setTouched(true); go(i); }}
-                className={`min-h-11 rounded-full px-4 text-[14px] transition-colors ${s.industry === ind ? "bg-[var(--or)] text-[var(--ink)]" : "bg-[var(--paper-2)] text-[var(--ink-2)] hover:bg-[var(--line)]"}`}>{ind}</button>
+                className={`min-h-11 rounded-full px-4 text-[14px] transition-colors ${s.industry === ind ? "bg-[var(--or)] text-[var(--ink)]" : "bg-[var(--paper-2)] text-[var(--ink-2)] hover:bg-[var(--line)]"}`}>{L(ind)}</button>
             ))}
           </div>
           <div className="flex items-center gap-2">
-            <span className="mr-2 text-[14px] text-[var(--muted)]"><span className="tnum">{active + 1} / {n}</span><span className="hidden sm:inline"> · kéo hoặc dùng phím mũi tên</span></span>
-            {[["Mẫu trước", -1, "m15 6-6 6 6 6"], ["Mẫu sau", 1, "m9 6 6 6-6 6"]].map(([t, d, p]) => (
+            <span className="mr-2 text-[14px] text-[var(--muted)]"><span className="tnum">{active + 1} / {n}</span><span className="hidden sm:inline"> · {T.hint}</span></span>
+            {[[T.prev, -1, "m15 6-6 6 6 6"], [T.next, 1, "m9 6 6 6-6 6"]].map(([t, d, p]) => (
               <button key={t as string} type="button" onClick={() => { setTouched(true); go(active + (d as number)); }} className="grid size-12 place-items-center rounded-full ring-1 ring-[var(--line-2)] transition-colors hover:bg-[var(--ink)] hover:text-white">
                 <span className="sr-only">{t}</span><svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-none stroke-current stroke-[1.8]"><path d={p as string} /></svg>
               </button>

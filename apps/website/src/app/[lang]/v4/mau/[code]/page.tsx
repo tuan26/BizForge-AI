@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { lang } from "next/root-params";
+import { lang } from "@/lib/root-lang";
 import { interTight } from "@/components/lab/fonts";
 import { V4Header, V4Footer } from "@/components/v4/Shell";
 import { Frame } from "@/components/v4/Frame";

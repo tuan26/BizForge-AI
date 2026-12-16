@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { lang } from "next/root-params";
+import { lang } from "@/lib/root-lang";
 import { gomSerif, gomSans } from "./fonts";
 import { GomLamPage } from "@/components/concepts/gom/GomLamPage";
 import { ConceptBadge } from "@/components/concepts/ConceptBadge";

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { lang } from "next/root-params";
+import { lang } from "@/lib/root-lang";
 import { bricolage, bvp } from "../v2/fonts";
 import { LogoV3, Mark } from "@/components/v3/Logo";
 import { HeroStage } from "@/components/v3/HeroStage";

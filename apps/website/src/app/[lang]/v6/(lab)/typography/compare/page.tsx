@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { lang } from "next/root-params";
+import { lang } from "@/lib/root-lang";
 import { OPTS } from "@/components/v6/opts";
 
 export const metadata: Metadata = { title: "V6 · So sánh nhanh typography", robots: { index: false, follow: false } };

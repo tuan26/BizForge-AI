@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { lang } from "next/root-params";
+import { lang } from "@/lib/root-lang";
 import { hatSans, hatHand } from "./fonts";
 import { HatChuPage } from "@/components/concepts/hatchu/HatChuPage";
 import { ConceptBadge } from "@/components/concepts/ConceptBadge";

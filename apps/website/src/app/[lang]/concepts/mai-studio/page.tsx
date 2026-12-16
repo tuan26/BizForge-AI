@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { lang } from "next/root-params";
+import { lang } from "@/lib/root-lang";
 import { maiSans, maiMono } from "./fonts";
 import { MaiPage } from "@/components/concepts/mai/MaiPage";
 import { ConceptBadge } from "@/components/concepts/ConceptBadge";

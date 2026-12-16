@@ -12,6 +12,8 @@ export type Sample = {
   functions: string[]; feel: string[]; summary: string; href: string; shots: { desktop: string; mobile: string };
   palette: string[]; type: string; tech: string[]; status: "live" | "draft"; featured?: boolean; added: string;
   references: string[]; credit?: string;
+  /** Languages the demo site itself is written in (default ["vi"]). The showroom pages around it are VI/EN/JA. */
+  langs?: string[];
 };
 
 export const samples = data.samples as Sample[];
