@@ -825,6 +825,403 @@
       "featured": false,
       "added": "2026-12-17",
       "references": []
+    },
+    {
+      "code": "BF-AUTO-001",
+      "slug": "gara-ben",
+      "name": "Gara Bền",
+      "kind": "concept",
+      "industry": "Ô tô & xe máy",
+      "style": "Industrial Dark",
+      "level": "l1",
+      "functions": [
+        "Tính giá tức thì",
+        "Đặt lịch hẹn",
+        "Bảng giá dịch vụ"
+      ],
+      "feel": [
+        "Chuyên nghiệp, tin cậy",
+        "Táo bạo, nổi bật"
+      ],
+      "summary": "Xưởng bảo dưỡng ô tô: chọn loại xe và hạng mục, thấy ngay khoảng giá và thời gian, xe vẽ bằng code sáng lên đúng bộ phận, đặt giờ mang xe đến.",
+      "href": "/vi/concepts/gara-ben",
+      "shots": {
+        "desktop": "/showroom/BF-AUTO-001/desktop.webp",
+        "mobile": "/showroom/BF-AUTO-001/mobile.webp"
+      },
+      "palette": [
+        "#14161A",
+        "#F2F2EE",
+        "#F5C518",
+        "#1D2026"
+      ],
+      "type": "Chakra Petch + Barlow",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-PET-001",
+      "slug": "long-muot",
+      "name": "Lông Mượt",
+      "kind": "concept",
+      "industry": "Thú cưng",
+      "style": "Playful Warm",
+      "level": "l1",
+      "functions": [
+        "Tính giá tức thì",
+        "Đặt lịch hẹn",
+        "Giới thiệu dịch vụ"
+      ],
+      "feel": [
+        "Vui, sáng tạo",
+        "Ấm áp, gần gũi"
+      ],
+      "summary": "Spa thú cưng: chọn chó hay mèo và cân nặng, hình bé vẽ bằng code to lên theo cân, giá theo size và dịch vụ thêm, đặt hẹn có đưa đón.",
+      "href": "/vi/concepts/long-muot",
+      "shots": {
+        "desktop": "/showroom/BF-PET-001/desktop.webp",
+        "mobile": "/showroom/BF-PET-001/mobile.webp"
+      },
+      "palette": [
+        "#FFF8EF",
+        "#2B2118",
+        "#C4502A",
+        "#CFE8DC"
+      ],
+      "type": "Baloo 2 + Mali",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-FLOWER-001",
+      "slug": "hoa-ngo",
+      "name": "Hoa Ngõ",
+      "kind": "concept",
+      "industry": "Hoa & quà tặng",
+      "style": "Soft Editorial",
+      "level": "l2",
+      "functions": [
+        "Tự thiết kế sản phẩm",
+        "Tính giá tức thì",
+        "Bán sản phẩm online"
+      ],
+      "feel": [
+        "Ấm áp, gần gũi",
+        "Sang trọng, tinh tế"
+      ],
+      "summary": "Tiệm hoa trong hẻm: tự chọn loại hoa, tông màu và cỡ bó, bó hoa vẽ bằng code đổi theo, xem trước thiệp và đặt giao theo khung giờ.",
+      "href": "/vi/concepts/hoa-ngo",
+      "shots": {
+        "desktop": "/showroom/BF-FLOWER-001/desktop.webp",
+        "mobile": "/showroom/BF-FLOWER-001/mobile.webp"
+      },
+      "palette": [
+        "#FBF4F1",
+        "#2E1F24",
+        "#B23A5B",
+        "#EADBC8"
+      ],
+      "type": "Lora + Quicksand",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-EVENT-001",
+      "slug": "hy-su",
+      "name": "Hỷ Sự",
+      "kind": "concept",
+      "industry": "Cưới & sự kiện",
+      "style": "Classic Romantic",
+      "level": "l1",
+      "functions": [
+        "Lập ngân sách",
+        "Giới thiệu dịch vụ",
+        "Nhận báo giá"
+      ],
+      "feel": [
+        "Sang trọng, tinh tế",
+        "Ấm áp, gần gũi"
+      ],
+      "summary": "Đơn vị tổ chức tiệc cưới: lập ngân sách theo số khách và kiểu tiệc, chia theo từng hạng mục, lộ trình chín tháng có đánh dấu việc đã xong.",
+      "href": "/vi/concepts/hy-su",
+      "shots": {
+        "desktop": "/showroom/BF-EVENT-001/desktop.webp",
+        "mobile": "/showroom/BF-EVENT-001/mobile.webp"
+      },
+      "palette": [
+        "#F7F2EA",
+        "#2A1E1A",
+        "#9E2B25",
+        "#B8862F"
+      ],
+      "type": "Prata + Work Sans",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-LAW-001",
+      "slug": "le-luat",
+      "name": "Lề Luật",
+      "kind": "concept",
+      "industry": "Luật & tư vấn",
+      "style": "Classic Trust",
+      "level": "starter",
+      "functions": [
+        "Giới thiệu dịch vụ",
+        "Đặt lịch hẹn",
+        "Hỏi đáp"
+      ],
+      "feel": [
+        "Chuyên nghiệp, tin cậy"
+      ],
+      "summary": "Văn phòng luật nhỏ: chọn vấn đề để xem giấy tờ cần mang và các bước, phí buổi tư vấn đầu ghi rõ, hỏi đáp và đặt lịch. Không hứa kết quả.",
+      "href": "/vi/concepts/le-luat",
+      "shots": {
+        "desktop": "/showroom/BF-LAW-001/desktop.webp",
+        "mobile": "/showroom/BF-LAW-001/mobile.webp"
+      },
+      "palette": [
+        "#F5F3EE",
+        "#1C2430",
+        "#1F4E79",
+        "#FFFFFF"
+      ],
+      "type": "EB Garamond + Source Sans 3",
+      "tech": [
+        "Next.js",
+        "Motion"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-PHOTO-001",
+      "slug": "khung-sang",
+      "name": "Khung Sáng",
+      "kind": "concept",
+      "industry": "Nhiếp ảnh",
+      "style": "Poster Dark",
+      "level": "l2",
+      "functions": [
+        "Thư viện ảnh",
+        "Đặt lịch hẹn",
+        "Bảng giá dịch vụ"
+      ],
+      "feel": [
+        "Táo bạo, nổi bật",
+        "Sang trọng, tinh tế"
+      ],
+      "summary": "Studio ảnh: thư viện lọc theo loại ảnh với khung xem lớn, so sánh gói chụp và chọn ngày trống trong tháng. Ảnh là hình vẽ minh hoạ.",
+      "href": "/vi/concepts/khung-sang",
+      "shots": {
+        "desktop": "/showroom/BF-PHOTO-001/desktop.webp",
+        "mobile": "/showroom/BF-PHOTO-001/mobile.webp"
+      },
+      "palette": [
+        "#0E0E0E",
+        "#F4F1EA",
+        "#FF5A36",
+        "#1A1A1A"
+      ],
+      "type": "Anton + Inter",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-FARM-001",
+      "slug": "vuon-sau",
+      "name": "Vườn Sáu",
+      "kind": "concept",
+      "industry": "Nông sản & thực phẩm sạch",
+      "style": "Farm Journal",
+      "level": "l1",
+      "functions": [
+        "Đặt hàng định kỳ",
+        "Tính giá tức thì",
+        "Bán sản phẩm online"
+      ],
+      "feel": [
+        "Thư thái, tự nhiên",
+        "Ấm áp, gần gũi"
+      ],
+      "summary": "Vườn rau giao hộp hằng tuần: chọn cỡ hộp và tần suất, bỏ loại rau nhà không ăn, hộp vẽ bằng code đầy dần, giá mỗi hộp và mỗi tháng.",
+      "href": "/vi/concepts/vuon-sau",
+      "shots": {
+        "desktop": "/showroom/BF-FARM-001/desktop.webp",
+        "mobile": "/showroom/BF-FARM-001/mobile.webp"
+      },
+      "palette": [
+        "#F3F1E4",
+        "#1F2A1C",
+        "#3E7B27",
+        "#C89A62"
+      ],
+      "type": "Crimson Pro + Encode Sans",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-PRINT-001",
+      "slug": "muc-tuoi",
+      "name": "Mực Tươi",
+      "kind": "concept",
+      "industry": "In ấn & quảng cáo",
+      "style": "CMYK Bold",
+      "level": "l1",
+      "functions": [
+        "Tính giá tức thì",
+        "Xem trước thiết kế",
+        "Nhận báo giá"
+      ],
+      "feel": [
+        "Táo bạo, nổi bật",
+        "Vui, sáng tạo"
+      ],
+      "summary": "Xưởng in nhanh: bảng giá công khai tính theo sản phẩm, số lượng, giấy và hoàn thiện; danh thiếp xem trước với tên và màu của bạn, lật được mặt sau.",
+      "href": "/vi/concepts/muc-tuoi",
+      "shots": {
+        "desktop": "/showroom/BF-PRINT-001/desktop.webp",
+        "mobile": "/showroom/BF-PRINT-001/mobile.webp"
+      },
+      "palette": [
+        "#FFFFFF",
+        "#111111",
+        "#D1006F",
+        "#FFD400"
+      ],
+      "type": "Big Shoulders + Saira",
+      "tech": [
+        "Next.js",
+        "Motion"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-CLEAN-001",
+      "slug": "nha-gon",
+      "name": "Nhà Gọn",
+      "kind": "concept",
+      "industry": "Dịch vụ gia đình",
+      "style": "Friendly Rounded",
+      "level": "starter",
+      "functions": [
+        "Tính giá tức thì",
+        "Đặt lịch hẹn",
+        "Đặt hàng định kỳ"
+      ],
+      "feel": [
+        "Ấm áp, gần gũi",
+        "Chuyên nghiệp, tin cậy"
+      ],
+      "summary": "Dọn nhà theo giờ: nhập diện tích, số phòng và việc thêm, sơ đồ nhà vẽ bằng code, ước tính giờ công, số nhân viên và giá, gói hằng tuần rẻ hơn.",
+      "href": "/vi/concepts/nha-gon",
+      "shots": {
+        "desktop": "/showroom/BF-CLEAN-001/desktop.webp",
+        "mobile": "/showroom/BF-CLEAN-001/mobile.webp"
+      },
+      "palette": [
+        "#F1F7F6",
+        "#13302D",
+        "#0F7C6E",
+        "#FFD166"
+      ],
+      "type": "Comfortaa + Be Vietnam Pro",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
+    },
+    {
+      "code": "BF-MUSIC-001",
+      "slug": "phim-go",
+      "name": "Phím Gỗ",
+      "kind": "concept",
+      "industry": "Âm nhạc & nghệ thuật",
+      "style": "Warm Classic",
+      "level": "l2",
+      "functions": [
+        "Đăng ký học thử",
+        "Trải nghiệm tương tác",
+        "Giới thiệu dịch vụ"
+      ],
+      "feel": [
+        "Vui, sáng tạo",
+        "Ấm áp, gần gũi"
+      ],
+      "summary": "Trường nhạc nhỏ: đàn piano một quãng tám bấm được ngay trên trang, chọn nhạc cụ và độ tuổi để gợi ý lớp, đăng ký học thử miễn phí.",
+      "href": "/vi/concepts/phim-go",
+      "shots": {
+        "desktop": "/showroom/BF-MUSIC-001/desktop.webp",
+        "mobile": "/showroom/BF-MUSIC-001/mobile.webp"
+      },
+      "palette": [
+        "#FAF6EF",
+        "#22180F",
+        "#7A3E1D",
+        "#F1E3CC"
+      ],
+      "type": "Yeseva One + Raleway",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "Web Audio"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-17",
+      "references": []
     }
   ]
 }
