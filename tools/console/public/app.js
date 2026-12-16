@@ -15,7 +15,7 @@ const L = {
 const S = { ov: null, scan: null, rows: [], q: "", f: { web: "", contact: "", check: "", stage: "" }, sort: ["rank", 1], sel: null, samples: null };
 
 // ---------- router ----------
-const views = { dashboard, scan: scanView, prospects, leads: leadsView, pipeline, followups: followupsView, samples: samplesView, library };
+const views = { dashboard, scan: scanView, prospects, leads: leadsView, pipeline, followups: followupsView, customers: customersView, samples: samplesView, library };
 async function route() {
   const v = (location.hash.slice(1) || "dashboard").split("/")[0];
   document.querySelectorAll(".top nav a").forEach((a) => a.hash === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -254,6 +254,7 @@ function openDeal(x) {
   <dl class="kv">${x.industry ? `<dt>Ngành</dt><dd>${esc(x.industry)}</dd>` : ""}${x.address ? `<dt>Địa chỉ</dt><dd>${esc(x.address)}</dd>` : ""}${x.phone ? `<dt>ĐT công khai</dt><dd>${esc(x.phone)}</dd>` : ""}${x.website ? `<dt>Website</dt><dd>${link(x.website)}</dd>` : ""}
     ${lead ? `<dt>Khách nhập</dt><dd>${esc(lead.person)} · ${esc(lead.contact)}${lead.interest ? `<br>Quan tâm: ${esc(lead.interest)}` : ""}${lead.message ? `<br><span class="mute">${esc(lead.message)}</span>` : ""}<br><span class="small mute">Gửi lúc ${esc(lead.received_at ? new Date(lead.received_at).toLocaleString("vi-VN") : "")} · trang ${esc(lead.page_lang ?? "")}</span></dd>` : ""}</dl>
   ${x.source === "SCAN" ? `<p><a href="#prospects" id="toProspect">Hồ sơ quét, bằng chứng, đề xuất →</a></p>` : ""}
+  ${x.stage === "WON" ? `<p><button id="toCustomer" class="primary">Hồ sơ khách hàng & dự án →</button></p>` : ""}
   <h2>Cơ hội</h2><form id="dealForm" class="form2">
     <label>Giai đoạn <select name="pipeline_stage">${opt(L.stage, x.stage)}</select></label>
     <label>Theo dõi lại <input type="date" name="next_follow_up" value="${esc(x.date)}"></label>
@@ -281,6 +282,7 @@ function openDeal(x) {
     const st = await saveDeal(x, v); if (st) reopen(x.key); };
   $("#actForm", d).onsubmit = async (e) => { e.preventDefault(); const a = Object.fromEntries(new FormData(e.target)); if (!a.outcome) delete a.outcome;
     const st = await saveDeal(x, { activity: a }, "Đã ghi"); if (st) reopen(x.key); };
+  $("#toCustomer") && ($("#toCustomer").onclick = async () => { const [scan, id] = x.key.split("/"); await api("/api/customer", { scan, id }); S.pendingCust = x.key; location.hash = "#customers"; });
   $("#toProspect") && ($("#toProspect").onclick = (e) => { e.preventDefault(); S.scan = x.scan; S.pending = x.key; location.hash = "#prospects"; });
 }
 async function reopen(key) { const d = await api("/api/deals"); const x = d.deals.find((y) => y.key === key); if (x) openDeal(x); else closeDrawer(); }
@@ -339,6 +341,7 @@ async function followupsView() {
     <div class="bar"><a href="/api/followups.ics" download>Tải file lịch (.ics)</a><span class="small mute">Nhập vào lịch điện thoại để có nhắc lúc 8:30 sáng. File có tên doanh nghiệp và SĐT công khai; nếu nhập vào lịch online thì dữ liệu nằm trên dịch vụ đó.</span></div>
     ${table("Quá hạn", f.overdue, "Không có.")}${table("Hôm nay", f.today_items, "Không có.")}${table("7 ngày tới", f.week, "Không có.")}
     ${table("Đang mở nhưng chưa hẹn ngày", f.undated, "Không có.")}${f.later.length ? table("Sau 7 ngày", f.later, "") : ""}
+    <h2>Khách hàng: thu tiền, gia hạn, bàn giao (${f.customers.length})</h2>${f.customers.length ? `<ul>${f.customers.map((r) => `<li${r.late ? ' class="late"' : ""}><b>${esc(dmy(r.date))}</b> · <a href="#customers">${esc(r.name)}</a> · ${esc(r.what)}${r.late ? ' <span class="pill LOST">quá hạn</span>' : ""}</li>`).join("")}</ul>` : `<p class="mute">Không có.</p>`}
     <h2>Khách website chưa xử lý (${f.leads.length})</h2>${f.leads.length ? `<ul>${f.leads.map((l) => `<li><b>${esc(l.name)}</b> · ${esc(l.contact)}${l.business ? ` · ${esc(l.business)}` : ""}${l.interest ? ` · ${esc(l.interest)}` : ""} <span class="small mute">${esc(l.received_at ? new Date(l.received_at).toLocaleString("vi-VN") : "")} · ${esc(l.lead_id)}</span></li>`).join("")}</ul><p class="small mute">Cập nhật trạng thái trong Google Sheet, rồi bấm Tải lại ở mục <a href="#leads">Khách liên hệ</a>.</p>` : `<p class="mute">Không có (hoặc chưa kết nối Sheet).</p>`}`;
   const act = async (key, patch, msg) => { const [scan, id] = key.split("/"); try { await api("/api/crm", { scan, id, ...patch }); toast(msg); followupsView(); } catch (e) { toast(e.message); } };
   $("#view").querySelectorAll("[data-snooze]").forEach((b) => (b.onclick = () => act(b.dataset.key, { snooze_days: +b.dataset.snooze, log: `Đã theo dõi, hẹn lại sau ${b.dataset.snooze} ngày` }, `Đã hẹn lại sau ${b.dataset.snooze} ngày`)));
@@ -346,4 +349,64 @@ async function followupsView() {
   $("#view").querySelectorAll("[data-open]").forEach((b) => (b.onclick = async () => { const k = b.dataset.open, scan = k.split("/")[0];
     if (scan === "_lead") return openDeal((await api("/api/deals")).deals.find((x) => x.key === k)); // website lead: deal panel
     S.scan = scan; await loadRows(); openDrawer(k, followupsView); }));
+}
+
+// ---------- customers & projects ----------
+// Won deals: customer profile, project checklist, payments, renewals and costs (crm/schema.md). Amounts are what the Founder records.
+const LIST_UI = {
+  payments: { title: "Thanh toán", cols: [["type", "Loại", "text", "Đặt cọc / Đợt 2 / Gia hạn"], ["amount", "Số tiền (đ)", "number"], ["due_date", "Hạn", "date"], ["paid_at", "Đã thu ngày", "date"], ["method", "Hình thức", "text", "Chuyển khoản"], ["invoice_ref", "Chứng từ", "text"]] },
+  renewals: { title: "Gia hạn", cols: [["item", "Hạng mục", "text", "Tên miền / Hosting / Bảo trì"], ["expires_at", "Hết hạn", "date"], ["renewal_price", "Giá gia hạn (đ)", "number"], ["status", "Trạng thái", "select"], ["notes", "Ghi chú", "text"]] },
+  costs: { title: "Chi phí", cols: [["date", "Ngày", "date"], ["category", "Loại", "select"], ["amount", "Số tiền (đ)", "number"], ["hours", "Giờ làm", "number"], ["description", "Mô tả", "text"]] },
+};
+const CAT = { API: "API", AI_TOKENS: "AI tokens", HOSTING: "Hosting", DOMAIN: "Tên miền", ASSETS: "Tài nguyên (ảnh, font)", LABOR: "Nhân công", OTHER: "Khác" };
+async function customersView() {
+  const [cu, dl] = await Promise.all([api("/api/customers"), api("/api/deals")]);
+  const won = dl.deals.filter((x) => x.stage === "WON" && !cu.customers.some((c) => c.key === x.key));
+  const sum = (k) => cu.customers.reduce((s, c) => s + (c.money[k] ?? 0), 0);
+  $("#view").innerHTML = `<h1>Khách hàng & dự án</h1><p class="sub">Khách đã ký: hồ sơ, tiến độ dự án, thanh toán, gia hạn và chi phí. Số tiền do Founder ghi lại; Console không gửi hoá đơn hay tin nhắn cho khách. Hạn thu tiền và gia hạn hiện trong <a href="#followups">Nhắc việc</a>.</p>
+    <div class="grid">${kpi(cu.customers.length, "khách hàng")}${kpi(cu.customers.filter((c) => c.progress < 100).length, "dự án đang làm")}${kpi(vnd(sum("cash_collected")), "đã thu")}${kpi(vnd(sum("receivable")), "còn phải thu")}${kpi(vnd(sum("costs_to_date")), "chi phí đã ghi")}</div>
+    ${won.length ? `<h2>Đã ký nhưng chưa có hồ sơ (${won.length})</h2><ul class="leadlist">${won.map((x) => `<li><b>${esc(x.name)}</b> <button data-make="${esc(x.key)}">Tạo hồ sơ khách hàng</button></li>`).join("")}</ul>` : ""}
+    <h2>Danh sách</h2>${cu.customers.length ? `<div class="scroll"><table><caption class="vh">Khách hàng</caption><thead><tr><th scope="col">Khách hàng</th><th scope="col">Tiến độ</th><th scope="col">Đã thu / còn lại</th><th scope="col" class="hide-sm">Gia hạn gần nhất</th></tr></thead><tbody>
+      ${cu.customers.map((c) => `<tr data-cust="${esc(c.key)}" tabindex="0"><td><b>${esc(c.customer.legal_name || c.name)}</b><div class="small mute">${esc(c.customer.customer_id)} · ký ${esc(dmy(c.customer.signed_at || c.customer.won_at))}</div></td>
+        <td><div class="prog" role="img" aria-label="Tiến độ ${c.progress}%"><span style="width:${c.progress}%"></span></div><span class="small">${c.progress}%</span></td>
+        <td class="small">${esc(vnd(c.money.cash_collected))} / ${esc(vnd(c.money.receivable))}${c.overdue_payments ? ` <span class="pill LOST">${c.overdue_payments} quá hạn</span>` : ""}</td>
+        <td class="small hide-sm">${c.next_renewal ? `${esc(c.next_renewal.item)} · ${esc(dmy(c.next_renewal.expires_at))}` : "–"}</td></tr>`).join("")}</tbody></table></div>`
+      : `<div class="note">Chưa có khách hàng. Khi một cơ hội chuyển sang “Ký được”, tạo hồ sơ ở đây hoặc trong mục Bán hàng.</div>`}`;
+  $("#view").querySelectorAll("[data-make]").forEach((b) => (b.onclick = async () => { const [scan, id] = b.dataset.make.split("/"); const c = await api("/api/customer", { scan, id }); toast("Đã tạo " + c.customer.customer_id); await customersView(); openCustomer(c, cu); }));
+  $("#view").querySelectorAll("[data-cust]").forEach((el) => { const go = () => openCustomer(cu.customers.find((c) => c.key === el.dataset.cust), cu); el.onclick = go; el.onkeydown = (e) => e.key === "Enter" && go(); });
+  if (S.pendingCust) { const k = S.pendingCust; S.pendingCust = null; openCustomer(cu.customers.find((c) => c.key === k), cu); } // opened from Bán hàng
+}
+function openCustomer(c, meta) {
+  if (!c) return; S.sel = c.key; const d = $("#drawer"), cu = c.customer, [scan, id] = c.key.split("/");
+  const post = async (b, msg = "Đã lưu") => { try { const n = await api("/api/customer", { scan, id, ...b }); toast(msg); if (location.hash.startsWith("#customers")) customersView(); openCustomer(n, meta); } catch (e) { toast(e.message); } };
+  const input = (name, label, type, val, ph = "", opts) => type === "select" ? `<label>${label}<select name="${name}">${opts.map(([k, t]) => `<option value="${esc(k)}" ${k === val ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`
+    : `<label>${label}<input name="${name}" type="${type}" value="${esc(val ?? "")}" placeholder="${esc(ph)}" ${type === "number" ? 'min="0" step="1000" inputmode="numeric"' : ""}></label>`;
+  const optsFor = (list, k) => k === "status" ? meta.lists.renewals.status.map((s) => [s, s]) : k === "category" ? meta.lists.costs.category.map((s) => [s, CAT[s] ?? s]) : null;
+  const section = (list) => { const U = LIST_UI[list], rows = cu[list];
+    return `<h2>${U.title} (${rows.length})</h2>${rows.length ? `<div class="scroll"><table class="small"><caption class="vh">${U.title}</caption><thead><tr>${U.cols.map(([, l]) => `<th scope="col">${l}</th>`).join("")}<th scope="col">Thao tác</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr>${U.cols.map(([k, , t]) => `<td>${t === "number" ? esc(r[k] == null ? "–" : Number(r[k]).toLocaleString("vi-VN")) : t === "date" ? esc(dmy(r[k])) : esc(k === "category" ? CAT[r[k]] ?? r[k] : r[k] || "–")}</td>`).join("")}
+        <td><div class="bar acts">${list === "payments" && !r.paid_at ? `<button data-paid="${esc(r.id)}">Đã thu hôm nay</button>` : ""}${list === "renewals" && !["Đã gia hạn", "Không gia hạn"].includes(r.status) ? `<button data-renewed="${esc(r.id)}">Đã gia hạn</button>` : ""}<button data-del="${esc(r.id)}" data-list="${list}" aria-label="Xoá ${esc(r.id)}">Xoá</button></div></td></tr>`).join("")}</tbody></table></div>` : ""}
+      <details><summary>Thêm ${U.title.toLowerCase()}</summary><form class="form2 addrow" data-list="${list}">${U.cols.map(([k, l, t, ph]) => input(k, l, t, k === "status" ? "Chưa liên hệ" : k === "category" ? "HOSTING" : "", ph, optsFor(list, k))).join("")}<div class="bar" style="align-self:end;margin:0"><button class="primary">Thêm</button></div></form></details>`; };
+  d.innerHTML = `<button class="close" aria-label="Đóng">Đóng ✕</button>
+  <p class="small mute">${esc(cu.customer_id)} · ký được ${esc(dmy(cu.won_at))}</p><h1>${esc(cu.legal_name || c.name)}</h1>
+  <dl class="kv"><dt>Giá trị hợp đồng</dt><dd>${esc(vnd(c.money.contract_value))}</dd><dt>Đã thu</dt><dd>${esc(vnd(c.money.cash_collected))}</dd><dt>Còn phải thu</dt><dd>${esc(vnd(c.money.receivable))}</dd>
+    <dt>Chi phí đã ghi</dt><dd>${esc(vnd(c.money.costs_to_date))}</dd><dt>Lãi đóng góp (đã thu − chi phí)</dt><dd>${esc(vnd(c.money.contribution_margin))}</dd></dl>
+  <p class="small mute">Tiền khách trả trước cho nhiều năm chưa phải lợi nhuận ngay: còn chi phí vận hành các năm sau.</p>
+  <h2>Tiến độ dự án · ${c.progress}%</h2><ul class="steps">${c.steps.map((s) => `<li><label class="check"><input type="checkbox" data-step="${s.key}" ${s.done ? "checked" : ""}> ${esc(s.label)}</label>${s.done ? ` <span class="small mute">${esc(dmy(s.done))}</span>` : ""}</li>`).join("")}</ul>
+  <h2>Hồ sơ & hợp đồng</h2><form id="custForm" class="form2">
+    ${input("legal_name", "Tên pháp lý / tên khách", "text", cu.legal_name, c.name)}${input("tax_code", "MST (nếu có)", "text", cu.tax_code)}
+    ${input("contact_person", "Người liên hệ", "text", cu.contact_person ?? c.contact_person)}${input("decision_maker", "Người quyết định", "text", cu.decision_maker)}
+    ${input("website_name", "Website / tên miền", "text", cu.website_name, "vd: tenquan.vn")}${input("design_fee", "Giá trị hợp đồng (đ)", "number", cu.design_fee)}
+    ${input("signed_at", "Ngày ký", "date", cu.signed_at)}${input("service_start", "Bắt đầu", "date", cu.service_start)}${input("service_end", "Hạn bàn giao", "date", cu.service_end)}
+    ${input("language", "Ngôn ngữ website", "text", cu.language, "vi, en")}${input("infrastructure", "Hạ tầng (hosting, CMS, tên miền)", "text", cu.infrastructure)}${input("contract_file_url", "Link file hợp đồng", "url", cu.contract_file_url)}
+    <label class="wide">Ghi chú<textarea name="notes" rows="2">${esc(cu.notes ?? "")}</textarea></label><div class="bar wide"><button class="primary">Lưu hồ sơ</button></div></form>
+  ${section("payments")}${section("renewals")}${section("costs")}`;
+  d.hidden = false; $(".close", d).focus(); $(".close", d).onclick = closeDrawer;
+  $("#custForm").onsubmit = (e) => { e.preventDefault(); post({ patch: Object.fromEntries(new FormData(e.target)) }); };
+  d.querySelectorAll("[data-step]").forEach((i) => (i.onchange = () => post({ step: i.dataset.step, done: i.checked }, i.checked ? "Đã xong bước" : "Đã bỏ đánh dấu")));
+  d.querySelectorAll("form.addrow").forEach((f) => (f.onsubmit = (e) => { e.preventDefault(); post({ list: f.dataset.list, item: Object.fromEntries(new FormData(f)) }, "Đã thêm"); }));
+  d.querySelectorAll("[data-del]").forEach((b) => (b.onclick = () => confirm(`Xoá ${b.dataset.del}?`) && post({ list: b.dataset.list, remove: b.dataset.del }, "Đã xoá")));
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  d.querySelectorAll("[data-paid]").forEach((b) => (b.onclick = () => post({ list: "payments", item_id: b.dataset.paid, item: { paid_at: today } }, "Đã ghi nhận thu tiền")));
+  d.querySelectorAll("[data-renewed]").forEach((b) => (b.onclick = () => post({ list: "renewals", item_id: b.dataset.renewed, item: { status: "Đã gia hạn" } }, "Đã ghi nhận gia hạn")));
 }

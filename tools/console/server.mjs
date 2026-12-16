@@ -81,7 +81,7 @@ function followups() {
   const leads = (readJson(LEADS_CACHE, {}).leads ?? []).filter((l) => l.pipeline_stage === "RESPONDED" && !c[`${LEAD}/${l.lead_id}`]);
   return { today, overdue: dated.filter((i) => i.date < today), today_items: dated.filter((i) => i.date === today), week: dated.filter((i) => i.date > today && i.date <= week),
     later: dated.filter((i) => i.date > week), undated: items.filter((i) => !i.date && OPEN.includes(i.stage)),
-    leads: leads.map((l) => ({ lead_id: l.lead_id, name: l.name, contact: l.contact, business: l.business, interest: l.interest, received_at: l.received_at })) };
+    leads: leads.map((l) => ({ lead_id: l.lead_id, name: l.name, contact: l.contact, business: l.business, interest: l.interest, received_at: l.received_at })), customers: customerReminders() };
 }
 // Sales CRM: every CRM entry past "Mới tìm thấy" (or with any Founder input), plus website leads not yet moved in.
 function deals() {
@@ -90,6 +90,41 @@ function deals() {
   const leads = (readJson(LEADS_CACHE, {}).leads ?? []).filter((l) => !c[`${LEAD}/${l.lead_id}`] && !["WON", "LOST", "NO_RESPONSE"].includes(l.pipeline_stage));
   return { today: isoDay(Date.now()), deals: list, leads_not_in_crm: leads };
 }
+// ---------- customers & projects (Won_Customers, Contracts, Payments, Renewals, Costs from crm/schema.md, kept on the deal entry) ----------
+const STEPS = [["content", "Nhận nội dung, ảnh, logo từ khách"], ["design", "Chốt thiết kế trang chủ"], ["build", "Dựng các trang và chức năng"], ["review", "Khách xem và góp ý"],
+  ["domain", "Gắn tên miền, hosting, email"], ["seo", "SEO cơ bản, Google Business, dữ liệu cấu trúc"], ["handover", "Bàn giao, hướng dẫn sử dụng"], ["accept", "Nghiệm thu"]];
+const LISTS = { payments: { prefix: "PM", fields: { type: 60, amount: "n", due_date: "d", paid_at: "d", method: 60, invoice_ref: 80 } },
+  renewals: { prefix: "R", fields: { item: 80, expires_at: "d", renewal_price: "n", status: ["Chưa liên hệ", "Đã nhắc", "Đã gia hạn", "Không gia hạn"], notes: 300 } },
+  costs: { prefix: "CO", fields: { date: "d", category: ["API", "AI_TOKENS", "HOSTING", "DOMAIN", "ASSETS", "LABOR", "OTHER"], amount: "n", hours: "n", description: 300 } } };
+const CUST_FIELDS = { legal_name: 160, tax_code: 20, contact_person: 120, decision_maker: 120, language: 20, website_name: 160, design_fee: "n", signed_at: "d", service_start: "d", service_end: "d", infrastructure: 300, contract_file_url: 300, notes: 2000 };
+function cleanField(spec, v) {
+  if (spec === "n") { if (v === "" || v == null) return null; const n = Math.round(+v); if (!(n >= 0 && n <= 1e11)) throw new Error("Số không hợp lệ"); return n; }
+  if (spec === "d") { if (!v) return ""; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error("Ngày không hợp lệ"); return v; }
+  if (Array.isArray(spec)) { if (!spec.includes(v)) throw new Error("Giá trị không hợp lệ"); return v; }
+  return String(v ?? "").trim().slice(0, spec);
+}
+function customerOf(key, st, idx) {
+  const d = dealOf(key, st, idx), c = st.customer; if (!c) return null; const today = isoDay(Date.now());
+  const paid = c.payments.filter((p) => p.paid_at).reduce((s, p) => s + (p.amount ?? 0), 0), due = c.payments.filter((p) => !p.paid_at).reduce((s, p) => s + (p.amount ?? 0), 0);
+  const costs = c.costs.reduce((s, x) => s + (x.amount ?? 0), 0), done = STEPS.filter(([k]) => c.steps[k]).length;
+  const nextRenewal = c.renewals.filter((r) => r.expires_at && !["Đã gia hạn", "Không gia hạn"].includes(r.status)).sort((a, b) => a.expires_at.localeCompare(b.expires_at))[0] ?? null;
+  return { ...d, customer: c, steps: STEPS.map(([k, label]) => ({ key: k, label, done: c.steps[k] ?? "" })), progress: Math.round((100 * done) / STEPS.length),
+    money: { contract_value: c.design_fee ?? null, cash_collected: paid, receivable: due, costs_to_date: costs, contribution_margin: paid - costs },
+    overdue_payments: c.payments.filter((p) => !p.paid_at && p.due_date && p.due_date < today).length, next_renewal: nextRenewal };
+}
+const customers = () => { const c = crm(), idx = prospectIndex(); return Object.entries(c).map(([k, st]) => customerOf(k, st, idx)).filter(Boolean); };
+// Reminders for the Founder: unpaid instalments by due date, renewals from 30 days before expiry, project end date.
+function customerReminders() {
+  const out = [], soon = addDays(30), today = isoDay(Date.now());
+  for (const x of customers()) {
+    for (const p of x.customer.payments) if (!p.paid_at && p.due_date) out.push({ key: x.key, name: x.name, date: p.due_date, what: `Thu ${p.type || "thanh toán"}${p.amount ? ` ${Number(p.amount).toLocaleString("vi-VN")} đ` : ""}`, late: p.due_date < today });
+    for (const r of x.customer.renewals) if (r.expires_at && !["Đã gia hạn", "Không gia hạn"].includes(r.status) && r.expires_at <= addDays(90)) {
+      const remind = isoDay(Date.parse(r.expires_at) - 30 * DAY); out.push({ key: x.key, name: x.name, date: remind < today ? today : remind, what: `Gia hạn ${r.item || ""} (hết hạn ${r.expires_at.split("-").reverse().join("/")}, ${r.status || "Chưa liên hệ"})`, late: r.expires_at < today }); }
+    if (x.customer.service_end && x.progress < 100 && x.customer.service_end <= soon) out.push({ key: x.key, name: x.name, date: x.customer.service_end, what: `Hạn bàn giao dự án (${x.progress}% xong)`, late: x.customer.service_end < today });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+
 const DEAL_COLS = ["key", "source", "name", "industry", "stage", "stage_since", "date", "contact_person", "contact_info", "decision_maker", "design_level", "est_value", "lost_reason", "notes", "activities_count", "last_activity_at", "last_activity"];
 const dealsCsv = () => toCsv(DEAL_COLS, deals().deals.map((d) => ({ ...d, activities_count: d.activities.length, last_activity_at: d.activities.at(-1)?.contacted_at ?? "", last_activity: d.activities.at(-1)?.summary ?? "" })));
 const ACT_COLS = ["activity_id", "deal_key", "contacted_at", "channel", "reached_decision_maker", "summary", "customer_response", "outcome"];
@@ -102,6 +137,9 @@ function followupsIcs() {
     return ["BEGIN:VEVENT", `UID:${i.key.replace(/[^\w.-]/g, "_")}-${d}@bizforge-console`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${next}`,
       `SUMMARY:${icsText(`Theo dõi: ${i.name}`)}`, `DESCRIPTION:${icsText(`Giai đoạn: ${STAGE_VI[i.stage] ?? i.stage}${i.phone ? ` · ĐT ${i.phone}` : ""}${i.last_note ? ` · Lần trước: ${i.last_note}` : ""}`)}`,
       "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT8H30M", `DESCRIPTION:${icsText(`Theo dõi: ${i.name}`)}`, "END:VALARM", "END:VEVENT"]; }).flat();
+  for (const r of f.customers) { const d = r.date.replace(/-/g, ""), next = new Date(Date.parse(r.date) + DAY).toISOString().slice(0, 10).replace(/-/g, "");
+    ev.push("BEGIN:VEVENT", `UID:${(r.key + "-" + r.what).replace(/[^\w.-]/g, "_").slice(0, 120)}-${d}@bizforge-console`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${next}`,
+      `SUMMARY:${icsText(`${r.name}: ${r.what}`)}`, "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT8H30M", `DESCRIPTION:${icsText(`${r.name}: ${r.what}`)}`, "END:VALARM", "END:VEVENT"); }
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BizForge//Console//VI", "CALSCALE:GREGORIAN", "X-WR-CALNAME:BizForge theo dõi khách", ...ev, "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
 }
 
@@ -260,6 +298,28 @@ const server = createServer(async (req, res) => {
       c[key] = { snapshot: { name: t(l.business || l.name, 160), person: t(l.name, 120), contact: t(l.contact, 160), industry: t(l.industry, 120), link: t(l.link, 300), interest: t(l.interest, 200), message: t(l.message, 2000), received_at: l.received_at, page_lang: l.page_lang },
         contact_person: t(l.name, 120), contact_info: t(l.contact, 160), pipeline_stage: "RESPONDED", next_follow_up: isoDay(Date.now()), history: [{ at, stage: "RESPONDED" }, { at, note: `Nhận từ form website (${l.lead_id})` }], updated_at: at };
       saveCrm(c); return send(res, 200, c[key]);
+    }
+    if (path === "/api/customers") return send(res, 200, { steps: STEPS, lists: Object.fromEntries(Object.entries(LISTS).map(([k, v]) => [k, v.fields])), customers: customers() });
+    if (path === "/api/customer" && req.method === "POST") {
+      const b = await body(req); if (!safeId(b.scan) || !safeId(b.id)) return bad(res, "id");
+      const key = `${b.scan}/${b.id}`, c = crm(), st = c[key]; if (!st) return bad(res, "Chưa có trong CRM");
+      const at = new Date().toISOString(); // next id = highest existing number + 1, so deleting an item never reuses an id
+      const n = (pre) => { const ids = Object.values(c).flatMap((x) => [x.customer?.customer_id, ...Object.keys(LISTS).flatMap((k) => (x.customer?.[k] ?? []).map((i) => i.id))]).filter((v) => v?.startsWith(pre + "-"));
+        return `${pre}-${String(Math.max(0, ...ids.map((v) => +v.split("-")[1] || 0)) + 1).padStart(4, "0")}`; };
+      try {
+        if (!st.customer) { st.customer = { customer_id: n("C"), won_at: isoDay(Date.now()), currency: "VND", steps: {}, payments: [], renewals: [], costs: [] }; st.history ??= []; st.history.push({ at, note: `Tạo hồ sơ khách hàng ${st.customer.customer_id}` }); }
+        const cu = st.customer;
+        for (const [k, spec] of Object.entries(CUST_FIELDS)) if (b.patch?.[k] !== undefined) cu[k] = cleanField(spec, b.patch[k]);
+        if (b.step) { if (!STEPS.some(([k]) => k === b.step)) return bad(res, "step"); cu.steps[b.step] = b.done ? isoDay(Date.now()) : ""; }
+        if (b.list) {
+          const L = LISTS[b.list]; if (!L) return bad(res, "list"); const arr = cu[b.list];
+          if (b.remove) { const i = arr.findIndex((x) => x.id === b.remove); if (i >= 0) arr.splice(i, 1); }
+          else { const item = b.item_id ? arr.find((x) => x.id === b.item_id) : { id: n(L.prefix) }; if (!item) return bad(res, "item");
+            for (const [k, spec] of Object.entries(L.fields)) if (b.item?.[k] !== undefined) item[k] = cleanField(spec, b.item[k]);
+            if (!b.item_id) arr.push(item); }
+        }
+      } catch (e) { return bad(res, e.message); }
+      st.updated_at = at; c[key] = st; saveCrm(c); return send(res, 200, customerOf(key, st, prospectIndex()));
     }
     if (path === "/api/followups") return send(res, 200, followups());
     if (path === "/api/followups.ics") return send(res, 200, followupsIcs(), "text/calendar; charset=utf-8", { "content-disposition": 'attachment; filename="bizforge-theo-doi.ics"' });
