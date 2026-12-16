@@ -96,7 +96,7 @@ const STEPS = [["content", "Nhận nội dung, ảnh, logo từ khách"], ["desi
 const LISTS = { payments: { prefix: "PM", fields: { type: 60, amount: "n", due_date: "d", paid_at: "d", method: 60, invoice_ref: 80 } },
   renewals: { prefix: "R", fields: { item: 80, expires_at: "d", renewal_price: "n", status: ["Chưa liên hệ", "Đã nhắc", "Đã gia hạn", "Không gia hạn"], notes: 300 } },
   costs: { prefix: "CO", fields: { date: "d", category: ["API", "AI_TOKENS", "HOSTING", "DOMAIN", "ASSETS", "LABOR", "OTHER"], amount: "n", hours: "n", description: 300 } } };
-const CUST_FIELDS = { legal_name: 160, tax_code: 20, contact_person: 120, decision_maker: 120, language: 20, website_name: 160, design_fee: "n", signed_at: "d", service_start: "d", service_end: "d", infrastructure: 300, contract_file_url: 300, notes: 2000 };
+const CUST_FIELDS = { commercial_model: ["", "A", "B", "C"], design_level: ["", "STARTER", "L1", "L2", "L3", "L4"], address: 300, legal_name: 160, tax_code: 20, contact_person: 120, decision_maker: 120, language: 20, website_name: 160, design_fee: "n", signed_at: "d", service_start: "d", service_end: "d", infrastructure: 300, contract_file_url: 300, notes: 2000 };
 function cleanField(spec, v) {
   if (spec === "n") { if (v === "" || v == null) return null; const n = Math.round(+v); if (!(n >= 0 && n <= 1e11)) throw new Error("Số không hợp lệ"); return n; }
   if (spec === "d") { if (!v) return ""; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error("Ngày không hợp lệ"); return v; }
@@ -108,7 +108,7 @@ function customerOf(key, st, idx) {
   const paid = c.payments.filter((p) => p.paid_at).reduce((s, p) => s + (p.amount ?? 0), 0), due = c.payments.filter((p) => !p.paid_at).reduce((s, p) => s + (p.amount ?? 0), 0);
   const costs = c.costs.reduce((s, x) => s + (x.amount ?? 0), 0), done = STEPS.filter(([k]) => c.steps[k]).length;
   const nextRenewal = c.renewals.filter((r) => r.expires_at && !["Đã gia hạn", "Không gia hạn"].includes(r.status)).sort((a, b) => a.expires_at.localeCompare(b.expires_at))[0] ?? null;
-  return { ...d, customer: c, steps: STEPS.map(([k, label]) => ({ key: k, label, done: c.steps[k] ?? "" })), progress: Math.round((100 * done) / STEPS.length),
+  return { ...d, customer: c, contract: existsSync(join(STATE, "contracts", c.customer_id + ".html")), contract_pdf: existsSync(join(STATE, "contracts", c.customer_id + ".pdf")), steps: STEPS.map(([k, label]) => ({ key: k, label, done: c.steps[k] ?? "" })), progress: Math.round((100 * done) / STEPS.length),
     money: { contract_value: c.design_fee ?? null, cash_collected: paid, receivable: due, costs_to_date: costs, contribution_margin: paid - costs },
     overdue_payments: c.payments.filter((p) => !p.paid_at && p.due_date && p.due_date < today).length, next_renewal: nextRenewal };
 }
@@ -320,6 +320,14 @@ const server = createServer(async (req, res) => {
         }
       } catch (e) { return bad(res, e.message); }
       st.updated_at = at; c[key] = st; saveCrm(c); return send(res, 200, customerOf(key, st, prospectIndex()));
+    }
+    if (path === "/api/jobs/contract" && req.method === "POST") { // contract draft from the customer profile (always a draft)
+      const b = await body(req); if (!safeId(b.scan) || !safeId(b.id) || !crm()[`${b.scan}/${b.id}`]?.customer) return bad(res, "Chưa có hồ sơ khách hàng");
+      return send(res, 200, run("contract", "contract.mjs", ["--key", `${b.scan}/${b.id}`], `Hợp đồng nháp ${b.id}`));
+    }
+    if ((m = path.match(/^\/files\/contracts\/(C-\d{4})\.(html|pdf)$/))) {
+      const f = join(STATE, "contracts", `${m[1]}.${m[2]}`); if (!existsSync(f)) return send(res, 404, "not found", "text/plain");
+      return send(res, 200, readFileSync(f), m[2] === "pdf" ? "application/pdf" : TYPES[".html"], m[2] === "html" ? { "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'" } : {});
     }
     if (path === "/api/followups") return send(res, 200, followups());
     if (path === "/api/followups.ics") return send(res, 200, followupsIcs(), "text/calendar; charset=utf-8", { "content-disposition": 'attachment; filename="bizforge-theo-doi.ics"' });

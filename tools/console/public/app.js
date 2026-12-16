@@ -398,10 +398,15 @@ function openCustomer(c, meta) {
     ${input("contact_person", "Người liên hệ", "text", cu.contact_person ?? c.contact_person)}${input("decision_maker", "Người quyết định", "text", cu.decision_maker)}
     ${input("website_name", "Website / tên miền", "text", cu.website_name, "vd: tenquan.vn")}${input("design_fee", "Giá trị hợp đồng (đ)", "number", cu.design_fee)}
     ${input("signed_at", "Ngày ký", "date", cu.signed_at)}${input("service_start", "Bắt đầu", "date", cu.service_start)}${input("service_end", "Hạn bàn giao", "date", cu.service_end)}
+    ${input("commercial_model", "Mô hình (đề xuất, chờ duyệt)", "select", cu.commercial_model ?? "", "", [["", "Chưa chọn"], ["A", "A · Mua & vận hành"], ["B", "B · Thuê theo tháng"], ["C", "C · Mua đứt, bàn giao mã nguồn"]])}
+    ${input("design_level", "Gói", "select", cu.design_level ?? c.design_level ?? "", "", Object.entries(LV))}${input("address", "Địa chỉ khách (theo giấy tờ)", "text", cu.address)}
     ${input("language", "Ngôn ngữ website", "text", cu.language, "vi, en")}${input("infrastructure", "Hạ tầng (hosting, CMS, tên miền)", "text", cu.infrastructure)}${input("contract_file_url", "Link file hợp đồng", "url", cu.contract_file_url)}
     <label class="wide">Ghi chú<textarea name="notes" rows="2">${esc(cu.notes ?? "")}</textarea></label><div class="bar wide"><button class="primary">Lưu hồ sơ</button></div></form>
+  <h2>Hợp đồng (bản nháp)</h2><p class="small mute">Tạo từ hồ sơ ở trên; thông tin thiếu hiện thành ô đỏ. Giá, số giờ bảo trì, bảo hành để trống cho đến khi bảng giá được duyệt. Nên nhờ luật sư xem trước khi ký.</p>
+  <div class="bar"><button id="mkContract">Tạo bản nháp hợp đồng</button><span id="contractLinks">${c.contract ? `<a href="/files/contracts/${esc(cu.customer_id)}.html" target="_blank" rel="noopener">Xem HTML</a>${c.contract_pdf ? ` · <a href="/files/contracts/${esc(cu.customer_id)}.pdf" target="_blank" rel="noopener">Mở PDF</a>` : ""}` : ""}</span></div><div id="job"></div>
   ${section("payments")}${section("renewals")}${section("costs")}`;
   d.hidden = false; $(".close", d).focus(); $(".close", d).onclick = closeDrawer;
+  $("#mkContract").onclick = async () => watch(await api("/api/jobs/contract", { scan, id }), async (j) => { if (j.status === "done") { const m = await api("/api/customers"); openCustomer(m.customers.find((x) => x.key === c.key), m); } });
   $("#custForm").onsubmit = (e) => { e.preventDefault(); post({ patch: Object.fromEntries(new FormData(e.target)) }); };
   d.querySelectorAll("[data-step]").forEach((i) => (i.onchange = () => post({ step: i.dataset.step, done: i.checked }, i.checked ? "Đã xong bước" : "Đã bỏ đánh dấu")));
   d.querySelectorAll("form.addrow").forEach((f) => (f.onsubmit = (e) => { e.preventDefault(); post({ list: f.dataset.list, item: Object.fromEntries(new FormData(f)) }, "Đã thêm"); }));
