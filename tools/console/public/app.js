@@ -147,6 +147,17 @@ function verifyPanel() {
     <div id="job"></div></details>`;
 }
 
+// Same-level samples + the public compare page, so the Founder can show a customer what a level looks like before quoting.
+// Links open the password-protected preview (no production site yet). Level names follow pricing: Starter, L1–L4.
+const SITE = "https://bizforge-preview.bizforge-preview.workers.dev";
+const LVN = { starter: "Starter", l1: "L1", l2: "L2", l3: "L3", l4: "L4" };
+function sameLevel(code) {
+  const s = S.samples?.find((x) => x.code === code); if (!s) return "";
+  const peers = S.samples.filter((x) => x.status === "live" && x.level === s.level && x.code !== s.code);
+  return `<div class="note small">Mẫu <b>${esc(s.name)}</b> thuộc cấp <b>${esc(LVN[s.level] ?? s.level)}</b>. Cùng cấp (${peers.length}): ${peers.map((x) => `<a target="_blank" rel="noopener noreferrer" href="${SITE}${esc(x.href)}">${esc(x.name)}</a>`).join(", ") || "—"}.
+    <br><a target="_blank" rel="noopener noreferrer" href="${SITE}/vi/v6/so-sanh">So sánh 5 cấp ↗</a> · <a target="_blank" rel="noopener noreferrer" href="${SITE}/vi/v6/mau?level=${esc(s.level)}">Showroom lọc cấp ${esc(LVN[s.level] ?? s.level)} ↗</a></div>`;
+}
+
 // ---------- detail drawer ----------
 async function openDrawer(key, redraw) {
   S.sel = key; const p = S.rows.find((r) => r.key === key); if (!p) return;
@@ -183,6 +194,7 @@ async function openDrawer(key, redraw) {
   <div id="job"></div>
   <h2>Mẫu đề xuất</h2><p class="small mute">Gợi ý theo ngành: ${esc(p.suggested.join(", "))}. Chọn tối đa 4 mẫu để đưa vào đề xuất.</p>
   <div class="chips">${live.map((s) => `<label class="check pill"><input type="checkbox" value="${esc(s.code)}" ${(chosen.length ? chosen : p.suggested.slice(0, 2)).includes(s.code) ? "checked" : ""}> ${esc(s.name)}${p.suggested.includes(s.code) ? " ★" : ""}</label>`).join("")}</div>
+  <div id="lvHelp" style="margin-top:8px"></div>
   <div class="bar" style="margin-top:8px"><button id="saveSamples">Lưu lựa chọn mẫu</button><button id="propose" class="primary">Tạo đề xuất</button>${p.proposal ? `<button id="viewProp">Xem đề xuất</button>` : ""}</div>
   <div id="prop"></div>
   <h2>Bản demo cho khách (prototype)</h2><p class="small mute">Dựng từ một mẫu concept, chụp màn hình máy tính và điện thoại. Chỉ lưu trên máy này, có nhãn “Bản demo đề xuất” và noindex. Ba mức (thời gian là mục tiêu, chưa phải cam kết):
@@ -226,6 +238,8 @@ async function openDrawer(key, redraw) {
     E.id = null; E.v = null; E.locked = false; closeDrawer(); location.hash = "#estimator"; };
   $("#reverify").onclick = async () => watch(await api("/api/jobs/verify", { scan: p.scan, ids: [p.prospect_id], lighthouse: false }), async (j) => { if (j.status === "done") { await loadRows(); openDrawer(key, redraw); } });
   const picked = () => [...d.querySelectorAll(".chips input:checked")].map((i) => i.value);
+  const lvShow = () => { $("#lvHelp", d).innerHTML = sameLevel(picked()[0]); }; lvShow();
+  d.querySelectorAll(".chips input").forEach((i) => i.addEventListener("change", lvShow));
   $("#saveSamples").onclick = () => save({ chosen_samples: picked() }, "Đã lưu mẫu");
   $("#propose").onclick = async () => { await save({ chosen_samples: picked() }, "Đang tạo đề xuất"); watch(await api("/api/jobs/proposal", { scan: p.scan, id: p.prospect_id }), async (j) => { if (j.status === "done") { p.proposal = true; showProp(); } }); };
   const showProp = async () => { $("#prop").innerHTML = `<div class="md">${esc(await api(`/api/scans/${encodeURIComponent(p.scan)}/proposals/${encodeURIComponent(p.prospect_id)}`))}</div><p class="small mute">Bản nháp để Founder đọc và sửa. Không tự gửi cho khách.</p>`; };
@@ -581,6 +595,7 @@ async function renderEstimate() {
       <label>Thời hạn (năm) <select id="esYears" ${dis || (d.model === "C" ? "disabled" : "")}>${[1, 2, 3, 5].map((y) => `<option ${y === +d.years ? "selected" : ""}>${y}</option>`).join("")}</select></label>
       <label>Giờ gói (để trống = chuẩn ${r.package_hours}) <input id="esPkgH" type="number" min="0" step="0.5" value="${esc(d.package_hours)}" ${dis}></label>`}
     </div>
+    ${d.sample ? sameLevel(d.sample) : ""}
     <details id="esRates" ${E.ratesOpen ? "open" : ""}><summary>Đơn giá & giả định (nội bộ)</summary><div class="form2">
       <label>Cách tính nhân công <select id="esMode" ${dis}><option value="blended" ${d.rates.rate_mode !== "roles" ? "selected" : ""}>Đơn giá chung (${esc(vnd(C.defaults.hour_cost))}/giờ)</option><option value="roles" ${d.rates.rate_mode === "roles" ? "selected" : ""}>Theo vai trò</option></select></label>
       ${[["hour_cost", "Đơn giá giờ chung (đ)"], ["ai_cost_per_hour", "Chi phí AI/giờ (đ)"], ["sales_hours", "Giờ bán hàng/hợp đồng"], ["addon_sales_hours", "Giờ bán hàng/bổ sung"], ["edit_usage", "Tỷ lệ dùng giờ chỉnh"], ["tax_pct", "Thuế % doanh thu"], ["target_margin", "Biên tham chiếu giá đề xuất (0–1)"], ["floor_margin", "Biên sàn giá tối thiểu (0–1)"], ["band_target", "Ngưỡng đạt mục tiêu (0–1)"], ["band_review", "Ngưỡng cần xem xét (0–1)"]]

@@ -43,12 +43,12 @@ function Assembly({ mat, finish, cut, explode }: { mat: MatKey; finish: 0 | 1; c
     const turned = sectionize(new THREE.MeshPhysicalMaterial({ clippingPlanes: [plane] }));
     const bolt = new THREE.MeshPhysicalMaterial({ color: "#2A2E35", metalness: 0.9, roughness: 0.35 });
     const gasket = sectionize(new THREE.MeshStandardMaterial({ color: "#1C1C1E", roughness: 0.85, clippingPlanes: [plane] }) as unknown as THREE.MeshPhysicalMaterial);
-    const shaft = sectionize(new THREE.MeshPhysicalMaterial({ color: "#D9DDE2", metalness: 1, roughness: 0.12, clippingPlanes: [plane] }));
+    const shaft = sectionize(new THREE.MeshPhysicalMaterial({ color: "#D9DDE2", metalness: 0.95, roughness: 0.28, clippingPlanes: [plane] }));
     return { face, turned, bolt, gasket, shaft };
   }, [plane]);
   useEffect(() => {
     for (const [m, t] of [[mats.face, tex.radial], [mats.turned, tex.lines]] as const) {
-      m.color.set(M.color); m.metalness = M.metalness; m.roughness = M.rough[finish]; m.roughnessMap = t; m.bumpMap = t; m.bumpScale = finish ? 0.4 : 0.15; m.needsUpdate = true;
+      m.color.set(M.color); m.metalness = M.metalness; m.roughness = M.rough[finish]; m.envMapIntensity = 0.85; m.roughnessMap = t; m.bumpMap = t; m.bumpScale = finish ? 0.4 : 0.15; m.needsUpdate = true;
     }
   }, [mats, tex, M, finish]);
   useFrame(() => { plane.constant = THREE.MathUtils.lerp(10, 0.0, cut); });

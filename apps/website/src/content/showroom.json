@@ -64,7 +64,7 @@
       "name": "Hekura Precision",
       "kind": "concept",
       "industry": "Sản xuất & B2B",
-      "style": "3D Selective · chi tiết kỹ thuật",
+      "style": "3D Selective · Technical Detail",
       "level": "l3",
       "level_reason": "Audit 17/12: dựng lại. Cụm bích nối 3D chi tiết (lỗ bulông thật, vân tiện, bulông có ren, gioăng, trục), camera theo cuộn qua mặt cắt, chú thích dung sai, tách lắp ráp, đầu dò CMM; khách tự xoay và đổi vật liệu, bề mặt, số lượng. 3D ở một khu vực chính.",
       "effort_hours": [
@@ -224,10 +224,10 @@
     {
       "code": "BF-3D-001",
       "slug": "ghe-la",
-      "name": "Ghế Lá",
+      "name": "Ghế Lá · L3",
       "kind": "concept",
       "industry": "Nội thất",
-      "style": "3D Selective · cấu hình sản phẩm",
+      "style": "3D Selective · Configurator",
       "level": "l3",
       "level_reason": "Audit 17/12: dựng lại. Ghế 3D chi tiết (khung uốn, đệm có viền, vải bouclé, vân gỗ, HDRI, AO), camera kể chuyện theo cuộn (khung, tách lớp, viền may, kích thước), cấu hình vải/gỗ/gối/đôn. 3D ở một khu vực chính.",
       "effort_hours": [
@@ -1579,7 +1579,8 @@
         "REF-034"
       ],
       "credit": "Three.js, React Three Fiber, drei, Lenis (giấy phép MIT). Mô hình, khói và chai dựng bằng code, không dùng tài sản tải về.",
-      "hero": 1
+      "hero": 1,
+      "preview": "/showroom/BF-BEAUTY-002/preview.mp4"
     },
     {
       "code": "BF-STAY-002",
@@ -1589,7 +1590,7 @@
       "industry": "Khách sạn & resort",
       "style": "Immersive Landscape",
       "level": "l4",
-      "level_reason": "Cả khu đất là một cảnh 3D: địa hình dựng thủ tục, 2.000 cây thông instanced, mặt trời và màu trời đổi theo cuộn từ bình minh đến đêm, bản đồ đường đồng mức bằng shader, chọn villa bằng nhãn trên mô hình (camera bay tới căn đã chọn), đèn các căn sáng về đêm, chữ co giãn theo trục font khi cuộn. Bản riêng cho khách cần báo giá theo phạm vi.",
+      "level_reason": "Cả khu đất là một cảnh 3D: địa hình dựng thủ tục, 2.000 cây thông nhiều tầng màu và cây lá rộng ven hồ (instanced), villa có mái dốc, kính, hiên gỗ, mặt hồ phản chiếu ánh trời, sương theo giờ, mặt trời và màu trời đổi theo cuộn từ bình minh đến đêm, bản đồ đường đồng mức bằng shader, chọn villa bằng nhãn trên mô hình (camera bay tới căn đã chọn), đèn các căn sáng về đêm, chữ co giãn theo trục font khi cuộn. Bản riêng cho khách cần báo giá theo phạm vi.",
       "effort_hours": [
         140,
         200
@@ -1638,7 +1639,66 @@
         "REF-025"
       ],
       "credit": "Three.js, React Three Fiber, drei, Lenis (giấy phép MIT). Địa hình, cây và nhà dựng bằng code, không dùng tài sản tải về.",
-      "hero": 11
+      "hero": 11,
+      "preview": "/showroom/BF-STAY-002/preview.mp4"
+    },
+    {
+      "code": "BF-REAL-003",
+      "slug": "hien-nam",
+      "name": "Hiên Nam",
+      "kind": "concept",
+      "industry": "Bất động sản",
+      "style": "Immersive Architecture",
+      "level": "l4",
+      "level_reason": "Một khối căn hộ dựng bằng code trong cảnh 3D: cuộn từ toàn cảnh lúc hoàng hôn tới bản đồ vòng đi bộ, chọn tầng (tầng sáng lên trên mô hình), cắt bỏ các tầng phía trên để xem mặt bằng và bấm chọn căn, kéo giờ để xem nắng và bóng đổ theo hướng căn, đèn các tầng sáng về đêm. Bản riêng cho khách cần báo giá theo phạm vi.",
+      "effort_hours": [
+        150,
+        220
+      ],
+      "motion": "creative",
+      "three": true,
+      "langs": [
+        "vi"
+      ],
+      "functions": [
+        "Chọn tầng trên mô hình 3D",
+        "Chọn căn trên mặt bằng",
+        "Mô phỏng nắng theo giờ",
+        "Đặt lịch xem nhà mẫu"
+      ],
+      "feel": [
+        "Sang trọng, tinh tế",
+        "Chuyên nghiệp, tin cậy"
+      ],
+      "summary": "Căn hộ ven sông: xem khu đất, chọn tầng, cắt mô hình để chọn căn trên mặt bằng, kéo giờ để thấy nắng đi qua căn, rồi hẹn xem nhà mẫu.",
+      "href": "/vi/concepts/hien-nam",
+      "shots": {
+        "desktop": "/showroom/BF-REAL-003/desktop.webp",
+        "mobile": "/showroom/BF-REAL-003/mobile.webp"
+      },
+      "palette": [
+        "#EFE9DF",
+        "#10161B",
+        "#B4874E",
+        "#3E5E63"
+      ],
+      "type": "Noto Serif Display + Inter Tight",
+      "tech": [
+        "Next.js",
+        "Three.js",
+        "React Three Fiber",
+        "Motion",
+        "Lenis"
+      ],
+      "status": "live",
+      "featured": true,
+      "added": "2026-12-17",
+      "references": [
+        "REF-086",
+        "REF-025"
+      ],
+      "credit": "Three.js, React Three Fiber, drei, Lenis (giấy phép MIT). HDRI CC0 (Poly Haven). Toà nhà, cây và khu phố dựng bằng code, không dùng tài sản tải về.",
+      "preview": "/showroom/BF-REAL-003/preview.mp4"
     },
     {
       "code": "BF-DRINK-002",
@@ -1697,7 +1757,8 @@
         "REF-006"
       ],
       "credit": "Three.js, React Three Fiber, Lenis (giấy phép MIT). Hình hạt, đồi, lồng rang và tách tạo bằng code, không dùng tài sản tải về.",
-      "hero": 4
+      "hero": 4,
+      "preview": "/showroom/BF-DRINK-002/preview.mp4"
     },
     {
       "kind": "concept",
@@ -1726,7 +1787,7 @@
       "slug": "ghe-la-starter",
       "name": "Ghế Lá · Starter",
       "level": "starter",
-      "style": "Trang giới thiệu gọn",
+      "style": "Compact Intro",
       "level_reason": "Starter: bố cục chuẩn, ảnh render từ bộ 3D Ghế Lá, chọn màu, form. Không có art direction riêng.",
       "effort_hours": [
         10,
@@ -1780,7 +1841,7 @@
       "slug": "ghe-la-l1",
       "name": "Ghế Lá · L1",
       "level": "l1",
-      "style": "Catalogue biên tập",
+      "style": "Editorial Catalogue",
       "level_reason": "L1: art direction biên tập, ảnh lớn có chú thích, cặp chữ serif/sans, bảng thông số, nhịp bố cục bất đối xứng.",
       "effort_hours": [
         24,
@@ -1834,7 +1895,7 @@
       "slug": "ghe-la-l2",
       "name": "Ghế Lá · L2",
       "level": "l2",
-      "style": "Kể chuyện theo cuộn",
+      "style": "Scroll Storytelling",
       "level_reason": "L2: mask mở ảnh theo cuộn, tách lớp theo cuộn, cuộn ngang nhiều lớp parallax, chuyển ngày với đồng hồ, wipe ảnh, nút từ tính, màn chuyển trang.",
       "effort_hours": [
         40,
@@ -1889,9 +1950,9 @@
       ],
       "code": "BF-HOME-004",
       "slug": "ghe-la-l4",
-      "name": "Ghế Lá · Một ngày",
+      "name": "Ghế Lá · L4",
       "level": "l4",
-      "style": "Phòng 3D theo giờ trong ngày",
+      "style": "Immersive Day Cycle",
       "level_reason": "L4: toàn trang là một cảnh 3D (phòng, nắng theo giờ, bóng khung cửa, đèn tối), camera liền mạch theo cuộn, tháo lớp, cấu hình trong phòng, DoF/AO, camera riêng cho điện thoại, bản tĩnh khi giảm chuyển động.",
       "effort_hours": [
         90,

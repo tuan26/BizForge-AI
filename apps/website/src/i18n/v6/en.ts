@@ -250,7 +250,7 @@ export const en: V6Dict = {
     "Xem trước thiết kế": "Live design preview", "Trải nghiệm tương tác": "Hands-on interaction",
     "Khắc tên cá nhân hoá": "Personal engraving", "Kể chuyện theo cuộn": "Scroll storytelling", "Đặt lịch thử hương": "Scent tasting booking",
     "Chọn độ rang & cách pha": "Roast & brew picker", "Hồ sơ vị": "Flavour profile",
-    "Bản đồ 3D tương tác": "Interactive 3D map", "Chọn căn trên mô hình": "Pick a unit on the model", "Đặt lịch tham quan": "Site visit booking",
+    "Chọn tầng trên mô hình 3D": "Pick a floor on the 3D model", "Chọn căn trên mặt bằng": "Pick a unit on the floor plan", "Mô phỏng nắng theo giờ": "Sunlight by hour", "Đặt lịch xem nhà mẫu": "Book a show-flat visit", "Bản đồ 3D tương tác": "Interactive 3D map", "Chọn căn trên mô hình": "Pick a unit on the model", "Đặt lịch tham quan": "Site visit booking",
   },
   samples: {
     "BF-DRINK-001": { summary: "A bottled sugarcane-juice brand: scroll through one morning at the press (canes slide in, the bottle fills, the cap drops on), then a sideways flavour track that changes the page colour." },
@@ -288,6 +288,7 @@ export const en: V6Dict = {
     "BF-CLEAN-001": { summary: "Hourly home cleaning: enter size, rooms and extras; a code-drawn floor plan, estimated hours, staff and price, with weekly plans cheaper than one-off visits." },
     "BF-MUSIC-001": { summary: "A small music school: a playable one-octave piano right on the page, a course suggested by instrument and age, and a free trial lesson sign-up." },
     "BF-BEAUTY-002": { summary: "An agarwood oil house: one 3D scene runs the length of the page, from a piece of resinous wood and a distillation smoke column to a bottle you configure and engrave.", credit: "Built with Three.js, React Three Fiber, drei and Lenis (MIT licence). The wood, smoke and bottle are generated in code; no downloaded assets." },
+    "BF-REAL-003": { summary: "A riverside apartment block: see the site and walking distances, pick a floor, cut the model open to choose a unit on the plan, drag the hour to watch sunlight cross it, then book a show-flat visit." },
     "BF-STAY-002": { summary: "A pine-hill retreat: fly over the whole site from dawn to night, read the plan as contour lines, and pick a villa right on the 3D model.", credit: "Built with Three.js, React Three Fiber, drei and Lenis (MIT licence). Terrain, trees and houses are generated in code; no downloaded assets." },
     "BF-DRINK-002": { summary: "A coffee roastery: tens of thousands of glowing grains turn from a bean into hills, a roasting drum and finally a cup; pick a roast and brew method to order beans.", credit: "Built with Three.js, React Three Fiber and Lenis (MIT licence). The bean, hills, drum and cup shapes are generated in code; no downloaded assets." },
   },
