@@ -122,7 +122,8 @@ Trang `/vi|en|ja/v6/tinh-gia` (noindex, sau mật khẩu preview). Các bước:
 
 - Hiện: phí thiết kế, vận hành, phí một lần cho phần thêm, phí duy trì chức năng, giảm giá nhiều năm, tổng, trung bình/tháng, lịch thanh toán, sau thời hạn, không gồm sẵn, VAT.
 - Không hiện giờ, chi phí hay biên.
-- Hạng mục Custom và phạm vi vượt chuẩn (>10 trang thêm hoặc >4 bố cục mới): “Cần tư vấn và báo giá riêng”.
+- “Cần tư vấn và báo giá riêng” (Founder 17/12) khi: >10 trang thêm, >4 bố cục mới, >2 ngôn ngữ thêm, hạng mục Custom, nhu cầu đặc biệt (API/hệ thống ngoài chưa rõ phạm vi, bảo mật/phân quyền/dữ liệu phức tạp, dựng mô hình 3D riêng, nghiệp vụ chưa có trong danh mục, L4 ngoài phạm vi chuẩn), hoặc chức năng chưa kiểm chứng công sức/chưa có component dùng lại (Booking Pro, Chatbot, Upload, khung giờ). Trang động dùng chung một layout (sản phẩm, bài viết, nhập dữ liệu) không tính vào ngưỡng trang. Khi cần tư vấn vẫn hiện “Tổng các hạng mục đã xác định” + danh sách lý do; cấu hình của khách giữ trên URL và khi tải lại.
+- Phí duy trì chức năng: không nằm trong phí phát triển; tính từ năm 1 theo năm vận hành, giảm giá nhiều năm như phí vận hành, gộp vào phí gia hạn từ năm 2. Thêm chức năng giữa kỳ: phí một lần + phí duy trì theo số tháng còn lại, sau đó gia hạn cùng hợp đồng. Ngừng chức năng: không thu phí duy trì kỳ sau, không hoàn phí đã trả. Mua đứt (C): bảo trì BizForge (gồm duy trì chức năng) là tuỳ chọn. Phí bên thứ ba (AI theo lượng tin nhắn, phí cổng thanh toán, phần mềm đặt lịch bên ngoài, lưu trữ đám mây) khách trả trực tiếp nhà cung cấp, liệt kê riêng, không cộng vào tổng.
 - Lối vào: bảng giá trang chủ (“Tính chi tiết”), trang gói, trang mẫu (`?sample=`), URL chia sẻ được (`?level=l1&model=A&years=3&x=FP-CMS`).
 
 ## 8. Internal Estimator (Console, tab “Ước tính”)
@@ -130,9 +131,13 @@ Trang `/vi|en|ja/v6/tinh-gia` (noindex, sau mật khẩu preview). Các bước:
 - Chọn khách, mẫu, gói, mô hình, thời hạn; thêm hạng mục ES, số lượng, độ phức tạp; sửa giờ từng vai trò; sửa đơn giá giờ, AI, thuế, giờ bán hàng, biên mục tiêu/sàn.
 - Hiện giờ, chi phí (xây dựng, bán hàng, vận hành, thuế, buffer), giá tối thiểu, giá đề xuất, giá niêm yết, giá báo, biên, biên khi dùng hết buffer.
 - Cảnh báo: lỗ, lỗ nếu dùng hết buffer, dưới sàn, dưới mục tiêu, thấp hơn giá niêm yết, phần thêm nhiều giờ hơn gói.
-- **Không bao giờ tự duyệt**: báo giá lỗ không chốt được (cả qua API); dưới sàn phải ghi lý do.
-- Lưu nhiều phiên bản, mỗi bản giữ ảnh chụp giá (phiên bản bảng giá, giá gói, đơn giá từng hạng mục); bản đã chốt bị khoá, sửa thành bản mới. Ghi giờ thực tế và so với ước tính. Xuất CSV (mở bằng Excel) và trang in/PDF đánh dấu NỘI BỘ.
+- **Nhân công (Founder 17/12)**: mặc định 180.000đ/giờ cho mọi giờ người. Tuỳ chọn “Theo vai trò” (giả định nội bộ, sửa được, không bao giờ hiện cho khách): Content/Data Entry 80k, Tester 120k, Junior 120k, Developer 180k, UI/UX 180k, Senior 250k, Motion/3D 300k, Founder/BA/PM 300k. Việc BA→Founder, Design→Designer, Dev→Developer (nhập dữ liệu→Content, Motion/3D→Motion/3D, API/bảo mật→Senior), QA→Tester, Deploy→Developer. Giờ AI và chi phí AI tách riêng khỏi giờ người.
+- **Mức biên**: ≥40% đạt; 25% đến dưới 40% Founder xem xét; dưới 25% rủi ro (chốt phải ghi lý do); giá dưới tổng chi phí là lỗ, không chốt được (cả qua API). 35% vẫn là biên tham chiếu cho giá đề xuất. Mục tiêu nhóm: Starter 30–35%, L1–L3 40–45%, L4 35–45%, chức năng bổ sung 40–50%, gia hạn/bảo trì 60–70%; Estimator hiện cả biên gia hạn và giá đạt mục tiêu nhóm.
+- **Không tự tăng giá**: khi dưới mục tiêu, Estimator gợi ý trước: giờ gói so với mục tiêu, hạng mục chưa có component dùng lại, hạng mục lớn nhất, tỷ lệ giờ Founder/Senior, gom vòng góp ý.
+- Loại “Bổ sung chức năng giữa kỳ”: không tính gói, phí duy trì theo tháng còn lại.
+- Lưu nhiều phiên bản, mỗi bản giữ ảnh chụp giá (phiên bản bảng giá, giá gói, đơn giá từng hạng mục, cách tính nhân công và đơn giá); bản đã chốt bị khoá, sửa thành bản mới. Ghi giờ thực tế và so với ước tính. Xuất CSV (mở bằng Excel) và trang in/PDF đánh dấu NỘI BỘ.
 - Dữ liệu ở `data/console/estimates.json` (không commit).
+- **Một nguồn giá**: Calculator, Estimator, gợi ý giá CRM, đề xuất nội bộ và hợp đồng đều đọc `pricing.json` qua `calc.mjs` (kiểm tra: `tools/console/test-price-flow.mjs`). Giá trị cơ hội lấy từ gợi ý giữ phiên bản bảng giá; ước tính đã chốt áp dụng vào hồ sơ khách kèm ảnh chụp giá; nhập ngày ký thì khoá phiên bản bảng giá và báo giá; hợp đồng ghi số báo giá + phiên bản bảng giá và lưu `<mã khách>.snapshot.json`.
 
 ## 9. Kiểm thử 8 dự án mẫu
 
@@ -171,9 +176,26 @@ So sánh ước tính và đo: phần máy làm (dựng demo, QA tự động, t
 2. ~~Duyệt phạm vi chuẩn mục 3~~ **Đã duyệt 17/12/2026** (`pricing.json` `scope_approved_at`). Hợp đồng nháp tự điền phạm vi gói và giờ chỉnh nội dung; giá trong hợp đồng vẫn để trống cho tới khi bảng giá được công bố.
 3. ~~Giá chức năng thêm cho Nhật/Quốc tế~~ **Đã quyết 17/12/2026: giữ báo giá riêng**, không làm bảng giá JPY/USD cho chức năng thêm. Calculator và Business Engine giữ nguyên cách hiện tại.
 4. ~~Phí duy trì Booking Pro~~ **Đã quyết 17/12/2026: gộp vào phí gia hạn.** Mua (A): dòng “Sau thời hạn” hiện tổng gia hạn và ghi “gồm phí duy trì chức năng”. Thuê (B): phí năm thu cùng kỳ gia hạn. Mua đứt (C): khách tự trả khi tự vận hành.
-5. Ngưỡng “Cần tư vấn” trên Calculator: >10 trang thêm hoặc >4 bố cục mới.
-6. Đơn giá giờ nội bộ 180.000đ và biên mục tiêu 35% / sàn 25%.
+5. ~~Ngưỡng “Cần tư vấn”~~ **Đã quyết 17/12** (mục 7).
+6. ~~Đơn giá giờ và biên~~ **Đã quyết 17/12** (mục 8): 180k mặc định + đơn giá theo vai trò; mức biên 40/25%; mục tiêu nhóm.
 7. Khi nào công bố Calculator (hiện chỉ ở preview có mật khẩu).
+8. **Mới**: theo mục tiêu nhóm chức năng bổ sung 40–50%, 22/29 chức năng có giá đang ở 28–40% (không có cái nào dưới 25%). Thấp nhất: thêm ngôn ngữ 28%, landing nâng cao 28%, form báo giá 28%, E-commerce Lite 29%, form nhiều bước 29%, trang nội dung 30%, form lưu Sheet 30%, trang dùng layout 31%. Biên tính trên 1 đơn vị, sau thuế, chưa gồm chi phí bán hàng (chức năng bán kèm gói). Không tự tăng giá. Đề xuất: giữ giá đã duyệt, giảm giờ bằng dùng lại component (12 hạng mục đang “dùng lại một phần” hoặc “mới”), đo giờ thật ở 3 dự án đầu rồi xem lại. Founder chọn: giữ giá và tối ưu (khuyến nghị), hay điều chỉnh từng giá.
+
+## 11. Chạy thử quy trình bán hàng (17/12, dữ liệu thật miễn phí)
+
+Spa Quận 1, TP.HCM, OSM (0 đ). Không liên hệ ai, không lưu vào CRM.
+
+| Bước | Thời gian | Kết quả |
+|---|---:|---|
+| Quét (OSM) | 12,6 giây | 37 ứng viên, 0 trùng; 3 có website, 1 chỉ mạng xã hội, 33 chưa thấy; 10 có liên hệ công khai |
+| Kiểm tra website / Website Analyzer | — | Không chạy được trên cloud: mạng chỉ cho phép host đã đăng ký. Chạy trên máy Founder |
+| Chấm điểm | trong lúc quét | 50–60 điểm, độ tin cậy MEDIUM (thiếu số đánh giá, mức giá) |
+| Đề xuất nội bộ (3 khách) | dưới 1 giây | Spa Niki Trinh → L1 + Booking Lite: 6.480.000đ năm đầu, 3 năm 10.713.000đ, thuê 599.000đ/tháng + 490.000đ, mua đứt 8.480.000đ; ghi phiên bản bảng giá |
+| Prototype | 9,5 giây | Mẫu BF-SPA-001 → “Niki Trinh”, nhãn bản demo; chữ trong ảnh (nhãn chai) không đổi được |
+| Đề xuất gửi khách (HTML + PDF nháp) | 0,6 giây | 2 trang, dấu BẢN NHÁP, không giá, có phác thảo |
+| Ước tính nội bộ | tức thì | L1 + Booking Lite 1 năm: 11,75 giờ người + chi phí AI 23.490đ, biên 43% (đạt); 3 năm 53%; theo vai trò 39% (xem xét); gia hạn 71% |
+
+Đã sửa trong lúc chạy thử: mẫu gợi ý cho spa có mẫu quán cà phê (giờ chỉ lấy ngành liên quan: spa, mỹ phẩm, fitness); demo giữ “Đà Lạt” của mẫu (giờ đổi theo thành phố của khách, trừ mẫu du lịch/khách sạn). Bước Founder: xác minh khách, kiểm tra website trên máy, quyết định liên hệ, tạo cơ hội trong CRM, chốt ước tính, áp dụng vào hồ sơ khách, hợp đồng nháp.
 
 ---
 
@@ -185,59 +207,59 @@ Giờ người = BA + Design + Dev + QA + Deploy khi dùng lại component. Đơ
 
 | ID | Hạng mục | Mức | Tái sử dụng | Giờ từ đầu | Giờ dùng lại | Giờ AI | Chi phí trực tiếp | Định kỳ/năm (chi phí → giá) | Giá tối thiểu | Giá Founder | Biên ở giá Founder | Giá đề xuất | Biên | Tin cậy | Kết luận |
 |---|---|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---|---|
-| PG-REUSE | Trang dùng layout có sẵn | Simple | Có sẵn, đã kiểm thử | 1.5 | 0.5 | 0.3 | 92.610đ | – | 110.000đ | 150.000đ | 31% | 150.000đ | 31% | Cao | giữ giá |
-| PG-CONTENT | Trang nội dung | Simple | Có sẵn, đã kiểm thử | 2 | 1 | 0.4 | 183.480đ | – | 220.000đ | 290.000đ | 30% | 290.000đ | 30% | Cao | giữ giá |
-| PG-DYNAMIC | Trang sinh từ dữ liệu | Simple | Có sẵn, đã kiểm thử | – | – | – | 0đ | – | 0đ | 0đ | – | 0đ | – | Cao | không tính thêm |
-| LY-KIT | Layout ghép từ component có sẵn | Simple | Có sẵn, đã kiểm thử | 6 | 1.6 | 0.6 | 293.220đ | – | 350.000đ | 590.000đ | 43% | 590.000đ | 43% | Cao | giữ giá |
-| LY-UNIQUE | Layout thiết kế riêng | Standard | Dùng lại một phần | 6 | 2.6 | 1 | 476.700đ | – | 620.000đ | 590.000đ | 12% | 890.000đ | 39% | Trung bình | đề xuất tăng hoặc thu hẹp phạm vi |
-| LY-LANDING | Landing page nâng cao | Advanced | Dùng lại một phần | 10 | 3.5 | 1.5 | 643.050đ | – | 940.000đ | 990.000đ | 28% | 990.000đ | 28% | Trung bình | giữ giá |
-| LY-MOTION | Creative Motion Layout | Advanced | Dùng lại một phần | 16 | 7 | 2 | 1.277.400đ | – | 1.860.000đ | 1.490.000đ | 7% | 2.290.000đ | 37% | Trung bình | đề xuất tăng hoặc thu hẹp phạm vi |
-| LY-3D | Interactive 3D Layout | Advanced | Dùng lại một phần | 24 | 9.7 | 3 | 1.772.100đ | – | 2.580.000đ | 2.490.000đ | 22% | 3.090.000đ | 36% | Trung bình | đề xuất tăng hoặc thu hẹp phạm vi |
-| DATA-ENTRY | Nhập dữ liệu sản phẩm có cấu trúc | Simple | Có sẵn, đã kiểm thử | 0.1 | 0.09 | 0.01 | 16.287đ | – | 20.000đ | 10.000đ | -70% | 30.000đ | 39% | Cao | đề xuất tăng hoặc thu hẹp phạm vi |
-| DATA-IMPORT | Bulk import dữ liệu | Simple | Dùng lại một phần | 4 | 1.8 | 0.3 | 326.610đ | – | 390.000đ | – | – | 590.000đ | 38% | Trung bình | giá mới |
-| FM-CONTACT | Form liên hệ trong gói | Simple | Có sẵn, đã kiểm thử | 2 | – | – | 0đ | – | 0đ | 0đ | – | 0đ | – | Cao | không tính thêm |
-| FM-EMAIL | Form gửi email bổ sung | Simple | Có sẵn, đã kiểm thử | 1.5 | 0.55 | 0.2 | 100.740đ | – | 120.000đ | 190.000đ | 40% | 190.000đ | 40% | Cao | giữ giá |
-| FM-SHEET | Form lưu Google Sheet | Simple | Có sẵn, đã kiểm thử | 3 | 1 | 0.3 | 182.610đ | – | 220.000đ | 290.000đ | 30% | 290.000đ | 30% | Cao | giữ giá |
-| FM-MULTISTEP | Form nhiều bước | Standard | Có sẵn, đã kiểm thử | 4 | 1.7 | 0.6 | 311.220đ | – | 410.000đ | 490.000đ | 29% | 490.000đ | 29% | Cao | giữ giá |
-| FM-CONDITIONAL | Form có logic điều kiện | Standard | Dùng lại một phần | 6 | 2 | 0.8 | 366.960đ | – | 480.000đ | 690.000đ | 40% | 690.000đ | 40% | Trung bình | giữ giá |
-| FM-UPLOAD | Form upload file | Advanced | Phát triển mới | 6 | 3.5 | 0.8 | 636.960đ | – | 930.000đ | 790.000đ | 12% | 1.190.000đ | 39% | Thấp | đề xuất tăng hoặc thu hẹp phạm vi |
-| FM-QUOTE | Form tính giá tự động | Standard | Dùng lại một phần | 8 | 3.5 | 1 | 638.700đ | – | 830.000đ | 990.000đ | 28% | 990.000đ | 28% | Trung bình | giữ giá |
-| FM-BOOKING-REQ | Form gửi yêu cầu đặt lịch | Simple | Có sẵn, đã kiểm thử | 4 | 1.4 | 0.4 | 255.480đ | – | 310.000đ | 490.000đ | 41% | 490.000đ | 41% | Cao | giữ giá |
-| BK-SLOTS | Booking kiểm tra giờ trống | Advanced | Phát triển mới | 16 | 9.5 | 2.5 | 1.731.750đ | 0đ → 490.000đ | 2.520.000đ | 1.990.000đ | 6% | 2.990.000đ | 35% | Thấp | đề xuất tăng hoặc thu hẹp phạm vi |
-| BK-EXTERNAL | Booking tích hợp hệ thống bên ngoài | Custom | Chưa đủ thông tin | – | – | – | – | – | – | 2.990.000đ | – | Cần tư vấn | – | Không có | ES riêng |
-| API-GET-PUBLIC | Đọc API công khai | Simple | Dùng lại một phần | 2.5 | 1.4 | 0.4 | 255.480đ | – | 310.000đ | 290.000đ | 5% | 490.000đ | 41% | Trung bình | đề xuất tăng hoặc thu hẹp phạm vi |
-| API-GET-AUTH | Đọc API có xác thực | Standard | Dùng lại một phần | 4 | 2.8 | 0.6 | 509.220đ | – | 660.000đ | 590.000đ | 7% | 890.000đ | 36% | Trung bình | đề xuất tăng hoặc thu hẹp phạm vi |
-| API-POST | Ghi dữ liệu (POST/PUT) | Standard | Dùng lại một phần | 6 | 3.9 | 0.8 | 708.960đ | – | 920.000đ | 990.000đ | 21% | 1.290.000đ | 38% | Trung bình | đề xuất tăng hoặc thu hẹp phạm vi |
-| API-WEBHOOK | Nhận webhook | Standard | Có sẵn, đã kiểm thử | 4 | 2 | 0.5 | 364.350đ | – | 480.000đ | 490.000đ | 19% | 690.000đ | 40% | Cao | đề xuất tăng hoặc thu hẹp phạm vi |
-| API-SYNC | Đồng bộ hai chiều | Custom | Chưa đủ thông tin | 24 | 13 | 3 | – | – | – | 1.990.000đ | – | Cần tư vấn | – | Không có | ES riêng |
-| API-OAUTH | OAuth/SSO | Advanced | Phát triển mới | 16 | 9.2 | 2 | 1.673.400đ | – | 2.430.000đ | 2.490.000đ | 26% | 2.490.000đ | 26% | Thấp | giữ giá |
-| API-PAYMENT | Cổng thanh toán | Advanced | Phát triển mới | 24 | 13.5 | 3 | 2.456.100đ | 0đ → 690.000đ | 3.570.000đ | 2.990.000đ | 11% | 4.290.000đ | 36% | Thấp | đề xuất tăng hoặc thu hẹp phạm vi |
-| API-COMPLEX | API nghiệp vụ phức tạp | Custom | Chưa đủ thông tin | – | – | – | – | – | – | – | – | Cần tư vấn | – | Không có | ES riêng |
-| API-BACKEND | Phát triển Backend API | Custom | Chưa đủ thông tin | – | – | – | – | – | – | – | – | Cần tư vấn | – | Không có | ES riêng |
-| FP-CONTACT-PLUS | Contact Plus | Simple | Có sẵn, đã kiểm thử | 5 | 1.5 | 0.4 | 273.480đ | – | 330.000đ | 490.000đ | 37% | 490.000đ | 37% | Cao | giữ giá |
-| FP-BLOG | Blog | Standard | Dùng lại một phần | 10 | 2.5 | 1 | 458.700đ | – | 600.000đ | 990.000đ | 47% | 990.000đ | 47% | Trung bình | giữ giá |
-| FP-CMS | CMS cơ bản | Standard | Dùng lại một phần | 12 | 4.2 | 1 | 764.700đ | – | 990.000đ | 1.490.000đ | 42% | 1.490.000đ | 42% | Trung bình | giữ giá |
-| FP-LANG | Thêm một ngôn ngữ | Standard | Có sẵn, đã kiểm thử | 8 | 2.8 | 1.5 | 517.050đ | – | 670.000đ | 790.000đ | 28% | 790.000đ | 28% | Cao | giữ giá |
-| FP-BOOKING-LITE | Booking Lite | Simple | Có sẵn, đã kiểm thử | 4 | 1.4 | 0.4 | 255.480đ | – | 310.000đ | 490.000đ | 41% | 490.000đ | 41% | Cao | giữ giá |
-| FP-BOOKING-PRO | Booking Pro | Advanced | Phát triển mới | 16 | 9.5 | 2.5 | 1.731.750đ | 0đ → 490.000đ | 2.520.000đ | 2.490.000đ | 23% | 2.990.000đ | 35% | Thấp | đề xuất tăng hoặc thu hẹp phạm vi |
-| FP-CATALOG | Product Catalog | Standard | Dùng lại một phần | 12 | 4.5 | 1.2 | 820.440đ | – | 1.060.000đ | 1.490.000đ | 38% | 1.490.000đ | 38% | Trung bình | giữ giá |
-| FP-ECOM-LITE | E-commerce Lite | Standard | Dùng lại một phần | 24 | 8.7 | 2 | 1.583.400đ | – | 2.050.000đ | 2.490.000đ | 29% | 2.490.000đ | 29% | Trung bình | giữ giá |
-| FP-ECOM-PRO | E-commerce Pro | Custom | Chưa đủ thông tin | 80 | 38 | 8 | – | 0đ → 1.490.000đ | – | 5.990.000đ | – | Cần tư vấn | – | Không có | ES riêng |
-| FP-MEMBER | Member System | Custom | Phát triển mới | 36 | 19 | 4 | – | 0đ → 690.000đ | – | 2.490.000đ | – | Cần tư vấn | – | Thấp | ES riêng |
-| FP-CHATBOT | AI Chatbot | Advanced | Phát triển mới | 12 | 7.3 | 1.5 | 1.327.050đ | – | 1.930.000đ | 1.490.000đ | 4% | 2.290.000đ | 35% | Thấp | đề xuất tăng hoặc thu hẹp phạm vi |
-| FP-MOTION-PLUS | Motion Plus | Standard | Dùng lại một phần | 8 | 3.1 | 0.8 | 564.960đ | – | 730.000đ | 990.000đ | 36% | 990.000đ | 36% | Trung bình | giữ giá |
-| FP-3D-VIEWER | 3D Viewer Plus | Advanced | Dùng lại một phần | 14 | 5.7 | 1.5 | 1.039.050đ | – | 1.510.000đ | 1.990.000đ | 41% | 1.990.000đ | 41% | Trung bình | giữ giá |
-| FP-SEO-PLUS | SEO Plus | Standard | Dùng lại một phần | 8 | 4 | 1 | 728.700đ | – | 950.000đ | 1.490.000đ | 44% | 1.490.000đ | 44% | Trung bình | giữ giá |
-| OP-EXTRA-HOUR | Giờ hỗ trợ thêm | Simple | Có sẵn, đã kiểm thử | 1 | 1 | 0.2 | 181.740đ | – | 220.000đ | 400.000đ | 48% | 400.000đ | 48% | Cao | giữ giá |
+| PG-REUSE | Trang dùng layout có sẵn | Simple | Có sẵn, đã kiểm thử | 1.5 | 0.5 | 0.3 | 92.610đ | – | 110.000đ | 150.000đ | 31% | 150.000đ | 31% Xem xét · dưới nhóm | Cao | giữ giá |
+| PG-CONTENT | Trang nội dung | Simple | Có sẵn, đã kiểm thử | 2 | 1 | 0.4 | 183.480đ | – | 220.000đ | 290.000đ | 30% | 290.000đ | 30% Xem xét · dưới nhóm | Cao | giữ giá |
+| PG-DYNAMIC | Trang sinh từ dữ liệu | Simple | Có sẵn, đã kiểm thử | – | – | – | 0đ | – | 0đ | 0đ | – | 0đ | – – | Cao | không tính thêm |
+| LY-KIT | Layout ghép từ component có sẵn | Simple | Có sẵn, đã kiểm thử | 6 | 1.6 | 0.6 | 293.220đ | – | 350.000đ | 590.000đ | 43% | 590.000đ | 43% Đạt · đạt nhóm | Cao | giữ giá |
+| LY-UNIQUE | Layout thiết kế riêng | Standard | Dùng lại một phần | 6 | 2.6 | 1 | 476.700đ | – | 620.000đ | 590.000đ | 12% | 890.000đ | 39% Xem xét · dưới nhóm | Trung bình | đề xuất tăng hoặc thu hẹp phạm vi |
+| LY-LANDING | Landing page nâng cao | Advanced | Dùng lại một phần | 10 | 3.5 | 1.5 | 643.050đ | – | 940.000đ | 990.000đ | 28% | 990.000đ | 28% Xem xét · dưới nhóm | Trung bình | giữ giá |
+| LY-MOTION | Creative Motion Layout | Advanced | Dùng lại một phần | 16 | 7 | 2 | 1.277.400đ | – | 1.860.000đ | 1.490.000đ | 7% | 2.290.000đ | 37% Xem xét · dưới nhóm | Trung bình | đề xuất tăng hoặc thu hẹp phạm vi |
+| LY-3D | Interactive 3D Layout | Advanced | Dùng lại một phần | 24 | 9.7 | 3 | 1.772.100đ | – | 2.580.000đ | 2.490.000đ | 22% | 3.090.000đ | 36% Xem xét · dưới nhóm | Trung bình | đề xuất tăng hoặc thu hẹp phạm vi |
+| DATA-ENTRY | Nhập dữ liệu sản phẩm có cấu trúc | Simple | Có sẵn, đã kiểm thử | 0.1 | 0.09 | 0.01 | 16.287đ | – | 20.000đ | 10.000đ | -70% | 30.000đ | 39% Xem xét · dưới nhóm | Cao | đề xuất tăng hoặc thu hẹp phạm vi |
+| DATA-IMPORT | Bulk import dữ liệu | Simple | Dùng lại một phần | 4 | 1.8 | 0.3 | 326.610đ | – | 390.000đ | – | – | 590.000đ | 38% Xem xét · dưới nhóm | Trung bình | giá mới |
+| FM-CONTACT | Form liên hệ trong gói | Simple | Có sẵn, đã kiểm thử | 2 | – | – | 0đ | – | 0đ | 0đ | – | 0đ | – – | Cao | không tính thêm |
+| FM-EMAIL | Form gửi email bổ sung | Simple | Có sẵn, đã kiểm thử | 1.5 | 0.55 | 0.2 | 100.740đ | – | 120.000đ | 190.000đ | 40% | 190.000đ | 40% Xem xét · dưới nhóm | Cao | giữ giá |
+| FM-SHEET | Form lưu Google Sheet | Simple | Có sẵn, đã kiểm thử | 3 | 1 | 0.3 | 182.610đ | – | 220.000đ | 290.000đ | 30% | 290.000đ | 30% Xem xét · dưới nhóm | Cao | giữ giá |
+| FM-MULTISTEP | Form nhiều bước | Standard | Có sẵn, đã kiểm thử | 4 | 1.7 | 0.6 | 311.220đ | – | 410.000đ | 490.000đ | 29% | 490.000đ | 29% Xem xét · dưới nhóm | Cao | giữ giá |
+| FM-CONDITIONAL | Form có logic điều kiện | Standard | Dùng lại một phần | 6 | 2 | 0.8 | 366.960đ | – | 480.000đ | 690.000đ | 40% | 690.000đ | 40% Xem xét · dưới nhóm | Trung bình | giữ giá |
+| FM-UPLOAD | Form upload file | Advanced | Phát triển mới | 6 | 3.5 | 0.8 | 636.960đ | – | 930.000đ | 790.000đ | 12% | 1.190.000đ | 39% Xem xét · dưới nhóm | Thấp | đề xuất tăng hoặc thu hẹp phạm vi |
+| FM-QUOTE | Form tính giá tự động | Standard | Dùng lại một phần | 8 | 3.5 | 1 | 638.700đ | – | 830.000đ | 990.000đ | 28% | 990.000đ | 28% Xem xét · dưới nhóm | Trung bình | giữ giá |
+| FM-BOOKING-REQ | Form gửi yêu cầu đặt lịch | Simple | Có sẵn, đã kiểm thử | 4 | 1.4 | 0.4 | 255.480đ | – | 310.000đ | 490.000đ | 41% | 490.000đ | 41% Đạt · đạt nhóm | Cao | giữ giá |
+| BK-SLOTS | Booking kiểm tra giờ trống | Advanced | Phát triển mới | 16 | 9.5 | 2.5 | 1.731.750đ | 0đ → 490.000đ | 2.520.000đ | 1.990.000đ | 6% | 2.990.000đ | 35% Xem xét · dưới nhóm | Thấp | đề xuất tăng hoặc thu hẹp phạm vi |
+| BK-EXTERNAL | Booking tích hợp hệ thống bên ngoài | Custom | Chưa đủ thông tin | – | – | – | – | – | – | 2.990.000đ | – | Cần tư vấn | –  | Không có | ES riêng |
+| API-GET-PUBLIC | Đọc API công khai | Simple | Dùng lại một phần | 2.5 | 1.4 | 0.4 | 255.480đ | – | 310.000đ | 290.000đ | 5% | 490.000đ | 41% Đạt · đạt nhóm | Trung bình | đề xuất tăng hoặc thu hẹp phạm vi |
+| API-GET-AUTH | Đọc API có xác thực | Standard | Dùng lại một phần | 4 | 2.8 | 0.6 | 509.220đ | – | 660.000đ | 590.000đ | 7% | 890.000đ | 36% Xem xét · dưới nhóm | Trung bình | đề xuất tăng hoặc thu hẹp phạm vi |
+| API-POST | Ghi dữ liệu (POST/PUT) | Standard | Dùng lại một phần | 6 | 3.9 | 0.8 | 708.960đ | – | 920.000đ | 990.000đ | 21% | 1.290.000đ | 38% Xem xét · dưới nhóm | Trung bình | đề xuất tăng hoặc thu hẹp phạm vi |
+| API-WEBHOOK | Nhận webhook | Standard | Có sẵn, đã kiểm thử | 4 | 2 | 0.5 | 364.350đ | – | 480.000đ | 490.000đ | 19% | 690.000đ | 40% Đạt · đạt nhóm | Cao | đề xuất tăng hoặc thu hẹp phạm vi |
+| API-SYNC | Đồng bộ hai chiều | Custom | Chưa đủ thông tin | 24 | 13 | 3 | – | – | – | 1.990.000đ | – | Cần tư vấn | –  | Không có | ES riêng |
+| API-OAUTH | OAuth/SSO | Advanced | Phát triển mới | 16 | 9.2 | 2 | 1.673.400đ | – | 2.430.000đ | 2.490.000đ | 26% | 2.490.000đ | 26% Xem xét · dưới nhóm | Thấp | giữ giá |
+| API-PAYMENT | Cổng thanh toán | Advanced | Phát triển mới | 24 | 13.5 | 3 | 2.456.100đ | 0đ → 690.000đ | 3.570.000đ | 2.990.000đ | 11% | 4.290.000đ | 36% Xem xét · dưới nhóm | Thấp | đề xuất tăng hoặc thu hẹp phạm vi |
+| API-COMPLEX | API nghiệp vụ phức tạp | Custom | Chưa đủ thông tin | – | – | – | – | – | – | – | – | Cần tư vấn | –  | Không có | ES riêng |
+| API-BACKEND | Phát triển Backend API | Custom | Chưa đủ thông tin | – | – | – | – | – | – | – | – | Cần tư vấn | –  | Không có | ES riêng |
+| FP-CONTACT-PLUS | Contact Plus | Simple | Có sẵn, đã kiểm thử | 5 | 1.5 | 0.4 | 273.480đ | – | 330.000đ | 490.000đ | 37% | 490.000đ | 37% Xem xét · dưới nhóm | Cao | giữ giá |
+| FP-BLOG | Blog | Standard | Dùng lại một phần | 10 | 2.5 | 1 | 458.700đ | – | 600.000đ | 990.000đ | 47% | 990.000đ | 47% Đạt · đạt nhóm | Trung bình | giữ giá |
+| FP-CMS | CMS cơ bản | Standard | Dùng lại một phần | 12 | 4.2 | 1 | 764.700đ | – | 990.000đ | 1.490.000đ | 42% | 1.490.000đ | 42% Đạt · đạt nhóm | Trung bình | giữ giá |
+| FP-LANG | Thêm một ngôn ngữ | Standard | Có sẵn, đã kiểm thử | 8 | 2.8 | 1.5 | 517.050đ | – | 670.000đ | 790.000đ | 28% | 790.000đ | 28% Xem xét · dưới nhóm | Cao | giữ giá |
+| FP-BOOKING-LITE | Booking Lite | Simple | Có sẵn, đã kiểm thử | 4 | 1.4 | 0.4 | 255.480đ | – | 310.000đ | 490.000đ | 41% | 490.000đ | 41% Đạt · đạt nhóm | Cao | giữ giá |
+| FP-BOOKING-PRO | Booking Pro | Advanced | Phát triển mới | 16 | 9.5 | 2.5 | 1.731.750đ | 0đ → 490.000đ | 2.520.000đ | 2.490.000đ | 23% | 2.990.000đ | 35% Xem xét · dưới nhóm | Thấp | đề xuất tăng hoặc thu hẹp phạm vi |
+| FP-CATALOG | Product Catalog | Standard | Dùng lại một phần | 12 | 4.5 | 1.2 | 820.440đ | – | 1.060.000đ | 1.490.000đ | 38% | 1.490.000đ | 38% Xem xét · dưới nhóm | Trung bình | giữ giá |
+| FP-ECOM-LITE | E-commerce Lite | Standard | Dùng lại một phần | 24 | 8.7 | 2 | 1.583.400đ | – | 2.050.000đ | 2.490.000đ | 29% | 2.490.000đ | 29% Xem xét · dưới nhóm | Trung bình | giữ giá |
+| FP-ECOM-PRO | E-commerce Pro | Custom | Chưa đủ thông tin | 80 | 38 | 8 | – | 0đ → 1.490.000đ | – | 5.990.000đ | – | Cần tư vấn | –  | Không có | ES riêng |
+| FP-MEMBER | Member System | Custom | Phát triển mới | 36 | 19 | 4 | – | 0đ → 690.000đ | – | 2.490.000đ | – | Cần tư vấn | –  | Thấp | ES riêng |
+| FP-CHATBOT | AI Chatbot | Advanced | Phát triển mới | 12 | 7.3 | 1.5 | 1.327.050đ | – | 1.930.000đ | 1.490.000đ | 4% | 2.290.000đ | 35% Xem xét · dưới nhóm | Thấp | đề xuất tăng hoặc thu hẹp phạm vi |
+| FP-MOTION-PLUS | Motion Plus | Standard | Dùng lại một phần | 8 | 3.1 | 0.8 | 564.960đ | – | 730.000đ | 990.000đ | 36% | 990.000đ | 36% Xem xét · dưới nhóm | Trung bình | giữ giá |
+| FP-3D-VIEWER | 3D Viewer Plus | Advanced | Dùng lại một phần | 14 | 5.7 | 1.5 | 1.039.050đ | – | 1.510.000đ | 1.990.000đ | 41% | 1.990.000đ | 41% Đạt · đạt nhóm | Trung bình | giữ giá |
+| FP-SEO-PLUS | SEO Plus | Standard | Dùng lại một phần | 8 | 4 | 1 | 728.700đ | – | 950.000đ | 1.490.000đ | 44% | 1.490.000đ | 44% Đạt · đạt nhóm | Trung bình | giữ giá |
+| OP-EXTRA-HOUR | Giờ hỗ trợ thêm | Simple | Có sẵn, đã kiểm thử | 1 | 1 | 0.2 | 181.740đ | – | 220.000đ | 400.000đ | 48% | 400.000đ | 48% Đạt · đạt nhóm | Cao | giữ giá |
 
 ### Phạm vi gói so với giờ mục tiêu
 
-| Gói | Giờ theo phạm vi mới | Giờ mục tiêu | Chênh | Biên năm đầu (A) ở giờ theo phạm vi |
-|---|---:|---:|---:|---:|
-| starter | 5.0 | 5 | 0.0 | 33% |
-| l1 | 10.3 | 10 | 0.3 | 44% |
-| l2 | 19.1 | 18 | 1.1 | 40% |
-| l3 | 24.6 | 28 | -3.4 | 46% |
+| Gói | Giờ theo phạm vi mới | Giờ mục tiêu | Chênh | Biên năm đầu (A) ở giờ theo phạm vi | Mức (mục tiêu nhóm) |
+|---|---:|---:|---:|---:|---|
+| starter | 5.0 | 5 | 0.0 | 33% | Xem xét · đạt nhóm (30%–35%) |
+| l1 | 10.3 | 10 | 0.3 | 44% | Đạt · đạt nhóm (40%–45%) |
+| l2 | 19.1 | 18 | 1.1 | 40% | Xem xét · dưới nhóm (40%–45%) |
+| l3 | 24.6 | 28 | -3.4 | 46% | Đạt · đạt nhóm (40%–45%) |
 
 Thành phần:
 
