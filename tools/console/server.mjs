@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, statSy
 import { join, resolve, extname, sep } from "node:path";
 import { parseCsv, toCsv } from "../scan/lib/csv.mjs";
 import { pickSamples } from "../scan/lib/samples.mjs";
+import { pricing as PRICE, LEVELS as PLEVELS, quote as pquote } from "../scan/lib/pricing.mjs";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const SCAN = join(ROOT, "tools/scan"), DATA = join(ROOT, "data"), SCANS = join(DATA, "scans"), AUDITS = join(DATA, "audits"), STATE = join(DATA, "console");
@@ -356,6 +357,9 @@ const server = createServer(async (req, res) => {
     if (path === "/api/followups.ics") return send(res, 200, followupsIcs(), "text/calendar; charset=utf-8", { "content-disposition": 'attachment; filename="bizforge-theo-doi.ics"' });
     if (path === "/api/leads") return send(res, 200, await fetchLeads());
     if (path === "/api/samples") return send(res, 200, catalog());
+    // Draft prices from the central config (same as the website). The Console shows them as suggestions, never as an approved quote.
+    if (path === "/api/pricing") return send(res, 200, { approved: PRICE.approved, version: PRICE.version,
+      levels: Object.fromEntries(PLEVELS.map((l) => [l.toUpperCase(), { A1: pquote({ level: l, model: "A", years: 1 }).total, A3: pquote({ level: l, model: "A", years: 3 }).total, B_month: PRICE.markets.vn.prices[l].monthly, C: pquote({ level: l, model: "C" }).total, renewal: PRICE.markets.vn.prices[l].renewal }])) });
     if (path === "/api/references") return send(res, 200, references());
     if (path.startsWith("/files/audits/")) { // audit screenshots only
       const f = within(AUDITS, path.slice("/files/audits/".length)); if (!f || !/\.(jpg|png)$/.test(f) || !existsSync(f)) return send(res, 404, "not found", "text/plain");

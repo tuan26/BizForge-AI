@@ -3,10 +3,12 @@
 //   node contract.mjs --key <scan>/<prospect_id> [--crm data/console/crm.json] [--contact data/console/contact.json] [--no-pdf]
 // Output: data/console/contracts/<customer_id>.html and .pdf (data/ is gitignored). ALWAYS a draft:
 // the Founder (and a lawyer if needed) reviews it before anything is signed. Missing facts stay as red blanks; nothing is made up.
-// Prices, maintenance hours and warranty terms are NOT taken from config/pricing.proposed.json (still pending approval).
+// Prices, edit hours and warranty come from apps/website/src/content/pricing.json only once it is approved (approved=true);
+// until then they stay as red blanks for the Founder.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
+import { pricing as PRICE, toId } from "./lib/pricing.mjs";
 
 const ROOT = join(import.meta.dirname, "../..");
 const argv = process.argv.slice(2);
@@ -64,7 +66,7 @@ table{border-collapse:collapse;width:100%;font-size:10pt;margin:4px 0}td,th{bord
 ${pays.length ? `<table><thead><tr><th>Đợt</th><th>Số tiền</th><th>Hạn thanh toán</th></tr></thead><tbody>${pays.map((p) => `<tr><td>${esc(p.type || "")}</td><td>${esc(money(p.amount))}</td><td>${v(dmy(p.due_date), "hạn")}</td></tr>`).join("")}</tbody></table>` : `<p>Lịch thanh toán: ${blank("các đợt, số tiền, hạn")}.</p>`}
 <p>Hình thức: chuyển khoản vào tài khoản ${blank("số tài khoản, ngân hàng, tên chủ tài khoản của Bên B")}.</p>
 <h2>Điều 4. Vận hành, bảo trì và gia hạn</h2>
-<p>${model ? esc(model.name) + "." : blank("chọn phương án A / B / C")} Thời gian vận hành ${blank("số năm")}; phí gia hạn ${blank("theo bảng giá đã duyệt")}. Hỗ trợ sửa nội dung nhỏ ${blank("số giờ/tháng theo gói")}, trong giờ hành chính, phản hồi trong ${blank("số giờ làm việc")}. Bên B không cam kết hỗ trợ không giới hạn hoặc trực 24/7. Bên B nhắc gia hạn tên miền, hosting trước ngày hết hạn; tên miền đăng ký đứng tên ${blank("Bên A / Bên B")}.</p>
+<p>${model ? esc(model.name) + "." : blank("chọn phương án A / B / C")} Thời gian vận hành ${blank("số năm")}; phí gia hạn ${blank("theo bảng giá đã duyệt")}. Hỗ trợ sửa nội dung nhỏ ${PRICE.approved && toId(cu.design_level) ? `${PRICE.scope[toId(cu.design_level)].edit_hours_year} giờ/năm (không cộng dồn)` : blank("số giờ/năm theo gói")}, trong giờ hành chính, phản hồi trong ${blank("số giờ làm việc")}. Bên B không cam kết hỗ trợ không giới hạn hoặc trực 24/7. Bên B nhắc gia hạn tên miền, hosting trước ngày hết hạn; tên miền đăng ký đứng tên ${blank("Bên A / Bên B")}.</p>
 <h2>Điều 5. Nghiệm thu và bảo hành</h2>
 <p>Bên A kiểm tra trong ${blank("số ngày")} ngày kể từ khi Bên B thông báo hoàn thành; quá hạn không phản hồi thì coi như nghiệm thu. Bên B sửa lỗi do mình gây ra trong ${blank("thời hạn bảo hành")} kể từ ngày nghiệm thu. Không bảo hành lỗi do bên thứ ba sửa mã nguồn hoặc thay đổi môi trường ngoài hướng dẫn.</p>
 <h2>Điều 6. Quyền sở hữu và nội dung</h2>

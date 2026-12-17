@@ -2,13 +2,15 @@
 // Proposal Generator V1: one internal brief per prospect, built only from saved evidence (scan + optional analyzer audit).
 //   node proposal.mjs data/scans/<run>/prospects.csv [--top 5 | --ids P-1,P-2] [--audits data/audits]
 // Output: data/scans/<run>/proposals/<prospect_id>.md. Status DRAFT: Founder verifies, edits and decides whether to contact.
-// No prices: the price list is still pending Founder approval. No claims of rankings, traffic or revenue.
+// Prices come from the central draft config (apps/website/src/content/pricing.json, approved=false): internal only, labelled as draft.
+// No claims of rankings, traffic or revenue.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseCsv } from "./lib/csv.mjs";
 import { domainKey } from "./lib/dedupe.mjs";
 import { pickSamples as pick } from "./lib/samples.mjs";
 import { fitFor, isTouristArea } from "./lib/fit.mjs";
+import { recommend, priceBlock } from "./lib/pricing.mjs";
 const argv = process.argv.slice(2); const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
 const ids = opt("--ids", ""), chosen = opt("--samples", ""), top = +opt("--top", 5), auditsDir = opt("--audits", join(import.meta.dirname, "../../data/audits"));
 const file = argv[0]; if (!file) { console.error("node proposal.mjs <prospects.csv> [--top 5]"); process.exit(1); }
@@ -69,9 +71,11 @@ ${(p.unverified_info || "").split("; ").filter(Boolean).map((u) => `- ${u}`).joi
 
 ## Hướng đề xuất
 ${ideas.map((o) => `- ${o}`).join("\n")}
-- Mức gợi ý ban đầu: **${fit[0]}**. Giá theo bảng giá khi Founder đã chốt (hiện chưa chốt).
-${pickSamples(p.industry).map((s) => `- Mẫu gợi ý để cho khách xem: **${s.code} ${s.name}** (${s.industry}, ${s.style}, ${s.kind === "licensed-template" ? "template có giấy phép, BizForge tuỳ biến" : "concept"}): ${PREVIEW}/vi/v6/mau/${s.code}`).join("\n")}
+${pickSamples(p.industry, 3).map((s) => `- Mẫu gợi ý để cho khách xem: **${s.code} ${s.name}** (${s.industry}, ${s.style}, ${s.kind === "licensed-template" ? "template có giấy phép, BizForge tuỳ biến" : "concept"}): ${PREVIEW}/vi/v6/mau/${s.code}`).join("\n")}
 - Preview có mật khẩu: chỉ gửi link khi Founder đã quyết định liên hệ.
+
+## Gói và chi phí ước tính
+${priceBlock(recommend({ fit: fit[0], needs: [fit[1]] }))}
 
 ## Nguồn bằng chứng
 ${(p.evidence_urls || "").split(" ").filter(Boolean).map((u) => `- ${u} (lấy lúc ${p.retrieved_at})`).join("\n")}

@@ -38,7 +38,7 @@ SALES                                        [liên hệ khách đầu tiên ▶
 | WS5 | Báo cáo + 2–3 phương án/khách | báo cáo gửi khách + bản nội bộ | Chờ WS4 | — | — |
 | WS6 | 5 prototype có preview | `apps/prototypes` | Chờ WS5 + Founder chọn | B3 (Vercel) | — |
 | WS7 | Sales kit + CRM | `crm/BizForge-CRM.xlsx`, mẫu tin nhắn | CRM: **xong v1** | — | 0 |
-| — | Nghiên cứu giá & bảo hành VN/JP | `docs/research/pricing-*`, `config/pricing.proposed.json` | **Đang làm** | — | 0 |
+| — | Nghiên cứu giá & bảo hành VN/JP | `docs/research/pricing-*`, `apps/website/src/content/pricing.json` | **Đang làm** | — | 0 |
 | — | Đánh giá OSS/Agent Skills, kiểm tra tên & tên miền | `docs/research/*` | **Đang làm** | Mạng (RDAP/WHOIS) | 0 |
 | WS8 | Đánh giá sau ~20 liên hệ | báo cáo | Chưa đến | — | — |
 | WS9 | Quản lý khách đã chốt | tab trong CRM | Đã có cấu trúc trong CRM | — | — |

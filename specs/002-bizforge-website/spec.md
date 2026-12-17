@@ -44,5 +44,5 @@ Trang có metadata, JSON-LD Organization/Service/FAQ, sitemap, robots, canonical
 
 ## Assumptions
 - Thương hiệu tạm: BizForge AI; logo/màu theo `brand/` (chờ Founder chọn phương án).
-- Giá lấy từ đề xuất nghiên cứu (`config/pricing.proposed.json`) cho đến khi Founder duyệt.
+- Giá lấy từ đề xuất nghiên cứu (`apps/website/src/content/pricing.json` (approved=false)) cho đến khi Founder duyệt.
 - Deploy production chờ Founder xác nhận tên miền + Vercel.

@@ -267,7 +267,7 @@ function openDeal(x) {
     <label>Liên hệ <input name="contact_info" maxlength="160" value="${esc(x.contact_info)}" placeholder="Zalo/SĐT/email người đó"></label>
     <label>Là người quyết định? <select name="decision_maker">${opt(YN, x.decision_maker)}</select></label>
     <label>Gói dự kiến <select name="design_level">${opt(LV, x.design_level)}</select></label>
-    <label>Giá trị dự kiến (đ) <input name="est_value" type="number" min="0" step="100000" inputmode="numeric" value="${esc(x.est_value ?? "")}" placeholder="Founder tự nhập"></label>
+    <label>Giá trị dự kiến (đ) <input name="est_value" type="number" min="0" step="1000" inputmode="numeric" value="${esc(x.est_value ?? "")}" placeholder="Founder tự nhập"><span class="small mute" id="priceHint"></span><button type="button" id="usePrice" hidden>Dùng giá gợi ý</button></label>
     <label class="lostr" ${x.stage === "LOST" ? "" : "hidden"}>Lý do mất <input name="lost_reason" list="lostList" maxlength="300" value="${esc(x.lost_reason)}"></label>
     <datalist id="lostList">${LOST.map((r) => `<option value="${esc(r)}">`).join("")}</datalist>
     <label class="wide">Ghi chú <textarea name="notes" rows="3">${esc(x.notes)}</textarea></label>
@@ -283,6 +283,12 @@ function openDeal(x) {
   d.hidden = false; $(".close", d).focus(); $(".close", d).onclick = closeDrawer;
   const F = $("#dealForm", d);
   F.pipeline_stage.onchange = () => { F.querySelector(".lostr").hidden = F.pipeline_stage.value !== "LOST"; };
+  // Suggest a value from the central draft price config when a package is picked; the Founder can overwrite it.
+  const hint = async () => { const lv = F.design_level.value; const h = $("#priceHint", d); if (!lv) { h.textContent = ""; $("#usePrice", d).hidden = true; return; }
+    S.pricing ??= await api("/api/pricing"); const p = S.pricing.levels[lv]; if (!p) return;
+    h.textContent = `Bảng giá ${S.pricing.approved ? "" : "đề xuất (chưa duyệt) "}: mua ${vnd(p.A1)} năm đầu · 3 năm ${vnd(p.A3)} · thuê ${vnd(p.B_month)}/tháng · mua đứt ${vnd(p.C)}`;
+    const b = $("#usePrice", d); b.hidden = false; b.onclick = () => { F.est_value.value = p.A1; }; };
+  F.design_level.onchange = hint; hint();
   F.onsubmit = async (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(F)); if (v.next_follow_up === x.date) delete v.next_follow_up; if (v.pipeline_stage === x.stage) delete v.pipeline_stage;
     const st = await saveDeal(x, v); if (st) reopen(x.key); };
   $("#actForm", d).onsubmit = async (e) => { e.preventDefault(); const a = Object.fromEntries(new FormData(e.target)); if (!a.outcome) delete a.outcome;
