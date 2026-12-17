@@ -11,7 +11,7 @@ import { join, resolve, extname, sep } from "node:path";
 import { parseCsv, toCsv } from "../scan/lib/csv.mjs";
 import { pickSamples } from "../scan/lib/samples.mjs";
 import { pricing as PRICE, LEVELS as PLEVELS, quote as pquote } from "../scan/lib/pricing.mjs";
-import { estimate, catalog as esCatalog, defaults as esDefaults, pricingCfg } from "../finance/estimator.mjs";
+import { estimate, catalog as esCatalog, defaults as esDefaults, pricingCfg, STAFF as ES_STAFF } from "../finance/estimator.mjs";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const SCAN = join(ROOT, "tools/scan"), DATA = join(ROOT, "data"), SCANS = join(DATA, "scans"), AUDITS = join(DATA, "audits"), STATE = join(DATA, "console");
@@ -158,21 +158,24 @@ function cleanDraft(d) {
     complexity: ["", "Simple", "Standard", "Advanced", "Custom"].includes(i.complexity) ? i.complexity || undefined : undefined,
     hours: i.hours ? Object.fromEntries(["ba", "design", "dev", "qa", "deploy"].map((r) => [r, num(i.hours[r], 1000) ?? 0])) : undefined,
     price: num(i.price), note: String(i.note ?? "").slice(0, 300) }));
-  const rates = {}; for (const k of ["hour_cost", "ai_cost_per_hour", "target_margin", "floor_margin", "tax_pct", "sales_hours", "edit_usage"]) { const v = num(d.rates?.[k], 1e8); if (v != null) rates[k] = v; }
-  return { level: d.level, model: ["A", "B", "C"].includes(d.model) ? d.model : "A", years: [1, 2, 3, 5].includes(+d.years) ? +d.years : 1, items, rates,
+  const rates = {}; for (const k of ["hour_cost", "ai_cost_per_hour", "target_margin", "floor_margin", "band_target", "band_review", "tax_pct", "sales_hours", "addon_sales_hours", "edit_usage"]) { const v = num(d.rates?.[k], 1e8); if (v != null) rates[k] = v; }
+  if (d.rates?.rate_mode === "roles") rates.rate_mode = "roles";
+  if (d.rates?.role_rates && typeof d.rates.role_rates === "object") { const rr = {}; for (const s of ES_STAFF) { const v = num(d.rates.role_rates[s], 1e7); if (v != null) rr[s] = v; } if (Object.keys(rr).length) rates.role_rates = rr; }
+  return { kind: d.kind === "addon" ? "addon" : "contract", months_left: d.kind === "addon" ? Math.max(1, Math.min(60, Math.round(+d.months_left || 12))) : undefined, level: d.level, model: ["A", "B", "C"].includes(d.model) ? d.model : "A", years: [1, 2, 3, 5].includes(+d.years) ? +d.years : 1, items, rates,
     package_hours: num(d.package_hours, 1000), quote_price: num(d.quote_price), customer_key: String(d.customer_key ?? "").slice(0, 200), customer_name: String(d.customer_name ?? "").slice(0, 160),
     sample: safeId(d.sample) ? d.sample : "", title: String(d.title ?? "").slice(0, 160) };
 }
-const snapshot = (r) => { const P = pricingCfg(); return { price_version: P.version, price_approved: P.approved, level_price: P.markets.vn.prices[r.level], unit_prices: Object.fromEntries(r.lines.map((l) => [l.id, l.unit_price])), list: r.list, quoted: r.quoted }; };
+const snapshot = (r) => { const P = pricingCfg(); return { price_version: P.version, price_approved: P.approved, extras_approved_at: P.extras?.approved_at ?? null, level_price: r.kind === "addon" ? null : P.markets.vn.prices[r.level], unit_prices: Object.fromEntries(r.lines.map((l) => [l.id, l.unit_price])), list: r.list, quoted: r.quoted, rate_mode: r.human.mode, rates: { hour_cost: r.rates.hour_cost, role_rates: r.rates.role_rates, ai_cost_per_hour: r.rates.ai_cost_per_hour } }; };
 const EST_COLS = ["id", "name", "qty", "complexity", "ba", "design", "dev", "qa", "deploy", "hours", "ai_hours", "direct_cost", "unit_price", "price", "recurring_price_year", "note"];
 function estimateCsv(e, v) {
   const r = estimate(v.draft);
   const rows = [{ id: "PACKAGE", name: `Gói ${r.level}`, qty: 1, hours: r.package_hours, price: r.list.package }, ...r.lines.map((l) => ({ ...l, ...l.roles, ai_hours: l.ai, direct_cost: Math.round(l.direct) }))];
-  const sumRows = [["hours_total", r.hours], ["cost_total", r.cost.total], ["min_price", r.min], ["recommended_price", r.recommended], ["list_price", r.list.total], ["quoted", r.quoted], ["margin", r.margin == null ? "" : r.margin.toFixed(3)], ["risk", r.risk], ["price_version", v.snapshot.price_version], ["status", v.status]];
+  const sumRows = [["hours_total", r.hours], ["cost_total", r.cost.total], ["min_price", r.min], ["recommended_price", r.recommended], ["list_price", r.list.total], ["quoted", r.quoted], ["margin", r.margin == null ? "" : r.margin.toFixed(3)], ["band", r.band], ["group_target", r.group_target.join("-")], ["human_hours", r.human.hours], ["human_cost", r.human.cost], ["ai_hours", r.ai.hours], ["ai_cost", r.ai.cost], ["rate_mode", r.human.mode], ["renewal_margin", r.renewal?.margin?.toFixed(3) ?? ""], ["kind", r.kind], ["price_version", v.snapshot.price_version], ["status", v.status]];
   return toCsv(EST_COLS, rows) + "\n" + sumRows.map((x) => x.join(",")).join("\n") + "\n";
 }
 
 const h = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const BAND_VI = { target: "đạt mục tiêu", review: "Founder xem xét", risk: "rủi ro", loss: "lỗ" };
 const vn = (n) => (n == null ? "–" : Math.round(n).toLocaleString("vi-VN") + " đ");
 /** Printable internal estimate (Save as PDF from the browser). Marked internal: hours, costs and margins are not for customers. */
 function printEstimate(e, v) {
@@ -180,15 +183,17 @@ function printEstimate(e, v) {
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${h(e.id)} v${v.v}</title>
 <style>body{font:14px/1.5 system-ui,sans-serif;margin:32px;color:#111}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}td.n,th.n{text-align:right}.warn{background:#fff3e0;padding:8px;border-radius:6px}@media print{button{display:none}}</style></head><body>
 <p><b>NỘI BỘ – không gửi khách</b> · ${h(e.id)} · phiên bản ${v.v} · ${h(v.status === "confirmed" ? "đã chốt " + v.confirmed_at.slice(0, 10) : "nháp")} · bảng giá ${h(v.snapshot.price_version)}${v.snapshot.price_approved ? "" : " (chưa duyệt)"}</p>
-<h1>${h(e.title || e.customer_name || "Ước tính")}</h1><p>Khách: ${h(e.customer_name || "–")} · Mẫu: ${h(v.draft.sample || "–")} · Gói ${h(r.level)} · Mô hình ${h(r.model)}${r.years ? ` · ${r.years} năm` : ""}</p>
+<h1>${h(e.title || e.customer_name || "Ước tính")}</h1><p>Khách: ${h(e.customer_name || "–")} · Mẫu: ${h(v.draft.sample || "–")} · ${r.kind === "addon" ? `Bổ sung chức năng giữa kỳ (còn ${r.months_left} tháng) · gói hiện tại ${h(r.level)}` : `Gói ${h(r.level)} · Mô hình ${h(r.model)}${r.years ? ` · ${r.years} năm` : ""}`}</p>
 <table><tr><th>Hạng mục</th><th class="n">SL</th><th class="n">Giờ</th><th class="n">Chi phí trực tiếp</th><th class="n">Giá</th></tr>
-<tr><td>Gói ${h(r.level)} (phạm vi chuẩn)</td><td class="n">1</td><td class="n">${r.package_hours}</td><td class="n">${vn(r.package_hours * r.rates.hour_cost)}</td><td class="n">${vn(r.list.package)}</td></tr>
+<tr><td>Gói ${h(r.level)} (phạm vi chuẩn)</td><td class="n">1</td><td class="n">${r.package_hours}</td><td class="n">${vn(r.cost.package)}</td><td class="n">${vn(r.list.package)}</td></tr>
 ${r.lines.map((l) => `<tr><td>${h(l.id)} ${h(l.name)}${r.covered.includes(l.id) ? " (đã gồm)" : ""}${l.note ? `<br><small>${h(l.note)}</small>` : ""}</td><td class="n">${l.qty}</td><td class="n">${+l.hours.toFixed(2)}</td><td class="n">${vn(l.direct)}</td><td class="n">${l.price == null ? "ES" : vn(l.price)}</td></tr>`).join("")}</table>
 <table><tr><td>Tổng giờ (gói + thêm)</td><td class="n">${r.hours}</td></tr><tr><td>Bán hàng / vận hành (giờ)</td><td class="n">${r.sales_hours} / ${r.ops_hours}</td></tr>
 <tr><td>Chi phí (xây dựng, bán hàng, vận hành, thuế)</td><td class="n">${vn(r.cost.build)} · ${vn(r.cost.sales)} · ${vn(r.cost.ops)} · ${vn(r.cost.tax)}</td></tr><tr><td>Tổng chi phí</td><td class="n">${vn(r.cost.total)}</td></tr>
 <tr><td>Giá tối thiểu (có buffer)</td><td class="n">${vn(r.min)}</td></tr><tr><td>Giá đề xuất (biên mục tiêu)</td><td class="n">${vn(r.recommended)}</td></tr><tr><td>Giá niêm yết</td><td class="n">${vn(r.list.total)}</td></tr>
-<tr><td><b>Giá báo</b></td><td class="n"><b>${vn(r.quoted)}</b></td></tr><tr><td>Biên</td><td class="n">${r.margin == null ? "–" : Math.round(r.margin * 100) + "%"}</td></tr></table>
-${r.warnings.length ? `<div class="warn">${r.warnings.map(h).join("<br>")}</div>` : ""}${v.actual ? `<p>Thực tế: ${v.actual.hours} giờ (ước tính ${v.hours}, lệch ${v.actual.diff}) ${h(v.actual.note)}</p>` : ""}
+<tr><td><b>Giá báo</b></td><td class="n"><b>${vn(r.quoted)}</b></td></tr><tr><td>Biên (mức: ${h(BAND_VI[r.band] ?? r.band)})</td><td class="n">${r.margin == null ? "–" : Math.round(r.margin * 100) + "%"} · mục tiêu nhóm ${r.group_target.map((x) => Math.round(x * 100) + "%").join("–")}</td></tr>
+${r.renewal ? `<tr><td>Gia hạn/năm${r.renewal.optional ? " (bảo trì tuỳ chọn)" : ""}</td><td class="n">${vn(r.renewal.price)} · biên ${Math.round(r.renewal.margin * 100)}%</td></tr>` : ""}
+<tr><td>Người làm (${r.human.mode === "roles" ? "đơn giá theo vai trò" : "đơn giá chung"}) / AI</td><td class="n">${r.human.hours} giờ ${vn(r.human.cost)} · AI ${r.ai.hours} giờ ${vn(r.ai.cost)}</td></tr></table>
+${r.warnings.length ? `<div class="warn">${r.warnings.map(h).join("<br>")}</div>` : ""}${r.hints.length ? `<h3>Tối ưu trước khi điều chỉnh giá</h3><ul>${r.hints.map((x) => `<li>${h(x)}</li>`).join("")}</ul>` : ""}${v.actual ? `<p>Thực tế: ${v.actual.hours} giờ (ước tính ${v.hours}, lệch ${v.actual.diff}) ${h(v.actual.note)}</p>` : ""}
 <button onclick="print()">In / Lưu PDF</button></body></html>`;
 }
 
@@ -432,9 +437,9 @@ const server = createServer(async (req, res) => {
         if (v.status === "confirmed") return bad(res, "đã chốt");
         const r = estimate(v.draft);
         const reason = String(b.reason ?? "").trim().slice(0, 500);
-        // Never auto-approve a loss: a below-floor price needs a written reason; a loss cannot be confirmed at all.
-        if (r.risk === "loss" || r.risk === "loss_if_buffer") return bad(res, "Báo giá có rủi ro lỗ: không thể chốt. Thu hẹp phạm vi hoặc tăng giá.");
-        if (r.risk === "below_floor" && reason.length < 10) return bad(res, "Biên dưới mức sàn: cần ghi lý do (ít nhất 10 ký tự) để chốt.");
+        // Founder 17/12: price below total cost is never confirmed; below 25% (or a loss if the buffer is used) needs a written reason.
+        if (r.risk === "loss") return bad(res, "Giá báo thấp hơn tổng chi phí: không thể chốt. Tối ưu phạm vi/tái sử dụng hoặc điều chỉnh ES.");
+        if (r.risk === "risk" && reason.length < 10) return bad(res, "Biên dưới 25% (rủi ro): cần ghi lý do (ít nhất 10 ký tự) để chốt.");
         Object.assign(v, { status: "confirmed", confirmed_at: new Date().toISOString(), reason }); saveEsts(all); return send(res, 200, { ok: true });
       }
       if (em[3] === "/actual") {

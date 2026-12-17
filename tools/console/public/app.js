@@ -458,10 +458,13 @@ async function settingsView() {
 // Founder-only: package + catalog items with per-role hours, rates, cost, minimum/recommended/list/quoted price, warnings.
 // Saving creates a new version with a price snapshot; a confirmed version is locked. Never auto-approves a risky quote.
 const ROLES = [["ba", "BA"], ["design", "Design"], ["dev", "Dev"], ["qa", "QA"], ["deploy", "Deploy"]];
-const RISK = { ok: ["OK", "Đạt biên mục tiêu"], below_target: ["MEDIUM", "Dưới biên mục tiêu"], below_floor: ["LOST", "Dưới biên sàn"], loss_if_buffer: ["LOST", "Lỗ nếu dùng hết buffer"], loss: ["LOST", "LỖ"] };
+// Founder 17/12: ≥40% target, 25–40% Founder review, <25% risk (reason needed), below total cost = loss (never confirmed).
+const RISK = { target: ["OK", "Đạt mục tiêu"], review: ["MEDIUM", "Founder xem xét"], risk: ["LOST", "Rủi ro"], loss: ["LOST", "LỖ"],
+  ok: ["OK", "Đạt biên mục tiêu"], below_target: ["MEDIUM", "Dưới biên mục tiêu"], below_floor: ["LOST", "Dưới biên sàn"], loss_if_buffer: ["LOST", "Lỗ nếu dùng hết buffer"] }; // last four: versions saved before 17/12
+const pc = (v) => (v == null ? "–" : Math.round(v * 100) + "%");
 const ES_LV = { starter: "Starter", l1: "L1", l2: "L2", l3: "L3", l4: "L4" };
 const E = { cat: null, draft: null, id: null, v: null, locked: false };
-const newDraft = () => ({ title: "", customer_name: "", customer_key: "", sample: "", level: "l1", model: "A", years: 1, items: [], rates: {}, package_hours: "", quote_price: "" });
+const newDraft = () => ({ kind: "contract", months_left: 12, title: "", customer_name: "", customer_key: "", sample: "", level: "l1", model: "A", years: 1, items: [], rates: {}, package_hours: "", quote_price: "" });
 
 async function estimatorView() {
   E.cat ??= await api("/api/estimation");
@@ -475,7 +478,7 @@ async function estimatorView() {
       ${list.flatMap((e) => e.versions.map((v) => `<tr><td><button class="linkish" data-open="${esc(e.id)}" data-v="${v.v}">${esc(e.id)}</button><div class="small mute">${esc(e.title || e.customer_name || "")}</div></td><td>v${v.v}<div class="small mute">${esc(dmy(v.saved_at))} · giá ${esc(v.price_version)}</div></td>
         <td>${v.status === "confirmed" ? `<span class="pill OK">Đã chốt</span>` : `<span class="pill">Nháp</span>`}</td>
         <td class="n">${v.hours} / ${v.actual ? `${v.actual.hours} <span class="small ${v.actual.diff > 0 ? "bad" : "mute"}">(${v.actual.diff > 0 ? "+" : ""}${v.actual.diff})</span>` : "–"}</td>
-        <td class="n">${esc(vnd(v.quoted))}</td><td><span class="pill ${RISK[v.risk]?.[0] ?? ""}">${v.margin == null ? "–" : Math.round(v.margin * 100) + "%"}</span></td>
+        <td class="n">${esc(vnd(v.quoted))}</td><td><span class="pill ${RISK[v.risk]?.[0] ?? ""}" title="${esc(RISK[v.risk]?.[1] ?? "")}">${pc(v.margin)}</span></td>
         <td class="small"><a href="/api/estimates/${encodeURIComponent(e.id)}/${v.v}.csv">CSV</a> · <a href="/api/estimates/${encodeURIComponent(e.id)}/${v.v}/print" target="_blank" rel="noopener">In/PDF</a></td></tr>`)).join("")}</tbody></table></div>`
       : `<div class="note">Chưa có ước tính nào được lưu.</div>`}`;
   $("#esNew").onclick = () => { E.draft = newDraft(); E.id = null; E.v = null; E.locked = false; renderEstimate(); };
@@ -499,15 +502,20 @@ async function renderEstimate() {
       <label>Tên ước tính <input id="esTitle" value="${esc(d.title)}" ${dis}></label>
       <label>Khách hàng <input id="esCust" value="${esc(d.customer_name)}" placeholder="tên khách / mã cơ hội" ${dis}></label>
       <label>Mẫu <select id="esSample" ${dis}><option value="">–</option>${S.samples.filter((s) => s.status === "live").map((s) => `<option value="${esc(s.code)}" ${s.code === d.sample ? "selected" : ""}>${esc(s.code)} ${esc(s.name)} (${esc(ES_LV[s.level])})</option>`).join("")}</select></label>
-      <label>Gói thiết kế <select id="esLevel" ${dis}>${C.levels.map((l) => `<option value="${l}" ${l === d.level ? "selected" : ""}>${ES_LV[l]}</option>`).join("")}</select></label>
-      <label>Mô hình <select id="esModel" ${dis}>${["A", "B", "C"].map((m) => `<option ${m === d.model ? "selected" : ""}>${m}</option>`).join("")}</select></label>
+      <label>Loại ước tính <select id="esKind" ${dis}><option value="contract" ${d.kind !== "addon" ? "selected" : ""}>Hợp đồng mới</option><option value="addon" ${d.kind === "addon" ? "selected" : ""}>Bổ sung chức năng giữa kỳ</option></select></label>
+      ${d.kind === "addon" ? `<label>Số tháng còn lại của hợp đồng <input id="esMonths" type="number" min="1" max="60" value="${esc(d.months_left ?? 12)}" ${dis}></label>` : ""}
+      <label>${d.kind === "addon" ? "Gói hiện tại" : "Gói thiết kế"} <select id="esLevel" ${dis}>${C.levels.map((l) => `<option value="${l}" ${l === d.level ? "selected" : ""}>${ES_LV[l]}</option>`).join("")}</select></label>
+      ${d.kind === "addon" ? "" : `<label>Mô hình <select id="esModel" ${dis}>${["A", "B", "C"].map((m) => `<option ${m === d.model ? "selected" : ""}>${m}</option>`).join("")}</select></label>
       <label>Thời hạn (năm) <select id="esYears" ${dis || (d.model === "C" ? "disabled" : "")}>${[1, 2, 3, 5].map((y) => `<option ${y === +d.years ? "selected" : ""}>${y}</option>`).join("")}</select></label>
-      <label>Giờ gói (để trống = chuẩn ${r.package_hours}) <input id="esPkgH" type="number" min="0" step="0.5" value="${esc(d.package_hours)}" ${dis}></label>
+      <label>Giờ gói (để trống = chuẩn ${r.package_hours}) <input id="esPkgH" type="number" min="0" step="0.5" value="${esc(d.package_hours)}" ${dis}></label>`}
     </div>
-    <details><summary>Đơn giá & giả định</summary><div class="form2">
-      ${[["hour_cost", "Đơn giá giờ (đ)"], ["ai_cost_per_hour", "Chi phí AI/giờ (đ)"], ["sales_hours", "Giờ bán hàng/hợp đồng"], ["edit_usage", "Tỷ lệ dùng giờ chỉnh"], ["tax_pct", "Thuế % doanh thu"], ["target_margin", "Biên mục tiêu (0–1)"], ["floor_margin", "Biên sàn (0–1)"]]
+    <details id="esRates" ${E.ratesOpen ? "open" : ""}><summary>Đơn giá & giả định (nội bộ)</summary><div class="form2">
+      <label>Cách tính nhân công <select id="esMode" ${dis}><option value="blended" ${d.rates.rate_mode !== "roles" ? "selected" : ""}>Đơn giá chung (${esc(vnd(C.defaults.hour_cost))}/giờ)</option><option value="roles" ${d.rates.rate_mode === "roles" ? "selected" : ""}>Theo vai trò</option></select></label>
+      ${[["hour_cost", "Đơn giá giờ chung (đ)"], ["ai_cost_per_hour", "Chi phí AI/giờ (đ)"], ["sales_hours", "Giờ bán hàng/hợp đồng"], ["addon_sales_hours", "Giờ bán hàng/bổ sung"], ["edit_usage", "Tỷ lệ dùng giờ chỉnh"], ["tax_pct", "Thuế % doanh thu"], ["target_margin", "Biên tham chiếu giá đề xuất (0–1)"], ["floor_margin", "Biên sàn giá tối thiểu (0–1)"], ["band_target", "Ngưỡng đạt mục tiêu (0–1)"], ["band_review", "Ngưỡng cần xem xét (0–1)"]]
         .map(([k, l]) => `<label>${l} <input data-rate="${k}" type="number" step="any" min="0" value="${esc(d.rates[k] ?? "")}" placeholder="${esc(C.defaults[k])}" ${dis}></label>`).join("")}
-    </div><p class="small mute">Buffer theo độ phức tạp: ${Object.entries(C.defaults.buffer).map(([k, v]) => `${k} ${v == null ? "ES" : Math.round(v * 100) + "%"}`).join(" · ")}. Hạ tầng/năm theo gói từ <code>config/cost-assumptions.json</code>.</p></details>
+    </div>
+    ${d.rates.rate_mode === "roles" ? `<p class="small"><b>Đơn giá theo vai trò (đ/giờ)</b> · giả định nội bộ, không hiển thị cho khách</p><div class="form2">${Object.entries(C.defaults.role_rates).map(([k, v]) => `<label>${esc(C.defaults.role_labels[k])} <input data-rr="${k}" type="number" min="0" step="10000" value="${esc(d.rates.role_rates?.[k] ?? "")}" placeholder="${esc(v)}" ${dis}></label>`).join("")}</div>` : ""}
+    <p class="small mute">Buffer theo độ phức tạp: ${Object.entries(C.defaults.buffer).map(([k, v]) => `${k} ${v == null ? "ES" : Math.round(v * 100) + "%"}`).join(" · ")}. Hạ tầng/năm theo gói từ <code>config/cost-assumptions.json</code>.</p></details>
     <h3>Hạng mục thêm</h3>
     ${d.items.length ? `<div class="scroll" tabindex="0" role="region" aria-label="Hạng mục thêm"><table><thead><tr><th>Hạng mục</th><th class="n">SL</th><th>Mức</th>${ROLES.map(([, l]) => `<th class="n">${l}</th>`).join("")}<th class="n">Giờ</th><th class="n">Giá/đv</th><th class="n">Thành tiền</th><th></th></tr></thead><tbody>
       ${d.items.map((it, i) => { const c = cat[it.id], line = r.lines[i], hrs = it.hours ?? c?.effort ?? {}; const covered = r.covered.includes(it.id);
@@ -521,14 +529,18 @@ async function renderEstimate() {
           <td><button data-del="${i}" aria-label="Xoá ${esc(it.id)}" ${dis}>×</button></td></tr>`; }).join("")}</tbody></table></div>` : `<p class="small mute">Chưa thêm hạng mục. Gói đã gồm phạm vi chuẩn.</p>`}
     ${E.locked ? "" : `<div class="bar"><label>Thêm <select id="esAdd"><option value="">Chọn hạng mục…</option>${groups.map(([p, g]) => `<optgroup label="${g}">${C.catalog.filter((x) => x.id.startsWith(p)).map((x) => `<option value="${x.id}">${x.id} · ${esc(x.name)} (${x.price == null ? "ES" : vnd(x.price)})</option>`).join("")}</optgroup>`).join("")}</select></label></div>`}
     <h3>Kết quả</h3>
-    <div class="grid">${kpi(`${r.hours} giờ`, `gói ${r.package_hours} + thêm ${+(r.hours - r.package_hours).toFixed(2)}`)}${kpi(vnd(r.cost.total), "tổng chi phí (gồm thuế)")}${kpi(vnd(r.min), "giá tối thiểu (có buffer)")}${kpi(vnd(r.recommended), "giá đề xuất (biên mục tiêu)")}${kpi(vnd(r.list.total), "giá niêm yết cho khách")}</div>
-    <dl class="kv"><dt>Chi phí</dt><dd>xây dựng ${esc(vnd(r.cost.build))} · bán hàng ${esc(vnd(r.cost.sales))} (${r.sales_hours} giờ) · vận hành ${esc(vnd(r.cost.ops))} (${r.ops_hours} giờ) · thuế ${esc(vnd(r.cost.tax))} · buffer dự phòng ${esc(vnd(r.cost.buffer))}</dd>
-      <dt>Giá niêm yết</dt><dd>gói ${esc(vnd(r.list.package))} · phần thêm một lần ${esc(vnd(r.list.extras))} · duy trì chức năng ${esc(vnd(r.list.recurring))}${r.list.consult.length ? ` · cần ES: ${esc(r.list.consult.join(", "))}` : ""}</dd></dl>
+    <div class="grid">${kpi(`${r.human.hours} giờ người`, `${r.kind === "addon" ? "" : `gói ${r.package_hours} + `}thêm ${+(r.hours - r.package_hours).toFixed(2)} · ${vnd(r.human.cost)}`)}${kpi(`${r.ai.hours} giờ AI`, `chi phí AI ${vnd(r.ai.cost)} (tách riêng)`)}${kpi(vnd(r.cost.total), "tổng chi phí (gồm thuế)")}${kpi(vnd(r.min), "giá tối thiểu (có buffer)")}${kpi(vnd(r.recommended), "giá đề xuất (biên mục tiêu)")}${kpi(vnd(r.list.total), "giá niêm yết cho khách")}</div>
+    <dl class="kv"><dt>Người làm (${r.human.mode === "roles" ? "đơn giá theo vai trò" : "đơn giá chung"})</dt><dd>${Object.entries(r.human.by_staff).map(([k, h]) => `${esc(C.defaults.role_labels[k] ?? k)} ${h} giờ`).join(" · ") || "–"}</dd><dt>Chi phí</dt><dd>xây dựng ${esc(vnd(r.cost.build))} (người ${esc(vnd(r.cost.human))} + AI ${esc(vnd(r.cost.ai))}) · bán hàng ${esc(vnd(r.cost.sales))} (${r.sales_hours} giờ) · vận hành ${esc(vnd(r.cost.ops))} (${r.ops_hours} giờ) · thuế ${esc(vnd(r.cost.tax))} · buffer dự phòng ${esc(vnd(r.cost.buffer))}</dd>
+      <dt>Giá niêm yết</dt><dd>gói ${esc(vnd(r.list.package))} · phần thêm một lần ${esc(vnd(r.list.extras))} · duy trì chức năng ${esc(vnd(r.list.recurring))}${r.list.consult.length ? ` · cần ES: ${esc(r.list.consult.join(", "))}` : ""}${r.kind === "addon" ? ` · duy trì tính theo ${r.months_left} tháng còn lại` : ""}</dd>
+      <dt>Mục tiêu nhóm</dt><dd>${r.group === "addon" ? "Chức năng bổ sung" : esc(ES_LV[r.group])}: ${r.group_target.map(pc).join("–")} · giá đạt mục tiêu nhóm ${esc(vnd(r.group_price))}</dd>
+      ${r.renewal ? `<dt>Gia hạn/năm${r.renewal.optional ? " (bảo trì tuỳ chọn)" : ""}</dt><dd>${esc(vnd(r.renewal.price))} · chi phí ${esc(vnd(r.renewal.cost))} · biên <b>${pc(r.renewal.margin)}</b> (mục tiêu ${r.renewal.target.map(pc).join("–")})</dd>` : ""}
+      ${r.list.third_party.length ? `<dt>Phí bên thứ ba</dt><dd>khách trả trực tiếp nhà cung cấp, không tính vào giá: ${esc(r.list.third_party.join(", "))}</dd>` : ""}</dl>
     <div class="bar"><label>Giá báo khách <input id="esQuote" type="number" min="0" step="10000" value="${esc(d.quote_price)}" placeholder="${esc(r.list.total)}" class="w10" ${dis}></label>
-      <span class="pill ${RISK[r.risk][0]}">${RISK[r.risk][1]}</span><b>Biên ${r.margin == null ? "–" : Math.round(r.margin * 100) + "%"}</b><span class="small mute">khi dùng hết buffer: ${r.worst == null ? "–" : Math.round(r.worst * 100) + "%"}</span></div>
+      <span class="pill ${RISK[r.risk][0]}" data-band="${r.band}">${RISK[r.risk][1]}</span><b>Biên ${pc(r.margin)}</b><span class="small mute">khi dùng hết buffer: ${r.worst == null ? "–" : Math.round(r.worst * 100) + "%"}</span></div>
     ${r.warnings.length ? `<div class="note" role="alert">${r.warnings.map(esc).join("<br>")}</div>` : ""}
+    ${r.hints.length ? `<details open id="esHints"><summary>Tối ưu trước khi điều chỉnh giá (${r.hints.length})</summary><ul class="small">${r.hints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
     <div class="bar">${E.locked ? "" : `<button class="primary" id="esSave">Lưu thành bản ${E.id ? (E.v ?? 0) + 1 : 1}</button>`}
-      ${E.id && !E.locked ? `<button id="esConfirm" ${r.can_approve || r.risk === "below_floor" ? "" : "disabled"}>Chốt bản ${E.v}</button>` : ""}
+      ${E.id && !E.locked ? `<button id="esConfirm" ${r.can_approve || r.needs_reason ? "" : "disabled"}>Chốt bản ${E.v}</button>` : ""}
       ${E.locked ? `<button id="esFork">Sửa thành bản mới</button>` : ""}
       ${E.id ? `<a href="/api/estimates/${encodeURIComponent(E.id)}/${E.v}.csv">Xuất CSV (Excel)</a> · <a href="/api/estimates/${encodeURIComponent(E.id)}/${E.v}/print" target="_blank" rel="noopener">In / PDF</a>` : ""}</div>
     ${E.id ? `<details ${E.version?.actual ? "open" : ""}><summary>Giờ thực tế (so với ước tính)</summary><div class="bar"><label>Giờ thực tế <input id="esAct" type="number" min="0" step="0.25" value="${esc(E.version?.actual?.hours ?? "")}" class="w5"></label><input id="esActNote" aria-label="Ghi chú giờ thực tế" placeholder="ghi chú" value="${esc(E.version?.actual?.note ?? "")}"><button id="esActSave">Lưu thực tế</button>
@@ -538,6 +550,10 @@ async function renderEstimate() {
   const bind = (sel, f) => { const el = $(sel); if (el) el.onchange = (e) => { f(e.target.value); re(); }; };
   bind("#esTitle", (v) => (d.title = v)); bind("#esCust", (v) => (d.customer_name = v));
   bind("#esSample", (v) => { d.sample = v; const s = S.samples.find((x) => x.code === v); if (s && !d.items.length) d.level = s.level; });
+  $("#esRates").ontoggle = (e) => (E.ratesOpen = e.target.open);
+  bind("#esKind", (v) => { d.kind = v; d.months_left ??= 12; }); bind("#esMonths", (v) => (d.months_left = Math.max(1, Math.min(60, +v || 12))));
+  bind("#esMode", (v) => { if (v === "roles") d.rates.rate_mode = "roles"; else delete d.rates.rate_mode; });
+  $("#esForm").querySelectorAll("[data-rr]").forEach((el) => (el.onchange = () => { d.rates.role_rates ??= {}; if (el.value === "") delete d.rates.role_rates[el.dataset.rr]; else d.rates.role_rates[el.dataset.rr] = +el.value; re(); }));
   bind("#esLevel", (v) => (d.level = v)); bind("#esModel", (v) => (d.model = v)); bind("#esYears", (v) => (d.years = +v));
   bind("#esPkgH", (v) => (d.package_hours = esNum(v))); bind("#esQuote", (v) => (d.quote_price = esNum(v)));
   bind("#esAdd", (v) => v && d.items.push({ id: v, qty: 1 }));
@@ -549,7 +565,7 @@ async function renderEstimate() {
   $("#esForm").querySelectorAll("[data-del]").forEach((b) => (b.onclick = () => { d.items.splice(+b.dataset.del, 1); re(); }));
   if ($("#esSave")) $("#esSave").onclick = async () => { const s = await api("/api/estimates", { id: E.id, draft: d }); toast(`Đã lưu ${s.id} bản ${s.v}`); E.id = s.id; await estimatorView(); await openEstimate(s.id, s.v); };
   if ($("#esConfirm")) $("#esConfirm").onclick = async () => {
-    const reason = r.risk === "below_floor" ? prompt("Biên dưới mức sàn. Ghi lý do chốt (ít nhất 10 ký tự):") : "";
+    const reason = r.needs_reason ? prompt("Biên dưới 25% (rủi ro). Ghi lý do chốt (ít nhất 10 ký tự):") : "";
     if (reason === null) return;
     try { await api(`/api/estimates/${encodeURIComponent(E.id)}/${E.v}/confirm`, { reason }); toast("Đã chốt, bản này bị khoá"); await estimatorView(); await openEstimate(E.id, E.v); } catch (e) { toast(e.message); }
   };

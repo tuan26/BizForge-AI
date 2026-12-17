@@ -62,7 +62,102 @@
     "id": "CX-L4",
     "name": "L4 ngoài phạm vi tiêu chuẩn"
    }
-  ]
+  ],
+  "rate_mode": "blended",
+  "rate_mode_doc": "Founder 17/12: 180.000 đ/giờ là chi phí nhân công mặc định (blended). Chế độ roles dùng đơn giá theo vai trò. Đây là giả định nội bộ, điều chỉnh được; không bao giờ hiển thị cho khách.",
+  "role_rates": {
+   "content": 80000,
+   "tester": 120000,
+   "junior": 120000,
+   "developer": 180000,
+   "designer": 180000,
+   "senior": 250000,
+   "motion3d": 300000,
+   "founder": 300000
+  },
+  "role_labels": {
+   "content": "Content/Data Entry",
+   "tester": "Tester",
+   "junior": "Junior Developer",
+   "developer": "Developer",
+   "designer": "UI/UX Designer",
+   "senior": "Senior Developer",
+   "motion3d": "Motion/3D Specialist",
+   "founder": "Founder/BA/PM"
+  },
+  "role_map": {
+   "ba": "founder",
+   "design": "designer",
+   "dev": "developer",
+   "qa": "tester",
+   "deploy": "developer"
+  },
+  "role_map_items": {
+   "DATA-": {
+    "dev": "content",
+    "qa": "tester"
+   },
+   "LY-MOTION": {
+    "dev": "motion3d",
+    "design": "motion3d"
+   },
+   "LY-3D": {
+    "dev": "motion3d",
+    "design": "motion3d"
+   },
+   "CX-3D-MODEL": {
+    "dev": "motion3d",
+    "design": "motion3d"
+   },
+   "API-": {
+    "dev": "senior"
+   },
+   "CX-API": {
+    "dev": "senior"
+   },
+   "CX-SECURITY": {
+    "dev": "senior"
+   }
+  },
+  "sales_role": "founder",
+  "ops_role": "developer",
+  "margin_bands": {
+   "_doc": "Founder 17/12: ≥40% đạt mục tiêu; 25% đến dưới 40% cần Founder xem xét; dưới 25% cảnh báo rủi ro (tối ưu hoặc điều chỉnh ES); giá dưới tổng chi phí không bao giờ tự duyệt. 35% vẫn là biên tham chiếu cho giá đề xuất.",
+   "target": 0.4,
+   "review": 0.25
+  },
+  "group_targets": {
+   "_doc": "Biên mục tiêu theo nhóm (Founder 17/12). Không tự tăng giá: kiểm tra tái sử dụng, công sức, phạm vi trước.",
+   "starter": [
+    0.3,
+    0.35
+   ],
+   "l1": [
+    0.4,
+    0.45
+   ],
+   "l2": [
+    0.4,
+    0.45
+   ],
+   "l3": [
+    0.4,
+    0.45
+   ],
+   "l4": [
+    0.35,
+    0.45
+   ],
+   "addon": [
+    0.4,
+    0.5
+   ],
+   "renewal": [
+    0.6,
+    0.7
+   ]
+  },
+  "addon_sales_hours": 1
  },
  "items": [
   {

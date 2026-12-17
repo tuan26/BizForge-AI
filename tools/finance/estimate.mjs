@@ -97,6 +97,9 @@ export function attach(n = 54) {
 const vnd = (v) => (v == null ? "–" : `${Math.round(v).toLocaleString("vi-VN")}đ`);
 const pct = (v) => (v == null ? "–" : `${Math.round(v * 100)}%`);
 const REUSE = { tested: "Có sẵn, đã kiểm thử", partial: "Dùng lại một phần", new: "Phát triển mới", unknown: "Chưa đủ thông tin" };
+const MB = R.margin_bands, GT = R.group_targets;
+/** Founder 17/12 bands: ≥40% target, 25–<40% Founder review, <25% risk, below cost loss. */
+const bandVi = (m, g) => m == null ? "–" : (m < 0 ? "Lỗ" : m >= MB.target ? "Đạt" : m >= MB.review ? "Xem xét" : "Rủi ro") + (g && m >= 0 ? (m >= g[0] ? " · đạt nhóm" : " · dưới nhóm") : "");
 const CONF = { tested: "Cao", partial: "Trung bình", new: "Thấp", unknown: "Không có" };
 
 export function markdown() {
@@ -104,9 +107,9 @@ export function markdown() {
   o.push("### Hạng mục ES (đơn giá cho 1 đơn vị, VND, chưa VAT)", "", `Giờ người = BA + Design + Dev + QA + Deploy khi dùng lại component. Đơn giá giờ ${vnd(H)}, AI ${vnd(R.ai_cost_per_hour)}/giờ (Claude Pro chia theo giờ dùng), thuế ${A.tax_pct}% doanh thu. Giá tối thiểu = chi phí × (1 + buffer) sau thuế. Biên = sau thuế, chưa dùng buffer.`, "",
     "| ID | Hạng mục | Mức | Tái sử dụng | Giờ từ đầu | Giờ dùng lại | Giờ AI | Chi phí trực tiếp | Định kỳ/năm (chi phí → giá) | Giá tối thiểu | Giá Founder | Biên ở giá Founder | Giá đề xuất | Biên | Tin cậy | Kết luận |",
     "|---|---|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---|---|");
-  for (const x of items) o.push(`| ${x.id} | ${x.name} | ${x.complexity} | ${REUSE[x.reuse.status]} | ${x.effort_scratch_hours || "–"} | ${x.human ? +x.human.toFixed(2) : "–"} | ${x.ai_hours || "–"} | ${x.complexity === "Custom" ? "–" : vnd(x.direct)} | ${x.recurring_price_year || x.recurring_cost_year ? `${vnd(x.recurring_cost_year)} → ${vnd(x.recurring_price_year)}` : "–"} | ${vnd(x.min)} | ${vnd(x.founder_price)} | ${pct(x.fpM)} | ${x.complexity === "Custom" ? "Cần tư vấn" : vnd(x.rec)} | ${pct(x.expM)} | ${CONF[x.reuse.status]} | ${x.verdict} |`);
-  o.push("", "### Phạm vi gói so với giờ mục tiêu", "", "| Gói | Giờ theo phạm vi mới | Giờ mục tiêu | Chênh | Biên năm đầu (A) ở giờ theo phạm vi |", "|---|---:|---:|---:|---:|");
-  for (const l of Object.keys(PKG)) { const h = pkgHours(l); o.push(`| ${l} | ${h.toFixed(1)} | ${TARGET[l]} | ${(h - TARGET[l]).toFixed(1)} | ${pct(pkgY1(l, h).m)} |`); }
+  for (const x of items) o.push(`| ${x.id} | ${x.name} | ${x.complexity} | ${REUSE[x.reuse.status]} | ${x.effort_scratch_hours || "–"} | ${x.human ? +x.human.toFixed(2) : "–"} | ${x.ai_hours || "–"} | ${x.complexity === "Custom" ? "–" : vnd(x.direct)} | ${x.recurring_price_year || x.recurring_cost_year ? `${vnd(x.recurring_cost_year)} → ${vnd(x.recurring_price_year)}` : "–"} | ${vnd(x.min)} | ${vnd(x.founder_price)} | ${pct(x.fpM)} | ${x.complexity === "Custom" ? "Cần tư vấn" : vnd(x.rec)} | ${pct(x.expM)} ${x.complexity === "Custom" ? "" : bandVi(x.expM, GT.addon)} | ${CONF[x.reuse.status]} | ${x.verdict} |`);
+  o.push("", "### Phạm vi gói so với giờ mục tiêu", "", "| Gói | Giờ theo phạm vi mới | Giờ mục tiêu | Chênh | Biên năm đầu (A) ở giờ theo phạm vi | Mức (mục tiêu nhóm) |", "|---|---:|---:|---:|---:|---|");
+  for (const l of Object.keys(PKG)) { const h = pkgHours(l); o.push(`| ${l} | ${h.toFixed(1)} | ${TARGET[l]} | ${(h - TARGET[l]).toFixed(1)} | ${pct(pkgY1(l, h).m)} | ${bandVi(pkgY1(l, h).m, GT[l])} (${GT[l].map(pct).join("–")}) |`); }
   o.push("", "Thành phần:", "");
   for (const l of Object.keys(PKG)) o.push(`- **${l}**: ${PKG[l].map(([label, a, id]) => `${label} ${(id ? a * I[id].human : a).toFixed(2).replace(/\.?0+$/, "")}h`).join("; ")}`);
   o.push("", "### 8 dự án mẫu (mua, BizForge vận hành, năm đầu)", "", "| # | Dự án | Gói + chức năng | Mẫu | Giờ người | Giá khách trả năm đầu | Chi phí | Biên |", "|---|---|---|---|---:|---:|---:|---:|");
