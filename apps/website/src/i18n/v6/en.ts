@@ -249,6 +249,7 @@ export const en: V6Dict = {
     "Lập ngân sách": "Budget planner", "Hỏi đáp": "FAQ", "Thư viện ảnh": "Photo gallery", "Đặt hàng định kỳ": "Subscriptions",
     "Xem trước thiết kế": "Live design preview", "Trải nghiệm tương tác": "Hands-on interaction",
     "Khắc tên cá nhân hoá": "Personal engraving", "Kể chuyện theo cuộn": "Scroll storytelling", "Đặt lịch thử hương": "Scent tasting booking",
+    "Bản đồ 3D tương tác": "Interactive 3D map", "Chọn căn trên mô hình": "Pick a unit on the model", "Đặt lịch tham quan": "Site visit booking",
   },
   samples: {
     "BF-DRINK-001": { summary: "A bottled sugarcane-juice brand: pick a flavour and the whole page changes colour, the bottle turns with your cursor, the cart slides in." },
@@ -282,5 +283,6 @@ export const en: V6Dict = {
     "BF-CLEAN-001": { summary: "Hourly home cleaning: enter size, rooms and extras; a code-drawn floor plan, estimated hours, staff and price, with weekly plans cheaper than one-off visits." },
     "BF-MUSIC-001": { summary: "A small music school: a playable one-octave piano right on the page, a course suggested by instrument and age, and a free trial lesson sign-up." },
     "BF-BEAUTY-002": { summary: "An agarwood oil house: one 3D scene runs the length of the page, from a piece of resinous wood and a distillation smoke column to a bottle you configure and engrave.", credit: "Built with Three.js, React Three Fiber, drei and Lenis (MIT licence). The wood, smoke and bottle are generated in code; no downloaded assets." },
+    "BF-STAY-002": { summary: "A pine-hill retreat: fly over the whole site from dawn to night, read the plan as contour lines, and pick a villa right on the 3D model.", credit: "Built with Three.js, React Three Fiber, drei and Lenis (MIT licence). Terrain, trees and houses are generated in code; no downloaded assets." },
   },
 };

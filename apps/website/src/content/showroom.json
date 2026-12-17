@@ -1578,6 +1578,64 @@
         "REF-034"
       ],
       "credit": "Three.js, React Three Fiber, drei, Lenis (giấy phép MIT). Mô hình, khói và chai dựng bằng code, không dùng tài sản tải về."
+    },
+    {
+      "code": "BF-STAY-002",
+      "slug": "van-linh",
+      "name": "Vân Lĩnh",
+      "kind": "concept",
+      "industry": "Khách sạn & resort",
+      "style": "Immersive Landscape",
+      "level": "l4",
+      "level_reason": "Cả khu đất là một cảnh 3D: địa hình dựng thủ tục, 2.000 cây thông instanced, mặt trời và màu trời đổi theo cuộn từ bình minh đến đêm, bản đồ đường đồng mức bằng shader, chọn villa bằng nhãn trên mô hình (camera bay tới căn đã chọn), đèn các căn sáng về đêm, chữ co giãn theo trục font khi cuộn. Bản riêng cho khách cần báo giá theo phạm vi.",
+      "effort_hours": [
+        140,
+        200
+      ],
+      "motion": "creative",
+      "three": true,
+      "langs": [
+        "vi"
+      ],
+      "functions": [
+        "Bản đồ 3D tương tác",
+        "Chọn căn trên mô hình",
+        "Đặt lịch tham quan",
+        "Kể chuyện theo cuộn"
+      ],
+      "feel": [
+        "Thư thái, tự nhiên",
+        "Sang trọng, tinh tế"
+      ],
+      "summary": "Khu nghỉ dưỡng đồi thông: bay qua cả khu đất từ bình minh đến đêm, xem quy hoạch theo đường đồng mức và bấm chọn villa ngay trên mô hình.",
+      "href": "/vi/concepts/van-linh",
+      "shots": {
+        "desktop": "/showroom/BF-STAY-002/desktop.webp",
+        "mobile": "/showroom/BF-STAY-002/mobile.webp"
+      },
+      "palette": [
+        "#F4EFE6",
+        "#1E2A22",
+        "#E3A857",
+        "#5E7F86"
+      ],
+      "type": "Bricolage Grotesque (wdth/wght) + Be Vietnam Pro",
+      "tech": [
+        "Next.js",
+        "Three.js",
+        "React Three Fiber",
+        "GLSL shader",
+        "Motion",
+        "Lenis"
+      ],
+      "status": "live",
+      "featured": true,
+      "added": "2026-12-17",
+      "references": [
+        "REF-086",
+        "REF-025"
+      ],
+      "credit": "Three.js, React Three Fiber, drei, Lenis (giấy phép MIT). Địa hình, cây và nhà dựng bằng code, không dùng tài sản tải về."
     }
   ]
 }
