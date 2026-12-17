@@ -14,6 +14,44 @@ const papers = [{ k: "Couche 300", f: 1 }, { k: "Kraft", f: 1.15 }, { k: "Mỹ t
 const finishes = [{ k: "Không cán", f: 0 }, { k: "Cán mờ", f: 120 }, { k: "Ép kim một mặt", f: 450 }];
 const inks = [C.m, C.c, "#111111", "#2F7A3B"];
 const inkNames = ["Hồng sen", "Xanh lơ", "Đen", "Xanh lá"];
+
+const DAY = [["08:00", "Mở cửa nhận file", "Qua Zalo, email hoặc USB tại quầy."], ["11:00", "Chốt file buổi sáng", "Tiệm gửi bản duyệt, bạn xác nhận."], ["13:00", "Lên máy in", "In thử một tờ, so màu với bản duyệt."], ["15:30", "Cán, cắt, đóng gói", "Cắt theo lề, đếm đủ số lượng."], ["17:00", "Nhận hàng", "Lấy tại tiệm hoặc gọi xe giao."]];
+const SPEC = [["Hệ màu", "CMYK, tiệm tự chuyển nếu file là RGB"], ["Lề an toàn", "2 mm mỗi cạnh, chữ cách mép 3 mm"], ["Định dạng", "PDF, AI, PNG, JPG"], ["Khổ lớn nhất", "A3+ (32 × 47 cm)"], ["Bản duyệt", "Gửi trước khi in, in khi bạn đồng ý"]];
+const grain = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E\")";
+const laid = "repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 1px, transparent 1px 5px)";
+const PAPER = [
+  { k: "Couche 300", gsm: "300 gsm", d: "Mặt láng, màu lên rực. Hợp danh thiếp, tờ rơi khuyến mãi.", bg: "linear-gradient(135deg,#E9EEF2,#C9D3DB)", card: "linear-gradient(120deg,#FFFFFF 40%,#EEF3F7 55%,#FFFFFF 70%)", tex: "none", inkc: "#D1006F" },
+  { k: "Kraft", gsm: "350 gsm", d: "Giấy nâu tự nhiên, hợp quán cà phê, đồ thủ công, thẻ treo.", bg: "#E7D9C1", card: "#B88A5A", tex: grain, inkc: "#111111" },
+  { k: "Mỹ thuật vân", gsm: "300 gsm", d: "Có vân sờ được, chữ in sắc nét. Hợp spa, studio, quà tặng.", bg: "#F1EEE6", card: "#FBF9F3", tex: `${laid}, ${grain}`, inkc: "#2F7A3B" },
+];
+
+const Crop = ({ className }: { className: string }) => <span aria-hidden className={`absolute size-5 ${className}`} style={{ borderColor: C.ink }} />;
+function Press({ reduce }: { reduce: boolean }) {
+  const m = (d: number) => (reduce ? {} : { initial: { y: 40, opacity: 0 }, animate: { y: 0, opacity: 1 }, transition: { delay: d, duration: 0.9, ease: [0.16, 1, 0.3, 1] as const } });
+  return (
+    <div className="relative aspect-[5/4] overflow-hidden rounded-[4px]" style={{ background: C.soft }}>
+      <div aria-hidden className="absolute inset-0" style={{ backgroundImage: grain }} />
+      <Crop className="left-4 top-4 border-l border-t" /><Crop className="right-4 top-4 border-r border-t" /><Crop className="bottom-4 left-4 border-b border-l" /><Crop className="bottom-4 right-4 border-b border-r" />
+      <svg aria-hidden viewBox="0 0 40 40" className="absolute right-8 top-8 size-8"><circle cx="20" cy="20" r="11" fill="none" stroke={C.ink} /><path d="M20 2v36M2 20h36" stroke={C.ink} /></svg>
+      <motion.div {...m(0.1)} className="absolute left-[8%] top-[10%] w-[44%] rotate-[-5deg] rounded-[3px] bg-white p-[4%] shadow-[0_30px_50px_-20px_rgba(0,0,0,.4)]" style={{ aspectRatio: "148/210" }}>
+        <div className="h-[46%] rounded-[2px]" style={{ background: `linear-gradient(135deg, ${C.m}, ${C.y})` }} />
+        <b className="mt-[8%] block text-[clamp(1rem,2.4vw,1.8rem)] font-black uppercase leading-[.95] [font-family:var(--f-mt-d)]">Khai trương<br />giảm 20%</b>
+        <span className="mt-[6%] block h-1.5 w-3/4 rounded-full bg-black/15" /><span className="mt-1.5 block h-1.5 w-1/2 rounded-full bg-black/15" />
+      </motion.div>
+      <motion.div {...m(0.3)} className="absolute right-[8%] top-[30%] w-[46%] rotate-[4deg]">
+        {[2, 1, 0].map((k) => <div key={k} className="absolute inset-0 rounded-[3px] bg-white shadow-[0_6px_14px_-8px_rgba(0,0,0,.35)]" style={{ transform: `translate(${k * 5}px, ${k * 5}px)`, aspectRatio: "90/54" }} />)}
+        <div className="relative flex flex-col justify-between rounded-[3px] bg-white p-[7%] shadow-[0_20px_30px_-16px_rgba(0,0,0,.4)]" style={{ aspectRatio: "90/54" }}>
+          <span className="text-[clamp(.7rem,1.4vw,1rem)] font-black uppercase [font-family:var(--f-mt-d)]" style={{ color: C.m }}>Tiệm của bạn</span>
+          <span><b className="block text-[clamp(.8rem,1.6vw,1.1rem)] leading-tight">Nguyễn An</b><span className="text-[clamp(.6rem,1.1vw,.8rem)]" style={{ color: C.mute }}>Chủ tiệm</span></span>
+        </div>
+      </motion.div>
+      <motion.div {...m(0.5)} className="absolute bottom-[9%] left-[40%] grid aspect-square w-[22%] rotate-[-12deg] place-items-center rounded-full shadow-[0_16px_26px_-12px_rgba(0,0,0,.45)]" style={{ background: C.c }}>
+        <span className="text-center text-[clamp(.7rem,1.5vw,1.1rem)] font-black uppercase leading-[.95] text-white [font-family:var(--f-mt-d)]">Cảm ơn<br />bạn!</span>
+      </motion.div>
+      <div aria-hidden className="absolute bottom-5 right-5 flex">{[C.c, C.m, C.y, C.ink].map((c, i) => <span key={c} className="size-5" style={{ background: c, opacity: 1 - i * 0 }} />)}</div>
+    </div>
+  );
+}
 const vnd = (n: number) => `${Math.round(n).toLocaleString("vi-VN")} đ`;
 
 export function MucTuoiPage({ lang }: { lang: string }) {
@@ -31,9 +69,29 @@ export function MucTuoiPage({ lang }: { lang: string }) {
         <nav aria-label="Mực Tươi" className="flex gap-6 text-[15px] font-medium"><a href="#bao-gia" className="hover:underline">Báo giá</a><a href="#gui-file" className="hover:underline">Gửi file</a></nav>
       </header>
       <main>
-        <section className="mx-auto max-w-[1240px] px-5 pb-12 pt-6 md:px-8 md:pt-10">
-          <h1 className="text-[clamp(3.6rem,12vw,10.5rem)] font-black uppercase leading-[.98] [font-family:var(--f-mt-d)]">In sáng,<br /><span style={{ color: C.m }}>lấy chiều.</span></h1>
-          <p className="mt-6 max-w-[52ch] text-[18px] leading-relaxed" style={{ color: C.mute }}>Gửi file trước 11 giờ, chiều có hàng. Bảng giá công khai, tính ngay trên trang, không phải chờ báo giá.</p>
+        <section className="mx-auto grid max-w-[1240px] items-end gap-10 px-5 pb-16 pt-6 md:px-8 md:pt-10 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <h1 className="text-[clamp(3.6rem,10vw,9rem)] font-black uppercase leading-[.98] [font-family:var(--f-mt-d)]">In sáng,<br /><span style={{ color: C.m }}>lấy chiều.</span></h1>
+            <p className="mt-6 max-w-[46ch] text-[18px] leading-relaxed" style={{ color: C.mute }}>Gửi file trước 11 giờ, chiều có hàng. Bảng giá công khai, tính ngay trên trang, không phải chờ báo giá.</p>
+            <div className="mt-8 flex flex-wrap gap-3"><a href="#bao-gia" className="min-h-12 rounded-[4px] px-6 py-3 text-[16px] font-bold uppercase text-white" style={{ background: C.ink }}>Tính giá ngay</a><a href="#gui-file" className="min-h-12 rounded-[4px] px-6 py-3 text-[16px] font-bold uppercase" style={{ boxShadow: `inset 0 0 0 2px ${C.ink}` }}>Gửi file</a></div>
+          </div>
+          <figure>
+            <Press reduce={!!reduce} />
+            <figcaption className="mt-3 flex justify-between text-[13px]" style={{ color: C.mute }}><span>Hình 01 · Danh thiếp, tờ rơi A5, sticker tròn</span><span>Minh hoạ vẽ bằng code</span></figcaption>
+          </figure>
+        </section>
+
+        <section aria-labelledby="ngay-h" className="border-y-4 px-5 py-14 md:px-8" style={{ borderColor: C.ink }}>
+          <div className="mx-auto max-w-[1240px]">
+            <h2 id="ngay-h" className="text-[clamp(2.4rem,5vw,4rem)] font-black uppercase leading-none [font-family:var(--f-mt-d)]">Một ngày ở xưởng</h2>
+            <ol className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+              {DAY.map(([h, t, d], i) => (
+                <li key={h} className="border-t-2 pt-4" style={{ borderColor: [C.c, C.m, C.y, C.ink, C.m][i] }}>
+                  <span className="tnum block text-[clamp(2.6rem,4.4vw,3.6rem)] font-black leading-none [font-family:var(--f-mt-d)]">{h}</span>
+                  <b className="mt-3 block text-[17px]">{t}</b><p className="mt-1 text-[15px] leading-relaxed" style={{ color: C.mute }}>{d}</p>
+                </li>))}
+            </ol>
+          </div>
         </section>
 
         <section id="bao-gia" className="px-5 py-14 md:px-8" style={{ background: C.soft }}>
@@ -77,6 +135,31 @@ export function MucTuoiPage({ lang }: { lang: string }) {
           </div>
         </section>
 
+        <section aria-labelledby="giay-h" className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-4"><h2 id="giay-h" className="text-[clamp(2.4rem,5vw,4rem)] font-black uppercase leading-none [font-family:var(--f-mt-d)]">Ba loại giấy</h2><p className="max-w-[40ch] text-[15px]" style={{ color: C.mute }}>Sờ mẫu tại tiệm trước khi in. Ảnh dưới là minh hoạ chất giấy, không phải ảnh chụp.</p></div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {PAPER.map((x, i) => (
+              <figure key={x.k}>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[4px]" style={{ background: x.bg }}>
+                  <div aria-hidden className="absolute inset-0" style={{ backgroundImage: x.tex, opacity: 0.9 }} />
+                  <div aria-hidden className="absolute left-[14%] top-[16%] w-[62%] rotate-[-6deg] rounded-[3px] p-[6%] shadow-[0_24px_40px_-18px_rgba(0,0,0,.45)]" style={{ background: x.card, backgroundImage: x.tex }}>
+                    <span className="block text-[clamp(1rem,1.6vw,1.3rem)] font-black uppercase [font-family:var(--f-mt-d)]" style={{ color: x.inkc }}>Tiệm của bạn</span>
+                    <span className="mt-[18%] block h-2 w-2/3 rounded-full" style={{ background: x.inkc, opacity: 0.35 }} /><span className="mt-2 block h-2 w-1/2 rounded-full" style={{ background: x.inkc, opacity: 0.25 }} />
+                  </div>
+                  <span className="absolute bottom-4 left-4 rounded-full bg-white px-3 py-1 text-[13px] font-bold">{x.gsm}</span>
+                </div>
+                <figcaption className="mt-4"><span className="text-[13px] tnum" style={{ color: C.mute }}>0{i + 1}</span><b className="ml-3 text-[20px]">{x.k}</b><p className="mt-1 text-[15px] leading-relaxed" style={{ color: C.mute }}>{x.d}</p></figcaption>
+              </figure>))}
+          </div>
+        </section>
+
+        <section aria-labelledby="ts-h" className="px-5 py-16 text-white md:px-8 md:py-24" style={{ background: C.ink }}>
+          <div className="mx-auto grid max-w-[1240px] gap-10 md:grid-cols-[1fr_1.4fr]">
+            <div><h2 id="ts-h" className="text-[clamp(2.4rem,5vw,4rem)] font-black uppercase leading-none [font-family:var(--f-mt-d)]">Thông số file</h2><p className="mt-6 text-[clamp(5rem,12vw,9rem)] font-black leading-none [font-family:var(--f-mt-d)]" style={{ color: C.y }}>300<span className="ml-2 text-[20px] text-white">dpi</span></p><p className="mt-2 text-[15px] text-white/70">Độ phân giải tối thiểu cho ảnh trong file in.</p></div>
+            <dl className="self-end">{SPEC.map(([k, v]) => <div key={k} className="grid grid-cols-[9rem_1fr] gap-4 border-b border-white/20 py-4 text-[16px]"><dt className="text-white/65">{k}</dt><dd>{v}</dd></div>)}</dl>
+          </div>
+        </section>
+
         <section id="gui-file" className="mx-auto max-w-[1240px] px-5 pb-24 pt-14 md:px-8">
           <div className="grid gap-8 md:grid-cols-[1fr_1fr]">
             <div>
@@ -92,7 +175,10 @@ export function MucTuoiPage({ lang }: { lang: string }) {
           </div>
         </section>
       </main>
-      <footer className="border-t px-5 pb-20 pt-6 text-center text-[13px]" style={{ borderColor: C.line, color: C.mute }}>Mực Tươi là xưởng in giả định trong bản mẫu của BizForge. Giá, giấy và thời gian đều hư cấu.</footer>
+      <footer className="overflow-hidden border-t-4 px-5 pb-24 pt-10 md:px-8" style={{ borderColor: C.ink }}>
+        <p aria-hidden className="mx-auto max-w-[1240px] text-[clamp(4.2rem,17vw,15rem)] font-black uppercase leading-[.86] [font-family:var(--f-mt-d)]">Mực<span style={{ color: C.m }}>Tươi</span></p>
+        <div className="mx-auto mt-6 flex max-w-[1240px] flex-wrap justify-between gap-3 text-[13px]" style={{ color: C.mute }}><span>Mực Tươi là xưởng in giả định trong bản mẫu của BizForge. Giá, giấy và thời gian đều hư cấu.</span><span className="flex gap-1" aria-hidden>{[C.c, C.m, C.y, C.ink].map((c) => <i key={c} className="size-3" style={{ background: c }} />)}</span></div>
+      </footer>
     </div>
   );
 }

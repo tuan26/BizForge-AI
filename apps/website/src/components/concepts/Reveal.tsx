@@ -9,7 +9,7 @@ import { useEffect, useRef } from "react";
  * IntersectionObserver or a scroll position check (covers jumps the observer can miss).
  * prefers-reduced-motion: never hidden.
  */
-export function Reveal({ children, delay = 0, className, as = "div" }: { children: React.ReactNode; delay?: number; className?: string; as?: "div" | "li" | "section" }) {
+export function Reveal({ children, delay = 0, className, as = "div" }: { children: React.ReactNode; delay?: number; className?: string; as?: "div" | "li" | "section" | "figure" }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;

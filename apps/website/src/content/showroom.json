@@ -122,7 +122,7 @@
       "industry": "Doanh nghiệp Nhật",
       "style": "Japanese Typographic",
       "level": "l1",
-      "level_reason": "Typography Nhật dọc, bố cục kiểu Nhật, song ngữ. Art direction riêng, ít hiệu ứng.",
+      "level_reason": "Bố cục editorial Nhật: chữ dọc, bản đồ tuyến Tokyo–TP.HCM vẽ bằng code, số liệu tham khảo, quy trình có thời gian minh hoạ, FAQ, chữ ký thương hiệu lớn. Song ngữ Nhật–Việt.",
       "effort_hours": [
         32,
         48
@@ -287,7 +287,7 @@
       "industry": "Mỹ phẩm",
       "style": "Luxury Editorial",
       "level": "l1",
-      "level_reason": "Art direction sang trọng với ảnh sản phẩm, bố cục editorial. Motion ở mức cơ bản.",
+      "level_reason": "Ảnh sản phẩm lớn có chú thích, bộ hình kết cấu vẽ bằng code, khối thông số nền tối, nghi thức từng bước, chữ ký thương hiệu lớn. Giỏ hàng chạy được.",
       "effort_hours": [
         32,
         48
@@ -336,7 +336,7 @@
       "industry": "Spa & wellness",
       "style": "Organic Premium",
       "level": "l1",
-      "level_reason": "Ảnh không gian, typography nhẹ, bảng liệu trình. Motion cơ bản.",
+      "level_reason": "Ảnh lớn có chú thích, khối 'Một buổi ở Lặng' nền tối với thời lượng từng bước, câu hứa trên ảnh, đặt lịch ba bước, chữ ký thương hiệu lớn.",
       "effort_hours": [
         32,
         48
@@ -384,7 +384,7 @@
       "industry": "Nhà hàng",
       "style": "Food Storytelling",
       "level": "l1",
-      "level_reason": "Art direction tạp chí, ảnh chất lượng cao, typography serif tinh tế. Hiệu ứng chỉ là cuộn mượt và hiện dần.",
+      "level_reason": "Hero editorial kiểu thực đơn, bảng màu bốn loại gạo vẽ bằng code, khối 'Một tối ở Mộc' theo giờ, trích dẫn trên ảnh, đặt bàn có tóm tắt, chữ ký thương hiệu lớn.",
       "effort_hours": [
         32,
         48
@@ -1382,7 +1382,7 @@
       "industry": "In ấn & quảng cáo",
       "style": "CMYK Bold",
       "level": "l1",
-      "level_reason": "Hệ thống màu CMYK, chữ poster, danh thiếp lật 3D bằng CSS. Một tương tác nổi bật, không phải motion xuyên suốt.",
+      "level_reason": "Hệ màu CMYK, hình bộ ấn phẩm vẽ bằng code, 'Một ngày ở xưởng' theo giờ, mẫu ba loại giấy, khối thông số file nền tối, danh thiếp lật 3D bằng CSS, chữ ký thương hiệu lớn.",
       "effort_hours": [
         32,
         48

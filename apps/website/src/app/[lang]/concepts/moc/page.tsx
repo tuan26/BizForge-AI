@@ -16,6 +16,34 @@ const vars = {
 } as React.CSSProperties;
 const label = "text-[11px] font-medium uppercase tracking-[0.18em] [font-stretch:85%]";
 
+const rice = [
+  { k: "Gạo mới", d: "Đông · ST, nấu nồi đất", c: "#F3EEE3", g: "#E6DDCB" },
+  { k: "Gạo lứt đỏ", d: "Xuân · ngâm 6 giờ", c: "#B77A5E", g: "#8E5540" },
+  { k: "Nếp cẩm", d: "Hạ · đồ xôi, ăn cùng chè", c: "#4A2A3A", g: "#2E1825" },
+  { k: "Gạo tám", d: "Thu · nấu bằng nồi gang", c: "#ECE6D6", g: "#D6CCB5" },
+];
+const night = [["17:45", "Đón khách, trà sen nguội"], ["18:00", "Món 1–4, khai vị và canh"], ["18:50", "Món 5–8, món chính theo mùa"], ["19:40", "Món thứ chín: cơm"], ["20:00", "Tráng miệng, trà, tiễn khách"]];
+// Deterministic rice grains: a top-down bowl of rotated ellipses with a soft highlight.
+const seed = (n: number) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+function Grains({ c, g }: { c: string; g: string }) {
+  const id = c.slice(1);
+  // One 24×24 tile of tightly packed grains (two offset rows per cell), repeated across the bowl.
+  const pts = Array.from({ length: 64 }, (_, k) => [((k % 8) + seed(k) * 0.6) * 3, (Math.floor(k / 8) + seed(k + 50) * 0.6) * 3, seed(k + 77) * 180, 0.9 + seed(k + 5) * 0.3]);
+  return (
+    <svg viewBox="0 0 100 100" className="size-full rounded-full">
+      <defs>
+        <pattern id={`gp-${id}`} width="24" height="24" patternUnits="userSpaceOnUse">
+          <rect width="24" height="24" fill={g} />
+          {pts.flatMap(([x, y, rot, sc], k) => [-24, 0, 24].flatMap((dx) => [-24, 0, 24].map((dy) => [x + dx, y + dy, rot, sc, k, dx, dy]))).filter(([x, y]) => x > -3 && x < 27 && y > -3 && y < 27).map(([x, y, rot, sc, k, dx, dy]) => <ellipse key={`${k}${dx}${dy}`} cx={x} cy={y} rx={2.3 * sc} ry={1.05 * sc} transform={`rotate(${rot} ${x} ${y})`} fill={c} stroke={g} strokeWidth=".2" />)}
+        </pattern>
+        <radialGradient id={`gl-${id}`} cx="38%" cy="32%" r="70%"><stop offset="0" stopColor="#fff" stopOpacity=".3" /><stop offset=".6" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".3" /></radialGradient>
+      </defs>
+      <circle cx="50" cy="50" r="50" fill={`url(#gp-${id})`} />
+      <circle cx="50" cy="50" r="50" fill={`url(#gl-${id})`} />
+    </svg>
+  );
+}
+
 export default async function Moc() {
   const l = await lang();
   return (
@@ -54,11 +82,23 @@ export default async function Moc() {
           <div className="relative md:col-span-7">
             <Photo name="res-hero" priority alt="Bát cơm gạo mới trong bát men ngọc, chén trà và chén nước chấm trên khay sơn mài đỏ son" sizes="(min-width: 768px) 58vw, 100vw"
                    className="h-[56vh] min-h-[320px] w-full object-cover object-[35%_50%] md:h-[calc(100dvh-65px)] md:max-h-[860px]" />
-            <p className={`absolute bottom-4 right-4 bg-[var(--cx-bg)]/90 px-3 py-2 ${label}`}>Mùa đông · thực đơn số 04</p>
+            <p className={`absolute bottom-4 right-4 bg-[var(--cx-bg)]/90 px-3 py-2 ${label}`}>Hình 01 · Mùa đông · thực đơn số 04</p>
           </div>
         </section>
 
         <TastingMenu />
+
+        <section aria-labelledby="bon-mua" className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
+          <Reveal className="mb-10 flex items-end justify-between gap-6"><h2 id="bon-mua" className="serif text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.05]">Bốn mùa, bốn loại gạo.</h2><p className={`${label} text-[var(--cx-muted)]`}>Hình 02–05</p></Reveal>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            {rice.map((r, i) => (
+              <Reveal as="figure" key={r.k} delay={i * 0.06}>
+                <div aria-hidden className="aspect-square rounded-full bg-[#DCE4D9] p-[5%] shadow-[0_24px_40px_-22px_rgba(28,21,18,.55)]"><Grains c={r.c} g={r.g} /></div>
+                <figcaption className="mt-5"><span className="serif text-[22px]">{r.k}</span><span className={`mt-1 block ${label} text-[var(--cx-muted)]`}>{r.d}</span></figcaption>
+              </Reveal>
+            ))}
+          </div>
+        </section>
 
         <section id="gao" className="relative">
           <Photo name="res-bowl" alt="Cận cảnh hạt gạo mới nấu trong bát men ngọc" sizes="100vw" className="h-[70vh] min-h-[360px] w-full object-cover" />
@@ -73,12 +113,25 @@ export default async function Moc() {
           </div>
         </section>
 
+        <section aria-labelledby="mot-toi" className="mt-24 bg-[var(--cx-accent)] text-[var(--cx-bg)] md:mt-32">
+          <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-24 md:grid-cols-12 md:px-10 md:py-32">
+            <Reveal className="md:col-span-5">
+              <p className={`${label} opacity-75`}>Một tối ở Mộc</p>
+              <p className="serif mt-6 text-[clamp(5rem,11vw,9rem)] leading-[0.9]">24<span className="ml-3 text-[clamp(1.6rem,2.6vw,2.4rem)] italic">chỗ</span></p>
+              <h2 id="mot-toi" className="mt-4 max-w-xs text-[16px] opacity-80">Một quầy bếp mở và ba bàn riêng. Mọi khách bắt đầu cùng lúc.</h2>
+            </Reveal>
+            <ol className="self-end md:col-span-6 md:col-start-7">
+              {night.map(([h, d]) => <li key={h} className="grid grid-cols-[5.5rem_1fr] gap-4 border-b border-[var(--cx-bg)]/25 py-4 text-[16px]"><span className="serif tnum text-[22px]">{h}</span><span className="self-center opacity-85">{d}</span></li>)}
+            </ol>
+          </div>
+        </section>
+
         <Reservation />
       </main>
 
       <footer className="border-t border-[var(--cx-line)] bg-[var(--cx-ink)] text-[var(--cx-bg)]">
         <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-14 md:grid-cols-12 md:px-10">
-          <p className="serif text-[56px] italic leading-none md:col-span-5">Mộc</p>
+          <p aria-hidden className="serif text-[clamp(6rem,24vw,22rem)] italic leading-[0.85] md:col-span-12">Mộc</p>
           <p className="text-[14px] leading-relaxed opacity-75 md:col-span-4">Thứ Ba đến Chủ Nhật · Lượt 18:00 và 20:30</p>
           <p className="text-[13px] leading-relaxed opacity-60 md:col-span-3">Website concept do BizForge thiết kế. “Mộc” là nhà hàng hư cấu: món ăn, hình ảnh và giá chỉ để minh hoạ.</p>
         </div>

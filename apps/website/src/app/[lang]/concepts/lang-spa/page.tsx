@@ -20,6 +20,9 @@ const principles = [
   ["03", "Một phòng, một khách", "Không gian riêng, cách âm, ánh sáng tự nhiên qua mành gỗ. Không ai bước vào giữa chừng."],
 ];
 
+const visit = [["10", "phút", "Trà gừng mật ong, hít thở chậm"], ["60", "phút", "Liệu trình chính trong phòng riêng"], ["15", "phút", "Nghỉ, uống nước ấm, thay đồ"], ["10", "phút", "Dặn dò chăm sóc tại nhà"]];
+const room = [["Nhiệt độ phòng", "26–27 °C, chăn ấm theo yêu cầu"], ["Đá", "Bazan, làm ấm khoảng 52 °C"], ["Âm thanh", "Không nhạc nền, chỉ tiếng nước"], ["Ánh sáng", "Nắng qua mành gỗ, đèn vàng 2700K buổi tối"], ["Khách mỗi phòng", "Một người, hoặc hai người cho liệu trình đôi"]];
+
 export default async function LangSpa() {
   const l = await lang();
   return (
@@ -57,6 +60,7 @@ export default async function LangSpa() {
             <Photo name="spa-hero" priority alt="Đá bazan xếp chồng trên khăn linen, bát gốm trắng và chai tinh dầu hổ phách dưới vệt nắng qua mành" sizes="100vw"
                    className="h-[62vh] min-h-[340px] w-full object-cover object-[30%_50%] md:h-[78vh]" />
           </div>
+          <p className="mx-auto max-w-[1440px] px-5 pt-3 text-[12px] text-[var(--cx-muted)] md:px-10">Hình 01 · Phòng đá nóng, 15:40</p>
         </section>
 
         <section id="trieu-ly" className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36">
@@ -64,6 +68,7 @@ export default async function LangSpa() {
             <Reveal className="md:col-span-5">
               <Photo name="spa-stones" alt="Cận cảnh đá bazan đã làm ấm, bề mặt mờ, trên khăn trắng" sizes="(min-width: 768px) 40vw, 100vw"
                      className="aspect-[4/5] w-full object-cover" />
+              <p className="mt-3 text-[12px] text-[var(--cx-muted)]">Hình 02 · Đá bazan sau khi làm ấm</p>
             </Reveal>
             <div className="md:col-span-6 md:col-start-7 md:pt-10">
               <Reveal><h2 className="serif text-[clamp(2rem,3.6vw,3.25rem)] font-light leading-[1.08]">Chúng tôi làm ít việc hơn, để bạn nghỉ được nhiều hơn.</h2></Reveal>
@@ -79,13 +84,48 @@ export default async function LangSpa() {
           </div>
         </section>
 
+        <section aria-labelledby="mot-buoi" className="bg-[#2A2420] text-[#F4EEE6]">
+          <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
+            <div className="grid gap-10 md:grid-cols-12">
+              <Reveal className="md:col-span-5">
+                <p className="text-[12px] uppercase tracking-[0.24em] text-[#F4EEE6]/65">Một buổi ở Lặng</p>
+                <p className="serif mt-6 text-[clamp(5rem,11vw,9rem)] font-light leading-[0.9]">95<span className="ml-3 text-[clamp(1.6rem,2.6vw,2.4rem)] italic">phút</span></p>
+                <h2 id="mot-buoi" className="mt-4 max-w-xs text-[16px] text-[#F4EEE6]/75">Cho liệu trình 60 phút, tính cả lúc đến và lúc về.</h2>
+              </Reveal>
+              <ol className="grid gap-x-8 sm:grid-cols-2 md:col-span-7">
+                {visit.map(([n, u, d], i) => (
+                  <Reveal as="li" key={d} delay={i * 0.06} className="border-t border-[#F4EEE6]/25 py-6">
+                    <span className="serif text-[44px] font-light leading-none tnum">{n}</span><span className="ml-2 text-[13px] text-[#F4EEE6]/65">{u}</span>
+                    <p className="mt-3 text-[15px] text-[#F4EEE6]/80">{d}</p>
+                  </Reveal>
+                ))}
+              </ol>
+            </div>
+            <dl className="mt-16 border-t border-[#F4EEE6]/25 md:mt-24">
+              {room.map(([k, v]) => <div key={k} className="grid gap-1 border-b border-[#F4EEE6]/15 py-4 text-[15px] sm:grid-cols-[14rem_1fr]"><dt className="text-[#F4EEE6]/65">{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </div>
+        </section>
+
+        <section className="relative overflow-hidden">
+          <Photo name="spa-stones" alt="" sizes="100vw" className="h-[70vh] min-h-[380px] w-full object-cover object-[50%_40%]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#221E1A]/80 via-[#221E1A]/25 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-12 text-[#F4EEE6] md:px-10 md:pb-16">
+            <p className="serif max-w-3xl text-[clamp(2rem,4.4vw,3.8rem)] font-light leading-[1.08]">“Không vội, không ồn,<br /><em>không bán thêm.</em>”</p>
+            <p className="mt-4 text-[12px] text-[#F4EEE6]/80">Lời hứa của Lặng · Hình 03</p>
+          </div>
+        </section>
+
         <TreatmentPicker />
       </main>
 
       <footer className="border-t border-[var(--cx-line)]">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 py-12 text-[13px] text-[var(--cx-muted)] md:flex-row md:items-end md:justify-between md:px-10">
-          <div><p className="serif text-[28px] tracking-[0.3em] text-[var(--cx-ink)]">LẶNG</p><p className="mt-2">Mở cửa 9:00–21:00 mỗi ngày · chỉ nhận khách đặt trước</p></div>
-          <p className="max-w-md md:text-right">Website concept do BizForge thiết kế. “Lặng” là thương hiệu hư cấu: hình ảnh, liệu trình và giá chỉ để minh hoạ.</p>
+        <div className="mx-auto max-w-[1440px] overflow-hidden px-5 pt-16 pb-24 md:px-10">
+          <p aria-hidden className="serif text-[clamp(5rem,21vw,20rem)] font-light leading-[0.85] tracking-[0.12em] text-[var(--cx-ink)]">LẶNG</p>
+          <div className="mt-10 flex flex-col gap-4 border-t border-[var(--cx-line)] pt-6 text-[13px] text-[var(--cx-muted)] md:flex-row md:justify-between">
+            <p>Mở cửa 9:00–21:00 mỗi ngày · chỉ nhận khách đặt trước</p>
+            <p className="max-w-md md:text-right">Website concept do BizForge thiết kế. “Lặng” là thương hiệu hư cấu: hình ảnh, liệu trình và giá chỉ để minh hoạ.</p>
+          </div>
         </div>
       </footer>
       <ConceptBadge lang={l} />
