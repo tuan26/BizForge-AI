@@ -198,6 +198,45 @@ for (const [u, w] of [["/vi/v6/mau", 390], ["/en/v6/mau?level=l1", 1280], ["/ja/
   { const { p, ctx } = await open("/vi/v6/mau/" + s0.code); ok(await p.locator(`a[href*="/vi/v6/tinh-gia?level=${s0.level}&sample=${s0.code}"]`).count() >= 1, "sample page links to calculator with sample"); await ctx.close(); }
 }
 
+// 8 · Real project configurations (brief 17/12 §5): totals equal the shared calc.mjs, consultation keeps the selection.
+{
+  const calc = await import("../src/lib/pricing/calc.mjs");
+  const CFGS = [
+    ["Starter cá nhân", "level=starter&model=A&years=1", "starter", "A", 1, {}],
+    ["Spa Booking Pro 3 năm", "level=l1&model=A&years=3&x=FP-BOOKING-PRO", "l1", "A", 3, { "FP-BOOKING-PRO": 1 }],
+    ["Nhà hàng CMS + Booking Lite thuê", "level=l1&model=B&years=1&x=FP-CMS,FP-BOOKING-LITE", "l1", "B", 1, { "FP-CMS": 1, "FP-BOOKING-LITE": 1 }],
+    ["Mỹ phẩm E-commerce Lite + import", "level=l1&model=A&years=2&x=FP-ECOM-LITE,DATA-IMPORT", "l1", "A", 2, { "FP-ECOM-LITE": 1, "DATA-IMPORT": 1 }],
+    ["B2B 2 ngôn ngữ + 3 trang", "level=l1&model=A&years=5&x=FP-LANG*2,PG-CONTENT*3", "l1", "A", 5, { "FP-LANG": 2, "PG-CONTENT": 3 }],
+    ["Đồ uống Motion mua đứt", "level=l2&model=C&x=FP-MOTION-PLUS,FP-SEO-PLUS", "l2", "C", 0, { "FP-MOTION-PLUS": 1, "FP-SEO-PLUS": 1 }],
+    ["Nội thất 3D + viewer", "level=l3&model=A&years=1&x=FP-3D-VIEWER", "l3", "A", 1, { "FP-3D-VIEWER": 1 }],
+    ["Starter + API ngoài (tư vấn)", "level=starter&model=A&years=1&x=FP-CONTACT-PLUS,CX-API", "starter", "A", 1, { "FP-CONTACT-PLUS": 1, "CX-API": 1 }],
+    ["3 ngôn ngữ thêm (tư vấn)", "level=l1&model=A&years=1&x=FP-LANG*3", "l1", "A", 1, { "FP-LANG": 3 }],
+    ["Chatbot (chưa kiểm chứng + bên thứ ba)", "level=l1&model=A&years=1&x=FP-CHATBOT", "l1", "A", 1, { "FP-CHATBOT": 1 }],
+  ];
+  for (const [name, qs, level, model, years, sel] of CFGS) {
+    const q = calc.quoteContract(cfg, { market: "vn", level, model, years: years || 1, extras: sel });
+    const { p, ctx, errs } = await open("/vi/v6/tinh-gia?" + qs); await p.waitForTimeout(400);
+    const a = await p.locator("aside").textContent();
+    ok(a.includes(vnd(q.total)), `config ${name}: total ${vnd(q.total)}`);
+    ok(q.consult === (await p.locator("aside [data-consult]").count() > 0), `config ${name}: consult state ${q.consult}`);
+    if (q.thirdParty.length) ok(a.includes("Phí bên thứ ba"), `config ${name}: third-party fees listed`);
+    if (q.consult) { // the selection survives a reload
+      await p.reload({ waitUntil: "networkidle" }); await p.waitForTimeout(300);
+      ok((await p.locator("aside").textContent()).includes(vnd(q.total)), `config ${name}: kept after reload`);
+    }
+    ok(!errs.length, `config ${name}: console ${errs.join("|").slice(0, 120)}`);
+    await ctx.close();
+  }
+  // URL follows the selection
+  const { p, ctx } = await open("/vi/v6/tinh-gia?level=l1");
+  await p.getByRole("button", { name: "Trang nội dung: +1" }).click(); await p.getByRole("button", { name: "Trang nội dung: +1" }).click();
+  await p.getByRole("checkbox", { name: /^Bảo mật, phân quyền/ }).check(); await p.waitForTimeout(200);
+  ok(/x=PG-CONTENT\*2%2CCX-SECURITY|x=PG-CONTENT\*2,CX-SECURITY/.test(p.url()), "URL keeps selection " + p.url());
+  ok((await p.locator("aside [data-consult]").textContent()).includes("Yêu cầu đặc biệt"), "special need listed as consult reason");
+  await hygiene(p, [], "calc special 1280");
+  await ctx.close();
+}
+
 await b.close();
 console.log(`checked ${n}, fails ${fails.length}`); if (fails.length) console.log(fails.join("\n"));
 process.exit(fails.length ? 1 : 0);

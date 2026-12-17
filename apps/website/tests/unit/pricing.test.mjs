@@ -93,3 +93,39 @@ test("Markets keep their own prices (no FX conversion) and format", () => {
 test("Budget → levels within", () => {
   assert.deepEqual(c.levelsWithin(cfg, "vn", 6000000), ["starter", "l1"]);
 });
+
+test("Consult rules (17/12): thresholds, languages, special needs, unverified; dynamic pages never count", () => {
+  const R = (sel, m = "vn") => c.consultReasons(cfg, m, sel).map((x) => x.code);
+  assert.deepEqual(R({ "PG-CONTENT": 10 }), []);
+  assert.deepEqual(R({ "PG-CONTENT": 6, "PG-REUSE": 5 }), ["pages"]);
+  assert.deepEqual(R({ "LY-KIT": 3, "LY-UNIQUE": 2 }), ["layouts"]);
+  assert.deepEqual(R({ "FP-LANG": 2 }), []);
+  assert.deepEqual(R({ "FP-LANG": 3 }), ["languages"]);
+  assert.deepEqual(R({ "DATA-ENTRY": 500, "DATA-IMPORT": 3 }), []); // shared-layout product pages
+  assert.deepEqual(R({ "CX-API": 1 }), ["special"]);
+  assert.deepEqual(R({ "FP-CHATBOT": 1 }), ["unverified"]);
+  assert.deepEqual(R({ "FP-ECOM-PRO": 1 }), ["custom"]);
+  assert.deepEqual(R({ "FP-CMS": 1 }, "jp"), ["market"]);
+  // priced items keep their total while the quote is in consultation
+  const q = c.quoteContract(cfg, { market: "vn", level: "l1", model: "A", extras: { "FP-CMS": 1, "CX-SECURITY": 1 } });
+  assert.equal(q.consult, true); assert.equal(q.addons, cfg.extras.features.find((x) => x.id === "FP-CMS").vn);
+});
+
+test("Feature upkeep: billed from year 1, multi-year discount, renewal, model C optional, third-party separate, mid-term pro rata", () => {
+  const bp = cfg.extras.features.find((x) => x.id === "FP-BOOKING-PRO"), rec = bp.recurring_vn_year;
+  const q3 = c.quoteContract(cfg, { market: "vn", level: "l1", model: "A", years: 3, extras: { "FP-BOOKING-PRO": 1 } });
+  assert.equal(q3.featureRecurringList, rec * 3);
+  assert.equal(q3.discount, Math.round((2490000 * 3 + rec * 3) * 0.1 / 1000) * 1000);
+  assert.equal(q3.total, 5990000 - 2490000 + bp.vn + 2490000 * 3 + rec * 3 - q3.discount);
+  assert.equal(q3.renewalAfter, 2490000 + rec);
+  const b1 = c.quoteContract(cfg, { market: "vn", level: "l1", model: "B", years: 1, extras: { "FP-BOOKING-PRO": 1 } });
+  assert.equal(b1.schedule.reduce((a, s) => a + s.amount, 0), b1.total);
+  const cq = c.quoteContract(cfg, { market: "vn", level: "l1", model: "C", extras: { "FP-BOOKING-PRO": 1, "FP-CHATBOT": 1 } });
+  assert.equal(cq.total, 7990000 + bp.vn + cfg.extras.features.find((x) => x.id === "FP-CHATBOT").vn); // no mandatory upkeep
+  assert.equal(cq.maintenanceOptional, Math.round(2490000 * 0.8 / 1000) * 1000 + rec);
+  assert.deepEqual(cq.thirdParty, ["ai_usage"]);
+  assert.equal(c.prorateUpkeep(cfg, "vn", rec, 6), Math.round(rec / 2 / 1000) * 1000);
+  // covered items: no upkeep counted twice
+  const dup = c.quoteContract(cfg, { market: "vn", level: "l1", model: "A", extras: { "FP-BOOKING-PRO": 1, "BK-SLOTS": 1 } });
+  assert.equal(dup.featureRecurringList, rec);
+});

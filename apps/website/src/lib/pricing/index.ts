@@ -12,11 +12,12 @@ export type Scope = {
   pages: number | string; layouts: number | string; languages: number; forms: number | string; revisions: number | string; edit_hours_year: number; maint_hours_year: number; delivery_days: [number, number];
   art_direction: string; creative_motion: string; three: string; cms: string; storage_gb: number; visits_month: number; support: string;
 };
-export type ExtraItem = { id: string; vn: number | null; from?: number; recurring_vn_year?: number; includes?: string[] };
-export type Extras = { oneTime: number | null; recurringYear: number | null; consult: string[]; count: number;
+export type ExtraItem = { id: string; vn: number | null; from?: number; recurring_vn_year?: number; includes?: string[]; verified?: boolean; third_party?: string };
+export type ConsultReason = { code: "pages" | "layouts" | "languages" | "custom" | "special" | "unverified" | "market"; n?: number; ids?: string[] };
+export type Extras = { oneTime: number | null; recurringYear: number | null; consult: string[]; unverified: string[]; thirdParty: string[]; count: number;
   lines: { id: string; kind: "unit" | "form" | "feature"; qty: number; unit: number; amount: number; recurringYear: number }[] };
 export type Quote = {
-  market: MarketId; level: LevelId; model: ModelId; currency: string; from: boolean; addons: number | null; consult: boolean;
+  market: MarketId; level: LevelId; model: ModelId; currency: string; from: boolean; addons: number | null; consult: boolean; consultReasons: ConsultReason[]; thirdParty: string[]; featureRecurringList?: number;
   extras: Extras; featureRecurring?: number; featureRecurringAfter?: number | null;
   years: number; discountRate: number; design: number; operation: number; operationList: number; discount: number; total: number;
   avgMonthly: number | null; payNow: number; schedule: { when: string; amount: number }[];
@@ -30,7 +31,8 @@ export const pricing = data as unknown as {
   durations: { years: number; discount: number }[];
   models: { B: { min_months: number }; C: { warranty_days: Record<LevelId, number> } };
   scope: Record<LevelId, Scope>;
-  extras: { units: ExtraItem[]; forms: ExtraItem[]; features: ExtraItem[] };
+  extras: { units: ExtraItem[]; forms: ExtraItem[]; features: ExtraItem[]; special: ExtraItem[];
+    consult_rules: { max_extra_pages: number; max_new_layouts: number; max_extra_languages: number; page_ids: string[]; layout_ids: string[]; language_id: string } };
   not_included: string[];
 };
 export const LEVELS = pricing.levels;
@@ -45,7 +47,7 @@ export const quoteContract = (o: { market: MarketId; level: LevelId; model: Mode
 export const extrasTotal = (market: MarketId, sel: Record<string, number>) => calc.extrasTotal(pricing, market, sel) as Extras;
 /** Ids an extra already contains (Booking Pro → slot booking), so the UI can show "included in". */
 export const includedBy = (sel: Record<string, number>) => {
-  const all = [...pricing.extras.units, ...pricing.extras.forms, ...pricing.extras.features];
+  const all = [...pricing.extras.units, ...pricing.extras.forms, ...pricing.extras.features, ...pricing.extras.special];
   const m: Record<string, string> = {};
   for (const id of Object.keys(sel)) if (sel[id] > 0) for (const c of all.find((x) => x.id === id)?.includes ?? []) m[c] = id;
   return m;

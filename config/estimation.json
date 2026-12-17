@@ -19,6 +19,49 @@
    "recommended_price = giá Founder nếu biên kỳ vọng ≥ floor_margin (25%) và không lỗ khi dùng hết buffer; nếu không, mức thấp nhất (đuôi .90.000) đạt target_margin (35%) và chịu được buffer. Chức năng bán kèm gói nên không cộng chi phí bán hàng riêng.",
    "Custom: không có giá chính xác, khách thấy 'Cần tư vấn và báo giá riêng'.",
    "17/12/2026: Founder duyệt giá chức năng bổ sung (gồm các giá điều chỉnh). Hạng mục Custom vẫn ES riêng. Duyệt giá chưa phải công bố: bảng giá công khai và production vẫn chờ Founder."
+  ],
+  "consult_rules": {
+   "_doc": "Brief 17/12 §1: Calculator and Estimator switch to 'Cần tư vấn' when any rule hits; priced items still show their total.",
+   "max_extra_pages": 10,
+   "max_new_layouts": 4,
+   "max_extra_languages": 2,
+   "page_ids": [
+    "PG-REUSE",
+    "PG-CONTENT",
+    "LY-LANDING"
+   ],
+   "layout_ids": [
+    "LY-KIT",
+    "LY-UNIQUE",
+    "LY-LANDING",
+    "LY-MOTION",
+    "LY-3D"
+   ],
+   "language_id": "FP-LANG",
+   "not_counted": "Dynamic pages from one shared layout (PG-DYNAMIC, DATA-ENTRY, DATA-IMPORT) never count toward the page limit.",
+   "unverified": "Items whose effort is not yet proven or have no reusable component (reuse.status new/unknown) are priced but flagged for consultation."
+  },
+  "special_needs": [
+   {
+    "id": "CX-API",
+    "name": "API hoặc hệ thống bên ngoài chưa rõ phạm vi"
+   },
+   {
+    "id": "CX-SECURITY",
+    "name": "Bảo mật, phân quyền hoặc xử lý dữ liệu phức tạp"
+   },
+   {
+    "id": "CX-3D-MODEL",
+    "name": "Dựng mô hình 3D riêng"
+   },
+   {
+    "id": "CX-OTHER",
+    "name": "Nghiệp vụ chưa có trong danh mục"
+   },
+   {
+    "id": "CX-L4",
+    "name": "L4 ngoài phạm vi tiêu chuẩn"
+   }
   ]
  },
  "items": [
@@ -808,7 +851,8 @@
    "approval": "approved",
    "actual_effort": [],
    "approved_at": "2026-12-17",
-   "approved_by": "Founder"
+   "approved_by": "Founder",
+   "third_party": "cloud_storage"
   },
   {
    "id": "FM-QUOTE",
@@ -1005,7 +1049,8 @@
    "market": "vn",
    "currency": "VND",
    "approval": "draft",
-   "actual_effort": []
+   "actual_effort": [],
+   "third_party": "software_subscription"
   },
   {
    "id": "API-GET-PUBLIC",
@@ -1340,7 +1385,8 @@
    "approval": "approved",
    "actual_effort": [],
    "approved_at": "2026-12-17",
-   "approved_by": "Founder"
+   "approved_by": "Founder",
+   "third_party": "payment_fees"
   },
   {
    "id": "API-COMPLEX",
@@ -1867,7 +1913,8 @@
    "market": "vn",
    "currency": "VND",
    "approval": "draft",
-   "actual_effort": []
+   "actual_effort": [],
+   "third_party": "payment_fees"
   },
   {
    "id": "FP-MEMBER",
@@ -1960,7 +2007,8 @@
    "approval": "approved",
    "actual_effort": [],
    "approved_at": "2026-12-17",
-   "approved_by": "Founder"
+   "approved_by": "Founder",
+   "third_party": "ai_usage"
   },
   {
    "id": "FP-MOTION-PLUS",

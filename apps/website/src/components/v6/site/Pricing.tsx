@@ -22,6 +22,14 @@ export function MarketPick({ P, market, set }: { P: PricingT["pkg"]; market: Mar
   );
 }
 
+/** Customer-facing name of any extra (catalog item or special need). */
+export const nameOf = (P: PricingT["pkg"], id: string) => P.x[id]?.[0] ?? P.calc.special[id]?.[0] ?? id;
+/** One consultation reason in the page language. */
+export function reasonText(P: PricingT["pkg"], r: { code: string; n?: number; ids?: string[] }) {
+  const R = pricing.extras.consult_rules, max = { pages: R.max_extra_pages, layouts: R.max_new_layouts, languages: R.max_extra_languages }[r.code];
+  return fmt(P.calc.reasons[r.code] ?? r.code, { max: max ?? "", n: r.n ?? "", x: (r.ids ?? []).map((id) => nameOf(P, id)).join(", ") });
+}
+
 /** Contract breakdown for one level/model/term (design, operation, discount, total, monthly average, schedule, after the term). */
 export function Breakdown({ P, market, level, model, years, extras = {} }: { P: PricingT["pkg"]; market: MarketId; level: LevelId; model: ModelId; years: number; extras?: Record<string, number> }) {
   const q = quoteContract({ market, level, model, years, extras });
@@ -40,12 +48,19 @@ export function Breakdown({ P, market, level, model, years, extras = {} }: { P: 
       <dl className="divide-y divide-[var(--line)] text-[15px]">
         {rows.map(([k, v, tone]) => <div key={k} className="flex justify-between gap-4 py-2.5"><dt className="text-[var(--ink-2)]">{k}</dt><dd className={`tabular-nums ${tone === "save" ? "text-[#1C6B3A]" : ""}`}>{v}</dd></div>)}
         <div className="flex items-baseline justify-between gap-4 py-3">
-          <dt className="font-medium">{R.total}</dt>
+          <dt className="font-medium">{q.consult ? C.knownTotal : R.total}</dt>
           <dd className="font-[family-name:var(--f-d)] text-[1.6rem] font-[500] leading-none tabular-nums">{q.from ? `${fmt(P.filter.from, { x: $(q.total) })}` : $(q.total)}{q.consult ? " +" : ""}</dd>
         </div>
         {q.avgMonthly != null && <div className="flex justify-between gap-4 py-2.5"><dt className="text-[var(--ink-2)]">{R.avg}</dt><dd className="tabular-nums">{$(q.avgMonthly)}</dd></div>}
       </dl>
-      {q.consult && <p role="note" className="mt-2 rounded-[4px] bg-[var(--or-wash)] p-3 text-[13.5px] text-[#8F2C05]">{ex.consult.length ? fmt(C.consultList, { x: ex.consult.map((id) => P.x[id]?.[0] ?? id).join(", ") }) : C.otherMarket}</p>}
+      {q.consult && (
+        <div role="note" className="mt-2 rounded-[4px] bg-[var(--or-wash)] p-3 text-[13.5px] text-[#8F2C05]" data-consult>
+          <p className="font-medium">{C.consult}</p>
+          <ul className="mt-1 list-disc pl-5">{(q.consultReasons.length ? q.consultReasons : [{ code: "market" }]).map((r) => <li key={r.code}>{reasonText(P, r)}</li>)}</ul>
+          <p className="mt-1 text-[12.5px]">{C.consultLede}</p>
+        </div>
+      )}
+      {q.thirdParty.length > 0 && <div className="mt-3 text-[13px] text-[var(--ink-2)]"><p className="font-medium">{C.thirdPartyTitle}</p><ul className="list-disc pl-5">{q.thirdParty.map((k) => <li key={k}>{C.thirdParty[k] ?? k}</li>)}</ul></div>}
       <p className="mt-4 text-[13.5px] font-medium text-[var(--ink-2)]">{R.schedule}</p>
       <ol className="mt-1 text-[14px] text-[var(--ink-2)]">
         {q.schedule.map((x) => <li key={x.when} className="flex justify-between gap-4 py-1"><span>{P.when[x.when] ?? x.when}</span><span className="tabular-nums">{$(x.amount)}</span></li>)}
@@ -70,7 +85,7 @@ export function interestText(P: PricingT["pkg"], levelName: string, model: Model
 /** Extras in the contact-form text: "· + Booking Pro, 2× Trang nội dung". */
 export function extrasText(P: PricingT["pkg"], extras: Record<string, number>) {
   const ids = Object.keys(extras).filter((id) => extras[id] > 0);
-  return ids.length ? ` · + ${ids.map((id) => `${extras[id] > 1 ? `${extras[id]}× ` : ""}${P.x[id]?.[0] ?? id}`).join(", ")}` : "";
+  return ids.length ? ` · + ${ids.map((id) => `${extras[id] > 1 ? `${extras[id]}× ` : ""}${nameOf(P, id)}`).join(", ")}` : "";
 }
 
 /**

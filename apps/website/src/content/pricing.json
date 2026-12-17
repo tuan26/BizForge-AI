@@ -370,7 +370,9 @@
       },
       {
         "id": "FM-UPLOAD",
-        "vn": 1190000
+        "vn": 1190000,
+        "verified": false,
+        "third_party": "cloud_storage"
       },
       {
         "id": "FM-QUOTE",
@@ -383,12 +385,15 @@
       {
         "id": "BK-SLOTS",
         "vn": 2990000,
-        "recurring_vn_year": 490000
+        "recurring_vn_year": 490000,
+        "verified": false
       },
       {
         "id": "BK-EXTERNAL",
         "vn": null,
-        "from": 2990000
+        "from": 2990000,
+        "verified": false,
+        "third_party": "software_subscription"
       }
     ],
     "features": [
@@ -428,7 +433,8 @@
         "recurring_vn_year": 490000,
         "includes": [
           "BK-SLOTS"
-        ]
+        ],
+        "verified": false
       },
       {
         "id": "FP-CATALOG",
@@ -450,7 +456,9 @@
         "includes": [
           "FP-ECOM-LITE",
           "API-PAYMENT"
-        ]
+        ],
+        "verified": false,
+        "third_party": "payment_fees"
       },
       {
         "id": "FP-MEMBER",
@@ -459,12 +467,15 @@
         "recurring_vn_year": 690000,
         "includes": [
           "API-OAUTH hoặc email"
-        ]
+        ],
+        "verified": false
       },
       {
         "id": "FP-CHATBOT",
         "vn": 2290000,
-        "includes": []
+        "includes": [],
+        "verified": false,
+        "third_party": "ai_usage"
       },
       {
         "id": "FP-MOTION-PLUS",
@@ -480,6 +491,46 @@
         "id": "FP-SEO-PLUS",
         "vn": 1490000,
         "includes": []
+      }
+    ],
+    "consult_rules": {
+      "max_extra_pages": 10,
+      "max_new_layouts": 4,
+      "max_extra_languages": 2,
+      "page_ids": [
+        "PG-REUSE",
+        "PG-CONTENT",
+        "LY-LANDING"
+      ],
+      "layout_ids": [
+        "LY-KIT",
+        "LY-UNIQUE",
+        "LY-LANDING",
+        "LY-MOTION",
+        "LY-3D"
+      ],
+      "language_id": "FP-LANG"
+    },
+    "special": [
+      {
+        "id": "CX-API",
+        "vn": null
+      },
+      {
+        "id": "CX-SECURITY",
+        "vn": null
+      },
+      {
+        "id": "CX-3D-MODEL",
+        "vn": null
+      },
+      {
+        "id": "CX-OTHER",
+        "vn": null
+      },
+      {
+        "id": "CX-L4",
+        "vn": null
       }
     ],
     "approved_at": "2026-12-17",

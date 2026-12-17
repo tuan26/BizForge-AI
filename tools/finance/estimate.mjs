@@ -118,15 +118,21 @@ export function markdown() {
 
 /** Write computed fields back into the catalog and sync customer prices into pricing.json (no hours, no margins). */
 function write() {
+  const OLD_EXTRAS = P.extras ?? {};
   ES.items = ES.items.map((x) => { const e = I[x.id]; return { ...x, buffer: e.buffer, target_margin: e.complexity === "Custom" ? null : R.target_margin, min_price: e.min, recommended_price: e.rec }; });
   writeFileSync(ES_PATH, JSON.stringify(ES, null, 1) + "\n");
   const pub = (pre) => items.filter((x) => x.customer_facing && pre.some((p) => x.id.startsWith(p)));
   P.extras = {
-    _doc: "Customer prices synced from config/estimation.json by tools/finance/estimate.mjs --write (VN only; other markets: quote). null = consult and quote separately.",
+    _doc: OLD_EXTRAS._doc ?? "Customer prices synced from config/estimation.json by tools/finance/estimate.mjs --write (VN only; other markets: quote). null = consult and quote separately.",
     units: pub(["PG-", "LY-", "DATA-"]).filter((x) => x.rec !== 0).map((x) => ({ id: x.id, vn: x.rec })),
     forms: pub(["FM-", "BK-"]).filter((x) => x.rec !== 0).map((x) => ({ id: x.id, vn: x.complexity === "Custom" ? null : x.rec, from: x.complexity === "Custom" ? x.founder_price : undefined, recurring_vn_year: x.recurring_price_year || undefined })),
     features: pub(["FP-"]).map((x) => ({ id: x.id, vn: x.complexity === "Custom" ? null : x.rec, from: x.complexity === "Custom" ? x.founder_price : undefined, recurring_vn_year: x.recurring_price_year || undefined, includes: x.included.filter((i) => /^(FP|FM|BK|API)-/.test(i)) })),
   };
+  const flag = (x) => ({ verified: ["new", "unknown"].includes(x.reuse?.status) ? false : undefined, third_party: x.third_party });
+  for (const k of ["units", "forms", "features"]) P.extras[k] = P.extras[k].map((e) => ({ ...e, ...flag(I[e.id]) }));
+  const cr = R.consult_rules; P.extras.consult_rules = { max_extra_pages: cr.max_extra_pages, max_new_layouts: cr.max_new_layouts, max_extra_languages: cr.max_extra_languages, page_ids: cr.page_ids, layout_ids: cr.layout_ids, language_id: cr.language_id };
+  P.extras.special = R.special_needs.map((x) => ({ id: x.id, vn: null }));
+  P.extras.approved_at = OLD_EXTRAS.approved_at; P.extras.markets_other = OLD_EXTRAS.markets_other;
   delete P.addons;
   writeFileSync(PR_PATH, JSON.stringify(P, null, 2) + "\n");
 }
