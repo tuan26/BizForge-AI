@@ -14,11 +14,11 @@ export const pkgEn: PkgT = {
   buyout: "buy-out",
   vat: { vn: "Excl. VAT", jp: "Excl. consumption tax", intl: "Excl. taxes" },
   levels: {
-    starter: { tag: "A professional presence, fast, built from an existing sample.", fits: "Individuals, small shops, new independent experts" },
-    l1: { tag: "Your own art direction, refined type and imagery.", fits: "Spas, restaurants, personal brands, experts" },
-    l2: { tag: "Motion that tells your brand story.", fits: "Drinks, cosmetics, stays, brands that need to impress" },
-    l3: { tag: "3D in one key area: a product or a space.", fits: "Furniture, manufacturing, products people need to inspect" },
-    l4: { tag: "3D throughout the site, scoped per project.", fits: "Product launches, campaigns, premium brands" },
+    starter: { tag: "A professional presence, fast, built from an existing sample.", fits: "Individuals, small shops, new independent experts", diff: ["Clear layout, good photos, readable type", "Core features work from day one: intro, contact, booking", "Basic effects, fast to load"] },
+    l1: { tag: "Your own art direction, refined type and imagery.", fits: "Spas, restaurants, personal brands, experts", diff: ["Your own art direction: large imagery, editorial rhythm", "A type pairing and palette made for the brand", "Small details: captions, specs, hairlines"] },
+    l2: { tag: "Motion that tells your brand story.", fits: "Drinks, cosmetics, stays, brands that need to impress", diff: ["L1's design quality", "Scroll storytelling: image reveals, horizontal scroll, kinetic type", "Purposeful transitions and micro-interactions"] },
+    l3: { tag: "3D in one key area: a product or a space.", fits: "Furniture, manufacturing, products people need to inspect", diff: ["L1 quality, motion where it helps", "3D product: rotate, change colour and material", "Camera that leads to details, dimensions on the model"] },
+    l4: { tag: "3D throughout the site, scoped per project.", fits: "Product launches, campaigns, premium brands", diff: ["The whole page is one 3D space", "Light, camera and scene changes follow the scroll", "A light version for phones, a still one for reduced motion"] },
   },
   models: {
     A: {
@@ -234,7 +234,7 @@ export const pkgEn: PkgT = {
     similar: "Request a similar website",
     allPackages: "All packages",
   },
-  groups: { title: "Samples by package", lede: "Pick a package to see the sample sites at that level.", count: "{n} samples", current: "This package" },
+  groups: { title: "Samples by package", lede: "Pick a package to see the sample sites at that level.", count: "{n} samples", current: "This package", preview: "Preview", full: "Open full screen", compare: "Compare all 5 levels on one brand", sameBrand: "Ghế Lá brand sample" },
   interest: "{level} · {model}{term}",
   interestSample: "{code} {name} · {level} · {model}",
   page: {
@@ -278,5 +278,26 @@ export const pkgEn: PkgT = {
     lede: "{n} working sample sites. Filter by package, industry, budget or feature.",
     metaTitle: "Showroom: {n} sample websites by industry and package | BizForge",
     metaDesc: "Browse {n} sample websites made by BizForge, filtered by industry, style, package and budget. Samples are concepts, not real clients.",
+  },
+  cmp: {
+    metaTitle: "Compare 5 website design levels | BizForge",
+    metaDesc: "One furniture brand, the same content, built at 5 levels: Starter, L1, L2, L3, L4. Open each one to see the difference and why prices differ.",
+    title: "Compare 5 design levels",
+    lede: "One fictional furniture brand (Ghế Lá), the same product and core content, built at 5 levels. Each one is a good website for its budget. Open them to see the difference.",
+    open: "Open {level}",
+    vsLower: "Different from the level below",
+    matrix: "What you get at each level",
+    rows: [
+      ["Layout and type", "Clear and solid", "Editorial, purposeful large type", "As L1, with kinetic type", "As L1/L2", "Type placed in 3D space"],
+      ["Imagery", "Good product photos", "Art direction, large images, captions", "As L1, with reveals and parallax", "Photos + 3D model", "A 3D scene instead of photos"],
+      ["Motion", "Basic", "Subtle entrances", "Storytelling on scroll", "Camera tells the story", "One continuous move through the page"],
+      ["3D", "No", "No", "No", "One area: the product", "Whole page: a room, light through the day"],
+      ["Interaction", "Colour picker, form", "Form, palette", "Scroll-driven track, magnetic button", "Configurator, 360° view, dimensions", "Configure inside the room, change the wall"],
+      ["Phones", "Complete", "Own layout", "Reduced motion", "Own camera, lighter graphics", "Own camera, light and still versions"],
+    ] as string[][],
+    whyTitle: "Why the prices differ",
+    why: "Prices follow the real work. L1 needs art direction and imagery. L2 needs motion choreography. L3 needs a 3D model, materials, lighting and a configurator. L4 is a whole 3D scene with camera, light and fallbacks. L3 and L4 prices apply when BizForge's standard models and scenes are reused; new 3D models or custom scenes are quoted per project.",
+    note: "Ghế Lá is a fictional brand built by BizForge for this comparison. Product images are rendered from the same 3D model, not photographs. The L4 version is a capability showcase; see the package page for the standard L4 scope.",
+    video: "Preview videos load only when you scroll to them.",
   },
 };

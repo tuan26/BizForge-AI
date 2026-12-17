@@ -16,12 +16,12 @@ export const pkgVi = {
   buyout: "mua đứt",
   vat: { vn: "Chưa gồm VAT", jp: "Giá chưa gồm thuế", intl: "Chưa gồm thuế" } as Record<string, string>,
   levels: {
-    starter: { tag: "Có mặt chuyên nghiệp nhanh, dựng từ mẫu có sẵn.", fits: "Cá nhân, cửa hàng nhỏ, chuyên gia mới bắt đầu" },
-    l1: { tag: "Art direction riêng, chữ và ảnh chỉn chu.", fits: "Spa, nhà hàng, thương hiệu cá nhân, chuyên gia" },
-    l2: { tag: "Chuyển động kể chuyện thương hiệu.", fits: "Đồ uống, mỹ phẩm, homestay, thương hiệu cần gây ấn tượng" },
-    l3: { tag: "3D ở một khu vực chính: sản phẩm hoặc không gian.", fits: "Nội thất, sản xuất, sản phẩm cần xem kỹ" },
-    l4: { tag: "Trải nghiệm 3D xuyên suốt, phạm vi theo dự án.", fits: "Ra mắt sản phẩm, chiến dịch, thương hiệu cao cấp" },
-  } as Record<string, { tag: string; fits: string }>,
+    starter: { tag: "Có mặt chuyên nghiệp nhanh, dựng từ mẫu có sẵn.", fits: "Cá nhân, cửa hàng nhỏ, chuyên gia mới bắt đầu", diff: ["Bố cục rõ, ảnh tốt, chữ dễ đọc", "Chức năng chính chạy ngay: giới thiệu, liên hệ, đặt hẹn", "Hiệu ứng cơ bản, tải nhanh"] },
+    l1: { tag: "Art direction riêng, chữ và ảnh chỉn chu.", fits: "Spa, nhà hàng, thương hiệu cá nhân, chuyên gia", diff: ["Art direction riêng: ảnh lớn, nhịp biên tập", "Cặp chữ và hệ màu riêng cho thương hiệu", "Chi tiết nhỏ: chú thích ảnh, thông số, đường kẻ"] },
+    l2: { tag: "Chuyển động kể chuyện thương hiệu.", fits: "Đồ uống, mỹ phẩm, homestay, thương hiệu cần gây ấn tượng", diff: ["Chất lượng thiết kế của L1", "Cuộn kể chuyện: hé lộ ảnh, cuộn ngang, chữ động", "Chuyển cảnh và tương tác nhỏ có chủ đích"] },
+    l3: { tag: "3D ở một khu vực chính: sản phẩm hoặc không gian.", fits: "Nội thất, sản xuất, sản phẩm cần xem kỹ", diff: ["Chất lượng L1, chuyển động phù hợp", "Sản phẩm 3D: xoay, đổi màu, đổi vật liệu", "Camera dẫn tới chi tiết, kích thước trên mô hình"] },
+    l4: { tag: "Trải nghiệm 3D xuyên suốt, phạm vi theo dự án.", fits: "Ra mắt sản phẩm, chiến dịch, thương hiệu cao cấp", diff: ["Toàn trang là một không gian 3D", "Ánh sáng, camera, chuyển cảnh liền mạch theo cuộn", "Bản nhẹ cho điện thoại, bản tĩnh khi giảm chuyển động"] },
+  } as Record<string, { tag: string; fits: string; diff: string[] }>,
   models: {
     A: {
       t: "Mua, BizForge vận hành",
@@ -236,7 +236,7 @@ export const pkgVi = {
     similar: "Yêu cầu website tương tự",
     allPackages: "Tất cả gói",
   },
-  groups: { title: "Xem mẫu theo gói", lede: "Bấm vào một gói để xem các website mẫu cùng cấp độ.", count: "{n} mẫu", current: "Gói đang xem" },
+  groups: { title: "Xem mẫu theo gói", lede: "Bấm vào một gói để xem các website mẫu cùng cấp độ.", count: "{n} mẫu", current: "Gói đang xem", preview: "Xem trước", full: "Trải nghiệm toàn màn hình", compare: "So sánh 5 cấp độ trên cùng một thương hiệu", sameBrand: "Mẫu cùng thương hiệu Ghế Lá" },
   interest: "{level} · {model}{term}",
   interestSample: "{code} {name} · {level} · {model}",
   page: {
@@ -280,6 +280,27 @@ export const pkgVi = {
     lede: "{n} website mẫu chạy thật. Lọc theo gói, ngành, ngân sách hoặc chức năng.",
     metaTitle: "Showroom {n} website mẫu theo ngành và gói | BizForge",
     metaDesc: "Xem {n} website mẫu do BizForge làm: lọc theo ngành, phong cách, gói và ngân sách. Mẫu là concept, không phải khách hàng thật.",
+  },
+  cmp: {
+    metaTitle: "So sánh 5 cấp độ thiết kế website | BizForge",
+    metaDesc: "Cùng một thương hiệu nội thất, cùng nội dung, làm ở 5 cấp độ: Starter, L1, L2, L3, L4. Mở từng bản để thấy khác biệt và vì sao giá khác nhau.",
+    title: "So sánh 5 cấp độ thiết kế",
+    lede: "Cùng một thương hiệu nội thất giả định (Ghế Lá), cùng sản phẩm và nội dung lõi, làm ở 5 cấp độ. Mỗi bản là một website tốt trong ngân sách của nó. Mở từng bản để thấy khác biệt.",
+    open: "Mở bản {level}",
+    vsLower: "Khác cấp dưới",
+    matrix: "Điều bạn nhận được ở từng cấp",
+    rows: [
+      ["Bố cục và chữ", "Rõ ràng, chuẩn", "Biên tập, chữ lớn có chủ đích", "Như L1, chữ chuyển động", "Như L1/L2", "Chữ đặt trong không gian 3D"],
+      ["Hình ảnh", "Ảnh sản phẩm tốt", "Art direction, ảnh lớn, chú thích", "Như L1, hé lộ và parallax", "Ảnh + mô hình 3D", "Cảnh 3D thay ảnh"],
+      ["Chuyển động", "Cơ bản", "Tinh tế khi xuất hiện", "Kể chuyện theo cuộn", "Camera dẫn chuyện", "Một chuyển động liền mạch cả trang"],
+      ["3D", "Không", "Không", "Không", "Một khu vực: sản phẩm", "Toàn trang: căn phòng, ánh sáng theo giờ"],
+      ["Tương tác", "Chọn màu, form", "Form, bảng màu", "Kéo theo cuộn, nút từ tính", "Cấu hình, xoay 360°, kích thước", "Cấu hình trong phòng, đổi màu tường"],
+      ["Điện thoại", "Đầy đủ", "Bố cục riêng", "Chuyển động rút gọn", "Camera riêng, đồ hoạ nhẹ", "Camera riêng, bản nhẹ, bản tĩnh"],
+    ] as string[][],
+    whyTitle: "Vì sao giá khác nhau",
+    why: "Giá theo công làm thực tế. L1 cần art direction và ảnh. L2 cần biên đạo chuyển động. L3 cần mô hình 3D, vật liệu, ánh sáng và bộ cấu hình. L4 là cả một cảnh 3D với camera, ánh sáng và bản dự phòng. Giá L3 và L4 áp dụng khi dùng lại bộ mô hình và cảnh chuẩn của BizForge; mô hình 3D mới hoặc cảnh riêng được báo giá theo dự án.",
+    note: "Ghế Lá là thương hiệu hư cấu do BizForge dựng để so sánh. Ảnh sản phẩm được render từ chính mô hình 3D, không phải ảnh chụp. Bản L4 là mẫu thể hiện năng lực; phạm vi tiêu chuẩn của gói L4 xem trong trang gói.",
+    video: "Video xem trước chỉ tải khi bạn cuộn tới.",
   },
 };
 export type PkgT = typeof pkgVi;

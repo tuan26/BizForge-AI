@@ -225,14 +225,14 @@
       "name": "Ghế Lá",
       "kind": "concept",
       "industry": "Nội thất",
-      "style": "3D Product Configurator",
+      "style": "3D Selective · cấu hình sản phẩm",
       "level": "l3",
-      "level_reason": "Cấu hình sản phẩm 3D (R3F): đổi màu, chất liệu, chân ghế, giá đổi theo. 3D ở một khu vực chính.",
+      "level_reason": "Audit 17/12: dựng lại. Ghế 3D chi tiết (khung uốn, đệm có viền, vải bouclé, vân gỗ, HDRI, AO), camera kể chuyện theo cuộn (khung, tách lớp, viền may, kích thước), cấu hình vải/gỗ/gối/đôn. 3D ở một khu vực chính.",
       "effort_hours": [
-        80,
-        120
+        60,
+        90
       ],
-      "motion": "basic",
+      "motion": "creative",
       "three": true,
       "langs": [
         "vi"
@@ -246,33 +246,36 @@
         "Thư thái, tự nhiên",
         "Sang trọng, tinh tế"
       ],
-      "summary": "Ghế thư giãn tuỳ chỉnh: đổi vải, gỗ, chiều cao chân trên mô hình 3D, giá cập nhật ngay.",
+      "summary": "Ghế thư giãn: camera dẫn qua khung, ba lớp và viền may, rồi bạn tự xoay và chọn vải, gỗ, đôn. Giá cập nhật ngay.",
       "href": "/vi/concepts/ghe-la",
       "shots": {
         "desktop": "/showroom/BF-3D-001/desktop.webp",
         "mobile": "/showroom/BF-3D-001/mobile.webp"
       },
       "palette": [
-        "#E8ECE5",
+        "#E3DCD0",
         "#1E2A22",
-        "#8FA57A",
-        "#C9A06A"
+        "#8A4526",
+        "#D6C9B2"
       ],
       "type": "Plus Jakarta Sans + Literata",
       "tech": [
         "Next.js",
         "Three.js",
-        "React Three Fiber"
+        "React Three Fiber",
+        "postprocessing"
       ],
       "status": "live",
       "featured": true,
-      "added": "2026-12-15",
+      "added": "2026-12-17",
       "references": [
         "REF-032",
         "REF-033",
         "REF-021"
       ],
-      "hero": 4
+      "hero": 4,
+      "set": "ghe-la",
+      "preview": "/showroom/BF-3D-001/preview.mp4"
     },
     {
       "code": "BF-BEAUTY-001",
@@ -478,8 +481,8 @@
       "kind": "licensed-template",
       "industry": "Kiến trúc & xây dựng",
       "style": "Swiss Minimal",
-      "level": "l1",
-      "level_reason": "Bố cục Swiss, bản vẽ trục đo bằng code, dòng thời gian dọc. Dựng trên template HTML5 UP có giấy phép.",
+      "level": "starter",
+      "level_reason": "Audit 17/12: chuyển từ L1 về Starter. Hình minh hoạ vector phẳng, chưa có art direction và ảnh như định nghĩa L1 mới. Chức năng vẫn đầy đủ. Bố cục Swiss, bản vẽ trục đo bằng code, dòng thời gian dọc. Dựng trên template HTML5 UP có giấy phép.",
       "effort_hours": [
         32,
         48
@@ -579,8 +582,8 @@
       "kind": "concept",
       "industry": "Thời trang",
       "style": "Bold Editorial",
-      "level": "l1",
-      "level_reason": "Editorial chữ lớn, đổi màu sản phẩm, giỏ trượt. Chuyển động phục vụ chức năng, chưa phải kể chuyện.",
+      "level": "starter",
+      "level_reason": "Audit 17/12: chuyển từ L1 về Starter. Hình minh hoạ vector phẳng, chưa có art direction và ảnh như định nghĩa L1 mới. Chức năng vẫn đầy đủ. Editorial chữ lớn, đổi màu sản phẩm, giỏ trượt. Chuyển động phục vụ chức năng, chưa phải kể chuyện.",
       "effort_hours": [
         32,
         48
@@ -828,8 +831,8 @@
       "kind": "concept",
       "industry": "Du lịch",
       "style": "Rugged Signage",
-      "level": "l1",
-      "level_reason": "Phong cách biển chỉ đường, bản đồ vẽ đường đi theo ngày. Hiệu ứng vẽ đường đơn giản.",
+      "level": "starter",
+      "level_reason": "Audit 17/12: chuyển từ L1 về Starter. Hình minh hoạ vector phẳng, chưa có art direction và ảnh như định nghĩa L1 mới. Chức năng vẫn đầy đủ. Phong cách biển chỉ đường, bản đồ vẽ đường đi theo ngày. Hiệu ứng vẽ đường đơn giản.",
       "effort_hours": [
         32,
         48
@@ -927,8 +930,8 @@
       "kind": "concept",
       "industry": "Tiệm bánh",
       "style": "Sweet Editorial",
-      "level": "l1",
-      "level_reason": "Editorial ngọt ngào, bánh vẽ bằng code đổi theo lựa chọn. Tương tác chức năng, motion nhẹ.",
+      "level": "starter",
+      "level_reason": "Audit 17/12: chuyển từ L1 về Starter. Hình minh hoạ vector phẳng, chưa có art direction và ảnh như định nghĩa L1 mới. Chức năng vẫn đầy đủ. Editorial ngọt ngào, bánh vẽ bằng code đổi theo lựa chọn. Tương tác chức năng, motion nhẹ.",
       "effort_hours": [
         32,
         48
@@ -977,8 +980,8 @@
       "kind": "concept",
       "industry": "Thể thao & fitness",
       "style": "Condensed Calm",
-      "level": "l1",
-      "level_reason": "Chữ cô đặc khổ lớn, lịch lớp có lọc. Bố cục có cá tính, motion nhẹ.",
+      "level": "starter",
+      "level_reason": "Audit 17/12: chuyển từ L1 về Starter. Hình minh hoạ vector phẳng, chưa có art direction và ảnh như định nghĩa L1 mới. Chức năng vẫn đầy đủ. Chữ cô đặc khổ lớn, lịch lớp có lọc. Bố cục có cá tính, motion nhẹ.",
       "effort_hours": [
         32,
         48
@@ -1127,8 +1130,8 @@
       "kind": "concept",
       "industry": "Hoa & quà tặng",
       "style": "Soft Editorial",
-      "level": "l1",
-      "level_reason": "Serif mềm, bó hoa vẽ bằng code dựng lại theo lựa chọn. Tương tác chức năng, motion nhẹ.",
+      "level": "starter",
+      "level_reason": "Audit 17/12: chuyển từ L1 về Starter. Hình minh hoạ vector phẳng, chưa có art direction và ảnh như định nghĩa L1 mới. Chức năng vẫn đầy đủ. Serif mềm, bó hoa vẽ bằng code dựng lại theo lựa chọn. Tương tác chức năng, motion nhẹ.",
       "effort_hours": [
         32,
         48
@@ -1178,8 +1181,8 @@
       "kind": "concept",
       "industry": "Cưới & sự kiện",
       "style": "Classic Romantic",
-      "level": "l1",
-      "level_reason": "Serif cổ điển, bảng màu đỏ son, công cụ chia ngân sách. Motion nhẹ.",
+      "level": "starter",
+      "level_reason": "Audit 17/12: chuyển từ L1 về Starter. Hình minh hoạ vector phẳng, chưa có art direction và ảnh như định nghĩa L1 mới. Chức năng vẫn đầy đủ. Serif cổ điển, bảng màu đỏ son, công cụ chia ngân sách. Motion nhẹ.",
       "effort_hours": [
         32,
         48
@@ -1276,8 +1279,8 @@
       "kind": "concept",
       "industry": "Nhiếp ảnh",
       "style": "Poster Dark",
-      "level": "l1",
-      "level_reason": "Phong cách poster tối, thư viện lọc có hiệu ứng sắp xếp và khung xem lớn. Ảnh là hình minh hoạ: khi làm thật cần ảnh của khách.",
+      "level": "starter",
+      "level_reason": "Audit 17/12: chuyển từ L1 về Starter. Hình minh hoạ vector phẳng, chưa có art direction và ảnh như định nghĩa L1 mới. Chức năng vẫn đầy đủ. Phong cách poster tối, thư viện lọc có hiệu ứng sắp xếp và khung xem lớn. Ảnh là hình minh hoạ: khi làm thật cần ảnh của khách.",
       "effort_hours": [
         32,
         48
@@ -1476,8 +1479,8 @@
       "kind": "concept",
       "industry": "Âm nhạc & nghệ thuật",
       "style": "Warm Classic",
-      "level": "l1",
-      "level_reason": "Serif trang nhã, đàn piano chơi được (Web Audio). Tương tác thú vị nhưng không phải motion kể chuyện.",
+      "level": "starter",
+      "level_reason": "Audit 17/12: chuyển từ L1 về Starter. Hình minh hoạ vector phẳng, chưa có art direction và ảnh như định nghĩa L1 mới. Chức năng vẫn đầy đủ. Serif trang nhã, đàn piano chơi được (Web Audio). Tương tác thú vị nhưng không phải motion kể chuyện.",
       "effort_hours": [
         32,
         48
@@ -1694,6 +1697,228 @@
       ],
       "credit": "Three.js, React Three Fiber, Lenis (giấy phép MIT). Hình hạt, đồi, lồng rang và tách tạo bằng code, không dùng tài sản tải về.",
       "hero": 5
+    },
+    {
+      "kind": "concept",
+      "industry": "Nội thất",
+      "feel": [
+        "Thư thái, tự nhiên",
+        "Sang trọng, tinh tế"
+      ],
+      "palette": [
+        "#E3DCD0",
+        "#1E2A22",
+        "#8A4526",
+        "#D6C9B2"
+      ],
+      "type": "Plus Jakarta Sans + Literata",
+      "status": "live",
+      "langs": [
+        "vi"
+      ],
+      "references": [
+        "REF-032",
+        "REF-033",
+        "REF-021"
+      ],
+      "code": "BF-HOME-001",
+      "slug": "ghe-la-starter",
+      "name": "Ghế Lá · Starter",
+      "level": "starter",
+      "style": "Trang giới thiệu gọn",
+      "level_reason": "Starter: bố cục chuẩn, ảnh render từ bộ 3D Ghế Lá, chọn màu, form. Không có art direction riêng.",
+      "effort_hours": [
+        10,
+        16
+      ],
+      "motion": "basic",
+      "three": false,
+      "functions": [
+        "Giới thiệu dịch vụ",
+        "Bán sản phẩm online",
+        "Đặt lịch hẹn"
+      ],
+      "summary": "Một trang bán ghế: ảnh sản phẩm, chọn màu vải, lợi ích, form hẹn ngồi thử. Cùng nội dung với bộ so sánh Ghế Lá.",
+      "href": "/vi/concepts/ghe-la/starter",
+      "shots": {
+        "desktop": "/showroom/BF-HOME-001/desktop.webp",
+        "mobile": "/showroom/BF-HOME-001/mobile.webp"
+      },
+      "tech": [
+        "Next.js"
+      ],
+      "featured": false,
+      "added": "2026-12-17",
+      "set": "ghe-la",
+      "credit": "Ảnh sản phẩm render từ bộ 3D Ghế Lá của BizForge; HDRI CC0 (Poly Haven)."
+    },
+    {
+      "kind": "concept",
+      "industry": "Nội thất",
+      "feel": [
+        "Thư thái, tự nhiên",
+        "Sang trọng, tinh tế"
+      ],
+      "palette": [
+        "#E3DCD0",
+        "#1E2A22",
+        "#8A4526",
+        "#D6C9B2"
+      ],
+      "type": "Plus Jakarta Sans + Literata",
+      "status": "live",
+      "langs": [
+        "vi"
+      ],
+      "references": [
+        "REF-032",
+        "REF-033",
+        "REF-021"
+      ],
+      "code": "BF-HOME-002",
+      "slug": "ghe-la-l1",
+      "name": "Ghế Lá · L1",
+      "level": "l1",
+      "style": "Catalogue biên tập",
+      "level_reason": "L1: art direction biên tập, ảnh lớn có chú thích, cặp chữ serif/sans, bảng thông số, nhịp bố cục bất đối xứng.",
+      "effort_hours": [
+        24,
+        36
+      ],
+      "motion": "basic",
+      "three": false,
+      "functions": [
+        "Giới thiệu dịch vụ",
+        "Bán sản phẩm online",
+        "Đặt lịch hẹn"
+      ],
+      "summary": "Catalogue biên tập: ảnh phòng toàn khung, chữ serif lớn, chi tiết có chú thích, bảng thông số, bảng màu, lịch hẹn.",
+      "href": "/vi/concepts/ghe-la/l1",
+      "shots": {
+        "desktop": "/showroom/BF-HOME-002/desktop.webp",
+        "mobile": "/showroom/BF-HOME-002/mobile.webp"
+      },
+      "tech": [
+        "Next.js"
+      ],
+      "featured": false,
+      "added": "2026-12-17",
+      "set": "ghe-la",
+      "credit": "Ảnh sản phẩm render từ bộ 3D Ghế Lá của BizForge; HDRI CC0 (Poly Haven)."
+    },
+    {
+      "kind": "concept",
+      "industry": "Nội thất",
+      "feel": [
+        "Thư thái, tự nhiên",
+        "Sang trọng, tinh tế"
+      ],
+      "palette": [
+        "#E3DCD0",
+        "#1E2A22",
+        "#8A4526",
+        "#D6C9B2"
+      ],
+      "type": "Plus Jakarta Sans + Literata",
+      "status": "live",
+      "langs": [
+        "vi"
+      ],
+      "references": [
+        "REF-032",
+        "REF-033",
+        "REF-021"
+      ],
+      "code": "BF-HOME-003",
+      "slug": "ghe-la-l2",
+      "name": "Ghế Lá · L2",
+      "level": "l2",
+      "style": "Kể chuyện theo cuộn",
+      "level_reason": "L2: mask mở ảnh theo cuộn, tách lớp theo cuộn, cuộn ngang nhiều lớp parallax, chuyển ngày với đồng hồ, wipe ảnh, nút từ tính, màn chuyển trang.",
+      "effort_hours": [
+        40,
+        60
+      ],
+      "motion": "creative",
+      "three": false,
+      "functions": [
+        "Giới thiệu dịch vụ",
+        "Bán sản phẩm online",
+        "Đặt lịch hẹn"
+      ],
+      "summary": "Cuộn để mở cửa vào phòng, tách ghế ba lớp, kéo dải màu ngang và đi qua một ngày với đồng hồ chạy theo cuộn.",
+      "href": "/vi/concepts/ghe-la/l2",
+      "shots": {
+        "desktop": "/showroom/BF-HOME-003/desktop.webp",
+        "mobile": "/showroom/BF-HOME-003/mobile.webp"
+      },
+      "tech": [
+        "Next.js",
+        "Motion"
+      ],
+      "featured": true,
+      "added": "2026-12-17",
+      "set": "ghe-la",
+      "credit": "Ảnh sản phẩm render từ bộ 3D Ghế Lá của BizForge; HDRI CC0 (Poly Haven).",
+      "preview": "/showroom/BF-HOME-003/preview.mp4"
+    },
+    {
+      "kind": "concept",
+      "industry": "Nội thất",
+      "feel": [
+        "Thư thái, tự nhiên",
+        "Sang trọng, tinh tế"
+      ],
+      "palette": [
+        "#E3DCD0",
+        "#1E2A22",
+        "#8A4526",
+        "#D6C9B2"
+      ],
+      "type": "Plus Jakarta Sans + Literata",
+      "status": "live",
+      "langs": [
+        "vi"
+      ],
+      "references": [
+        "REF-032",
+        "REF-033",
+        "REF-021"
+      ],
+      "code": "BF-HOME-004",
+      "slug": "ghe-la-l4",
+      "name": "Ghế Lá · Một ngày",
+      "level": "l4",
+      "style": "Phòng 3D theo giờ trong ngày",
+      "level_reason": "L4: toàn trang là một cảnh 3D (phòng, nắng theo giờ, bóng khung cửa, đèn tối), camera liền mạch theo cuộn, tháo lớp, cấu hình trong phòng, DoF/AO, camera riêng cho điện thoại, bản tĩnh khi giảm chuyển động.",
+      "effort_hours": [
+        90,
+        140
+      ],
+      "motion": "creative",
+      "three": true,
+      "functions": [
+        "Cấu hình sản phẩm 3D",
+        "Bán sản phẩm online",
+        "Đặt lịch hẹn"
+      ],
+      "summary": "Một căn phòng 3D sống qua một ngày khi bạn cuộn: nắng qua khung cửa, ghế tự tháo lớp, cận cảnh tay vịn, đổi tường và vải ngay trong phòng, đèn bật lúc tối.",
+      "href": "/vi/concepts/ghe-la/l4",
+      "shots": {
+        "desktop": "/showroom/BF-HOME-004/desktop.webp",
+        "mobile": "/showroom/BF-HOME-004/mobile.webp"
+      },
+      "tech": [
+        "Next.js",
+        "Three.js",
+        "React Three Fiber",
+        "postprocessing"
+      ],
+      "featured": true,
+      "added": "2026-12-17",
+      "set": "ghe-la",
+      "credit": "Ảnh sản phẩm render từ bộ 3D Ghế Lá của BizForge; HDRI CC0 (Poly Haven).",
+      "preview": "/showroom/BF-HOME-004/preview.mp4"
     }
   ]
 }

@@ -69,7 +69,7 @@ export function GheLaPage({ lang }: { lang: string }) {
 
       <div className="relative md:grid md:grid-cols-12">
         <div className="sticky top-0 z-0 h-[56svh] md:order-2 md:col-span-7 md:h-[100svh]">
-          {gl === false ? <img src="/concepts/ghela/still-hero-1600.webp" alt="Ghế Lá N°1, vải bouclé kem, khung sồi" className="h-full w-full object-cover" /> :
+          {gl === false ? <img src="/concepts/ghela/photos/s-hero-1600.webp" alt="Ghế Lá N°1, vải bouclé kem, khung sồi" className="h-full w-full object-cover" /> :
             gl && <ChairStage progress={progress} keys={KEYS} finish={{ fabric: FABRICS[f].c, wood: WOODS[w].c }} bolster={bolster} ottoman={ottoman} free={chapter === 4} lite={lite} still={reduce} bg="#E3DCD0" />}
           <p aria-hidden className="pointer-events-none absolute bottom-4 right-5 text-[12px] text-[#5A665D]">{chapter === 4 ? "Kéo để xoay ghế" : "Mô hình 3D dựng bằng code"}</p>
         </div>

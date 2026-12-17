@@ -94,7 +94,7 @@ function World({ progress, keys: keysD, keysM, finish, wall, free, lite, still, 
   return (
     <>
       <color attach="background" args={["#F0C3A0"]} />
-      <Environment files="/concepts/ghela/apartment.exr" />
+      <Environment files="/concepts/hdri/apartment.exr" />
       
       <directionalLight ref={sun} castShadow intensity={3} shadow-mapSize={lite ? [1024, 1024] : [2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-radius={4}
         shadow-camera-left={-4} shadow-camera-right={4} shadow-camera-top={4} shadow-camera-bottom={-4} shadow-camera-far={20} />

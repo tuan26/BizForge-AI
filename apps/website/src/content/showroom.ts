@@ -18,6 +18,8 @@ export type Sample = {
   langs?: string[];
   /** Position in the V6 hero reel (1 = first). Order alternates loud and calm palettes so no single sample dominates. */
   hero?: number;
+  /** Comparison set this sample belongs to (same brand built at several levels), and a short muted preview video (loaded on demand). */
+  set?: string; preview?: string;
 };
 
 export const samples = data.samples as Sample[];

@@ -4,25 +4,9 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { FABRICS, WOODS } from "./Furniture";
-import type { RoomKey } from "./Room";
+import { ROOM_KEYS as KEYS, ROOM_KEYS_M as KEYS_M } from "./keys";
 
 const Room = dynamic(() => import("./Room"), { ssr: false });
-const KEYS: RoomKey[] = [
-  { pos: [2.9, 1.55, 3.7], target: [-0.3, 0.9, -0.4], tod: 0.03 },
-  { pos: [-1.25, 1.15, 2.6], target: [0.15, 0.6, -0.15], tod: 0.27 },
-  { pos: [2.5, 2.2, 2.9], target: [0.2, 0.85, 0], tod: 0.45, explode: 2.2 },
-  { pos: [0.95, 0.82, 1.15], target: [0.38, 0.58, 0.12], tod: 0.52 },
-  { pos: [2.3, 1.35, 3.0], target: [0.25, 0.5, 0.2], tod: 0.58 },
-  { pos: [2.7, 1.3, 3.3], target: [0.4, 0.85, -0.6], tod: 1 },
-];
-const KEYS_M: RoomKey[] = [
-  { pos: [0.9, 1.5, 4.6], target: [0.0, 0.8, -0.3], tod: 0.03 },
-  { pos: [-1.1, 1.2, 3.2], target: [0.15, 0.65, -0.1], tod: 0.27 },
-  { pos: [1.2, 2.4, 3.9], target: [0.2, 0.9, 0], tod: 0.45, explode: 2.2 },
-  { pos: [0.85, 0.95, 1.9], target: [0.35, 0.6, 0.1], tod: 0.52 },
-  { pos: [1.2, 1.5, 4.0], target: [0.25, 0.55, 0.2], tod: 0.58 },
-  { pos: [1.3, 1.4, 4.3], target: [0.5, 0.9, -0.6], tod: 1 },
-];
 const WALLS = [{ n: "Vôi trắng", c: "#E6DDCF" }, { n: "Xanh rêu", c: "#A3AA8F" }, { n: "Đất nung nhạt", c: "#D2B096" }];
 const BASE = 12900000, WOOD_ADD = [0, 1800000], OTT = 4200000;
 const vnd = (n: number) => n.toLocaleString("vi-VN") + "đ";
@@ -76,7 +60,7 @@ export function GheLaL4Page({ lang }: { lang: string }) {
         <span className="text-[28px] italic text-[#E9DFD1] [font-family:var(--f-ge-r)]">Ghế Lá</span>
       </motion.div>
       <div className="fixed inset-0 z-0">
-        {gl === false ? <img src="/concepts/ghela/room-1600.webp" alt="Phòng khách có Ghế Lá N°1 trong nắng sớm" className="h-full w-full object-cover" /> :
+        {gl === false ? <img src="/concepts/ghela/photos/r-1-1600.webp" alt="Phòng khách có Ghế Lá N°1 trong nắng sớm" className="h-full w-full object-cover" /> :
           gl && <Room progress={progress} keys={KEYS} keysM={KEYS_M} finish={{ fabric: FABRICS[f].c, wood: WOODS[w].c }} wall={WALLS[wall].c} free={chapter === 4} lite={lite} still={reduce} setNight={setNight} />}
       </div>
 

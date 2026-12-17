@@ -50,7 +50,7 @@ export default function ChairStage({ progress, keys, finish, bolster, ottoman, f
     <Canvas shadows dpr={lite ? [1, 1.5] : [1, 2]} camera={{ position: keys[0].pos, fov: 26, near: 0.05, far: 40 }} gl={{ antialias: true }}>
       <color attach="background" args={[bg]} />
       <fog attach="fog" args={[bg, 6, 14]} />
-      <Environment files="/concepts/ghela/studio.exr" environmentIntensity={0.55} />
+      <Environment files="/concepts/hdri/studio.exr" environmentIntensity={0.55} />
       <directionalLight position={[-2.2, 4.2, 2.6]} intensity={2.6} castShadow shadow-mapSize={lite ? [1024, 1024] : [2048, 2048]} shadow-bias={-0.0003} shadow-normalBias={0.015} shadow-radius={6}
         shadow-camera-left={-2} shadow-camera-right={2} shadow-camera-top={2} shadow-camera-bottom={-2} />
       <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[40, 40]} /><shadowMaterial opacity={0.32} color="#3a2a1a" /></mesh>
