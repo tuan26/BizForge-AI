@@ -260,6 +260,7 @@ function openDeal(x) {
     ${lead ? `<dt>Khách nhập</dt><dd>${esc(lead.person)} · ${esc(lead.contact)}${lead.interest ? `<br>Quan tâm: ${esc(lead.interest)}` : ""}${lead.message ? `<br><span class="mute">${esc(lead.message)}</span>` : ""}<br><span class="small mute">Gửi lúc ${esc(lead.received_at ? new Date(lead.received_at).toLocaleString("vi-VN") : "")} · trang ${esc(lead.page_lang ?? "")}</span></dd>` : ""}</dl>
   ${x.source === "SCAN" ? `<p><a href="#prospects" id="toProspect">Hồ sơ quét, bằng chứng, đề xuất →</a></p>` : ""}
   ${x.stage === "WON" ? `<p><button id="toCustomer" class="primary">Hồ sơ khách hàng & dự án →</button></p>` : ""}
+  <h2>Ước tính & báo giá</h2><div id="dealEst" class="small mute">Đang tải…</div><p><button type="button" id="toEstimate">Lập ước tính cho khách này</button></p>
   <h2>Cơ hội</h2><form id="dealForm" class="form2">
     <label>Giai đoạn <select name="pipeline_stage">${opt(L.stage, x.stage)}</select></label>
     <label>Theo dõi lại <input type="date" name="next_follow_up" value="${esc(x.date)}"></label>
@@ -267,7 +268,7 @@ function openDeal(x) {
     <label>Liên hệ <input name="contact_info" maxlength="160" value="${esc(x.contact_info)}" placeholder="Zalo/SĐT/email người đó"></label>
     <label>Là người quyết định? <select name="decision_maker">${opt(YN, x.decision_maker)}</select></label>
     <label>Gói dự kiến <select name="design_level">${opt(LV, x.design_level)}</select></label>
-    <label>Giá trị dự kiến (đ) <input name="est_value" type="number" min="0" step="1000" inputmode="numeric" value="${esc(x.est_value ?? "")}" placeholder="Founder tự nhập"><span class="small mute" id="priceHint"></span><button type="button" id="usePrice" hidden>Dùng giá gợi ý</button></label>
+    <label>Giá trị dự kiến (đ) <input name="est_value" type="number" min="0" step="1000" inputmode="numeric" value="${esc(x.est_value ?? "")}" placeholder="Founder tự nhập"><input type="hidden" name="price_version" value=""><span class="small mute" id="priceHint"></span><button type="button" id="usePrice" hidden>Dùng giá gợi ý</button>${x.est_value_price ? `<span class="small mute" data-pv>Theo bảng giá ${esc(x.est_value_price.version)}${x.est_value_price.approved ? "" : " (đề xuất)"}</span>` : ""}</label>
     <label class="lostr" ${x.stage === "LOST" ? "" : "hidden"}>Lý do mất <input name="lost_reason" list="lostList" maxlength="300" value="${esc(x.lost_reason)}"></label>
     <datalist id="lostList">${LOST.map((r) => `<option value="${esc(r)}">`).join("")}</datalist>
     <label class="wide">Ghi chú <textarea name="notes" rows="3">${esc(x.notes)}</textarea></label>
@@ -287,8 +288,15 @@ function openDeal(x) {
   const hint = async () => { const lv = F.design_level.value; const h = $("#priceHint", d); if (!lv) { h.textContent = ""; $("#usePrice", d).hidden = true; return; }
     S.pricing ??= await api("/api/pricing"); const p = S.pricing.levels[lv]; if (!p) return;
     h.textContent = `Bảng giá ${S.pricing.approved ? "" : "đề xuất (chưa duyệt) "}: mua ${vnd(p.A1)} năm đầu · 3 năm ${vnd(p.A3)} · thuê ${vnd(p.B_month)}/tháng · mua đứt ${vnd(p.C)}`;
-    const b = $("#usePrice", d); b.hidden = false; b.onclick = () => { F.est_value.value = p.A1; }; };
+    const b = $("#usePrice", d); b.hidden = false; b.onclick = () => { F.est_value.value = p.A1; F.price_version.value = S.pricing.version; }; };
+  F.est_value.oninput = () => (F.price_version.value = ""); // typed by hand: no price version
   F.design_level.onchange = hint; hint();
+  api(`/api/estimates?customer_key=${encodeURIComponent(x.key)}`).then((list) => { const el = $("#dealEst", d); if (!el) return;
+    el.innerHTML = list.length ? `<ul>${list.flatMap((e) => e.versions.map((v) => `<li><a href="#estimator" data-est="${esc(e.id)}" data-v="${v.v}">${esc(e.id)} bản ${v.v}</a> · ${esc(vnd(v.quoted))} · ${v.status === "confirmed" ? "đã chốt" : "nháp"} · bảng giá ${esc(v.price_version)}</li>`)).join("")}</ul>` : "Chưa có ước tính.";
+    el.querySelectorAll("[data-est]").forEach((a) => (a.onclick = () => { E.pending = [a.dataset.est, a.dataset.v]; closeDrawer(); })); });
+  $("#toEstimate", d).onclick = () => { const lv = (F.design_level.value || x.design_level || "L1").toLowerCase();
+    E.draft = { ...newDraft(), customer_key: x.key, customer_name: x.name, title: `${x.name} · ${lv.toUpperCase()}`, level: ["starter", "l1", "l2", "l3", "l4"].includes(lv) ? lv : "l1", sample: x.chosen_samples?.[0] ?? "" };
+    E.id = null; E.v = null; E.locked = false; closeDrawer(); location.hash = "#estimator"; };
   F.onsubmit = async (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(F)); if (v.next_follow_up === x.date) delete v.next_follow_up; if (v.pipeline_stage === x.stage) delete v.pipeline_stage;
     const st = await saveDeal(x, v); if (st) reopen(x.key); };
   $("#actForm", d).onsubmit = async (e) => { e.preventDefault(); const a = Object.fromEntries(new FormData(e.target)); if (!a.outcome) delete a.outcome;
@@ -404,7 +412,10 @@ function openCustomer(c, meta) {
     <dt>Chi phí đã ghi</dt><dd>${esc(vnd(c.money.costs_to_date))}</dd><dt>Lãi đóng góp (đã thu − chi phí)</dt><dd>${esc(vnd(c.money.contribution_margin))}</dd></dl>
   <p class="small mute">Tiền khách trả trước cho nhiều năm chưa phải lợi nhuận ngay: còn chi phí vận hành các năm sau.</p>
   <h2>Tiến độ dự án · ${c.progress}%</h2><ul class="steps">${c.steps.map((s) => `<li><label class="check"><input type="checkbox" data-step="${s.key}" ${s.done ? "checked" : ""}> ${esc(s.label)}</label>${s.done ? ` <span class="small mute">${esc(dmy(s.done))}</span>` : ""}</li>`).join("")}</ul>
-  <h2>Hồ sơ & hợp đồng</h2><form id="custForm" class="form2">
+  <h2>Hồ sơ & hợp đồng</h2>
+  <dl class="kv" id="priceSnap"><dt>Báo giá áp dụng</dt><dd>${cu.estimate_ref ? `${esc(cu.estimate_ref)} · ${esc(vnd(cu.quote_snapshot?.quoted))} · bảng giá ${esc(cu.quote_snapshot?.price_version)}${cu.quote_snapshot?.price_approved ? "" : " (đề xuất)"}` : "Chưa áp dụng ước tính đã chốt (tab Ước tính)"}</dd>
+    <dt>Chốt giá khi ký</dt><dd>${cu.signed_snapshot ? `${esc(dmy(cu.signed_snapshot.signed_at))} · ${esc(vnd(cu.signed_snapshot.design_fee))} · bảng giá ${esc(cu.signed_snapshot.price_version)} (khoá, không đổi theo bảng giá mới)` : "Lưu khi nhập ngày ký"}</dd></dl>
+  <form id="custForm" class="form2">
     ${input("legal_name", "Tên pháp lý / tên khách", "text", cu.legal_name, c.name)}${input("tax_code", "MST (nếu có)", "text", cu.tax_code)}
     ${input("contact_person", "Người liên hệ", "text", cu.contact_person ?? c.contact_person)}${input("decision_maker", "Người quyết định", "text", cu.decision_maker)}
     ${input("website_name", "Website / tên miền", "text", cu.website_name, "vd: tenquan.vn")}${input("design_fee", "Giá trị hợp đồng (đ)", "number", cu.design_fee)}
@@ -471,6 +482,7 @@ async function estimatorView() {
   S.samples ??= await api("/api/samples");
   E.draft ??= newDraft();
   const list = await api("/api/estimates");
+  if (E.pending) { const [pid, pv] = E.pending; E.pending = null; setTimeout(() => openEstimate(pid, pv), 0); }
   $("#view").innerHTML = `<h1>Ước tính nội bộ</h1><p class="sub">Chỉ dùng nội bộ: giờ, chi phí, biên lợi nhuận không bao giờ hiện cho khách. Giá khách thấy lấy từ bảng giá trung tâm (<code>pricing.json</code>, phiên bản ${esc(E.cat.price_version)}, chưa duyệt). Danh mục: <code>config/estimation.json</code>.</p>
     <div class="bar"><button id="esNew">Ước tính mới</button>${list.length ? `<label>Mở <select id="esOpen"><option value="">–</option>${list.map((e) => `<option value="${esc(e.id)}">${esc(e.id)} · ${esc(e.title || e.customer_name || "")} (${e.versions.length} bản)</option>`).join("")}</select></label>` : ""}</div>
     <div id="esForm"></div>
@@ -542,6 +554,7 @@ async function renderEstimate() {
     <div class="bar">${E.locked ? "" : `<button class="primary" id="esSave">Lưu thành bản ${E.id ? (E.v ?? 0) + 1 : 1}</button>`}
       ${E.id && !E.locked ? `<button id="esConfirm" ${r.can_approve || r.needs_reason ? "" : "disabled"}>Chốt bản ${E.v}</button>` : ""}
       ${E.locked ? `<button id="esFork">Sửa thành bản mới</button>` : ""}
+      ${E.locked && d.customer_key && r.kind !== "addon" ? `<button id="esApply">Áp dụng vào hồ sơ khách</button>` : ""}
       ${E.id ? `<a href="/api/estimates/${encodeURIComponent(E.id)}/${E.v}.csv">Xuất CSV (Excel)</a> · <a href="/api/estimates/${encodeURIComponent(E.id)}/${E.v}/print" target="_blank" rel="noopener">In / PDF</a>` : ""}</div>
     ${E.id ? `<details ${E.version?.actual ? "open" : ""}><summary>Giờ thực tế (so với ước tính)</summary><div class="bar"><label>Giờ thực tế <input id="esAct" type="number" min="0" step="0.25" value="${esc(E.version?.actual?.hours ?? "")}" class="w5"></label><input id="esActNote" aria-label="Ghi chú giờ thực tế" placeholder="ghi chú" value="${esc(E.version?.actual?.note ?? "")}"><button id="esActSave">Lưu thực tế</button>
       ${E.version?.actual ? `<span class="small">Ước tính ${E.version.hours} giờ · thực tế ${E.version.actual.hours} · lệch ${E.version.actual.diff} (${Math.round((E.version.actual.ratio - 1) * 100)}%)</span>` : ""}</div></details>` : ""}
@@ -569,6 +582,8 @@ async function renderEstimate() {
     if (reason === null) return;
     try { await api(`/api/estimates/${encodeURIComponent(E.id)}/${E.v}/confirm`, { reason }); toast("Đã chốt, bản này bị khoá"); await estimatorView(); await openEstimate(E.id, E.v); } catch (e) { toast(e.message); }
   };
+  if ($("#esApply")) $("#esApply").onclick = async () => { const [scan, id] = d.customer_key.split("/");
+    try { await api("/api/customer", { scan, id, apply_estimate: { id: E.id, v: E.v } }); toast("Đã áp dụng vào hồ sơ khách (lưu kèm phiên bản bảng giá)"); } catch (e) { toast(e.message); } };
   if ($("#esFork")) $("#esFork").onclick = () => { E.locked = false; E.v = E.version.v; renderEstimate(); };
   if ($("#esActSave")) $("#esActSave").onclick = async () => { try { await api(`/api/estimates/${encodeURIComponent(E.id)}/${E.v}/actual`, { hours: +$("#esAct").value, note: $("#esActNote").value }); toast("Đã lưu giờ thực tế"); await estimatorView(); await openEstimate(E.id, E.v); } catch (e) { toast(e.message); } };
 }

@@ -73,7 +73,7 @@ function dealOf(key, st, idx) {
     phone: r.business_phone ?? "", address: r.address ?? "", website: r.website_url ?? snap.link ?? "", score: r.total_score ?? "", lead: scan === LEAD ? snap : undefined,
     stage: st.pipeline_stage ?? "DISCOVERED", stage_since: stageAt ?? st.updated_at ?? "", date: st.next_follow_up ?? "", notes: st.notes ?? "",
     contact_person: st.contact_person ?? "", contact_info: st.contact_info ?? "", decision_maker: st.decision_maker ?? "UNKNOWN", design_level: st.design_level ?? "",
-    est_value: st.est_value ?? null, lost_reason: st.lost_reason ?? "", activities: st.activities ?? [], history: st.history ?? [],
+    est_value: st.est_value ?? null, est_value_price: st.est_value_price ?? null, chosen_samples: st.chosen_samples ?? [], lost_reason: st.lost_reason ?? "", activities: st.activities ?? [], history: st.history ?? [],
     last_note: last?.note ?? "", last_at: last?.at ?? st.updated_at ?? "", updated_at: st.updated_at ?? "" };
 }
 function followups() {
@@ -277,7 +277,10 @@ const server = createServer(async (req, res) => {
       if (b.lost_reason !== undefined) cur.lost_reason = txt(b.lost_reason, 300);
       if (b.decision_maker !== undefined) { if (!YES_NO.includes(b.decision_maker)) return bad(res, "decision_maker"); cur.decision_maker = b.decision_maker; }
       if (b.design_level !== undefined) { if (!LEVELS.includes(b.design_level)) return bad(res, "level"); cur.design_level = b.design_level; }
-      if (b.est_value !== undefined) { if (b.est_value === "" || b.est_value === null) delete cur.est_value; else { const v = Math.round(+b.est_value); if (!(v >= 0 && v <= 1e11)) return bad(res, "value"); cur.est_value = v; } }
+      if (b.est_value !== undefined) { if (b.est_value === "" || b.est_value === null) { delete cur.est_value; delete cur.est_value_price; } else { const v = Math.round(+b.est_value); if (!(v >= 0 && v <= 1e11)) return bad(res, "value");
+        // A value taken from the price hint keeps the price version it came from; a hand-typed value drops it.
+        if (v !== cur.est_value || b.price_version) { if (b.price_version === PRICE.version) cur.est_value_price = { version: PRICE.version, approved: PRICE.approved, at }; else delete cur.est_value_price; }
+        cur.est_value = v; } }
       if (b.activity) { // Sales_Activities row (crm/schema.md): what the Founder did himself, outside the Console
         const a = b.activity; if (!CHANNELS.includes(a.channel)) return bad(res, "channel");
         if (a.outcome && !STAGES.includes(a.outcome)) return bad(res, "outcome"); if (!txt(a.summary, 1000)) return bad(res, "summary");
@@ -367,7 +370,23 @@ const server = createServer(async (req, res) => {
       try {
         if (!st.customer) { st.customer = { customer_id: n("C"), won_at: isoDay(Date.now()), currency: "VND", steps: {}, payments: [], renewals: [], costs: [] }; st.history ??= []; st.history.push({ at, note: `Tạo hồ sơ khách hàng ${st.customer.customer_id}` }); }
         const cu = st.customer;
+        if (b.apply_estimate) { // a confirmed estimate becomes the quote on file: value, package, model and its price snapshot
+          if (cu.signed_snapshot) return bad(res, "Hợp đồng đã ký: không thay báo giá. Tạo phụ lục hoặc bổ sung chức năng giữa kỳ.");
+          const all = ests(), e = all[b.apply_estimate.id], v = e?.versions.find((x) => x.v === +b.apply_estimate.v);
+          if (!v || v.status !== "confirmed") return bad(res, "Chỉ áp dụng ước tính đã chốt.");
+          if (e.customer_key && e.customer_key !== key) return bad(res, "Ước tính thuộc khách khác.");
+          const r = estimate(v.draft);
+          if (r.kind === "addon") return bad(res, "Ước tính bổ sung giữa kỳ: ghi vào thanh toán/gia hạn, không thay giá trị hợp đồng.");
+          Object.assign(cu, { design_fee: v.snapshot.quoted, design_level: r.level.toUpperCase(), commercial_model: r.model, estimate_ref: `${e.id}/v${v.v}`,
+            quote_snapshot: { ...v.snapshot, estimate_id: e.id, estimate_v: v.v, years: r.years, extras: v.draft.items.map((i) => ({ id: i.id, qty: i.qty ?? 1 })), applied_at: at } });
+          st.history ??= []; st.history.push({ at, note: `Áp dụng ước tính ${e.id} bản ${v.v} (bảng giá ${v.snapshot.price_version})` });
+        }
+        const wasSigned = cu.signed_at;
         for (const [k, spec] of Object.entries(CUST_FIELDS)) if (b.patch?.[k] !== undefined) cu[k] = cleanField(spec, b.patch[k]);
+        // Signing freezes the price version and the quote: later price-list changes never touch a signed contract.
+        if (cu.signed_at && !cu.signed_snapshot) cu.signed_snapshot = { at, signed_at: cu.signed_at, design_fee: cu.design_fee ?? null, design_level: cu.design_level ?? "", commercial_model: cu.commercial_model ?? "",
+          estimate_ref: cu.estimate_ref ?? null, price_version: cu.quote_snapshot?.price_version ?? PRICE.version, price_approved: cu.quote_snapshot?.price_approved ?? PRICE.approved, extras_approved_at: PRICE.extras?.approved_at ?? null, quote: cu.quote_snapshot ?? null };
+        if (!cu.signed_at && wasSigned && cu.signed_snapshot) { st.history ??= []; st.history.push({ at, note: `Bỏ ngày ký ${wasSigned}: huỷ bản chốt giá ${cu.signed_snapshot.price_version}` }); delete cu.signed_snapshot; }
         if (b.step) { if (!STEPS.some(([k]) => k === b.step)) return bad(res, "step"); cu.steps[b.step] = b.done ? isoDay(Date.now()) : ""; }
         if (b.list) {
           const L = LISTS[b.list]; if (!L) return bad(res, "list"); const arr = cu[b.list];
@@ -410,11 +429,11 @@ const server = createServer(async (req, res) => {
     if (path === "/api/leads") return send(res, 200, await fetchLeads());
     if (path === "/api/samples") return send(res, 200, catalog());
     // Draft prices from the central config (same as the website). The Console shows them as suggestions, never as an approved quote.
-    if (path === "/api/pricing") return send(res, 200, { approved: PRICE.approved, version: PRICE.version,
+    if (path === "/api/pricing") return send(res, 200, { approved: PRICE.approved, version: PRICE.version, extras_approved_at: PRICE.extras?.approved_at ?? null,
       levels: Object.fromEntries(PLEVELS.map((l) => [l.toUpperCase(), { A1: pquote({ level: l, model: "A", years: 1 }).total, A3: pquote({ level: l, model: "A", years: 3 }).total, B_month: PRICE.markets.vn.prices[l].monthly, C: pquote({ level: l, model: "C" }).total, renewal: PRICE.markets.vn.prices[l].renewal }])) });
     if (path === "/api/estimation") return send(res, 200, { catalog: esCatalog(), defaults: esDefaults(), levels: EST_LEVELS, price_version: pricingCfg().version });
     if (path === "/api/estimate/calc" && req.method === "POST") return send(res, 200, estimate(cleanDraft(await body(req))));
-    if (path === "/api/estimates" && req.method === "GET") return send(res, 200, Object.values(ests()).map((e) => ({ id: e.id, title: e.title, customer_name: e.customer_name, customer_key: e.customer_key, created_at: e.created_at,
+    if (path === "/api/estimates" && req.method === "GET") return send(res, 200, Object.values(ests()).filter((e) => !url.searchParams.get("customer_key") || e.customer_key === url.searchParams.get("customer_key")).map((e) => ({ id: e.id, title: e.title, customer_name: e.customer_name, customer_key: e.customer_key, created_at: e.created_at,
       versions: e.versions.map((v) => ({ v: v.v, saved_at: v.saved_at, status: v.status, quoted: v.snapshot.quoted, list: v.snapshot.list.total, risk: v.risk, margin: v.margin, hours: v.hours, actual: v.actual ?? null, price_version: v.snapshot.price_version })) })).sort((a, b) => b.created_at.localeCompare(a.created_at)));
     if (path === "/api/estimates" && req.method === "POST") {
       const b = await body(req), draft = cleanDraft(b.draft ?? b), r = estimate(draft), all = ests();

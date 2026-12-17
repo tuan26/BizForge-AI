@@ -28,6 +28,12 @@ const readJson = (f, d) => { try { return JSON.parse(readFileSync(f, "utf8")); }
 const entry = readJson(crmFile, {})[key];
 if (!entry?.customer) { console.error(`Chưa có hồ sơ khách hàng cho ${key}. Tạo trong Console, tab Khách hàng.`); process.exit(1); }
 const cu = entry.customer, me = readJson(contactFile, {});
+// Price snapshot: the version frozen at signing, else the applied quote, else the current price list (draft contract).
+const frozen = cu.signed_snapshot, q = cu.quote_snapshot;
+const snap = { customer_id: cu.customer_id, generated_at: new Date().toISOString(), frozen: !!frozen, signed_at: frozen?.signed_at ?? null,
+  estimate_ref: frozen?.estimate_ref ?? cu.estimate_ref ?? null, price_version: frozen?.price_version ?? q?.price_version ?? PRICE.version,
+  price_approved: frozen?.price_approved ?? q?.price_approved ?? PRICE.approved, design_fee: frozen?.design_fee ?? cu.design_fee ?? null,
+  design_level: cu.design_level ?? "", commercial_model: cu.commercial_model ?? "", quote: frozen?.quote ?? q ?? null };
 
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const blank = (what) => `<span class="blank">[${esc(what)}]</span>`;
@@ -72,6 +78,7 @@ table{border-collapse:collapse;width:100%;font-size:10pt;margin:4px 0}td,th{bord
 <p>Bắt đầu từ ${v(dmy(cu.service_start), "ngày bắt đầu")}; dự kiến bàn giao ${v(dmy(cu.service_end), "ngày bàn giao")}, với điều kiện Bên A gửi đủ nội dung theo bước (1). Thời gian Bên A chậm gửi nội dung hoặc chậm phản hồi không tính vào thời hạn của Bên B. Số vòng góp ý thiết kế: ${blank("số vòng")}.</p>
 <h2>Điều 3. Giá trị hợp đồng và thanh toán</h2>
 <p>Giá trị hợp đồng: ${v(money(cu.design_fee), "giá trị theo bảng giá đã duyệt")} (${blank("đã/chưa gồm VAT")}).</p>
+${snap.estimate_ref ? `<p class="ref">Căn cứ báo giá số ${esc(snap.estimate_ref)} theo bảng giá phiên bản ${esc(snap.price_version)}${snap.frozen ? `, chốt ngày ký ${esc(dmy(snap.signed_at))}` : ""}. Thay đổi bảng giá sau ngày ký không áp dụng cho hợp đồng này.</p>` : ""}
 ${pays.length ? `<table><thead><tr><th>Đợt</th><th>Số tiền</th><th>Hạn thanh toán</th></tr></thead><tbody>${pays.map((p) => `<tr><td>${esc(p.type || "")}</td><td>${esc(money(p.amount))}</td><td>${v(dmy(p.due_date), "hạn")}</td></tr>`).join("")}</tbody></table>` : `<p>Lịch thanh toán: ${blank("các đợt, số tiền, hạn")}.</p>`}
 <p>Hình thức: chuyển khoản vào tài khoản ${blank("số tài khoản, ngân hàng, tên chủ tài khoản của Bên B")}.</p>
 <h2>Điều 4. Vận hành, bảo trì và gia hạn</h2>
@@ -94,6 +101,7 @@ ${pays.length ? `<table><thead><tr><th>Đợt</th><th>Số tiền</th><th>Hạn 
 const dir = join(ROOT, "data/console/contracts"); mkdirSync(dir, { recursive: true });
 const base = join(dir, cu.customer_id);
 writeFileSync(base + ".html", html); console.log("đã tạo", base + ".html");
+writeFileSync(base + ".snapshot.json", JSON.stringify(snap, null, 1)); console.log(`bảng giá ${snap.price_version}${snap.frozen ? " (đã chốt khi ký)" : ""}`);
 const blanks = (html.match(/class="blank"/g) ?? []).length; console.log(`Còn ${blanks} chỗ trống cần điền.`);
 if (!noPdf) {
   try {

@@ -98,5 +98,6 @@ export function priceBlock(r) {
     r.consult ? "\n> Có hạng mục cần tư vấn và ES riêng: tổng trên chưa gồm phần đó." : "",
     "",
     r.approved ? "" : "> Giá **đề xuất, chưa duyệt** (pricing.json approved=false). Chỉ dùng nội bộ; không đưa vào tài liệu gửi khách cho đến khi Founder duyệt.",
+    `> Bảng giá phiên bản ${pricing.version}${pricing.extras?.approved_at ? ` · giá chức năng bổ sung Founder duyệt ${pricing.extras.approved_at}` : ""}. Báo giá chính thức: lập ước tính trong Console (tab Ước tính) và chốt; hợp đồng lưu phiên bản bảng giá khi ký.`,
   ].join("\n");
 }
