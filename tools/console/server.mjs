@@ -48,7 +48,7 @@ function prospects(scanId) {
       founder_check: st.founder_check ?? r.founder_check ?? "", website_founder: st.website_founder ?? null, chosen_samples: st.chosen_samples ?? [], history: st.history ?? [],
       evidence: ev[r.prospect_id]?.evidence ?? [], audit: audit && { host, ...audit.row, _detail: undefined, issues: audit.row?._detail?.issues?.map((i) => i.text) ?? [] },
       proposal: existsSync(join(dir, "proposals", r.prospect_id + ".md")), offer: existsSync(join(dir, "proposals", r.prospect_id + ".client.html")),
-      offer_pdf: existsSync(join(dir, "proposals", r.prospect_id + ".client.pdf")), prototype: readJson(join(dir, "prototypes", r.prospect_id, "prototype.json"), null) };
+      offer_pdf: existsSync(join(dir, "proposals", r.prospect_id + ".client.pdf")), prototype: readJson(join(dir, "prototypes", r.prospect_id, "prototype.json"), null), proto_content: readJson(join(dir, "prototypes", r.prospect_id, "content.json"), null) };
   });
 }
 
@@ -350,8 +350,19 @@ const server = createServer(async (req, res) => {
       if (!catalog().some((s) => s.code === b.sample && s.status === "live" && s.href.startsWith("/vi/concepts/"))) return bad(res, "Mẫu không hợp lệ");
       const brand = String(b.brand ?? "").trim(); if (brand.length > 40 || /[\u0000-\u001f<>]/.test(brand)) return bad(res, "Tên ngắn tối đa 40 ký tự");
       if (b.accent && !/^#[0-9a-f]{6}$/i.test(b.accent)) return bad(res, "Màu không hợp lệ");
-      const args = [join(SCANS, b.scan, "prospects.csv"), "--id", b.id, "--sample", b.sample, ...(brand ? ["--brand", brand] : []), ...(b.accent ? ["--accent", b.accent] : [])];
-      return send(res, 200, run("prototype", "prototype.mjs", args, `Bản demo ${b.id} (${b.sample})`));
+      const tier = ["quick", "personal", "sales"].includes(b.tier) ? b.tier : "quick";
+      const args = [join(SCANS, b.scan, "prospects.csv"), "--id", b.id, "--sample", b.sample, "--tier", tier, ...(brand ? ["--brand", brand] : []), ...(b.accent ? ["--accent", b.accent] : [])];
+      if (tier !== "quick") { // Founder-entered content only; saved next to the demo so the next run starts from it
+        const c = b.content ?? {}, txt = (v, n) => String(v ?? "").replace(/[\u0000-\u0008\u000b-\u001f<>]/g, "").trim().slice(0, n);
+        const services = String(c.services ?? "").split("\n").map((l) => l.split(/\s+[—–|-]\s+/).map((x) => txt(x, 120))).filter((x) => x[0]).slice(0, 12)
+          .map(([name, price, ...note]) => ({ name, price: price ?? "", note: note.join(" — ") }));
+        const images = String(c.images ?? "").split(/\s+/).filter((u) => /^https?:\/\/[^\s"'<>]+$/.test(u)).slice(0, 6);
+        const content = { tagline: txt(c.tagline, 120), lede: txt(c.lede, 400), cta: txt(c.cta, 30), services, services_source: txt(c.services_source, 160), images,
+          ...(c.hours ? { hours: txt(c.hours, 120) } : {}), ...(c.address ? { address: txt(c.address, 200) } : {}), saved_at: new Date().toISOString() };
+        const dir = join(SCANS, b.scan, "prototypes", b.id); mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, "content.json"), JSON.stringify(content, null, 1));
+        args.push("--content", join(dir, "content.json"));
+      }
+      return send(res, 200, run("prototype", "prototype.mjs", args, `Bản demo ${b.id} (${b.sample}, ${{ quick: "nhanh", personal: "cá nhân hoá", sales: "sẵn sàng bán" }[tier]})`));
     }
     if ((m = path.match(/^\/files\/proto\/([^/]+)\/([^/]+)\/(desktop|mobile|desktop-full|mobile-full)\.jpg$/)) && safeId(m[1]) && safeId(m[2])) {
       const f = join(SCANS, m[1], "prototypes", m[2], m[3] + ".jpg"); return existsSync(f) ? send(res, 200, readFileSync(f), TYPES[".jpg"]) : send(res, 404, "not found", "text/plain");

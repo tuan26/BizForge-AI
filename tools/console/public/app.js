@@ -170,11 +170,22 @@ async function openDrawer(key, redraw) {
   <div class="chips">${live.map((s) => `<label class="check pill"><input type="checkbox" value="${esc(s.code)}" ${(chosen.length ? chosen : p.suggested.slice(0, 2)).includes(s.code) ? "checked" : ""}> ${esc(s.name)}${p.suggested.includes(s.code) ? " ★" : ""}</label>`).join("")}</div>
   <div class="bar" style="margin-top:8px"><button id="saveSamples">Lưu lựa chọn mẫu</button><button id="propose" class="primary">Tạo đề xuất</button>${p.proposal ? `<button id="viewProp">Xem đề xuất</button>` : ""}</div>
   <div id="prop"></div>
-  <h2>Bản demo cho khách (prototype)</h2><p class="small mute">Dựng nhanh một mẫu concept với tên và màu của khách, chụp màn hình máy tính và điện thoại. Chỉ lưu trên máy này; nội dung, giá, ảnh vẫn là minh hoạ và có nhãn “Bản demo đề xuất”.</p>
+  <h2>Bản demo cho khách (prototype)</h2><p class="small mute">Dựng từ một mẫu concept, chụp màn hình máy tính và điện thoại. Chỉ lưu trên máy này, có nhãn “Bản demo đề xuất” và noindex. Ba mức (thời gian là mục tiêu, chưa phải cam kết):
+  <b>Nhanh</b> đổi tên, SĐT, thành phố, màu (dưới 1 phút) · <b>Cá nhân hoá</b> thêm tiêu đề, giới thiệu, dịch vụ, ảnh, nút, liên hệ, SEO (5–15 phút) · <b>Sẵn sàng bán</b> thêm kiểm tra máy tính/điện thoại, danh sách kiểm tra và bản đề xuất gửi khách (30–60 phút).</p>
   <form id="protoForm" class="form2">
     <label>Mẫu <select name="sample">${live.filter((s) => s.href.startsWith("/vi/concepts/")).map((s) => `<option value="${esc(s.code)}" ${(p.prototype?.sample ?? (chosen[0] || p.suggested[0])) === s.code ? "selected" : ""}>${esc(s.name)} · ${esc(s.industry)}</option>`).join("")}</select></label>
     <label>Tên hiển thị <input name="brand" maxlength="40" value="${esc(p.prototype?.brand ?? "")}" placeholder="Để trống: tự rút gọn từ tên"></label>
     <fieldset class="accent"><legend>Màu chính</legend><label class="check"><input type="checkbox" name="useAccent" ${p.prototype?.accent ? "checked" : ""}> Đổi màu</label><input type="color" name="accent" value="${esc(p.prototype?.accent ?? "#8A3B12")}" aria-label="Chọn màu chính"></fieldset>
+    <label>Mức <select name="tier" id="protoTier">${[["quick", "Nhanh"], ["personal", "Cá nhân hoá"], ["sales", "Sẵn sàng bán"]].map(([k, v]) => `<option value="${k}" ${(p.prototype?.tier ?? "quick") === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+    <fieldset id="protoDeep" class="deep" ${(p.prototype?.tier ?? "quick") === "quick" ? "hidden" : ""}><legend>Nội dung thật (chỉ điền điều có nguồn: khách cung cấp, website hoặc trang mạng xã hội chính thức). Để trống thì giữ chữ minh hoạ của mẫu.</legend>
+      <label>Câu tiêu đề <input name="tagline" maxlength="120" value="${esc(p.proto_content?.tagline ?? "")}" placeholder="VD: Chăm sóc da chuyên sâu giữa Quận 1"></label>
+      <label>Đoạn giới thiệu <textarea name="lede" rows="2" maxlength="400">${esc(p.proto_content?.lede ?? "")}</textarea></label>
+      <label>Chữ trên nút chính <input name="cta" maxlength="30" value="${esc(p.proto_content?.cta ?? "")}" placeholder="VD: Đặt lịch"></label>
+      <label>Dịch vụ, mỗi dòng: Tên — giá — ghi chú <textarea name="services" rows="4" placeholder="Chăm sóc da cơ bản — 350.000đ — 60 phút">${esc((p.proto_content?.services ?? []).map((x) => [x.name, x.price, x.note].filter(Boolean).join(" — ")).join("\n"))}</textarea></label>
+      <label>Nguồn của dịch vụ/giá <input name="services_source" maxlength="160" value="${esc(p.proto_content?.services_source ?? "")}" placeholder="VD: Bảng giá trên fanpage, xem ngày 17/12"></label>
+      <label>Link ảnh của doanh nghiệp (mỗi dòng một link, ảnh của khách hoặc có giấy phép) <textarea name="images" rows="2">${esc((p.proto_content?.images ?? []).join("\n"))}</textarea></label>
+      <label>Giờ mở cửa <input name="hours" maxlength="120" value="${esc(p.proto_content?.hours ?? p.opening_hours ?? "")}"></label>
+      <label>Địa chỉ <input name="address" maxlength="200" value="${esc(p.proto_content?.address ?? p.address ?? "")}"></label></fieldset>
     <div class="bar" style="align-self:end;margin:0"><button class="primary">Tạo bản demo</button></div></form>
   <div id="protoOut">${protoOut(p)}</div>
   <h2>Bản gửi khách</h2><p class="small mute">1–2 trang A4 (HTML + PDF), không có giá, không có điểm nội bộ. Mặc định là bản nháp có chữ “BẢN NHÁP”; bản chính thức cần thông tin liên hệ trong <code>data/console/contact.json</code>.</p>
@@ -199,8 +210,10 @@ async function openDrawer(key, redraw) {
   $("#viewProp") && ($("#viewProp").onclick = showProp);
   const offer = async (final) => { await save({ chosen_samples: picked() }, "Đang tạo bản gửi khách"); watch(await api("/api/jobs/offer", { scan: p.scan, id: p.prospect_id, final }), async (j) => { if (j.status === "done") { await loadRows(); Object.assign(p, S.rows.find((r) => r.key === key) ?? {}); $("#offerLinks").innerHTML = offerLinks(p); } }); };
   $("#protoForm").onsubmit = async (e) => { e.preventDefault(); const f = new FormData(e.target);
-    watch(await api("/api/jobs/prototype", { scan: p.scan, id: p.prospect_id, sample: f.get("sample"), brand: f.get("brand"), accent: f.get("useAccent") ? f.get("accent") : "" }),
+    const content = Object.fromEntries(["tagline", "lede", "cta", "services", "services_source", "images", "hours", "address"].map((k) => [k, f.get(k) ?? ""]));
+    watch(await api("/api/jobs/prototype", { scan: p.scan, id: p.prospect_id, sample: f.get("sample"), brand: f.get("brand"), accent: f.get("useAccent") ? f.get("accent") : "", tier: f.get("tier"), content }),
       async (j) => { if (j.status === "done") { await loadRows(); Object.assign(p, S.rows.find((r) => r.key === key) ?? {}); $("#protoOut").innerHTML = protoOut(p); bindProto(); } }); };
+  $("#protoTier").onchange = (e) => { $("#protoDeep").hidden = e.target.value === "quick"; };
   const bindProto = () => $("#protoReady") && ($("#protoReady").onclick = async () => { await save({ pipeline_stage: "PROTOTYPE_READY" }, "Đã chuyển sang “Có bản mẫu”"); await loadRows(); openDrawer(key, redraw); });
   bindProto();
   $("#offer").onclick = () => offer(false); $("#offerFinal").onclick = () => offer(true);
@@ -212,9 +225,12 @@ async function openDrawer(key, redraw) {
 }
 const protoOut = (p) => { const t = p.prototype; if (!t) return ""; const u = `/files/proto/${encodeURIComponent(p.scan)}/${encodeURIComponent(p.prospect_id)}`, v = Date.parse(t.generated_at) || 0;
   return `<div class="proto"><img src="${u}/desktop.jpg?v=${v}" alt="Bản demo trên máy tính"><img src="${u}/mobile.jpg?v=${v}" alt="Bản demo trên điện thoại"></div>
-  <p class="small">“${esc(t.brand)}” từ mẫu ${esc(t.sample_name)} · ${esc(new Date(t.generated_at).toLocaleString("vi-VN"))} · thay ${t.replaced.names} lần tên${t.accent ? `, màu chính → <span class="swatch" style="background:${esc(t.accent)}"></span> ${esc(t.accent)}` : ""}</p>
+  <p class="small">“${esc(t.brand)}” từ mẫu ${esc(t.sample_name)} · mức ${esc({ quick: "Nhanh", personal: "Cá nhân hoá", sales: "Sẵn sàng bán" }[t.tier ?? "quick"])}${t.duration_s ? ` · máy chạy ${t.duration_s} giây` : ""} · ${esc(new Date(t.generated_at).toLocaleString("vi-VN"))} · thay ${t.replaced.names} lần tên${t.accent ? `, màu chính → <span class="swatch" style="background:${esc(t.accent)}"></span> ${esc(t.accent)}` : ""}
+  ${t.tier && t.tier !== "quick" ? ` · đã đưa vào: ${[["headline", "tiêu đề"], ["lede", "giới thiệu"], ["cta", "nút"], ["services", "dịch vụ"], ["images", "ảnh"], ["contact", "liên hệ"]].filter(([k]) => t.replaced[k]).map(([k, v]) => `${v}${t.replaced[k] > 1 ? " " + t.replaced[k] : ""}`).join(", ") || "chưa có nội dung thật"}, SEO` : ""}</p>
+  ${t.qa ? `<p class="small">Kiểm tra tự động: ${Object.entries(t.qa).map(([v, q]) => `${v === "desktop" ? "máy tính" : "điện thoại"} ${q.overflow_px > 1 || q.broken_images.length || q.page_errors.length ? "có lỗi" : "đạt"}`).join(" · ")}</p>` : ""}
+  ${t.checklist?.length ? `<details open><summary class="small">Founder tự kiểm tra trước khi cho khách xem</summary><ul class="small">${t.checklist.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></details>` : ""}
   ${t.warnings.length ? `<ul class="reasons small warn">${t.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
-  <div class="bar"><a href="${u}/desktop-full.jpg?v=${v}" target="_blank" rel="noopener">Cả trang (máy tính)</a><a href="${u}/mobile-full.jpg?v=${v}" target="_blank" rel="noopener">Cả trang (điện thoại)</a><a href="${u}/demo.mhtml" download>Tải bản xem được (.mhtml)</a>
+  <div class="bar"><a href="${u}/desktop-full.jpg?v=${v}" target="_blank" rel="noopener">Cả trang (máy tính)</a><a href="${u}/mobile-full.jpg?v=${v}" target="_blank" rel="noopener">Cả trang (điện thoại)</a><a href="${u}/demo.mhtml" download>Tải bản xem được (.mhtml)</a>${t.offer && p.offer_pdf ? `<a href="/api/scans/${encodeURIComponent(p.scan)}/offers/${encodeURIComponent(p.prospect_id)}.pdf" target="_blank" rel="noopener">Bản đề xuất (PDF nháp)</a>` : ""}
   ${p.pipeline_stage !== "PROTOTYPE_READY" ? `<button id="protoReady" type="button">Chuyển sang “Có bản mẫu”</button>` : ""}</div>`; };
 const offerLinks = (p) => { const u = `/api/scans/${encodeURIComponent(p.scan)}/offers/${encodeURIComponent(p.prospect_id)}`; return p.offer ? `<a href="${u}.html" target="_blank" rel="noopener">Xem HTML</a>${p.offer_pdf ? ` · <a href="${u}.pdf" target="_blank" rel="noopener">Mở PDF</a>` : ""}` : ""; };
 function closeDrawer() { const d = $("#drawer"); if (!d.hidden) { d.hidden = true; const k = S.sel; S.sel = null; document.querySelector(`tr[data-key="${CSS.escape(k ?? "")}"]`)?.classList.remove("sel"); } }
