@@ -49,13 +49,13 @@
       ],
       "status": "live",
       "featured": true,
-      "hero": 4,
       "added": "2026-12-15",
       "references": [
         "REF-002",
         "REF-003",
         "REF-006"
-      ]
+      ],
+      "hero": 7
     },
     {
       "code": "BF-CORP-001",
@@ -104,13 +104,13 @@
       ],
       "status": "live",
       "featured": true,
-      "hero": 6,
       "added": "2026-12-15",
       "references": [
         "REF-030",
         "REF-029",
         "REF-031"
-      ]
+      ],
+      "hero": 8
     },
     {
       "code": "BF-JAPAN-001",
@@ -158,13 +158,13 @@
       ],
       "status": "live",
       "featured": true,
-      "hero": 3,
       "added": "2026-12-15",
       "references": [
         "REF-022",
         "REF-035",
         "REF-013"
-      ]
+      ],
+      "hero": 6
     },
     {
       "code": "BF-EDU-001",
@@ -212,7 +212,6 @@
       ],
       "status": "live",
       "featured": true,
-      "hero": 12,
       "added": "2026-12-15",
       "references": [
         "REF-040",
@@ -267,13 +266,13 @@
       ],
       "status": "live",
       "featured": true,
-      "hero": 2,
       "added": "2026-12-15",
       "references": [
         "REF-032",
         "REF-033",
         "REF-021"
-      ]
+      ],
+      "hero": 4
     },
     {
       "code": "BF-BEAUTY-001",
@@ -320,9 +319,9 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 7,
       "added": "2026-12-08",
-      "references": []
+      "references": [],
+      "hero": 9
     },
     {
       "code": "BF-SPA-001",
@@ -417,9 +416,9 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 1,
       "added": "2026-12-08",
-      "references": []
+      "references": [],
+      "hero": 2
     },
     {
       "code": "BF-CRAFT-001",
@@ -672,7 +671,7 @@
       "featured": false,
       "added": "2026-12-17",
       "references": [],
-      "hero": 8
+      "hero": 10
     },
     {
       "code": "BF-PRO-001",
@@ -1168,9 +1167,9 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 9,
       "added": "2026-12-17",
-      "references": []
+      "references": [],
+      "hero": 12
     },
     {
       "code": "BF-EVENT-001",
@@ -1317,9 +1316,9 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 5,
       "added": "2026-12-17",
-      "references": []
+      "references": [],
+      "hero": 11
     },
     {
       "code": "BF-FARM-001",
@@ -1417,7 +1416,6 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 11,
       "added": "2026-12-17",
       "references": []
     },
@@ -1518,7 +1516,6 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 10,
       "added": "2026-12-17",
       "references": []
     },
@@ -1577,7 +1574,8 @@
       "references": [
         "REF-034"
       ],
-      "credit": "Three.js, React Three Fiber, drei, Lenis (giấy phép MIT). Mô hình, khói và chai dựng bằng code, không dùng tài sản tải về."
+      "credit": "Three.js, React Three Fiber, drei, Lenis (giấy phép MIT). Mô hình, khói và chai dựng bằng code, không dùng tài sản tải về.",
+      "hero": 1
     },
     {
       "code": "BF-STAY-002",
@@ -1635,7 +1633,8 @@
         "REF-086",
         "REF-025"
       ],
-      "credit": "Three.js, React Three Fiber, drei, Lenis (giấy phép MIT). Địa hình, cây và nhà dựng bằng code, không dùng tài sản tải về."
+      "credit": "Three.js, React Three Fiber, drei, Lenis (giấy phép MIT). Địa hình, cây và nhà dựng bằng code, không dùng tài sản tải về.",
+      "hero": 3
     },
     {
       "code": "BF-DRINK-002",
@@ -1693,7 +1692,8 @@
         "REF-002",
         "REF-006"
       ],
-      "credit": "Three.js, React Three Fiber, Lenis (giấy phép MIT). Hình hạt, đồi, lồng rang và tách tạo bằng code, không dùng tài sản tải về."
+      "credit": "Three.js, React Three Fiber, Lenis (giấy phép MIT). Hình hạt, đồi, lồng rang và tách tạo bằng code, không dùng tài sản tải về.",
+      "hero": 5
     }
   ]
 }

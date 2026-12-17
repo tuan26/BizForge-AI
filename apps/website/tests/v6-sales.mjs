@@ -175,7 +175,7 @@ for (const [u, w] of [["/vi/v6/mau", 390], ["/en/v6/mau?level=l1", 1280], ["/ja/
   ok(await p.getByText("Phạm vi lớn hơn gói chuẩn").count() >= 1, "calc: >4 new layouts → consult notice");
   for (let i = 0; i < 5; i++) await p.getByRole("button", { name: "Bố cục mới từ khối có sẵn: −1" }).click();
   // sample choice + request prefill
-  const s0 = live.find((s) => s.level === "starter");
+  const s0 = live.filter((s) => s.level === "starter").sort((a, b) => (a.hero ?? 99) - (b.hero ?? 99) || b.added.localeCompare(a.added))[0]; // same order as the page (price.ts byLevel)
   await p.locator(`[role=radiogroup] button:has-text("${s0.name}")`).first().click();
   await p.getByRole("button", { name: "Gửi yêu cầu báo giá" }).first().click(); await p.waitForTimeout(500);
   const pre = await p.locator("#lien-he").textContent();
