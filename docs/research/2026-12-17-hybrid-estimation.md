@@ -95,7 +95,7 @@ Bảng đầy đủ từng hạng mục (giờ, chi phí, giá tối thiểu, gi
 | | Motion Plus / 3D Viewer Plus / SEO Plus | 990.000 / 1.990.000 / 1.490.000 | |
 | Cần tư vấn | E-commerce Pro, Tài khoản thành viên, Booking nối phần mềm ngoài | Cần tư vấn và báo giá riêng | |
 
-Phí định kỳ cộng vào phí vận hành mỗi năm (mua A, thuê B). Mua đứt C: khách tự trả khi tự vận hành. Thị trường Nhật/Quốc tế: chức năng thêm báo giá riêng (chưa có giá đã kiểm chứng).
+Phí định kỳ gộp vào phí gia hạn/vận hành mỗi năm (mua A, thuê B; Founder quyết 17/12). Mua đứt C: khách tự trả khi tự vận hành. Thị trường Nhật/Quốc tế: chức năng thêm báo giá riêng (chưa có giá đã kiểm chứng).
 
 ## 6. Mô phỏng lợi nhuận
 
@@ -170,7 +170,7 @@ So sánh ước tính và đo: phần máy làm (dựng demo, QA tự động, t
 1. ~~Duyệt các giá điều chỉnh ở mục 2~~ **Đã duyệt 17/12/2026**: bố cục riêng 890k, Creative Motion 2,29 triệu, 3D 3,09 triệu, nhập dữ liệu 30k, Bulk import 590k, upload 1,19 triệu, Booking Pro 2,99 triệu + 490k/năm, Chatbot 2,29 triệu, API nội bộ. Ghi trong `config/estimation.json` (approval) và `pricing.json` (`extras.approved_at`). Chưa công bố công khai.
 2. ~~Duyệt phạm vi chuẩn mục 3~~ **Đã duyệt 17/12/2026** (`pricing.json` `scope_approved_at`). Hợp đồng nháp tự điền phạm vi gói và giờ chỉnh nội dung; giá trong hợp đồng vẫn để trống cho tới khi bảng giá được công bố.
 3. ~~Giá chức năng thêm cho Nhật/Quốc tế~~ **Đã quyết 17/12/2026: giữ báo giá riêng**, không làm bảng giá JPY/USD cho chức năng thêm. Calculator và Business Engine giữ nguyên cách hiện tại.
-4. Phí duy trì Booking Pro 490k/năm: tính vào phí gia hạn hay tách dòng riêng trên hợp đồng.
+4. ~~Phí duy trì Booking Pro~~ **Đã quyết 17/12/2026: gộp vào phí gia hạn.** Mua (A): dòng “Sau thời hạn” hiện tổng gia hạn và ghi “gồm phí duy trì chức năng”. Thuê (B): phí năm thu cùng kỳ gia hạn. Mua đứt (C): khách tự trả khi tự vận hành.
 5. Ngưỡng “Cần tư vấn” trên Calculator: >10 trang thêm hoặc >4 bố cục mới.
 6. Đơn giá giờ nội bộ 180.000đ và biên mục tiêu 35% / sàn 25%.
 7. Khi nào công bố Calculator (hiện chỉ ở preview có mật khẩu).

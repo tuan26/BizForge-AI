@@ -168,6 +168,8 @@ export const pkgVi = {
     oneTime: "Phí một lần cho phần thêm",
     recurring: "Phí duy trì chức năng ({n} năm)",
     recurringAfter: "Phí duy trì chức năng sau thời hạn: {x}/năm",
+    renewalIncl: "gồm phí duy trì chức năng {x}/năm",
+    renewalPlus: "cộng phí duy trì chức năng {x}/năm, thu cùng kỳ gia hạn",
     recurringC: "Chức năng có phí duy trì {x}/năm: bạn tự trả khi tự vận hành.",
     consult: "Cần tư vấn và báo giá riêng",
     consultList: "Cần tư vấn và báo giá riêng: {x}",

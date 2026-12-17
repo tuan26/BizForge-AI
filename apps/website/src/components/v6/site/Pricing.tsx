@@ -51,8 +51,7 @@ export function Breakdown({ P, market, level, model, years, extras = {} }: { P: 
         {q.schedule.map((x) => <li key={x.when} className="flex justify-between gap-4 py-1"><span>{P.when[x.when] ?? x.when}</span><span className="tabular-nums">{$(x.amount)}</span></li>)}
       </ol>
       <ul className="mt-3 space-y-1 text-[13.5px] text-[var(--muted)]">
-        {q.renewalAfter != null && <li>{R.renewal}: {fmt(model === "A" ? R.renewalA : R.renewalB, { x: $(q.renewalAfter) })}</li>}
-        {model === "B" && q.featureRecurringAfter ? <li>{fmt(C.recurringAfter, { x: $(q.featureRecurringAfter) })}</li> : null}
+        {q.renewalAfter != null && <li>{R.renewal}: {fmt(model === "A" ? R.renewalA : R.renewalB, { x: $(q.renewalAfter) })}{q.featureRecurringAfter ? `, ${fmt(model === "A" ? C.renewalIncl : C.renewalPlus, { x: $(q.featureRecurringAfter) })}` : ""}</li>}
         {model === "C" && q.featureRecurringAfter ? <li>{fmt(C.recurringC, { x: $(q.featureRecurringAfter) })}</li> : null}
         {q.minMonths && <li>{fmt(R.minTerm, { n: q.minMonths })}</li>}
         {q.warrantyDays && <li>{fmt(R.warranty, { n: q.warrantyDays })}</li>}

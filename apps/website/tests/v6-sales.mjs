@@ -161,6 +161,7 @@ for (const [u, w] of [["/vi/v6/mau", 390], ["/en/v6/mau?level=l1", 1280], ["/ja/
   const want = 2990000 + bp.vn + bp.recurring_vn_year;
   ok((await aside.textContent()).includes(vnd(want)), `calc: Starter + Booking Pro total ${vnd(want)}`);
   ok((await p.getByText(/Gồm trong Booking Pro/).count()) >= 1, "calc: slot booking shown as included in Booking Pro");
+  ok((await aside.textContent()).includes(`${vnd(1490000 + bp.recurring_vn_year)}/năm (giá gia hạn hiện tại), gồm phí duy trì chức năng ${vnd(bp.recurring_vn_year)}/năm`), "calc: feature upkeep merged into the renewal line");
   ok(!/giờ người|margin|biên lợi nhuận|chi phí trực tiếp/i.test(await p.locator("main").textContent()), "calc: no internal hours/margins on the page");
   // extra pages
   await p.getByRole("button", { name: "Trang nội dung: +1" }).click(); await p.getByRole("button", { name: "Trang nội dung: +1" }).click();

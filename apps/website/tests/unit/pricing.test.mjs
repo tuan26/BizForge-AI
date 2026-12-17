@@ -65,7 +65,8 @@ test("Extras: one-time + recurring, no double count, Custom → consult, other m
   const pc = cfg.extras.units.find((x) => x.id === "PG-CONTENT");
   assert.equal(q.addons, bp.vn + 2 * pc.vn); // BK-SLOTS is inside Booking Pro
   assert.equal(q.total, 2990000 + bp.vn + 2 * pc.vn + bp.recurring_vn_year);
-  assert.equal(q.renewalAfter, 1490000 + bp.recurring_vn_year);
+  assert.equal(q.renewalAfter, 1490000 + bp.recurring_vn_year); // upkeep is part of the renewal (Founder 17/12)
+  assert.equal(q.featureRecurringAfter, bp.recurring_vn_year);
   assert.equal(q.level, "starter"); // a feature never upgrades the design level
   const e = c.quoteContract(cfg, { market: "vn", level: "l1", model: "A", extras: { "FP-ECOM-LITE": 1, "FP-CATALOG": 1 } });
   assert.equal(e.addons, cfg.extras.features.find((x) => x.id === "FP-ECOM-LITE").vn);

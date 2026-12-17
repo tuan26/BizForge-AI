@@ -166,6 +166,8 @@ export const pkgEn: PkgT = {
     oneTime: "One-time fee for extras",
     recurring: "Feature running costs ({n} yr)",
     recurringAfter: "Feature running costs after the term: {x}/yr",
+    renewalIncl: "including feature upkeep of {x}/yr",
+    renewalPlus: "plus feature upkeep of {x}/yr, billed with the renewal",
     recurringC: "Features with running costs of {x}/yr: you pay them when you self-host.",
     consult: "Needs a consultation and a separate quote",
     consultList: "Needs a consultation and a separate quote: {x}",

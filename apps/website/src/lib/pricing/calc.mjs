@@ -92,7 +92,7 @@ export function quoteContract(cfg, { market, level, model, years = 1, extras = {
     const half = r(design / 2);
     return { ...base, years: d.years, discountRate: d.discount, design, operation, operationList, discount, featureRecurring, total, avgMonthly: r(total / (12 * d.years)), payNow: half,
       schedule: [{ when: "sign", amount: half }, { when: "handover", amount: total - half }],
-      renewalAfter: p.renewal + rec, maintenanceOptional: null, warrantyDays: null };
+      renewalAfter: p.renewal + rec, featureRecurringAfter: rec || null, maintenanceOptional: null, warrantyDays: null }; // Founder 17/12: feature upkeep is part of the renewal
   }
 
   // B: rent. Discount needs the whole term prepaid; 1 year may be paid quarterly.

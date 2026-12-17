@@ -166,6 +166,8 @@ export const pkgJa: PkgT = {
     oneTime: "追加分の一時費用",
     recurring: "機能の維持費（{n}年）",
     recurringAfter: "契約期間後の機能維持費：{x}/年",
+    renewalIncl: "機能維持費 {x}/年 を含みます",
+    renewalPlus: "機能維持費 {x}/年 を更新時に合わせてご請求",
     recurringC: "維持費 {x}/年 の機能があります。ご自身で運用する場合はお客様のご負担です。",
     consult: "ご相談のうえ別途お見積り",
     consultList: "ご相談のうえ別途お見積り：{x}",
