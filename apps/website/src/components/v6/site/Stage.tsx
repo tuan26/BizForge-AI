@@ -37,6 +37,7 @@ export function StageV6({ items = heroReel, l, t }: { items?: Sample[]; l: strin
   const refs = useRef<(HTMLDivElement | null)[]>([]);
   const dims = useRef<(HTMLDivElement | null)[]>([]);
   const ring = useRef<HTMLDivElement>(null);
+  const chips = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; p: number; moved: boolean } | null>(null);
 
   useEffect(() => pos.on("change", (p) => {
@@ -74,6 +75,13 @@ export function StageV6({ items = heroReel, l, t }: { items?: Sample[]; l: strin
     if (d.moved) pos.set(d.p - dx / Math.max(260, (e.currentTarget as HTMLElement).clientWidth * 0.45));
   };
   const up = () => { const d = drag.current; drag.current = null; if (d?.moved) go(Math.round(pos.get())); };
+
+  // Small screens show the industry chips in one swipeable row: keep the current one in view (horizontal only, never moves the page).
+  useEffect(() => {
+    const row = chips.current; const on = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!row || !on || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({ left: on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+  }, [active, reduce]);
 
   const industries = [...new Map(items.map((s, i) => [s.industry, i])).entries()];
   const s = items[active];
@@ -117,10 +125,10 @@ export function StageV6({ items = heroReel, l, t }: { items?: Sample[]; l: strin
           </div>
         </div>
         <div className="flex flex-col gap-3 lg:items-end">
-          <div className="flex flex-wrap gap-2" role="group" aria-label={T.industries}>
+          <div ref={chips} className="relative -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:-mx-10 md:px-10 lg:mx-0 lg:flex-wrap lg:justify-end lg:overflow-visible lg:px-0 lg:pb-0" role="group" aria-label={T.industries}>
             {industries.map(([ind, i]) => (
               <button key={ind} type="button" aria-pressed={s.industry === ind} onClick={() => { setTouched(true); go(i); }}
-                className={`min-h-11 rounded-full px-4 text-[14px] transition-colors ${s.industry === ind ? "bg-[var(--or)] text-[var(--ink)]" : "bg-[var(--paper-2)] text-[var(--ink-2)] hover:bg-[var(--line)]"}`}>{L(ind)}</button>
+                className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-[14px] transition-colors ${s.industry === ind ? "bg-[var(--or)] text-[var(--ink)]" : "bg-[var(--paper-2)] text-[var(--ink-2)] hover:bg-[var(--line)]"}`}>{L(ind)}</button>
             ))}
           </div>
           <div className="flex items-center gap-2">

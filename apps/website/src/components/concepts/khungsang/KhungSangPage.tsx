@@ -49,7 +49,7 @@ export function KhungSangPage({ lang }: { lang: string }) {
       </header>
       <main>
         <section className="mx-auto max-w-[1280px] px-5 pb-10 pt-8 md:px-8 md:pt-14">
-          <h1 className="text-[clamp(3.4rem,13vw,12rem)] uppercase leading-[.9] [font-family:var(--f-ks-d)]">Ánh sáng<br /><span style={{ color: C.o }}>đúng chỗ.</span></h1>
+          <h1 className="text-[clamp(3.4rem,13vw,12rem)] uppercase leading-[1] [font-family:var(--f-ks-d)]">Ánh sáng<br /><span style={{ color: C.o }}>đúng chỗ.</span></h1>
           <p className="mt-6 max-w-[52ch] text-[18px] leading-relaxed" style={{ color: C.mute }}>Studio 60 m² với ba bối cảnh dựng sẵn và trần cao bốn mét. Chụp chân dung, gia đình, sản phẩm và ảnh hồ sơ.</p>
         </section>
 

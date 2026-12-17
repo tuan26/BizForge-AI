@@ -32,7 +32,7 @@ export function MucTuoiPage({ lang }: { lang: string }) {
       </header>
       <main>
         <section className="mx-auto max-w-[1240px] px-5 pb-12 pt-6 md:px-8 md:pt-10">
-          <h1 className="text-[clamp(3.6rem,12vw,10.5rem)] font-black uppercase leading-[.86] [font-family:var(--f-mt-d)]">In sáng,<br /><span style={{ color: C.m }}>lấy chiều.</span></h1>
+          <h1 className="text-[clamp(3.6rem,12vw,10.5rem)] font-black uppercase leading-[.98] [font-family:var(--f-mt-d)]">In sáng,<br /><span style={{ color: C.m }}>lấy chiều.</span></h1>
           <p className="mt-6 max-w-[52ch] text-[18px] leading-relaxed" style={{ color: C.mute }}>Gửi file trước 11 giờ, chiều có hàng. Bảng giá công khai, tính ngay trên trang, không phải chờ báo giá.</p>
         </section>
 

@@ -39,13 +39,13 @@
       ],
       "status": "live",
       "featured": true,
+      "hero": 9,
       "added": "2026-12-15",
       "references": [
         "REF-002",
         "REF-003",
         "REF-006"
-      ],
-      "hero": 6
+      ]
     },
     {
       "code": "BF-CORP-001",
@@ -84,13 +84,13 @@
       ],
       "status": "live",
       "featured": true,
+      "hero": 3,
       "added": "2026-12-15",
       "references": [
         "REF-030",
         "REF-029",
         "REF-031"
-      ],
-      "hero": 2
+      ]
     },
     {
       "code": "BF-JAPAN-001",
@@ -127,6 +127,7 @@
       ],
       "status": "live",
       "featured": true,
+      "hero": 13,
       "added": "2026-12-15",
       "references": [
         "REF-022",
@@ -136,8 +137,7 @@
       "langs": [
         "ja",
         "vi"
-      ],
-      "hero": 9
+      ]
     },
     {
       "code": "BF-EDU-001",
@@ -175,13 +175,13 @@
       ],
       "status": "live",
       "featured": true,
+      "hero": 6,
       "added": "2026-12-15",
       "references": [
         "REF-040",
         "REF-041",
         "REF-039"
-      ],
-      "hero": 4
+      ]
     },
     {
       "code": "BF-3D-001",
@@ -220,13 +220,13 @@
       ],
       "status": "live",
       "featured": true,
+      "hero": 12,
       "added": "2026-12-15",
       "references": [
         "REF-032",
         "REF-033",
         "REF-021"
-      ],
-      "hero": 8
+      ]
     },
     {
       "code": "BF-BEAUTY-001",
@@ -263,9 +263,9 @@
       ],
       "status": "live",
       "featured": false,
+      "hero": 5,
       "added": "2026-12-08",
-      "references": [],
-      "hero": 3
+      "references": []
     },
     {
       "code": "BF-SPA-001",
@@ -302,9 +302,9 @@
       ],
       "status": "live",
       "featured": false,
+      "hero": 8,
       "added": "2026-12-08",
-      "references": [],
-      "hero": 5
+      "references": []
     },
     {
       "code": "BF-FOOD-001",
@@ -341,9 +341,9 @@
       ],
       "status": "live",
       "featured": false,
+      "hero": 1,
       "added": "2026-12-08",
-      "references": [],
-      "hero": 1
+      "references": []
     },
     {
       "code": "BF-CRAFT-001",
@@ -382,10 +382,10 @@
       ],
       "status": "live",
       "featured": false,
+      "hero": 14,
       "added": "2026-12-15",
       "references": [],
-      "credit": "Bố cục dựa trên template Story của HTML5 UP (html5up.net), giấy phép CC BY 3.0. BizForge viết lại bằng React, thay toàn bộ nội dung và hình.",
-      "hero": 10
+      "credit": "Bố cục dựa trên template Story của HTML5 UP (html5up.net), giấy phép CC BY 3.0. BizForge viết lại bằng React, thay toàn bộ nội dung và hình."
     },
     {
       "code": "BF-ARCH-001",
@@ -424,10 +424,10 @@
       ],
       "status": "live",
       "featured": false,
+      "hero": 11,
       "added": "2026-12-15",
       "references": [],
-      "credit": "Bố cục dựa trên template Paradigm Shift của HTML5 UP (html5up.net), giấy phép CC BY 3.0. BizForge viết lại bằng React, thay toàn bộ nội dung và hình.",
-      "hero": 7
+      "credit": "Bố cục dựa trên template Paradigm Shift của HTML5 UP (html5up.net), giấy phép CC BY 3.0. BizForge viết lại bằng React, thay toàn bộ nội dung và hình."
     },
     {
       "code": "BF-DENTAL-001",
@@ -943,6 +943,7 @@
       ],
       "status": "live",
       "featured": false,
+      "hero": 4,
       "added": "2026-12-17",
       "references": []
     },
@@ -1061,6 +1062,7 @@
       ],
       "status": "live",
       "featured": false,
+      "hero": 2,
       "added": "2026-12-17",
       "references": []
     },
@@ -1140,6 +1142,7 @@
       ],
       "status": "live",
       "featured": false,
+      "hero": 7,
       "added": "2026-12-17",
       "references": []
     },
@@ -1220,6 +1223,7 @@
       ],
       "status": "live",
       "featured": false,
+      "hero": 10,
       "added": "2026-12-17",
       "references": []
     }
