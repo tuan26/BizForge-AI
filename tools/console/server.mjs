@@ -23,7 +23,7 @@ mkdirSync(STATE, { recursive: true });
 const readJson = (f, d) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return d; } };
 const CRM_FILE = join(STATE, "crm.json");
 const crm = () => readJson(CRM_FILE, {});
-const saveCrm = (c) => { writeFileSync(CRM_FILE + ".tmp", JSON.stringify(c, null, 1)); renameSync(CRM_FILE + ".tmp", CRM_FILE); };
+const saveCrm = (c) => { mkdirSync(STATE, { recursive: true }); writeFileSync(CRM_FILE + ".tmp", JSON.stringify(c, null, 1)); renameSync(CRM_FILE + ".tmp", CRM_FILE); };
 const industries = () => Object.fromEntries(Object.entries(readJson(join(ROOT, "config/industries.json"), {})).filter(([k]) => !k.startsWith("_")));
 const catalog = () => readJson(join(ROOT, "apps/website/src/content/showroom.json"), { samples: [] }).samples;
 const references = () => { const r = readJson(join(ROOT, "specs/007-reference-library/references.json"), []); return Array.isArray(r) ? r : r.references ?? []; };
@@ -462,11 +462,11 @@ const server = createServer(async (req, res) => {
       if (b.contact) { const keys = ["brand", "contact_name", "role", "phone", "zalo", "email", "website", "legal_name", "tax_id", "address"]; const cur = readJson(join(STATE, "contact.json"), {});
         for (const k of keys) if (b.contact[k] !== undefined) cur[k] = t(b.contact[k], k === "address" ? 300 : 160);
         if (cur.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cur.email)) return bad(res, "Email không hợp lệ");
-        writeFileSync(join(STATE, "contact.json"), JSON.stringify(cur, null, 1)); }
+        mkdirSync(STATE, { recursive: true }); writeFileSync(join(STATE, "contact.json"), JSON.stringify(cur, null, 1)); }
       if (b.youtube_key !== undefined) { const k = t(b.youtube_key, 100); if (k && !/^[\w-]{20,100}$/.test(k)) return bad(res, "API key không đúng dạng"); const f = join(STATE, "youtube-key.txt");
         if (k) writeFileSync(f, k, { mode: 0o600 }); else if (existsSync(f)) unlinkSync(f); }
       if (b.leads) { const cur = readJson(join(STATE, "leads-config.json"), {}); if (b.leads.url !== undefined) { const u = t(b.leads.url, 300); if (u && !leadsHostOk(u)) return bad(res, "URL phải là https://script.google.com/..."); cur.url = u; }
-        if (b.leads.token) cur.token = t(b.leads.token, 200); writeFileSync(join(STATE, "leads-config.json"), JSON.stringify(cur, null, 1), { mode: 0o600 }); }
+        if (b.leads.token) cur.token = t(b.leads.token, 200); mkdirSync(STATE, { recursive: true }); writeFileSync(join(STATE, "leads-config.json"), JSON.stringify(cur, null, 1), { mode: 0o600 }); }
       return send(res, 200, { ok: true });
     }
     if (path === "/api/followups") return send(res, 200, followups());

@@ -34,7 +34,8 @@ Các file khác:
 | Xác minh + phân tích + chấm điểm | Danh sách → **Xác minh ứng viên** | Chọn số ứng viên đầu bảng (ví dụ 20), bật Lighthouse nếu muốn đo tốc độ (thêm 30–60 giây/website), bấm **Xác minh** |
 | Founder kiểm tra | Danh sách → bấm một dòng | Xem bằng chứng; bấm Đúng / Sai tên / Đã đóng cửa / Sai website; mục *Founder xác nhận website*: lưu website thật hoặc “Đã tìm, chưa có website”; bấm **Xác minh lại hồ sơ này** |
 | Mẫu + đề xuất | Hồ sơ ứng viên | Chọn mẫu đúng ngành (★ là gợi ý), **Tạo đề xuất** (nội bộ) |
-| Prototype | Hồ sơ ứng viên | Chọn mẫu, tên hiển thị, màu, bấm **Tạo bản demo** (ảnh máy tính/điện thoại + file .mhtml) |
+| Prototype | Hồ sơ ứng viên | Chọn mẫu, tên hiển thị, màu và **Mức**: Nhanh (tên, SĐT, thành phố, màu), Cá nhân hoá (thêm tiêu đề, giới thiệu, dịch vụ, ảnh, nút, liên hệ, SEO; chỉ điền điều có nguồn), Sẵn sàng bán (thêm kiểm tra máy tính/điện thoại, danh sách tự kiểm tra, bản đề xuất PDF nháp). Bấm **Tạo bản demo** |
+| Ước tính | Hồ sơ ứng viên → **Lập ước tính cho ứng viên này** | Mở tab Ước tính đã điền sẵn tên, gói, mẫu; chốt rồi áp dụng vào hồ sơ khách khi đã vào Bán hàng |
 | Bản gửi khách | Hồ sơ ứng viên | **Tạo bản nháp** (HTML + PDF, không giá). Anh/chị tự gửi |
 | CRM | Hồ sơ ứng viên → Bán hàng | Đổi giai đoạn, hẹn ngày theo dõi, ghi lần liên hệ |
 | Ước tính | Bán hàng → mở cơ hội → **Lập ước tính** | Điền sẵn khách, gói, mẫu; chốt; áp dụng vào hồ sơ khách khi ký |

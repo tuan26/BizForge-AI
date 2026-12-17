@@ -1,5 +1,5 @@
 // Console Internal Estimator E2E (needs: node tools/console/server.mjs --port 4377). Creates TEST-ES estimates and deletes the
-// unconfirmed ones; a confirmed test version stays in data/console/estimates.json (by design) and must be removed by hand.
+// unconfirmed ones through the API; confirmed TEST-ES versions (the API keeps them by design) are removed from the file at the end.
 import { createRequire } from "module"; const req = createRequire(new URL("../../apps/website/", import.meta.url));
 const { chromium } = req("playwright"); const { default: AxeBuilder } = await import(req.resolve("@axe-core/playwright"));
 const b = await chromium.launch(); const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); };
@@ -70,4 +70,7 @@ if (w === 1280) await p.screenshot({ path: "/tmp/claude-0/s/505489484727/scratch
 await p.request.post(`http://localhost:4377/api/estimates/${id}/delete`, { data: {}, headers: { "content-type": "application/json" } });
 await ctx.close();
 }
-await b.close(); console.log(`checked ${n}, fails ${fails.length}`); console.log(fails.join("\n"));
+await b.close();
+{ const { readFileSync, writeFileSync, existsSync } = await import("node:fs"); const f = new URL("../../data/console/estimates.json", import.meta.url);
+  if (existsSync(f)) { const all = JSON.parse(readFileSync(f, "utf8")); for (const [k, e] of Object.entries(all)) if (e.title === "TEST-ES") delete all[k]; writeFileSync(f, JSON.stringify(all, null, 1)); } }
+console.log(`checked ${n}, fails ${fails.length}`); console.log(fails.join("\n"));
