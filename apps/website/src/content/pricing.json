@@ -310,7 +310,7 @@
     "ar_vr",
     "video"
   ],
-  "_scope_doc": "Standard scope (Hybrid Estimation brief §3). Starter reuses an existing sample's layouts. Extra pages, languages, forms and features are priced from extras (config/estimation.json).",
+  "_scope_doc": "Standard scope (Hybrid Estimation brief §3). Starter reuses an existing sample's layouts. Extra pages, languages, forms and features are priced from extras (config/estimation.json). Approved by the Founder on 2026-12-17 (scope only; prices stay draft until publication).",
   "extras": {
     "_doc": "Customer prices synced from config/estimation.json by tools/finance/estimate.mjs --write (VN only; other markets: quote). null = consult and quote separately. Prices approved by the Founder on 2026-12-17 (not yet published; the whole price list stays approved=false until publication).",
     "units": [
@@ -483,5 +483,6 @@
       }
     ],
     "approved_at": "2026-12-17"
-  }
+  },
+  "scope_approved_at": "2026-12-17"
 }
