@@ -1636,6 +1636,64 @@
         "REF-025"
       ],
       "credit": "Three.js, React Three Fiber, drei, Lenis (giấy phép MIT). Địa hình, cây và nhà dựng bằng code, không dùng tài sản tải về."
+    },
+    {
+      "code": "BF-DRINK-002",
+      "slug": "hat-may",
+      "name": "Hạt Mây",
+      "kind": "concept",
+      "industry": "Quán cà phê & đồ uống",
+      "style": "Particle Immersive",
+      "level": "l4",
+      "level_reason": "26.000 hạt GPU biến hình theo cuộn qua 4 hình (hạt cà phê, đồi, lồng rang, tách có hơi nước), mỗi hạt có độ trễ và dòng chảy riêng bằng shader, dạt ra quanh con trỏ; độ rang đổi màu cả đám hạt; chữ tiêu đề bị 'gạt' theo con trỏ; biểu đồ vị SVG động; chọn gói hạt. Bản riêng cho khách cần báo giá theo phạm vi.",
+      "effort_hours": [
+        110,
+        170
+      ],
+      "motion": "creative",
+      "three": true,
+      "langs": [
+        "vi"
+      ],
+      "functions": [
+        "Kể chuyện theo cuộn",
+        "Bán sản phẩm online",
+        "Chọn độ rang & cách pha",
+        "Hồ sơ vị"
+      ],
+      "feel": [
+        "Táo bạo, nổi bật",
+        "Ấm áp, gần gũi"
+      ],
+      "summary": "Roastery cà phê: hàng chục nghìn hạt sáng biến từ hạt cà phê thành đồi, lồng rang rồi tách; chọn độ rang và cách pha để đặt gói hạt.",
+      "href": "/vi/concepts/hat-may",
+      "shots": {
+        "desktop": "/showroom/BF-DRINK-002/desktop.webp",
+        "mobile": "/showroom/BF-DRINK-002/mobile.webp"
+      },
+      "palette": [
+        "#120C09",
+        "#F3E2C8",
+        "#E9B77A",
+        "#8E4E24"
+      ],
+      "type": "Unbounded (wght) + Archivo",
+      "tech": [
+        "Next.js",
+        "Three.js",
+        "React Three Fiber",
+        "GLSL shader",
+        "Motion",
+        "Lenis"
+      ],
+      "status": "live",
+      "featured": true,
+      "added": "2026-12-17",
+      "references": [
+        "REF-002",
+        "REF-006"
+      ],
+      "credit": "Three.js, React Three Fiber, Lenis (giấy phép MIT). Hình hạt, đồi, lồng rang và tách tạo bằng code, không dùng tài sản tải về."
     }
   ]
 }

@@ -249,6 +249,7 @@ export const ja: V6Dict = {
     "Lập ngân sách": "予算シミュレーション", "Hỏi đáp": "よくある質問", "Thư viện ảnh": "フォトギャラリー", "Đặt hàng định kỳ": "定期購入",
     "Xem trước thiết kế": "デザインのプレビュー", "Trải nghiệm tương tác": "体験型インタラクション",
     "Khắc tên cá nhân hoá": "名入れ刻印", "Kể chuyện theo cuộn": "スクロールストーリー", "Đặt lịch thử hương": "香りの試香予約",
+    "Chọn độ rang & cách pha": "焙煎度と抽出方法の選択", "Hồ sơ vị": "フレーバープロファイル",
     "Bản đồ 3D tương tác": "インタラクティブ3Dマップ", "Chọn căn trên mô hình": "模型上で区画を選択", "Đặt lịch tham quan": "見学予約",
   },
   samples: {
@@ -284,5 +285,6 @@ export const ja: V6Dict = {
     "BF-MUSIC-001": { summary: "小さな音楽教室。ページ上で弾ける1オクターブのピアノ、楽器と年齢に合わせたコース提案、無料体験レッスンの申込み。" },
     "BF-BEAUTY-002": { summary: "沈香オイルのブランド。ページ全体を一つの3Dシーンが貫き、樹脂を含んだ香木、蒸留の煙の柱から、自分で構成して名入れできるボトルまでを描きます。", credit: "Three.js、React Three Fiber、drei、Lenis(MITライセンス)で構築。香木・煙・ボトルはコードで生成し、ダウンロード素材は使っていません。" },
     "BF-STAY-002": { summary: "松林の丘のリゾート。夜明けから夜まで敷地全体を飛ぶように眺め、等高線で計画を読み、3Dモデル上でヴィラを選べます。", credit: "Three.js、React Three Fiber、drei、Lenis(MITライセンス)で構築。地形・木・建物はコードで生成し、ダウンロード素材は使っていません。" },
+    "BF-DRINK-002": { summary: "コーヒーロースタリー。数万の光る粒がコーヒー豆から丘、焙煎ドラム、そしてカップへと姿を変えます。焙煎度と抽出方法を選んで豆を注文できます。", credit: "Three.js、React Three Fiber、Lenis(MITライセンス)で構築。豆・丘・ドラム・カップの形はコードで生成し、ダウンロード素材は使っていません。" },
   },
 };
