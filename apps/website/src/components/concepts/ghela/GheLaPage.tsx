@@ -71,7 +71,7 @@ export function GheLaPage({ lang }: { lang: string }) {
         <div className="sticky top-0 z-0 h-[56svh] md:order-2 md:col-span-7 md:h-[100svh]">
           {gl === false ? <img src="/concepts/ghela/photos/s-hero-1600.webp" alt="Ghế Lá N°1, vải bouclé kem, khung sồi" className="h-full w-full object-cover" /> :
             gl && <ChairStage progress={progress} keys={KEYS} finish={{ fabric: FABRICS[f].c, wood: WOODS[w].c }} bolster={bolster} ottoman={ottoman} free={chapter === 4} lite={lite} still={reduce} bg="#E3DCD0" />}
-          <p aria-hidden className="pointer-events-none absolute bottom-4 right-5 text-[12px] text-[#5A665D]">{chapter === 4 ? "Kéo để xoay ghế" : "Mô hình 3D dựng bằng code"}</p>
+          <p aria-hidden className="pointer-events-none absolute bottom-4 right-5 text-[12px] text-[#4A564D]">{chapter === 4 ? "Kéo để xoay ghế" : "Mô hình 3D dựng bằng code"}</p>
         </div>
 
         <main className="relative z-10 px-5 md:order-1 md:col-span-5 md:pl-10 md:pr-6">
@@ -103,7 +103,7 @@ export function GheLaPage({ lang }: { lang: string }) {
                 <button type="button" aria-pressed={ottoman} onClick={() => { setOttoman(!ottoman); touch(); }} className={`${pick} ${ottoman ? on : off}`}>Kèm đôn gác chân +{vnd(OTTOMAN)}</button>
               </div>
               <div className="mt-6 flex items-end justify-between gap-4 border-t border-[#1E2A22]/15 pt-5">
-                <div><p className="text-[12px] text-[#5A665D]">Giá minh hoạ</p><p className="text-[28px] tabular-nums tracking-[-0.02em] [font-family:var(--f-ge-r)]">{vnd(price)}</p></div>
+                <div><p className="text-[12px] text-[#4A564D]">Giá minh hoạ</p><p className="text-[28px] tabular-nums tracking-[-0.02em] [font-family:var(--f-ge-r)]">{vnd(price)}</p></div>
                 <button type="button" onClick={() => setAdded(true)} className="rounded-full bg-[#1E2A22] px-6 py-3.5 text-[15px] font-semibold text-[#F6F2EB] hover:bg-[#2F4236]">Đặt ghế này</button>
               </div>
               <p role="status" className="mt-2 min-h-5 text-[13px] text-[#8A4526]">{added ? "Bản concept: chưa có giỏ hàng hay thanh toán thật." : ""}</p>
@@ -127,7 +127,7 @@ export function GheLaPage({ lang }: { lang: string }) {
         <h2 className="text-[clamp(2.2rem,4vw,3.6rem)] tracking-[-0.03em] [font-family:var(--f-ge-r)]">Ngồi thử trước, <i>rồi hãy đặt</i>.</h2>
         <p className="mx-auto mt-4 max-w-[34rem] text-[16px] text-[#3D4A41]">Showroom mở cửa mỗi ngày. Địa chỉ, giờ mở cửa và giá trong bản mẫu là minh hoạ.</p>
       </section>
-      <footer className="relative z-10 px-5 pb-16 text-center text-[13px] text-[#5A665D]">Ghế Lá là thương hiệu giả định trong bản mẫu của BizForge. Ghế, đôn và cảnh 3D được dựng bằng code (Three.js, React Three Fiber); ánh sáng HDRI CC0 từ Poly Haven.</footer>
+      <footer className="relative z-10 px-5 pb-16 text-center text-[13px] text-[#4A564D]">Ghế Lá là thương hiệu giả định trong bản mẫu của BizForge. Ghế, đôn và cảnh 3D được dựng bằng code (Three.js, React Three Fiber); ánh sáng HDRI CC0 từ Poly Haven.</footer>
     </div>
   );
 }

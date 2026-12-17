@@ -20,7 +20,7 @@ function Ch({ n, time, title, children, dark = false }: { n: string; time: strin
   return (
     <section data-ch className="flex min-h-[130svh] items-end px-5 pb-[14svh] md:items-center md:px-12 md:pb-0">
       <div className={`max-w-[33rem] rounded-[24px] p-6 backdrop-blur-md md:p-8 ${dark ? "bg-[#14171F]/70 text-[#F2EADF]" : "bg-[#F4EEE5]/78 text-[#1E2A22]"}`}>
-        <p className={`text-[12px] font-semibold uppercase tracking-[0.26em] ${dark ? "text-[#F0B27A]" : "text-[#8A4526]"}`}>{n} · <span className="tabular-nums">{time}</span></p>
+        <p className={`text-[12px] font-semibold uppercase tracking-[0.26em] ${dark ? "text-[#F6C394]" : "text-[#8A4526]"}`}>{n} · <span className="tabular-nums">{time}</span></p>
         <h2 className="mt-4 text-[clamp(2.3rem,4.6vw,4.4rem)] leading-[0.96] tracking-[-0.035em] [font-family:var(--f-ge-r)]">{title.map((t, i) => <Line key={i} d={i * 0.08}>{t}</Line>)}</h2>
         <div className={`mt-5 text-[16px] leading-relaxed md:text-[17px] ${dark ? "text-[#F2EADF]/80" : "text-[#3D4A41]"}`}>{children}</div>
       </div>
@@ -102,7 +102,7 @@ export function GheLaL4Page({ lang }: { lang: string }) {
 
         <section data-ch className="flex min-h-[120svh] items-center justify-center px-5 text-center text-[#F2EADF]">
           <div className="flex max-w-[44rem] flex-col items-center rounded-[28px] bg-[#14171F]/72 px-6 py-12 backdrop-blur-md md:px-12">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#F0B27A]">05 · 19:30</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#F6C394]">05 · 19:30</p>
           <h2 className="mt-5 max-w-[14ch] text-[clamp(2.8rem,7vw,6.4rem)] leading-[0.94] tracking-[-0.04em] [font-family:var(--f-ge-r)]"><Line>Tối đến,</Line><Line d={0.1}><i>vẫn là chỗ ngồi đầu tiên.</i></Line></h2>
           <p className="mt-6 max-w-[30rem] text-[17px] leading-relaxed text-[#F2EADF]/80">Ghé showroom ngồi thử. Đặt lịch 30 phút, mang theo ảnh phòng khách của bạn.</p>
           <a href="#phong" className="mt-10 rounded-full bg-[#F0B27A] px-8 py-4 text-[15px] font-semibold text-[#14171F] hover:bg-[#F6C79A]">Đặt lịch ngồi thử</a>

@@ -66,7 +66,7 @@ function Layers({ reduce }: { reduce: boolean }) {
   );
 }
 function Label({ p, i, reduce, h, d }: { p: MotionValue<number>; i: number; reduce: boolean; h: string; d: string }) {
-  const o = useTransform(p, [0.3 + i * 0.12, 0.42 + i * 0.12], reduce ? [1, 1] : [0.15, 1]), x = useTransform(p, [0.3 + i * 0.12, 0.42 + i * 0.12], reduce ? [0, 0] : [-24, 0]);
+  const o = useTransform(p, [0.3 + i * 0.12, 0.42 + i * 0.12], reduce ? [1, 1] : [0, 1]), x = useTransform(p, [0.3 + i * 0.12, 0.42 + i * 0.12], reduce ? [0, 0] : [-24, 0]);
   return <motion.li style={{ opacity: o, x }} className="border-t border-[#1E2A22]/20 pt-3"><p className="text-[18px] font-semibold">{h}</p><p className="mt-1 text-[15px] text-[#3D4A41]">{d}</p></motion.li>;
 }
 

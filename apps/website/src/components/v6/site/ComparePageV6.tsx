@@ -55,7 +55,7 @@ export async function ComparePageV6({ l, fontClass = "" }: { l: string; fontClas
 
         <section className="mx-auto max-w-[1440px] px-5 py-20 md:px-10">
           <h2 className="h-sec">{C.matrix}</h2>
-          <div className="mt-8 overflow-x-auto">
+          <div className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label={C.matrix}>
             <table className="w-full min-w-[880px] border-collapse text-left text-[14.5px]">
               <thead><tr className="border-b border-[var(--ink)]"><th scope="col" className="w-[16%] py-3 pr-4 font-medium text-[var(--muted)]" />{LEVELS.map((lv) => <th key={lv} scope="col" className="py-3 pr-4 font-medium">{t.levelNames[lv]}</th>)}</tr></thead>
               <tbody>{C.rows.map((r) => (

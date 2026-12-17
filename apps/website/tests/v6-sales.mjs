@@ -34,12 +34,12 @@ for (const w of [1280, 390]) {
   const { p, ctx, errs, status } = await open("/vi/v6", w);
   ok(status === 200, `home ${w} status ${status}`);
   for (const lv of cfg.levels) {
-    const a = p.locator(`#showroom a[data-level="${lv}"]`).first();
+    const a = p.locator(`#showroom [data-level="${lv}"] a`).first();
     const href = await a.getAttribute("href");
     ok(count(lv) ? href === `/vi/v6/mau?level=${lv}` : href === `/vi/v6/goi/${lv}`, `home group ${lv} href ${href}`);
   }
   await hygiene(p, errs, `home ${w}`);
-  await p.locator('#showroom a[data-level="l1"]').first().click();
+  await p.locator('#showroom [data-level="l1"] a').first().click();
   await p.waitForURL(/\/vi\/v6\/mau\?level=l1/);
   await p.waitForTimeout(300);
   const shown = await p.locator('p[aria-live="polite"]').first().innerText();
@@ -129,7 +129,7 @@ for (const [l, code, w] of [["vi", "BF-FOOD-001", 1280], ["vi", "BF-FOOD-001", 3
   const s = live.find((x) => x.code === code);
   const pre = await p.locator('[data-testid="contact-form-v5"]').innerText();
   ok(pre.includes(code) && pre.includes(s.name), `${l} ${code} initial prefill: ${pre.slice(0, 100)}`);
-  ok(await p.locator(`main a[data-level="${s.level}"][aria-current="page"]`).count() === 1, `${code} current level group`);
+  ok(await p.locator(`main [data-level="${s.level}"] a[aria-current="page"]`).count() === 1, `${code} current level group`);
   await hygiene(p, errs, `sample ${l} ${code} ${w}`);
   await ctx.close();
 }

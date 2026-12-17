@@ -112,7 +112,7 @@ export function HekuraPage({ lang }: { lang: string }) {
                 <div><p className="text-[12px] text-white/50">Thời gian gia công ước tính</p><p className={`text-[30px] tabular-nums tracking-[-0.02em] ${mono}`}>{lead} ngày</p></div>
                 <a href="#bao-gia" className="bg-[#2340FF] px-5 py-3 text-[14px] font-medium hover:bg-[#1A31CC]">Báo giá theo bản vẽ</a>
               </div>
-              <p className="mt-2 text-[12px] text-white/45">Số ngày là minh hoạ. Giá chỉ báo sau khi kỹ sư xem bản vẽ.</p>
+              <p className="mt-2 text-[12px] text-white/60">Số ngày là minh hoạ. Giá chỉ báo sau khi kỹ sư xem bản vẽ.</p>
             </div>
           </section>
         </main>
