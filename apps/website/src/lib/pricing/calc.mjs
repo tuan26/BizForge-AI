@@ -29,30 +29,54 @@ export function durationOf(cfg, years) {
   return cfg.durations.find((d) => d.years === years) ?? cfg.durations[0];
 }
 
-/** Sum of selected add-ons ("from" prices). Markets without a figure return null = quoted separately. */
-export function addonsTotal(cfg, market, ids = []) {
-  if (!ids.length) return 0;
-  if (market !== "vn") return null;
-  let t = 0;
-  for (const id of ids) { const a = cfg.addons.find((x) => x.id === id); if (!a || a.vn_from == null) return null; t += a.vn_from; }
-  return t;
+/** Every priced extra (pages/layouts/data, forms/booking, feature packages) by id. */
+export function extraItems(cfg) {
+  const e = cfg.extras;
+  return [...e.units.map((x) => ({ ...x, kind: "unit" })), ...e.forms.map((x) => ({ ...x, kind: "form" })), ...e.features.map((x) => ({ ...x, kind: "feature" }))];
+}
+
+/**
+ * Extras for a quote (Hybrid Estimation): selection is { id: quantity }. Design level and business features are
+ * independent, so a Starter site can carry Booking or E-commerce Lite. Items included in a chosen package are not
+ * counted twice. VN only: other markets return null amounts (quoted separately). Custom items (vn = null) go to
+ * `consult` and never get an exact price.
+ * @param {any} cfg @param {MarketId} market @param {Record<string, number>} sel
+ */
+export function extrasTotal(cfg, market, sel = {}) {
+  const all = Object.fromEntries(extraItems(cfg).map((x) => [x.id, x]));
+  const ids = Object.keys(sel).filter((id) => all[id] && sel[id] > 0);
+  const covered = new Set(ids.flatMap((id) => all[id].includes ?? []));
+  const lines = [], consult = [], unknown = Object.keys(sel).filter((id) => !all[id]);
+  let oneTime = 0, recurring = 0;
+  for (const id of ids) {
+    if (covered.has(id)) continue;
+    const x = all[id], qty = Math.max(1, Math.floor(sel[id]));
+    if (x.vn == null) { consult.push(id); continue; }
+    const amount = x.vn * qty, rec = (x.recurring_vn_year ?? 0) * qty;
+    lines.push({ id, kind: x.kind, qty, unit: x.vn, amount, recurringYear: rec });
+    oneTime += amount; recurring += rec;
+  }
+  if (market !== "vn") return { oneTime: ids.length ? null : 0, recurringYear: ids.length ? null : 0, lines: [], consult: [...consult, ...unknown], count: ids.length };
+  return { oneTime, recurringYear: recurring, lines, consult: [...consult, ...unknown], count: ids.length };
 }
 
 /**
  * Full breakdown for one contract.
  * @param {any} cfg pricing.json
- * @param {{ market: MarketId, level: LevelId, model: ModelId, years?: number, addons?: string[] }} o
+ * @param {{ market: MarketId, level: LevelId, model: ModelId, years?: number, extras?: Record<string, number> }} o
  */
-export function quoteContract(cfg, { market, level, model, years = 1, addons = [] }) {
+export function quoteContract(cfg, { market, level, model, years = 1, extras = {} }) {
   const cur = cfg.markets[market].currency;
   const r = (v) => roundMoney(v, cur);
   const p = levelPrice(cfg, market, level);
-  const add = addonsTotal(cfg, market, addons);
-  const base = { market, level, model, currency: cur, from: p.from, addons: add };
+  const ex = extrasTotal(cfg, market, extras);
+  const add = ex.oneTime; // one-time extras are paid like the design part (half at signing)
+  const rec = ex.recurringYear ?? 0; // yearly third-party/operation cost of features, billed with the term
+  const base = { market, level, model, currency: cur, from: p.from, extras: ex, addons: add, consult: ex.consult.length > 0 || add == null };
 
   if (model === "C") {
     const total = p.buyout + (add ?? 0);
-    return { ...base, years: 0, discountRate: 0, design: p.buyout, operation: 0, operationList: 0, discount: 0, total, avgMonthly: null, payNow: r(total / 2),
+    return { ...base, years: 0, discountRate: 0, design: p.buyout + (add ?? 0), operation: 0, operationList: 0, discount: 0, featureRecurring: 0, featureRecurringAfter: rec || null, total, avgMonthly: null, payNow: r(total / 2),
       schedule: [{ when: "sign", amount: r(total / 2) }, { when: "handover", amount: total - r(total / 2) }],
       renewalAfter: null, maintenanceOptional: r(p.renewal * cfg.models.C.maintenance_addon_ratio), warrantyDays: cfg.models.C.warranty_days[level] };
   }
@@ -61,29 +85,31 @@ export function quoteContract(cfg, { market, level, model, years = 1, addons = [
   if (model === "A") {
     const operationList = p.renewal * d.years;
     const discount = r(operationList * d.discount);
-    const operation = operationList - discount;
+    const featureRecurring = rec * d.years; // not discounted: mostly pass-through service costs
+    const operation = operationList - discount + featureRecurring;
     const design = p.design + (add ?? 0);
     const total = design + operation;
     const half = r(design / 2);
-    return { ...base, years: d.years, discountRate: d.discount, design, operation, operationList, discount, total, avgMonthly: r(total / (12 * d.years)), payNow: half,
+    return { ...base, years: d.years, discountRate: d.discount, design, operation, operationList, discount, featureRecurring, total, avgMonthly: r(total / (12 * d.years)), payNow: half,
       schedule: [{ when: "sign", amount: half }, { when: "handover", amount: total - half }],
-      renewalAfter: p.renewal, maintenanceOptional: null, warrantyDays: null };
+      renewalAfter: p.renewal + rec, maintenanceOptional: null, warrantyDays: null };
   }
 
   // B: rent. Discount needs the whole term prepaid; 1 year may be paid quarterly.
   const months = 12 * d.years;
   const operationList = p.monthly * months;
   const discount = r(operationList * d.discount);
-  const operation = operationList - discount;
+  const featureRecurring = rec * d.years;
+  const operation = operationList - discount + featureRecurring;
   const design = add ?? 0; // standard scope: no setup fee; custom add-ons are paid up front
   const total = design + operation;
   const quarterly = d.years === 1;
-  const first = quarterly ? r(p.monthly * 3) + design : total;
+  const first = quarterly ? r(p.monthly * 3) + design + featureRecurring : total;
   const schedule = quarterly
-    ? [0, 1, 2, 3].map((q) => ({ when: `q${q + 1}`, amount: r(p.monthly * 3) + (q === 0 ? design : 0) }))
+    ? [0, 1, 2, 3].map((q) => ({ when: `q${q + 1}`, amount: r(p.monthly * 3) + (q === 0 ? design + featureRecurring : 0) }))
     : [{ when: "sign", amount: total }];
-  return { ...base, years: d.years, discountRate: d.discount, design, operation, operationList, discount, total, avgMonthly: r(operation / months), payNow: first,
-    schedule, renewalAfter: p.monthly, maintenanceOptional: null, warrantyDays: null, minMonths: cfg.models.B.min_months };
+  return { ...base, years: d.years, discountRate: d.discount, design, operation, operationList, discount, featureRecurring, total, avgMonthly: r(operation / months), payNow: first,
+    schedule, renewalAfter: p.monthly, featureRecurringAfter: rec || null, maintenanceOptional: null, warrantyDays: null, minMonths: cfg.models.B.min_months };
 }
 
 /** Buy-back price for a rented site after `paid` rent (model B → C). */

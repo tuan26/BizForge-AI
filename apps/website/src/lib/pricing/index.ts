@@ -9,11 +9,15 @@ export type LevelId = "starter" | "l1" | "l2" | "l3" | "l4";
 export type MarketId = "vn" | "jp" | "intl";
 export type ModelId = "A" | "B" | "C";
 export type Scope = {
-  pages: string; revisions: number | string; edit_hours_year: number; maint_hours_year: number; delivery_days: [number, number];
+  pages: number | string; layouts: number | string; languages: number; forms: number | string; revisions: number | string; edit_hours_year: number; maint_hours_year: number; delivery_days: [number, number];
   art_direction: string; creative_motion: string; three: string; cms: string; storage_gb: number; visits_month: number; support: string;
 };
+export type ExtraItem = { id: string; vn: number | null; from?: number; recurring_vn_year?: number; includes?: string[] };
+export type Extras = { oneTime: number | null; recurringYear: number | null; consult: string[]; count: number;
+  lines: { id: string; kind: "unit" | "form" | "feature"; qty: number; unit: number; amount: number; recurringYear: number }[] };
 export type Quote = {
-  market: MarketId; level: LevelId; model: ModelId; currency: string; from: boolean; addons: number | null;
+  market: MarketId; level: LevelId; model: ModelId; currency: string; from: boolean; addons: number | null; consult: boolean;
+  extras: Extras; featureRecurring?: number; featureRecurringAfter?: number | null;
   years: number; discountRate: number; design: number; operation: number; operationList: number; discount: number; total: number;
   avgMonthly: number | null; payNow: number; schedule: { when: string; amount: number }[];
   renewalAfter: number | null; maintenanceOptional: number | null; warrantyDays: number | null; minMonths?: number;
@@ -26,7 +30,7 @@ export const pricing = data as unknown as {
   durations: { years: number; discount: number }[];
   models: { B: { min_months: number }; C: { warranty_days: Record<LevelId, number> } };
   scope: Record<LevelId, Scope>;
-  addons: { id: string; vn_from: number | null }[];
+  extras: { units: ExtraItem[]; forms: ExtraItem[]; features: ExtraItem[] };
   not_included: string[];
 };
 export const LEVELS = pricing.levels;
@@ -37,7 +41,15 @@ export const defaultMarket = (lang: string): MarketId => (lang === "ja" ? "jp" :
 export const money = (market: MarketId, v: number | null | undefined) => calc.formatMoney(pricing, market, v) as string | null;
 export const levelPrice = (market: MarketId, level: LevelId) =>
   calc.levelPrice(pricing, market, level) as { first_year: number; renewal: number; monthly: number; buyout: number; design: number; from: boolean };
-export const quoteContract = (o: { market: MarketId; level: LevelId; model: ModelId; years?: number; addons?: string[] }) => calc.quoteContract(pricing, o) as Quote;
+export const quoteContract = (o: { market: MarketId; level: LevelId; model: ModelId; years?: number; extras?: Record<string, number> }) => calc.quoteContract(pricing, o) as Quote;
+export const extrasTotal = (market: MarketId, sel: Record<string, number>) => calc.extrasTotal(pricing, market, sel) as Extras;
+/** Ids an extra already contains (Booking Pro → slot booking), so the UI can show "included in". */
+export const includedBy = (sel: Record<string, number>) => {
+  const all = [...pricing.extras.units, ...pricing.extras.forms, ...pricing.extras.features];
+  const m: Record<string, string> = {};
+  for (const id of Object.keys(sel)) if (sel[id] > 0) for (const c of all.find((x) => x.id === id)?.includes ?? []) m[c] = id;
+  return m;
+};
 export const buybackPrice = (market: MarketId, level: LevelId, paid: number) => calc.buybackPrice(pricing, market, level, paid) as number;
 export const levelsWithin = (market: MarketId, budget: number) => calc.levelsWithin(pricing, market, budget) as LevelId[];
 /** Budget bands for the showroom filter, from the configured first-year prices (so they follow price changes). */

@@ -59,11 +59,21 @@ test("Buyout is above A design share for every level and market", () => {
   for (const m of Object.keys(cfg.markets)) for (const l of cfg.levels) { const p = c.levelPrice(cfg, m, l); assert.ok(p.buyout > p.design, `${m} ${l}`); assert.ok(p.design > 0); }
 });
 
-test("Add-ons: VN adds 'from' prices, other markets quote separately", () => {
-  const q = c.quoteContract(cfg, { market: "vn", level: "l1", model: "A", addons: ["payments", "language"] });
-  assert.equal(q.total, 5990000 + 3000000 + 1500000);
-  assert.equal(c.quoteContract(cfg, { market: "jp", level: "l1", model: "A", addons: ["payments"] }).addons, null);
-  assert.equal(c.addonsTotal(cfg, "vn", ["custom"]), null);
+test("Extras: one-time + recurring, no double count, Custom → consult, other markets → quote", () => {
+  const q = c.quoteContract(cfg, { market: "vn", level: "starter", model: "A", extras: { "FP-BOOKING-PRO": 1, "BK-SLOTS": 1, "PG-CONTENT": 2 } });
+  const bp = cfg.extras.features.find((x) => x.id === "FP-BOOKING-PRO");
+  const pc = cfg.extras.units.find((x) => x.id === "PG-CONTENT");
+  assert.equal(q.addons, bp.vn + 2 * pc.vn); // BK-SLOTS is inside Booking Pro
+  assert.equal(q.total, 2990000 + bp.vn + 2 * pc.vn + bp.recurring_vn_year);
+  assert.equal(q.renewalAfter, 1490000 + bp.recurring_vn_year);
+  assert.equal(q.level, "starter"); // a feature never upgrades the design level
+  const e = c.quoteContract(cfg, { market: "vn", level: "l1", model: "A", extras: { "FP-ECOM-LITE": 1, "FP-CATALOG": 1 } });
+  assert.equal(e.addons, cfg.extras.features.find((x) => x.id === "FP-ECOM-LITE").vn);
+  const pro = c.quoteContract(cfg, { market: "vn", level: "l1", model: "A", extras: { "FP-ECOM-PRO": 1 } });
+  assert.equal(pro.consult, true); assert.deepEqual(pro.extras.consult, ["FP-ECOM-PRO"]);
+  assert.equal(c.quoteContract(cfg, { market: "jp", level: "l1", model: "A", extras: { "FP-LANG": 1 } }).addons, null);
+  const none = c.quoteContract(cfg, { market: "vn", level: "l1", model: "C" });
+  assert.equal(none.total, 7990000); assert.equal(none.consult, false);
 });
 
 test("Buy-back: credit 50% of rent paid, floor 40% of buyout", () => {

@@ -75,7 +75,8 @@ export async function SampleV6({ l, code, fontClass = "" }: { l: string; code: s
               <ul className="mt-2 text-[15px] text-[var(--ink-2)]">{P.sample.includesList.map((x) => <li key={x} className="flex gap-2 border-b border-[var(--line)] py-2"><span aria-hidden className="text-[var(--muted)]">+</span>{x}</li>)}
                 <li className="flex gap-2 border-b border-[var(--line)] py-2"><span aria-hidden className="text-[var(--muted)]">+</span>{P.scope.edit}: {fmt(P.val.hours, { n: sc.edit_hours_year })}</li></ul>
               <p className="mt-8 text-[14px] font-medium">{P.sample.extra}</p>
-              <ul className="mt-2 flex flex-wrap gap-2">{pricing.addons.filter((a) => a.id !== "custom").map((a) => <li key={a.id} className="rounded-full px-3 py-1.5 text-[14px] ring-1 ring-[var(--line-2)]">{P.addons[a.id]}</li>)}</ul>
+              <ul className="mt-2 flex flex-wrap gap-2">{["FP-BOOKING-PRO", "FP-ECOM-LITE", "FP-CMS", "FP-LANG", "FP-CHATBOT", "FP-SEO-PLUS"].map((id) => <li key={id} className="rounded-full px-3 py-1.5 text-[14px] ring-1 ring-[var(--line-2)]">{P.x[id][0]}</li>)}</ul>
+              <a href={`${base}/tinh-gia?level=${lv}&sample=${s.code}`} className="mt-4 inline-flex min-h-11 items-center text-[15px] font-medium underline decoration-[var(--or)] decoration-2 underline-offset-4">{P.calc.open} →</a>
               <p className="mt-6 text-[13.5px] text-[var(--ink-2)]">{P.demo}</p>
             </div>
             <div className="lg:col-span-5 lg:col-start-8"><QuoteBox l={l} t={{ pkg: P, levelNames: t.levelNames }} level={lv} sample={{ code: s.code, name: s.name }} /></div>

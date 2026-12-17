@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { LEVELS, MARKETS, pricing, quoteContract, money, type LevelId, type MarketId, type ModelId } from "@/lib/pricing";
+import { LEVELS, MARKETS, defaultMarket, includedBy, pricing, quoteContract, money, type LevelId, type MarketId, type ModelId } from "@/lib/pricing";
 import { registerInterest } from "@/components/v4/interest";
 import { fmt, type V6Dict } from "@/i18n/v6/util";
 import { useMarket } from "./market";
@@ -23,15 +23,17 @@ export function MarketPick({ P, market, set }: { P: PricingT["pkg"]; market: Mar
 }
 
 /** Contract breakdown for one level/model/term (design, operation, discount, total, monthly average, schedule, after the term). */
-export function Breakdown({ P, market, level, model, years, addons = [] }: { P: PricingT["pkg"]; market: MarketId; level: LevelId; model: ModelId; years: number; addons?: string[] }) {
-  const q = quoteContract({ market, level, model, years, addons });
+export function Breakdown({ P, market, level, model, years, extras = {} }: { P: PricingT["pkg"]; market: MarketId; level: LevelId; model: ModelId; years: number; extras?: Record<string, number> }) {
+  const q = quoteContract({ market, level, model, years, extras });
+  const C = P.calc, ex = q.extras, picked = ex.count > 0;
   const $ = (v: number | null) => money(market, v) ?? "";
   const R = P.row;
   const rows: [string, string, string?][] = [];
   if (model === "C") rows.push([R.buyout, $(q.design - (q.addons ?? 0))]);
   else if (model === "A") rows.push([R.design, $(q.design - (q.addons ?? 0))], [fmt(R.operation, { n: q.years }), $(q.operationList)]);
   else rows.push([fmt(R.rent, { n: q.years * 12 }), $(q.operationList)]);
-  if (addons.length) rows.push([R.addons, q.addons == null ? R.addonsQuote : $(q.addons)]);
+  if (picked) rows.push([C.oneTime, q.addons == null ? R.addonsQuote : $(q.addons)]);
+  if (q.featureRecurring) rows.push([fmt(C.recurring, { n: q.years }), $(q.featureRecurring)]);
   if (q.discount) rows.push([`${R.discount} (${fmt(P.save, { n: Math.round(q.discountRate * 100) })})`, `−${$(q.discount)}`, "save"]);
   return (
     <div>
@@ -39,16 +41,19 @@ export function Breakdown({ P, market, level, model, years, addons = [] }: { P: 
         {rows.map(([k, v, tone]) => <div key={k} className="flex justify-between gap-4 py-2.5"><dt className="text-[var(--ink-2)]">{k}</dt><dd className={`tabular-nums ${tone === "save" ? "text-[#1C6B3A]" : ""}`}>{v}</dd></div>)}
         <div className="flex items-baseline justify-between gap-4 py-3">
           <dt className="font-medium">{R.total}</dt>
-          <dd className="font-[family-name:var(--f-d)] text-[1.6rem] font-[500] leading-none tabular-nums">{q.from ? `${fmt(P.filter.from, { x: $(q.total) })}` : $(q.total)}{addons.length > 0 && q.addons == null ? " +" : ""}</dd>
+          <dd className="font-[family-name:var(--f-d)] text-[1.6rem] font-[500] leading-none tabular-nums">{q.from ? `${fmt(P.filter.from, { x: $(q.total) })}` : $(q.total)}{q.consult ? " +" : ""}</dd>
         </div>
         {q.avgMonthly != null && <div className="flex justify-between gap-4 py-2.5"><dt className="text-[var(--ink-2)]">{R.avg}</dt><dd className="tabular-nums">{$(q.avgMonthly)}</dd></div>}
       </dl>
+      {q.consult && <p role="note" className="mt-2 rounded-[4px] bg-[var(--or-wash)] p-3 text-[13.5px] text-[#8F2C05]">{ex.consult.length ? fmt(C.consultList, { x: ex.consult.map((id) => P.x[id]?.[0] ?? id).join(", ") }) : C.otherMarket}</p>}
       <p className="mt-4 text-[13.5px] font-medium text-[var(--ink-2)]">{R.schedule}</p>
       <ol className="mt-1 text-[14px] text-[var(--ink-2)]">
         {q.schedule.map((x) => <li key={x.when} className="flex justify-between gap-4 py-1"><span>{P.when[x.when] ?? x.when}</span><span className="tabular-nums">{$(x.amount)}</span></li>)}
       </ol>
       <ul className="mt-3 space-y-1 text-[13.5px] text-[var(--muted)]">
         {q.renewalAfter != null && <li>{R.renewal}: {fmt(model === "A" ? R.renewalA : R.renewalB, { x: $(q.renewalAfter) })}</li>}
+        {model === "B" && q.featureRecurringAfter ? <li>{fmt(C.recurringAfter, { x: $(q.featureRecurringAfter) })}</li> : null}
+        {model === "C" && q.featureRecurringAfter ? <li>{fmt(C.recurringC, { x: $(q.featureRecurringAfter) })}</li> : null}
         {q.minMonths && <li>{fmt(R.minTerm, { n: q.minMonths })}</li>}
         {q.warrantyDays && <li>{fmt(R.warranty, { n: q.warrantyDays })}</li>}
         {q.maintenanceOptional != null && <li>{fmt(R.maint, { x: $(q.maintenanceOptional) })}</li>}
@@ -63,6 +68,12 @@ export function interestText(P: PricingT["pkg"], levelName: string, model: Model
   return fmt(P.interest, { level: levelName, model: P.models[model].t, term: model === "C" ? "" : ` · ${fmt(P.years, { n: years })}` });
 }
 
+/** Extras in the contact-form text: "· + Booking Pro, 2× Trang nội dung". */
+export function extrasText(P: PricingT["pkg"], extras: Record<string, number>) {
+  const ids = Object.keys(extras).filter((id) => extras[id] > 0);
+  return ids.length ? ` · + ${ids.map((id) => `${extras[id] > 1 ? `${extras[id]}× ` : ""}${P.x[id]?.[0] ?? id}`).join(", ")}` : "";
+}
+
 /**
  * Pricing V6 (brief §17): how you buy → package → see samples → term → included → extras → estimate → request a quote.
  * Every number comes from src/content/pricing.json (draft, not approved). Cards, not a spreadsheet; the full comparison is one click away.
@@ -73,7 +84,10 @@ export function PricingV6({ l, t }: { l: string; t: PricingT }) {
   const [model, setModel] = useState<ModelId>("A");
   const [level, setLevel] = useState<LevelId>("l1");
   const [years, setYears] = useState(1);
-  const [addons, setAddons] = useState<string[]>([]);
+  const [extras, setExtras] = useState<Record<string, number>>({});
+  const toggle = (id: string) => setExtras((x) => { const n = { ...x }; if (n[id]) delete n[id]; else n[id] = 1; return n; });
+  const inc = includedBy(extras);
+  const calcHref = `/${l}/v6/tinh-gia?level=${level}&model=${model}${model !== "C" ? `&years=${years}` : ""}${Object.keys(extras).length ? `&x=${Object.keys(extras).join(",")}` : ""}${market !== defaultMarket(l) ? `&market=${market}` : ""}`;
   const M = P.models[model];
   const derived = !!pricing.markets[market].derived;
   const choose = (lv: LevelId) => { setLevel(lv); requestAnimationFrame(() => document.getElementById("tinh-gia")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })); };
@@ -143,24 +157,25 @@ export function PricingV6({ l, t }: { l: string; t: PricingT }) {
             <legend className="text-[14px] font-medium">{P.steps.addons}</legend>
             <p className="text-[13px] text-[var(--muted)]">{P.addonsLede}</p>
             <div className="mt-2 grid gap-x-4 sm:grid-cols-2">
-              {pricing.addons.map((a) => {
-                const on = addons.includes(a.id);
+              {pricing.extras.features.filter((a) => a.id !== "FP-LANG").map((a) => {
+                const on = !!extras[a.id], by = inc[a.id];
                 return (
-                  <label key={a.id} className="flex min-h-11 items-center gap-3 border-b border-[var(--line)] text-[14.5px]">
-                    <input type="checkbox" checked={on} onChange={() => setAddons((x) => (on ? x.filter((y) => y !== a.id) : [...x, a.id]))} className="size-5 accent-[var(--ink)]" />
-                    <span className="flex-1">{P.addons[a.id]}</span>
-                    <span className="text-[13px] tabular-nums text-[var(--muted)]">{market === "vn" && a.vn_from != null ? fmt(P.filter.from, { x: money("vn", a.vn_from)! }) : P.row.addonsQuote}</span>
+                  <label key={a.id} className={`flex min-h-11 items-center gap-3 border-b border-[var(--line)] text-[14.5px] ${by ? "opacity-60" : ""}`}>
+                    <input type="checkbox" checked={on || !!by} disabled={!!by} onChange={() => toggle(a.id)} className="size-5 accent-[var(--ink)]" />
+                    <span className="flex-1">{P.x[a.id]?.[0] ?? a.id}</span>
+                    <span className="text-right text-[13px] tabular-nums text-[var(--muted)]">{by ? fmt(P.calc.included, { x: P.x[by]?.[0] ?? by }) : market === "vn" && a.vn != null ? money("vn", a.vn) : a.vn == null ? P.calc.consult : P.row.addonsQuote}</span>
                   </label>
                 );
               })}
             </div>
+            <a href={calcHref} className="mt-4 inline-flex min-h-11 items-center text-[14.5px] font-medium underline decoration-[var(--or)] decoration-2 underline-offset-4 hover:decoration-[var(--ink)]">{P.calc.open} →</a>
           </fieldset>
           <p className="mt-6 text-[13.5px] text-[var(--ink-2)]">{P.demo}</p>
         </div>
         <div className="lg:col-span-5" aria-live="polite">
           <div className="rounded-[6px] bg-white p-5 ring-1 ring-[var(--line)]">
-            <Breakdown P={P} market={market} level={level} model={model} years={years} addons={addons} />
-            <button type="button" onClick={() => registerInterest(interestText(P, t.levelNames[level], model, years) + (addons.length ? ` · + ${addons.map((a) => P.addons[a]).join(", ")}` : ""))}
+            <Breakdown P={P} market={market} level={level} model={model} years={years} extras={extras} />
+            <button type="button" onClick={() => registerInterest(interestText(P, t.levelNames[level], model, years) + extrasText(P, extras))}
               className="mt-5 min-h-12 w-full rounded-full bg-[var(--ink)] px-6 text-[15px] font-semibold text-white hover:bg-[#26261F]">{P.btn.quote}</button>
             <p className="mt-2 text-center text-[12.5px] text-[var(--muted)]">{P.draft}</p>
           </div>

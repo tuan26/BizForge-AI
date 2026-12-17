@@ -33,7 +33,10 @@ export const similarText = (t: Pick<V6Dict, "pkg" | "levelNames">, s: Sample, mo
 export function scopeValue(P: P, lv: LevelId, k: keyof P["scope"], locale = "vi-VN") {
   const s = pricing.scope[lv], V = P.val;
   switch (k) {
-    case "pages": return s.pages === "project" ? V.pagesProject : s.pages === "scope" ? V.pagesScope : s.pages;
+    case "pages": return typeof s.pages === "number" ? String(s.pages) : s.pages === "scope" ? V.pagesScope : V.pagesProject;
+    case "layouts": return typeof s.layouts === "number" ? String(s.layouts) : V.pagesProject;
+    case "languages": return fmt(V.langs, { n: s.languages });
+    case "forms": return typeof s.forms === "number" ? String(s.forms) : V.pagesProject;
     case "revisions": return typeof s.revisions === "number" ? String(s.revisions) : V.revContract;
     case "edit": return fmt(V.hours, { n: s.edit_hours_year });
     case "maint": return fmt(V.hours, { n: s.maint_hours_year });

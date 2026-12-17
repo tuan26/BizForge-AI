@@ -51,6 +51,7 @@ export function QuoteBox({ l, t, level, sample }: { l: string; t: PricingT; leve
       <div className="mt-4 rounded-[6px] bg-white p-4 ring-1 ring-[var(--line)]" aria-live="polite"><Breakdown P={P} market={market} level={level} model={model} years={years} /></div>
       <button type="button" onClick={ask} className="mt-4 min-h-12 w-full rounded-full bg-[var(--or)] px-6 text-[15px] font-semibold text-[var(--ink)] hover:bg-[var(--or-hover)]">{sample ? P.btn.similar : P.btn.quote}</button>
       <p className="mt-2 text-center text-[12.5px] text-[var(--muted)]">{P.draft}</p>
+      <a href={`/${l}/v6/tinh-gia?level=${level}&model=${model}${model !== "C" ? `&years=${years}` : ""}${sample ? `&sample=${sample.code}` : ""}`} className="mt-3 flex min-h-11 items-center justify-center text-[14px] font-medium underline decoration-[var(--or)] decoration-2 underline-offset-4">{P.calc.open} →</a>
     </div>
   );
 }

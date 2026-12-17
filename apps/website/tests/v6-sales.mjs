@@ -148,6 +148,55 @@ for (const [u, w] of [["/vi/v6/mau", 390], ["/en/v6/mau?level=l1", 1280], ["/ja/
   await ctx.close();
 }
 
+// 7 · Customer Cost Calculator (Hybrid Estimation §10): design level and features are separate, no double counting,
+// Custom → consult, other markets → quoted separately, sample/URL prefill, request text, no internal hours or margins.
+{
+  const X = Object.fromEntries([...cfg.extras.units, ...cfg.extras.forms, ...cfg.extras.features].map((x) => [x.id, x]));
+  const bp = X["FP-BOOKING-PRO"];
+  const total = async (p) => (await p.locator("aside dl dd").filter({ hasText: /₫|¥|\$/ }).first().textContent()) ?? "";
+  const { p, ctx, errs } = await open("/vi/v6/tinh-gia?level=starter&x=FP-BOOKING-PRO");
+  await p.waitForTimeout(300);
+  ok(await p.locator('[data-level="starter"][aria-checked="true"]').count() === 1, "calc: ?level=starter preselects Starter");
+  const aside = p.locator("aside");
+  const want = 2990000 + bp.vn + bp.recurring_vn_year;
+  ok((await aside.textContent()).includes(vnd(want)), `calc: Starter + Booking Pro total ${vnd(want)}`);
+  ok((await p.getByText(/Gồm trong Booking Pro/).count()) >= 1, "calc: slot booking shown as included in Booking Pro");
+  ok(!/giờ người|margin|biên lợi nhuận|chi phí trực tiếp/i.test(await p.locator("main").textContent()), "calc: no internal hours/margins on the page");
+  // extra pages
+  await p.getByRole("button", { name: "Trang nội dung: +1" }).click(); await p.getByRole("button", { name: "Trang nội dung: +1" }).click();
+  ok((await aside.textContent()).includes(vnd(want + 2 * X["PG-CONTENT"].vn)), "calc: 2 content pages added");
+  // custom item → consult
+  await p.getByRole("checkbox", { name: /^E-commerce Pro/ }).check();
+  ok((await aside.textContent()).includes("Cần tư vấn và báo giá riêng"), "calc: E-commerce Pro → consult");
+  await p.getByRole("checkbox", { name: /^E-commerce Pro/ }).uncheck();
+  // too many layouts → consult notice
+  for (let i = 0; i < 5; i++) await p.getByRole("button", { name: "Bố cục mới từ khối có sẵn: +1" }).click();
+  ok(await p.getByText("Phạm vi lớn hơn gói chuẩn").count() >= 1, "calc: >4 new layouts → consult notice");
+  for (let i = 0; i < 5; i++) await p.getByRole("button", { name: "Bố cục mới từ khối có sẵn: −1" }).click();
+  // sample choice + request prefill
+  const s0 = live.find((s) => s.level === "starter");
+  await p.locator(`[role=radiogroup] button:has-text("${s0.name}")`).first().click();
+  await p.getByRole("button", { name: "Gửi yêu cầu báo giá" }).first().click(); await p.waitForTimeout(500);
+  const pre = await p.locator("#lien-he").textContent();
+  ok(pre.includes(s0.code) && pre.includes("Booking Pro") && pre.includes("Trang nội dung"), "calc: request prefill has sample, features, pages");
+  await hygiene(p, errs, "calc vi 1280");
+  // model C: recurring not added, mentioned
+  await p.getByRole("radio", { name: /Mua đứt/ }).first().click();
+  ok((await aside.textContent()).includes(vnd(3990000 + bp.vn + 2 * X["PG-CONTENT"].vn)), "calc: model C adds one-time extras to buyout");
+  await ctx.close();
+  // other market: extras quoted separately
+  { const { p, ctx } = await open("/vi/v6/tinh-gia?level=l1&x=FP-CMS&market=jp"); await p.waitForTimeout(300);
+    ok((await p.locator("aside").textContent()).includes("báo giá riêng"), "calc: JP market extras quoted separately"); await ctx.close(); }
+  for (const [u, w] of [["/vi/v6/tinh-gia", 390], ["/en/v6/tinh-gia", 1280], ["/ja/v6/tinh-gia", 360], ["/vi/v6/tinh-gia?level=l3&sample=BF-3D-001&x=FP-3D-VIEWER", 1024]]) {
+    const { p, ctx, errs, status } = await open(u, w); await p.waitForTimeout(300);
+    ok(status === 200, `${u} status ${status}`);
+    ok(/noindex/.test((await p.locator('meta[name="robots"]').getAttribute("content")) ?? ""), `${u} noindex`);
+    await hygiene(p, errs, `calc ${u} ${w}`); await ctx.close();
+  }
+  // entry points
+  { const { p, ctx } = await open("/vi/v6/mau/" + s0.code); ok(await p.locator(`a[href*="/vi/v6/tinh-gia?level=${s0.level}&sample=${s0.code}"]`).count() >= 1, "sample page links to calculator with sample"); await ctx.close(); }
+}
+
 await b.close();
 console.log(`checked ${n}, fails ${fails.length}`); if (fails.length) console.log(fails.join("\n"));
 process.exit(fails.length ? 1 : 0);

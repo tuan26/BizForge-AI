@@ -11,6 +11,7 @@ import { join, resolve, extname, sep } from "node:path";
 import { parseCsv, toCsv } from "../scan/lib/csv.mjs";
 import { pickSamples } from "../scan/lib/samples.mjs";
 import { pricing as PRICE, LEVELS as PLEVELS, quote as pquote } from "../scan/lib/pricing.mjs";
+import { estimate, catalog as esCatalog, defaults as esDefaults, pricingCfg } from "../finance/estimator.mjs";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const SCAN = join(ROOT, "tools/scan"), DATA = join(ROOT, "data"), SCANS = join(DATA, "scans"), AUDITS = join(DATA, "audits"), STATE = join(DATA, "console");
@@ -145,6 +146,52 @@ function followupsIcs() {
 }
 
 // ---------- jobs (scripts run as child processes, never through a shell) ----------
+// ---------- Internal Estimator (Hybrid Estimation §11): versions with a price snapshot; confirmed versions are locked ----------
+const EST_FILE = join(STATE, "estimates.json");
+const ests = () => readJson(EST_FILE, {});
+const saveEsts = (e) => { mkdirSync(STATE, { recursive: true }); writeFileSync(EST_FILE + ".tmp", JSON.stringify(e, null, 1)); renameSync(EST_FILE + ".tmp", EST_FILE); };
+const EST_LEVELS = ["starter", "l1", "l2", "l3", "l4"];
+function cleanDraft(d) {
+  if (!EST_LEVELS.includes(d?.level)) throw new Error("level");
+  const num = (v, max = 1e10) => (v === "" || v == null ? undefined : Math.min(max, Math.max(0, +v || 0)));
+  const items = (Array.isArray(d.items) ? d.items : []).slice(0, 60).filter((i) => safeId(i?.id)).map((i) => ({ id: i.id, qty: num(i.qty, 10000) ?? 1,
+    complexity: ["", "Simple", "Standard", "Advanced", "Custom"].includes(i.complexity) ? i.complexity || undefined : undefined,
+    hours: i.hours ? Object.fromEntries(["ba", "design", "dev", "qa", "deploy"].map((r) => [r, num(i.hours[r], 1000) ?? 0])) : undefined,
+    price: num(i.price), note: String(i.note ?? "").slice(0, 300) }));
+  const rates = {}; for (const k of ["hour_cost", "ai_cost_per_hour", "target_margin", "floor_margin", "tax_pct", "sales_hours", "edit_usage"]) { const v = num(d.rates?.[k], 1e8); if (v != null) rates[k] = v; }
+  return { level: d.level, model: ["A", "B", "C"].includes(d.model) ? d.model : "A", years: [1, 2, 3, 5].includes(+d.years) ? +d.years : 1, items, rates,
+    package_hours: num(d.package_hours, 1000), quote_price: num(d.quote_price), customer_key: String(d.customer_key ?? "").slice(0, 200), customer_name: String(d.customer_name ?? "").slice(0, 160),
+    sample: safeId(d.sample) ? d.sample : "", title: String(d.title ?? "").slice(0, 160) };
+}
+const snapshot = (r) => { const P = pricingCfg(); return { price_version: P.version, price_approved: P.approved, level_price: P.markets.vn.prices[r.level], unit_prices: Object.fromEntries(r.lines.map((l) => [l.id, l.unit_price])), list: r.list, quoted: r.quoted }; };
+const EST_COLS = ["id", "name", "qty", "complexity", "ba", "design", "dev", "qa", "deploy", "hours", "ai_hours", "direct_cost", "unit_price", "price", "recurring_price_year", "note"];
+function estimateCsv(e, v) {
+  const r = estimate(v.draft);
+  const rows = [{ id: "PACKAGE", name: `Gói ${r.level}`, qty: 1, hours: r.package_hours, price: r.list.package }, ...r.lines.map((l) => ({ ...l, ...l.roles, ai_hours: l.ai, direct_cost: Math.round(l.direct) }))];
+  const sumRows = [["hours_total", r.hours], ["cost_total", r.cost.total], ["min_price", r.min], ["recommended_price", r.recommended], ["list_price", r.list.total], ["quoted", r.quoted], ["margin", r.margin == null ? "" : r.margin.toFixed(3)], ["risk", r.risk], ["price_version", v.snapshot.price_version], ["status", v.status]];
+  return toCsv(EST_COLS, rows) + "\n" + sumRows.map((x) => x.join(",")).join("\n") + "\n";
+}
+
+const h = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const vn = (n) => (n == null ? "–" : Math.round(n).toLocaleString("vi-VN") + " đ");
+/** Printable internal estimate (Save as PDF from the browser). Marked internal: hours, costs and margins are not for customers. */
+function printEstimate(e, v) {
+  const r = estimate(v.draft);
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${h(e.id)} v${v.v}</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:32px;color:#111}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}td.n,th.n{text-align:right}.warn{background:#fff3e0;padding:8px;border-radius:6px}@media print{button{display:none}}</style></head><body>
+<p><b>NỘI BỘ – không gửi khách</b> · ${h(e.id)} · phiên bản ${v.v} · ${h(v.status === "confirmed" ? "đã chốt " + v.confirmed_at.slice(0, 10) : "nháp")} · bảng giá ${h(v.snapshot.price_version)}${v.snapshot.price_approved ? "" : " (chưa duyệt)"}</p>
+<h1>${h(e.title || e.customer_name || "Ước tính")}</h1><p>Khách: ${h(e.customer_name || "–")} · Mẫu: ${h(v.draft.sample || "–")} · Gói ${h(r.level)} · Mô hình ${h(r.model)}${r.years ? ` · ${r.years} năm` : ""}</p>
+<table><tr><th>Hạng mục</th><th class="n">SL</th><th class="n">Giờ</th><th class="n">Chi phí trực tiếp</th><th class="n">Giá</th></tr>
+<tr><td>Gói ${h(r.level)} (phạm vi chuẩn)</td><td class="n">1</td><td class="n">${r.package_hours}</td><td class="n">${vn(r.package_hours * r.rates.hour_cost)}</td><td class="n">${vn(r.list.package)}</td></tr>
+${r.lines.map((l) => `<tr><td>${h(l.id)} ${h(l.name)}${r.covered.includes(l.id) ? " (đã gồm)" : ""}${l.note ? `<br><small>${h(l.note)}</small>` : ""}</td><td class="n">${l.qty}</td><td class="n">${+l.hours.toFixed(2)}</td><td class="n">${vn(l.direct)}</td><td class="n">${l.price == null ? "ES" : vn(l.price)}</td></tr>`).join("")}</table>
+<table><tr><td>Tổng giờ (gói + thêm)</td><td class="n">${r.hours}</td></tr><tr><td>Bán hàng / vận hành (giờ)</td><td class="n">${r.sales_hours} / ${r.ops_hours}</td></tr>
+<tr><td>Chi phí (xây dựng, bán hàng, vận hành, thuế)</td><td class="n">${vn(r.cost.build)} · ${vn(r.cost.sales)} · ${vn(r.cost.ops)} · ${vn(r.cost.tax)}</td></tr><tr><td>Tổng chi phí</td><td class="n">${vn(r.cost.total)}</td></tr>
+<tr><td>Giá tối thiểu (có buffer)</td><td class="n">${vn(r.min)}</td></tr><tr><td>Giá đề xuất (biên mục tiêu)</td><td class="n">${vn(r.recommended)}</td></tr><tr><td>Giá niêm yết</td><td class="n">${vn(r.list.total)}</td></tr>
+<tr><td><b>Giá báo</b></td><td class="n"><b>${vn(r.quoted)}</b></td></tr><tr><td>Biên</td><td class="n">${r.margin == null ? "–" : Math.round(r.margin * 100) + "%"}</td></tr></table>
+${r.warnings.length ? `<div class="warn">${r.warnings.map(h).join("<br>")}</div>` : ""}${v.actual ? `<p>Thực tế: ${v.actual.hours} giờ (ước tính ${v.hours}, lệch ${v.actual.diff}) ${h(v.actual.note)}</p>` : ""}
+<button onclick="print()">In / Lưu PDF</button></body></html>`;
+}
+
 const jobs = new Map(); let seq = 0;
 function run(kind, script, args, label) {
   const id = String(++seq); const job = { id, kind, label, status: "running", log: [], started: new Date().toISOString(), ended: null, code: null };
@@ -360,6 +407,43 @@ const server = createServer(async (req, res) => {
     // Draft prices from the central config (same as the website). The Console shows them as suggestions, never as an approved quote.
     if (path === "/api/pricing") return send(res, 200, { approved: PRICE.approved, version: PRICE.version,
       levels: Object.fromEntries(PLEVELS.map((l) => [l.toUpperCase(), { A1: pquote({ level: l, model: "A", years: 1 }).total, A3: pquote({ level: l, model: "A", years: 3 }).total, B_month: PRICE.markets.vn.prices[l].monthly, C: pquote({ level: l, model: "C" }).total, renewal: PRICE.markets.vn.prices[l].renewal }])) });
+    if (path === "/api/estimation") return send(res, 200, { catalog: esCatalog(), defaults: esDefaults(), levels: EST_LEVELS, price_version: pricingCfg().version });
+    if (path === "/api/estimate/calc" && req.method === "POST") return send(res, 200, estimate(cleanDraft(await body(req))));
+    if (path === "/api/estimates" && req.method === "GET") return send(res, 200, Object.values(ests()).map((e) => ({ id: e.id, title: e.title, customer_name: e.customer_name, customer_key: e.customer_key, created_at: e.created_at,
+      versions: e.versions.map((v) => ({ v: v.v, saved_at: v.saved_at, status: v.status, quoted: v.snapshot.quoted, list: v.snapshot.list.total, risk: v.risk, margin: v.margin, hours: v.hours, actual: v.actual ?? null, price_version: v.snapshot.price_version })) })).sort((a, b) => b.created_at.localeCompare(a.created_at)));
+    if (path === "/api/estimates" && req.method === "POST") {
+      const b = await body(req), draft = cleanDraft(b.draft ?? b), r = estimate(draft), all = ests();
+      let id = safeId(b.id) && all[b.id] ? b.id : `ES-${isoDay(Date.now()).replace(/-/g, "")}-${Math.random().toString(36).slice(2, 6)}`;
+      const e = all[id] ?? (all[id] = { id, created_at: new Date().toISOString(), versions: [] });
+      Object.assign(e, { title: draft.title || e.title || "", customer_name: draft.customer_name, customer_key: draft.customer_key });
+      const v = { v: e.versions.length + 1, saved_at: new Date().toISOString(), status: "draft", draft, snapshot: snapshot(r), hours: r.hours, risk: r.risk, margin: r.margin, min: r.min, recommended: r.recommended };
+      e.versions.push(v); saveEsts(all); return send(res, 200, { id, v: v.v });
+    }
+    let em = path.match(/^\/api\/estimates\/([\w.-]+)(?:\/(\d+))?(\.csv|\/print|\/confirm|\/actual|\/delete)?$/);
+    if (em) {
+      const all = ests(), e = all[em[1]]; if (!e) return send(res, 404, { error: "not found" });
+      const v = em[2] ? e.versions.find((x) => x.v === +em[2]) : e.versions.at(-1); if (!v && em[3] !== "/delete") return send(res, 404, { error: "no version" });
+      if (!em[3] && req.method === "GET") return send(res, 200, { ...e, version: v, result: estimate(v.draft) });
+      if (em[3] === ".csv") return send(res, 200, "\ufeff" + estimateCsv(e, v), "text/csv; charset=utf-8", { "content-disposition": `attachment; filename="${e.id}-v${v.v}.csv"` });
+      if (em[3] === "/print") return send(res, 200, printEstimate(e, v), "text/html; charset=utf-8");
+      if (req.method !== "POST") return send(res, 405, { error: "method" });
+      const b = await body(req);
+      if (em[3] === "/confirm") {
+        if (v.status === "confirmed") return bad(res, "đã chốt");
+        const r = estimate(v.draft);
+        const reason = String(b.reason ?? "").trim().slice(0, 500);
+        // Never auto-approve a loss: a below-floor price needs a written reason; a loss cannot be confirmed at all.
+        if (r.risk === "loss" || r.risk === "loss_if_buffer") return bad(res, "Báo giá có rủi ro lỗ: không thể chốt. Thu hẹp phạm vi hoặc tăng giá.");
+        if (r.risk === "below_floor" && reason.length < 10) return bad(res, "Biên dưới mức sàn: cần ghi lý do (ít nhất 10 ký tự) để chốt.");
+        Object.assign(v, { status: "confirmed", confirmed_at: new Date().toISOString(), reason }); saveEsts(all); return send(res, 200, { ok: true });
+      }
+      if (em[3] === "/actual") {
+        const hours = Math.min(10000, Math.max(0, +b.hours || 0)); if (!hours) return bad(res, "hours");
+        v.actual = { hours, note: String(b.note ?? "").slice(0, 500), at: new Date().toISOString(), diff: +(hours - v.hours).toFixed(2), ratio: +(hours / v.hours).toFixed(2) };
+        saveEsts(all); return send(res, 200, v.actual);
+      }
+      if (em[3] === "/delete") { if (e.versions.some((x) => x.status === "confirmed")) return bad(res, "Có phiên bản đã chốt: không xoá."); delete all[e.id]; saveEsts(all); return send(res, 200, { ok: true }); }
+    }
     if (path === "/api/references") return send(res, 200, references());
     if (path.startsWith("/files/audits/")) { // audit screenshots only
       const f = within(AUDITS, path.slice("/files/audits/".length)); if (!f || !/\.(jpg|png)$/.test(f) || !existsSync(f)) return send(res, 404, "not found", "text/plain");

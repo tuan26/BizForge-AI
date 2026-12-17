@@ -1,0 +1,2083 @@
+{
+ "_doc": "Standard Estimation Catalog (ES), INTERNAL. Hours, costs and margins never go to the website bundle: only recommended customer prices are synced into apps/website/src/content/pricing.json by tools/finance/estimate.mjs --write. effort_reuse = human hours when reusing tested components (BA/Design/Dev/QA/Deploy); effort_scratch_hours = same item built from zero (for comparison). Assumptions until real projects log actual_effort.",
+ "version": "2026-12-18",
+ "rules": {
+  "hour_cost": 180000,
+  "ai_cost_per_hour": 8700,
+  "buffer": {
+   "Simple": 0.1,
+   "Standard": 0.2,
+   "Advanced": 0.35,
+   "Custom": null
+  },
+  "target_margin": 0.35,
+  "floor_margin": 0.25,
+  "round_to": 10000,
+  "price_endings": 90000,
+  "notes": [
+   "min_price = chi phí trực tiếp × (1 + buffer): bán thấp hơn là có rủi ro lỗ.",
+   "recommended_price = giá Founder nếu biên kỳ vọng ≥ floor_margin (25%) và không lỗ khi dùng hết buffer; nếu không, mức thấp nhất (đuôi .90.000) đạt target_margin (35%) và chịu được buffer. Chức năng bán kèm gói nên không cộng chi phí bán hàng riêng.",
+   "Custom: không có giá chính xác, khách thấy 'Cần tư vấn và báo giá riêng'."
+  ]
+ },
+ "items": [
+  {
+   "id": "PG-REUSE",
+   "category": "page",
+   "name": "Trang dùng layout có sẵn",
+   "description": "Thêm một trang dùng lại layout đã có trong website (cùng cấu trúc, khác nội dung).",
+   "complexity": "Simple",
+   "unit": "trang",
+   "standard_scope": "Nội dung khách cung cấp đủ; tối đa 1 lần chỉnh.",
+   "included": [
+    "Dựng trang",
+    "Responsive",
+    "Metadata SEO"
+   ],
+   "excluded": [
+    "Viết nội dung",
+    "Ảnh mới"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "layout của mẫu",
+     "src/components/kit"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.1,
+    "design": 0,
+    "dev": 0.25,
+    "qa": 0.1,
+    "deploy": 0.05
+   },
+   "effort_scratch_hours": 1.5,
+   "ai_hours": 0.3,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 150000,
+   "min_price": 190000,
+   "recommended_price": 150000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "PG-CONTENT",
+   "category": "page",
+   "name": "Trang nội dung",
+   "description": "Trang chữ/ảnh theo khối có sẵn (giới thiệu, chính sách, bài dịch vụ).",
+   "complexity": "Simple",
+   "unit": "trang",
+   "standard_scope": "≤1.200 chữ, ≤6 ảnh, khách gửi đủ nội dung.",
+   "included": [
+    "Sắp xếp khối",
+    "Responsive",
+    "Metadata SEO"
+   ],
+   "excluded": [
+    "Viết nội dung",
+    "Chụp ảnh"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "src/components/kit (SectionHeading, Faq, PriceList)"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.2,
+    "design": 0.2,
+    "dev": 0.4,
+    "qa": 0.2,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 2,
+   "ai_hours": 0.4,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 290000,
+   "min_price": 290000,
+   "recommended_price": 290000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "PG-DYNAMIC",
+   "category": "page",
+   "name": "Trang sinh từ dữ liệu",
+   "description": "Trang chi tiết sinh tự động từ một layout + dữ liệu (sản phẩm, bài viết, căn hộ). Không tính như layout mới.",
+   "complexity": "Simple",
+   "unit": "trang",
+   "standard_scope": "Đã có layout chi tiết + dữ liệu.",
+   "included": [
+    "Sinh trang",
+    "Metadata theo dữ liệu"
+   ],
+   "excluded": [
+    "Nhập dữ liệu (tính riêng)"
+   ],
+   "dependencies": [
+    "LY-UNIQUE hoặc layout có sẵn"
+   ],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "generateStaticParams (Next.js)"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0,
+    "design": 0,
+    "dev": 0,
+    "qa": 0,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 0,
+   "ai_hours": 0,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 0,
+   "min_price": 0,
+   "recommended_price": 0,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "LY-KIT",
+   "category": "layout",
+   "name": "Layout ghép từ component có sẵn",
+   "description": "Bố cục mới ghép từ khối đã kiểm thử của component library, đổi màu/chữ theo thương hiệu. Không vẽ khối mới.",
+   "complexity": "Simple",
+   "unit": "layout",
+   "standard_scope": "≤8 khối có sẵn, desktop + mobile.",
+   "included": [
+    "Thiết kế",
+    "Dựng",
+    "Responsive",
+    "Kiểm thử a11y"
+   ],
+   "excluded": [
+    "Chuyển động sáng tạo",
+    "3D"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "src/components/kit"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.2,
+    "design": 0.4,
+    "dev": 0.7,
+    "qa": 0.3,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 6,
+   "ai_hours": 0.6,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 590000,
+   "min_price": 390000,
+   "recommended_price": 590000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "LY-UNIQUE",
+   "category": "layout",
+   "name": "Layout thiết kế riêng",
+   "description": "Một bố cục mới theo thương hiệu, dựng từ component library.",
+   "complexity": "Standard",
+   "unit": "layout",
+   "standard_scope": "Desktop + mobile, ≤8 khối, dùng component có sẵn.",
+   "included": [
+    "Thiết kế",
+    "Dựng",
+    "Responsive",
+    "Kiểm thử a11y"
+   ],
+   "excluded": [
+    "Chuyển động sáng tạo",
+    "3D"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "src/components/kit",
+     "tham khảo Reference Library"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.3,
+    "design": 1,
+    "dev": 1,
+    "qa": 0.3,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 6,
+   "ai_hours": 1,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 590000,
+   "min_price": 690000,
+   "recommended_price": 890000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "LY-LANDING",
+   "category": "layout",
+   "name": "Landing page nâng cao",
+   "description": "Trang chiến dịch một mục tiêu, nhiều khối, có đo chuyển đổi cơ bản.",
+   "complexity": "Advanced",
+   "unit": "trang",
+   "standard_scope": "≤10 khối, phần lớn từ component có sẵn, 1 CTA chính, 1 form có sẵn.",
+   "included": [
+    "Thiết kế",
+    "Dựng",
+    "Sự kiện đo chuyển đổi cơ bản"
+   ],
+   "excluded": [
+    "Chạy quảng cáo",
+    "Viết nội dung"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "src/components/kit"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.4,
+    "design": 0.8,
+    "dev": 1.6,
+    "qa": 0.6,
+    "deploy": 0.1
+   },
+   "effort_scratch_hours": 10,
+   "ai_hours": 1.5,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.35,
+   "target_margin": 0.35,
+   "founder_price": 990000,
+   "min_price": 990000,
+   "recommended_price": 990000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "LY-MOTION",
+   "category": "layout",
+   "name": "Creative Motion Layout",
+   "description": "Một layout có chuyển động kể chuyện theo cuộn (parallax, đổi màu theo vị trí...).",
+   "complexity": "Advanced",
+   "unit": "layout",
+   "standard_scope": "1 cảnh chuyển động chính, có bản tĩnh khi giảm chuyển động.",
+   "included": [
+    "Thiết kế chuyển động",
+    "Dựng",
+    "prefers-reduced-motion",
+    "Kiểm thử hiệu năng mobile"
+   ],
+   "excluded": [
+    "Video",
+    "Hoạt hoạ vẽ tay"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "Mía Mía, Nhà Mây (motion/react)"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.5,
+    "design": 2,
+    "dev": 3.5,
+    "qa": 1,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 16,
+   "ai_hours": 2,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.35,
+   "target_margin": 0.35,
+   "founder_price": 1490000,
+   "min_price": 1890000,
+   "recommended_price": 2290000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "LY-3D",
+   "category": "layout",
+   "name": "Interactive 3D Layout",
+   "description": "Một khu vực 3D tương tác (xoay, đổi màu/vật liệu) dùng mô hình khách cung cấp hoặc có giấy phép.",
+   "complexity": "Advanced",
+   "unit": "layout",
+   "standard_scope": "1 mô hình glTF ≤5 MB, ≤3 biến thể, ảnh tĩnh dự phòng.",
+   "included": [
+    "Dựng cảnh 3D",
+    "Tối ưu mô hình cơ bản",
+    "Ảnh dự phòng",
+    "Kiểm thử thiết bị"
+   ],
+   "excluded": [
+    "Dựng mô hình 3D mới",
+    "AR/VR",
+    "Vật lý"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "Ghế Lá, Hekura (R3F/three)"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.5,
+    "design": 1.5,
+    "dev": 6,
+    "qa": 1.5,
+    "deploy": 0.2
+   },
+   "effort_scratch_hours": 24,
+   "ai_hours": 3,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.35,
+   "target_margin": 0.35,
+   "founder_price": 2490000,
+   "min_price": 2590000,
+   "recommended_price": 3090000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "DATA-ENTRY",
+   "category": "data",
+   "name": "Nhập dữ liệu sản phẩm có cấu trúc",
+   "description": "Nhập tay từng sản phẩm từ tài liệu khách gửi (tên, giá, mô tả ngắn, 1 ảnh).",
+   "complexity": "Simple",
+   "unit": "sản phẩm",
+   "standard_scope": "Khách gửi bảng tính hoặc tài liệu rõ ràng.",
+   "included": [
+    "Nhập",
+    "Kiểm tra chính tả cơ bản"
+   ],
+   "excluded": [
+    "Viết mô tả",
+    "Chỉnh ảnh"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "—"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0,
+    "design": 0,
+    "dev": 0.07,
+    "qa": 0.02,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 0.1,
+   "ai_hours": 0.01,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 10000,
+   "min_price": 20000,
+   "recommended_price": 30000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "DATA-IMPORT",
+   "category": "data",
+   "name": "Bulk import dữ liệu",
+   "description": "Nhập hàng loạt từ CSV/Excel theo mẫu BizForge (tối đa 500 dòng).",
+   "complexity": "Simple",
+   "unit": "lần",
+   "standard_scope": "File đúng mẫu cột; ảnh theo link hoặc thư mục.",
+   "included": [
+    "Chuẩn hoá cột",
+    "Nhập",
+    "Kiểm tra lỗi"
+   ],
+   "excluded": [
+    "Làm sạch dữ liệu bẩn",
+    "Chỉnh ảnh"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "tools/scan/lib/csv.mjs"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.2,
+    "design": 0,
+    "dev": 1.2,
+    "qa": 0.4,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 4,
+   "ai_hours": 0.3,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": null,
+   "min_price": 390000,
+   "recommended_price": 590000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FM-CONTACT",
+   "category": "form",
+   "name": "Form liên hệ trong gói",
+   "description": "Form tên, liên lạc, lời nhắn; gửi về Sheet/CRM.",
+   "complexity": "Simple",
+   "unit": "form",
+   "standard_scope": "Như form BizForge đang dùng.",
+   "included": [
+    "Kiểm tra dữ liệu",
+    "Chống spam cơ bản (honeypot)"
+   ],
+   "excluded": [],
+   "dependencies": [],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "ContactV5 + tools/crm-webhook (8 test)"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0,
+    "design": 0,
+    "dev": 0,
+    "qa": 0,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 2,
+   "ai_hours": 0,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 0,
+   "min_price": 0,
+   "recommended_price": 0,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FM-EMAIL",
+   "category": "form",
+   "name": "Form gửi email bổ sung",
+   "description": "Thêm một form gửi email thông báo.",
+   "complexity": "Simple",
+   "unit": "form",
+   "standard_scope": "≤8 trường, 1 người nhận.",
+   "included": [
+    "Kiểm tra dữ liệu",
+    "Honeypot"
+   ],
+   "excluded": [
+    "Email marketing"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "Apps Script MailApp"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.05,
+    "design": 0,
+    "dev": 0.3,
+    "qa": 0.15,
+    "deploy": 0.05
+   },
+   "effort_scratch_hours": 1.5,
+   "ai_hours": 0.2,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 190000,
+   "min_price": 190000,
+   "recommended_price": 190000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FM-SHEET",
+   "category": "form",
+   "name": "Form lưu Google Sheet",
+   "description": "Form ghi vào Google Sheet của khách, có thể kèm email.",
+   "complexity": "Simple",
+   "unit": "form",
+   "standard_scope": "≤12 trường, 1 Sheet.",
+   "included": [
+    "Apps Script",
+    "Token",
+    "Chống trùng",
+    "Chống công thức"
+   ],
+   "excluded": [
+    "Báo cáo"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "tools/crm-webhook/Code.gs (8 test)"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.1,
+    "design": 0,
+    "dev": 0.4,
+    "qa": 0.3,
+    "deploy": 0.2
+   },
+   "effort_scratch_hours": 3,
+   "ai_hours": 0.3,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 290000,
+   "min_price": 290000,
+   "recommended_price": 290000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FM-MULTISTEP",
+   "category": "form",
+   "name": "Form nhiều bước",
+   "description": "Form chia ≤3 bước, có thanh tiến độ, kiểm tra từng bước.",
+   "complexity": "Standard",
+   "unit": "form",
+   "standard_scope": "≤3 bước, ≤15 trường.",
+   "included": [
+    "Stepper",
+    "Kiểm tra từng bước",
+    "Lưu Sheet"
+   ],
+   "excluded": [
+    "Logic điều kiện"
+   ],
+   "dependencies": [
+    "FM-SHEET"
+   ],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "kit Stepper"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.2,
+    "design": 0.2,
+    "dev": 0.9,
+    "qa": 0.4,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 4,
+   "ai_hours": 0.6,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 490000,
+   "min_price": 490000,
+   "recommended_price": 490000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FM-CONDITIONAL",
+   "category": "form",
+   "name": "Form có logic điều kiện",
+   "description": "Câu hỏi hiện/ẩn theo câu trả lời trước.",
+   "complexity": "Standard",
+   "unit": "form",
+   "standard_scope": "≤3 điều kiện, ≤12 trường (nhiều hơn: tính theo ES).",
+   "included": [
+    "Logic hiện/ẩn",
+    "Kiểm tra dữ liệu",
+    "Lưu Sheet"
+   ],
+   "excluded": [
+    "Chấm điểm phức tạp"
+   ],
+   "dependencies": [
+    "FM-SHEET"
+   ],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "Consult (Tư vấn mẫu) V6"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.3,
+    "design": 0.1,
+    "dev": 1,
+    "qa": 0.6,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 6,
+   "ai_hours": 0.8,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 690000,
+   "min_price": 490000,
+   "recommended_price": 690000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FM-UPLOAD",
+   "category": "form",
+   "name": "Form upload file",
+   "description": "Khách gửi file kèm form; lưu vào Google Drive của khách qua Apps Script.",
+   "complexity": "Advanced",
+   "unit": "form",
+   "standard_scope": "≤10 MB/file, pdf/jpg/png, ≤3 file.",
+   "included": [
+    "Kiểm tra loại/kích thước",
+    "Lưu Drive",
+    "Thông báo"
+   ],
+   "excluded": [
+    "Lưu trữ lâu dài trên hạ tầng BizForge",
+    "Quét virus"
+   ],
+   "dependencies": [
+    "FM-SHEET"
+   ],
+   "reuse": {
+    "status": "new",
+    "components": [
+     "—"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.3,
+    "design": 0,
+    "dev": 2,
+    "qa": 1,
+    "deploy": 0.2
+   },
+   "effort_scratch_hours": 6,
+   "ai_hours": 0.8,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.35,
+   "target_margin": 0.35,
+   "founder_price": 790000,
+   "min_price": 990000,
+   "recommended_price": 1190000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FM-QUOTE",
+   "category": "form",
+   "name": "Form tính giá tự động",
+   "description": "Máy tính giá theo công thức khách cung cấp.",
+   "complexity": "Standard",
+   "unit": "form",
+   "standard_scope": "≤5 biến, công thức khách duyệt bằng bảng.",
+   "included": [
+    "Tính tức thì",
+    "Gửi kết quả qua form"
+   ],
+   "excluded": [
+    "Báo giá ràng buộc pháp lý",
+    "Kết nối kho"
+   ],
+   "dependencies": [
+    "FM-SHEET"
+   ],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "các concept có tính giá (Gara Bền, Lông Mượt, Nhà Gọn, Mực Tươi)"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.6,
+    "design": 0.3,
+    "dev": 1.8,
+    "qa": 0.8,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 8,
+   "ai_hours": 1,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 990000,
+   "min_price": 890000,
+   "recommended_price": 990000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FM-BOOKING-REQ",
+   "category": "form",
+   "name": "Form gửi yêu cầu đặt lịch",
+   "description": "Khách chọn ngày/giờ mong muốn, chủ doanh nghiệp xác nhận thủ công.",
+   "complexity": "Simple",
+   "unit": "form",
+   "standard_scope": "Không kiểm tra giờ trống.",
+   "included": [
+    "DayPicker",
+    "Lưu Sheet",
+    "Email báo"
+   ],
+   "excluded": [
+    "Kiểm tra trùng lịch",
+    "Nhắc lịch tự động"
+   ],
+   "dependencies": [
+    "FM-SHEET"
+   ],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "kit DayPicker",
+     "Lặng/Mạ Dental (UI)"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.1,
+    "design": 0,
+    "dev": 0.8,
+    "qa": 0.4,
+    "deploy": 0.1
+   },
+   "effort_scratch_hours": 4,
+   "ai_hours": 0.4,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 490000,
+   "min_price": 390000,
+   "recommended_price": 490000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "BK-SLOTS",
+   "category": "booking",
+   "name": "Booking kiểm tra giờ trống",
+   "description": "Hiện khung giờ còn trống, giữ chỗ, email xác nhận; chủ xem/sửa lịch trên Google Sheet.",
+   "complexity": "Advanced",
+   "unit": "hệ thống",
+   "standard_scope": "1 chi nhánh, ≤5 dịch vụ, ≤3 nhân viên.",
+   "included": [
+    "Khung giờ",
+    "Chống đặt trùng (Apps Script lock)",
+    "Email xác nhận",
+    "Sheet quản lý"
+   ],
+   "excluded": [
+    "Thanh toán cọc",
+    "SMS",
+    "Đồng bộ Google Calendar"
+   ],
+   "dependencies": [
+    "FM-BOOKING-REQ"
+   ],
+   "reuse": {
+    "status": "new",
+    "components": [
+     "kit DayPicker; logic giữ chỗ cần viết mới"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 1,
+    "design": 0.3,
+    "dev": 5.5,
+    "qa": 2,
+    "deploy": 0.7
+   },
+   "effort_scratch_hours": 16,
+   "ai_hours": 2.5,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 490000,
+   "buffer": 0.35,
+   "target_margin": 0.35,
+   "founder_price": 1990000,
+   "min_price": 2590000,
+   "recommended_price": 2990000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "BK-EXTERNAL",
+   "category": "booking",
+   "name": "Booking tích hợp hệ thống bên ngoài",
+   "description": "Đồng bộ với phần mềm đặt lịch/POS khách đang dùng.",
+   "complexity": "Custom",
+   "unit": "hệ thống",
+   "standard_scope": "Phụ thuộc API của bên thứ ba.",
+   "included": [],
+   "excluded": [],
+   "dependencies": [
+    "API của hệ thống khách"
+   ],
+   "reuse": {
+    "status": "unknown",
+    "components": [
+     "—"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0,
+    "design": 0,
+    "dev": 0,
+    "qa": 0,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 0,
+   "ai_hours": 0,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": null,
+   "target_margin": null,
+   "founder_price": 2990000,
+   "min_price": null,
+   "recommended_price": null,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "API-GET-PUBLIC",
+   "category": "api",
+   "name": "Đọc API công khai",
+   "description": "Lấy dữ liệu từ API công khai (tỷ giá, thời tiết...), có cache.",
+   "complexity": "Simple",
+   "unit": "endpoint",
+   "standard_scope": "1 endpoint, không xác thực, cache ≥5 phút.",
+   "included": [
+    "Gọi API",
+    "Cache",
+    "Xử lý lỗi"
+   ],
+   "excluded": [
+    "Phí API của bên thứ ba"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "Route handler / Worker"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.2,
+    "design": 0,
+    "dev": 0.8,
+    "qa": 0.3,
+    "deploy": 0.1
+   },
+   "effort_scratch_hours": 2.5,
+   "ai_hours": 0.4,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 290000,
+   "min_price": 390000,
+   "recommended_price": 490000,
+   "customer_facing": false,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "API-GET-AUTH",
+   "category": "api",
+   "name": "Đọc API có xác thực",
+   "description": "Lấy dữ liệu từ API cần khoá/Token, giữ khoá ở phía máy chủ.",
+   "complexity": "Standard",
+   "unit": "endpoint",
+   "standard_scope": "1 endpoint, khoá do khách cấp.",
+   "included": [
+    "Lưu khoá an toàn",
+    "Cache",
+    "Xử lý lỗi"
+   ],
+   "excluded": [
+    "Phí API"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "Route handler / Worker secret"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.3,
+    "design": 0,
+    "dev": 1.6,
+    "qa": 0.6,
+    "deploy": 0.3
+   },
+   "effort_scratch_hours": 4,
+   "ai_hours": 0.6,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 590000,
+   "min_price": 690000,
+   "recommended_price": 890000,
+   "customer_facing": false,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "API-POST",
+   "category": "api",
+   "name": "Ghi dữ liệu (POST/PUT)",
+   "description": "Gửi/cập nhật dữ liệu sang hệ thống khác.",
+   "complexity": "Standard",
+   "unit": "endpoint",
+   "standard_scope": "1 endpoint, kiểm tra dữ liệu, thử lại khi lỗi.",
+   "included": [
+    "Validation",
+    "Retry",
+    "Log lỗi"
+   ],
+   "excluded": [
+    "Phát triển API mới"
+   ],
+   "dependencies": [
+    "API-GET-AUTH (khoá)"
+   ],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "Server action / Worker"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.4,
+    "design": 0,
+    "dev": 2.2,
+    "qa": 1,
+    "deploy": 0.3
+   },
+   "effort_scratch_hours": 6,
+   "ai_hours": 0.8,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 990000,
+   "min_price": 990000,
+   "recommended_price": 1290000,
+   "customer_facing": false,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "API-WEBHOOK",
+   "category": "api",
+   "name": "Nhận webhook",
+   "description": "Nhận sự kiện từ hệ thống khác, kiểm tra chữ ký.",
+   "complexity": "Standard",
+   "unit": "webhook",
+   "standard_scope": "1 loại sự kiện, kiểm tra chữ ký/token.",
+   "included": [
+    "Xác thực",
+    "Chống lặp",
+    "Ghi Sheet/log"
+   ],
+   "excluded": [],
+   "dependencies": [],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "tools/crm-webhook (token, chống trùng)"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.2,
+    "design": 0,
+    "dev": 1.1,
+    "qa": 0.5,
+    "deploy": 0.2
+   },
+   "effort_scratch_hours": 4,
+   "ai_hours": 0.5,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 490000,
+   "min_price": 490000,
+   "recommended_price": 690000,
+   "customer_facing": false,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "API-SYNC",
+   "category": "api",
+   "name": "Đồng bộ hai chiều",
+   "description": "Giữ dữ liệu khớp giữa website và hệ thống khác.",
+   "complexity": "Custom",
+   "unit": "luồng",
+   "standard_scope": "Cần biết rõ hai hệ thống và xung đột dữ liệu.",
+   "included": [],
+   "excluded": [],
+   "dependencies": [],
+   "reuse": {
+    "status": "unknown",
+    "components": [
+     "—"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 1.5,
+    "design": 0,
+    "dev": 8,
+    "qa": 3,
+    "deploy": 0.5
+   },
+   "effort_scratch_hours": 24,
+   "ai_hours": 3,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": null,
+   "target_margin": null,
+   "founder_price": 1990000,
+   "min_price": null,
+   "recommended_price": null,
+   "customer_facing": false,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "API-OAUTH",
+   "category": "api",
+   "name": "OAuth/SSO",
+   "description": "Đăng nhập bằng Google/Zalo/Microsoft.",
+   "complexity": "Advanced",
+   "unit": "nhà cung cấp",
+   "standard_scope": "1 nhà cung cấp, phiên đăng nhập an toàn.",
+   "included": [
+    "Luồng OAuth",
+    "Phiên",
+    "Đăng xuất"
+   ],
+   "excluded": [
+    "Quản lý tài khoản đầy đủ"
+   ],
+   "dependencies": [
+    "FP-MEMBER"
+   ],
+   "reuse": {
+    "status": "new",
+    "components": [
+     "—"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.5,
+    "design": 0.2,
+    "dev": 6,
+    "qa": 2,
+    "deploy": 0.5
+   },
+   "effort_scratch_hours": 16,
+   "ai_hours": 2,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.35,
+   "target_margin": 0.35,
+   "founder_price": 2490000,
+   "min_price": 2490000,
+   "recommended_price": 2490000,
+   "customer_facing": false,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "API-PAYMENT",
+   "category": "api",
+   "name": "Cổng thanh toán",
+   "description": "VNPay/MoMo/Stripe: tạo giao dịch, xác nhận IPN, đối soát cơ bản.",
+   "complexity": "Advanced",
+   "unit": "cổng",
+   "standard_scope": "1 cổng, khách tự đăng ký tài khoản merchant.",
+   "included": [
+    "Tạo giao dịch",
+    "Xác thực IPN",
+    "Trạng thái đơn",
+    "Môi trường thử"
+   ],
+   "excluded": [
+    "Phí giao dịch",
+    "Hoàn tiền tự động",
+    "Hoá đơn điện tử"
+   ],
+   "dependencies": [
+    "FP-ECOM-LITE"
+   ],
+   "reuse": {
+    "status": "new",
+    "components": [
+     "—"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 1,
+    "design": 0.3,
+    "dev": 8,
+    "qa": 3.5,
+    "deploy": 0.7
+   },
+   "effort_scratch_hours": 24,
+   "ai_hours": 3,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 690000,
+   "buffer": 0.35,
+   "target_margin": 0.35,
+   "founder_price": 2990000,
+   "min_price": 3590000,
+   "recommended_price": 4290000,
+   "customer_facing": false,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "API-COMPLEX",
+   "category": "api",
+   "name": "API nghiệp vụ phức tạp",
+   "description": "Quy trình nhiều bước, nhiều hệ thống.",
+   "complexity": "Custom",
+   "unit": "dự án",
+   "standard_scope": "ES riêng.",
+   "included": [],
+   "excluded": [],
+   "dependencies": [],
+   "reuse": {
+    "status": "unknown",
+    "components": [
+     "—"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0,
+    "design": 0,
+    "dev": 0,
+    "qa": 0,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 0,
+   "ai_hours": 0,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": null,
+   "target_margin": null,
+   "founder_price": null,
+   "min_price": null,
+   "recommended_price": null,
+   "customer_facing": false,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "API-BACKEND",
+   "category": "api",
+   "name": "Phát triển Backend API",
+   "description": "API mới, cơ sở dữ liệu riêng.",
+   "complexity": "Custom",
+   "unit": "dự án",
+   "standard_scope": "ES riêng.",
+   "included": [],
+   "excluded": [],
+   "dependencies": [],
+   "reuse": {
+    "status": "unknown",
+    "components": [
+     "—"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0,
+    "design": 0,
+    "dev": 0,
+    "qa": 0,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 0,
+   "ai_hours": 0,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": null,
+   "target_margin": null,
+   "founder_price": null,
+   "min_price": null,
+   "recommended_price": null,
+   "customer_facing": false,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-CONTACT-PLUS",
+   "category": "feature",
+   "name": "Contact Plus",
+   "description": "Form lưu Google Sheet + email báo + nút Gọi/Zalo/Chỉ đường + dữ liệu doanh nghiệp (schema.org).",
+   "complexity": "Simple",
+   "unit": "gói",
+   "standard_scope": "1 form, 1 Sheet, 1 người nhận.",
+   "included": [
+    "FM-SHEET",
+    "FM-EMAIL",
+    "ContactBar",
+    "LocalBusiness JSON-LD"
+   ],
+   "excluded": [
+    "Chatbot",
+    "CRM"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "ContactBar, LocalBusinessJsonLd, Code.gs"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.1,
+    "design": 0,
+    "dev": 0.8,
+    "qa": 0.4,
+    "deploy": 0.2
+   },
+   "effort_scratch_hours": 5,
+   "ai_hours": 0.4,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 490000,
+   "min_price": 390000,
+   "recommended_price": 490000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-BLOG",
+   "category": "feature",
+   "name": "Blog",
+   "description": "Danh sách + chi tiết bài viết, chuyên mục, 3 bài đầu từ nội dung khách gửi.",
+   "complexity": "Standard",
+   "unit": "gói",
+   "standard_scope": "Dùng layout trang nội dung có sẵn cho bài viết; ≤3 chuyên mục; 3 bài đầu.",
+   "included": [
+    "Danh sách bài (kit)",
+    "Chi tiết bài dùng layout có sẵn",
+    "3 bài đầu",
+    "RSS",
+    "Metadata"
+   ],
+   "excluded": [
+    "Viết bài",
+    "Bình luận"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "PG-DYNAMIC; kit"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.2,
+    "design": 0.2,
+    "dev": 1.4,
+    "qa": 0.5,
+    "deploy": 0.2
+   },
+   "effort_scratch_hours": 10,
+   "ai_hours": 1,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 990000,
+   "min_price": 690000,
+   "recommended_price": 990000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-CMS",
+   "category": "feature",
+   "name": "CMS cơ bản",
+   "description": "Khách tự sửa giá, giờ mở cửa, thực đơn/dịch vụ, ảnh qua Google Sheet; website cập nhật tự động.",
+   "complexity": "Standard",
+   "unit": "gói",
+   "standard_scope": "≤3 loại nội dung (ví dụ dịch vụ, giá, giờ), ≤200 dòng.",
+   "included": [
+    "Sheet mẫu",
+    "Đồng bộ khi build",
+    "Hướng dẫn 1 trang"
+   ],
+   "excluded": [
+    "Soạn thảo bài dài (Blog)",
+    "Phân quyền nhiều người"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "Sheet + Apps Script; build hook Cloudflare (miễn phí)"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.5,
+    "design": 0,
+    "dev": 2.4,
+    "qa": 0.8,
+    "deploy": 0.5
+   },
+   "effort_scratch_hours": 12,
+   "ai_hours": 1,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 1490000,
+   "min_price": 990000,
+   "recommended_price": 1490000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-LANG",
+   "category": "feature",
+   "name": "Thêm một ngôn ngữ",
+   "description": "Thêm bản ngôn ngữ thứ hai cho website (≤7 trang), có hreflang.",
+   "complexity": "Standard",
+   "unit": "ngôn ngữ",
+   "standard_scope": "Bản dịch nháp bằng AI; khách hoặc người bản ngữ duyệt; ≤7 trang.",
+   "included": [
+    "Từ điển",
+    "Đổi ngôn ngữ giữ trang",
+    "hreflang",
+    "Font đúng ngôn ngữ"
+   ],
+   "excluded": [
+    "Dịch thuật có công chứng",
+    "Người bản ngữ duyệt (nếu BizForge thuê)"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "src/i18n/v6 (VI/EN/JA)"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.2,
+    "design": 0.2,
+    "dev": 1.2,
+    "qa": 1,
+    "deploy": 0.2
+   },
+   "effort_scratch_hours": 8,
+   "ai_hours": 1.5,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 790000,
+   "min_price": 690000,
+   "recommended_price": 790000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-BOOKING-LITE",
+   "category": "feature",
+   "name": "Booking Lite",
+   "description": "Khách gửi yêu cầu đặt lịch, chủ xác nhận thủ công.",
+   "complexity": "Simple",
+   "unit": "gói",
+   "standard_scope": "= Form gửi yêu cầu đặt lịch.",
+   "included": [
+    "FM-BOOKING-REQ"
+   ],
+   "excluded": [
+    "Kiểm tra giờ trống"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "kit DayPicker"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.1,
+    "design": 0,
+    "dev": 0.8,
+    "qa": 0.4,
+    "deploy": 0.1
+   },
+   "effort_scratch_hours": 4,
+   "ai_hours": 0.4,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 490000,
+   "min_price": 390000,
+   "recommended_price": 490000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-BOOKING-PRO",
+   "category": "feature",
+   "name": "Booking Pro",
+   "description": "Đặt lịch theo giờ trống, chống trùng, email xác nhận, quản lý trên Sheet.",
+   "complexity": "Advanced",
+   "unit": "gói",
+   "standard_scope": "= Booking kiểm tra giờ trống.",
+   "included": [
+    "BK-SLOTS"
+   ],
+   "excluded": [
+    "Thanh toán cọc",
+    "SMS",
+    "Đồng bộ phần mềm khác"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "new",
+    "components": [
+     "kit DayPicker"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 1,
+    "design": 0.3,
+    "dev": 5.5,
+    "qa": 2,
+    "deploy": 0.7
+   },
+   "effort_scratch_hours": 16,
+   "ai_hours": 2.5,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 490000,
+   "buffer": 0.35,
+   "target_margin": 0.35,
+   "founder_price": 2490000,
+   "min_price": 2590000,
+   "recommended_price": 2990000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-CATALOG",
+   "category": "feature",
+   "name": "Product Catalog",
+   "description": "Danh sách sản phẩm có lọc + trang chi tiết sinh từ dữ liệu, ≤50 sản phẩm nhập sẵn.",
+   "complexity": "Standard",
+   "unit": "gói",
+   "standard_scope": "≤50 sản phẩm (thêm: nhập dữ liệu/Bulk import), ≤3 bộ lọc.",
+   "included": [
+    "Layout danh sách + chi tiết",
+    "Lọc",
+    "Import ≤50"
+   ],
+   "excluded": [
+    "Giỏ hàng",
+    "Thanh toán",
+    "Kho"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "bộ lọc Showroom V6; PG-DYNAMIC"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.4,
+    "design": 0.4,
+    "dev": 2.6,
+    "qa": 0.8,
+    "deploy": 0.3
+   },
+   "effort_scratch_hours": 12,
+   "ai_hours": 1.2,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 1490000,
+   "min_price": 1090000,
+   "recommended_price": 1490000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-ECOM-LITE",
+   "category": "feature",
+   "name": "E-commerce Lite",
+   "description": "Catalog + giỏ hàng + gửi đơn về Sheet/email/Zalo. Thanh toán chuyển khoản thủ công.",
+   "complexity": "Standard",
+   "unit": "gói",
+   "standard_scope": "Gồm Product Catalog. Không cổng thanh toán, không quản lý kho.",
+   "included": [
+    "FP-CATALOG",
+    "Giỏ hàng",
+    "Đơn về Sheet + email",
+    "Mã QR chuyển khoản tĩnh"
+   ],
+   "excluded": [
+    "Cổng thanh toán",
+    "Kho",
+    "Vận chuyển tự động",
+    "Tài khoản khách"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "giỏ hàng Mía Mía/Vải Thô/Sương (UI demo)",
+     "Code.gs"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.8,
+    "design": 0.6,
+    "dev": 5,
+    "qa": 1.8,
+    "deploy": 0.5
+   },
+   "effort_scratch_hours": 24,
+   "ai_hours": 2,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 2490000,
+   "min_price": 2090000,
+   "recommended_price": 2490000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-ECOM-PRO",
+   "category": "feature",
+   "name": "E-commerce Pro",
+   "description": "Catalog + giỏ + cổng thanh toán + quản lý đơn/tồn kho cơ bản.",
+   "complexity": "Custom",
+   "unit": "gói",
+   "standard_scope": "Cần ES: số sản phẩm, biến thể, vận chuyển, đối soát.",
+   "included": [
+    "FP-ECOM-LITE",
+    "API-PAYMENT",
+    "Quản lý đơn"
+   ],
+   "excluded": [
+    "Kế toán",
+    "Đa kho",
+    "Sàn TMĐT"
+   ],
+   "dependencies": [
+    "API-PAYMENT"
+   ],
+   "reuse": {
+    "status": "unknown",
+    "components": [
+     "—"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 3,
+    "design": 1,
+    "dev": 24,
+    "qa": 8,
+    "deploy": 2
+   },
+   "effort_scratch_hours": 80,
+   "ai_hours": 8,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 1490000,
+   "buffer": null,
+   "target_margin": null,
+   "founder_price": 5990000,
+   "min_price": null,
+   "recommended_price": null,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-MEMBER",
+   "category": "feature",
+   "name": "Member System",
+   "description": "Tài khoản khách: đăng ký, đăng nhập, hồ sơ, lịch sử.",
+   "complexity": "Custom",
+   "unit": "gói",
+   "standard_scope": "Cần ES: dữ liệu cá nhân, phân quyền, bảo mật.",
+   "included": [
+    "API-OAUTH hoặc email"
+   ],
+   "excluded": [
+    "Thanh toán định kỳ"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "new",
+    "components": [
+     "—"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 1.5,
+    "design": 0.5,
+    "dev": 12,
+    "qa": 4,
+    "deploy": 1
+   },
+   "effort_scratch_hours": 36,
+   "ai_hours": 4,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 690000,
+   "buffer": null,
+   "target_margin": null,
+   "founder_price": 2490000,
+   "min_price": null,
+   "recommended_price": null,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-CHATBOT",
+   "category": "feature",
+   "name": "AI Chatbot",
+   "description": "Trợ lý trả lời theo câu hỏi thường gặp và nội dung website của khách.",
+   "complexity": "Advanced",
+   "unit": "gói",
+   "standard_scope": "≤50 câu hỏi nguồn; trả lời trong phạm vi nội dung; chuyển người thật khi không chắc.",
+   "included": [
+    "Bộ câu hỏi nguồn",
+    "Giới hạn phạm vi",
+    "Nút chuyển Zalo/email"
+   ],
+   "excluded": [
+    "Phí API AI hằng tháng (khách trả theo sử dụng)",
+    "Đặt lịch qua chat"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "new",
+    "components": [
+     "—"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 1,
+    "design": 0.3,
+    "dev": 3.5,
+    "qa": 2,
+    "deploy": 0.5
+   },
+   "effort_scratch_hours": 12,
+   "ai_hours": 1.5,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.35,
+   "target_margin": 0.35,
+   "founder_price": 1490000,
+   "min_price": 1990000,
+   "recommended_price": 2290000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-MOTION-PLUS",
+   "category": "feature",
+   "name": "Motion Plus",
+   "description": "Thêm chuyển động kể chuyện cho 1 khu vực của website Starter/L1.",
+   "complexity": "Standard",
+   "unit": "khu vực",
+   "standard_scope": "1 khu vực, dùng mẫu chuyển động có sẵn, có bản tĩnh.",
+   "included": [
+    "Chuyển động theo cuộn",
+    "prefers-reduced-motion"
+   ],
+   "excluded": [
+    "Cả trang (→ L2)"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "Mía Mía, Nhà Mây"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.2,
+    "design": 0.8,
+    "dev": 1.6,
+    "qa": 0.5,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 8,
+   "ai_hours": 0.8,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 990000,
+   "min_price": 790000,
+   "recommended_price": 990000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-3D-VIEWER",
+   "category": "feature",
+   "name": "3D Viewer Plus",
+   "description": "Xem 1 sản phẩm 3D (xoay, phóng to), mô hình do khách cung cấp hoặc có giấy phép.",
+   "complexity": "Advanced",
+   "unit": "sản phẩm",
+   "standard_scope": "1 mô hình glTF ≤5 MB, không đổi vật liệu (cần đổi → L3).",
+   "included": [
+    "Viewer",
+    "Ảnh dự phòng",
+    "Tải chậm (lazy)"
+   ],
+   "excluded": [
+    "Dựng mô hình",
+    "Cấu hình sản phẩm"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "Ghế Lá (R3F)"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0.3,
+    "design": 0.5,
+    "dev": 3.5,
+    "qa": 1.2,
+    "deploy": 0.2
+   },
+   "effort_scratch_hours": 14,
+   "ai_hours": 1.5,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.35,
+   "target_margin": 0.35,
+   "founder_price": 1990000,
+   "min_price": 1590000,
+   "recommended_price": 1990000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "FP-SEO-PLUS",
+   "category": "feature",
+   "name": "SEO Plus",
+   "description": "Schema từng trang, sitemap, Search Console, hướng dẫn Google Business Profile, tối ưu 5 trang chính.",
+   "complexity": "Standard",
+   "unit": "gói",
+   "standard_scope": "5 trang; không cam kết thứ hạng.",
+   "included": [
+    "Schema",
+    "Search Console",
+    "Metadata 5 trang",
+    "Báo cáo ban đầu"
+   ],
+   "excluded": [
+    "Viết bài",
+    "Backlink",
+    "Cam kết thứ hạng"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "partial",
+    "components": [
+     "LocalBusinessJsonLd; quy trình SEO V6"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 1,
+    "design": 0,
+    "dev": 2,
+    "qa": 0.8,
+    "deploy": 0.2
+   },
+   "effort_scratch_hours": 8,
+   "ai_hours": 1,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.2,
+   "target_margin": 0.35,
+   "founder_price": 1490000,
+   "min_price": 990000,
+   "recommended_price": 1490000,
+   "customer_facing": true,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  },
+  {
+   "id": "OP-EXTRA-HOUR",
+   "category": "operation",
+   "name": "Giờ hỗ trợ thêm",
+   "description": "Giờ chỉnh nội dung/hỗ trợ ngoài hạn mức gói.",
+   "complexity": "Simple",
+   "unit": "giờ",
+   "standard_scope": "Trong giờ làm việc.",
+   "included": [
+    "Chỉnh nội dung",
+    "Hỗ trợ"
+   ],
+   "excluded": [
+    "Chức năng mới"
+   ],
+   "dependencies": [],
+   "reuse": {
+    "status": "tested",
+    "components": [
+     "—"
+    ]
+   },
+   "effort_reuse": {
+    "ba": 0,
+    "design": 0,
+    "dev": 1,
+    "qa": 0,
+    "deploy": 0
+   },
+   "effort_scratch_hours": 1,
+   "ai_hours": 0.2,
+   "direct_cost": 0,
+   "recurring_cost_year": 0,
+   "recurring_price_year": 0,
+   "buffer": 0.1,
+   "target_margin": 0.35,
+   "founder_price": 400000,
+   "min_price": 290000,
+   "recommended_price": 400000,
+   "customer_facing": false,
+   "market": "vn",
+   "currency": "VND",
+   "approval": "draft",
+   "actual_effort": []
+  }
+ ]
+}
