@@ -35,7 +35,7 @@ const hostSlug = (u) => { try { return new URL(/^https?:/i.test(u) ? u : "http:/
 function scans() {
   if (!existsSync(SCANS)) return [];
   return readdirSync(SCANS).filter((d) => existsSync(join(SCANS, d, "prospects.csv")))
-    .map((id) => ({ id, ...readJson(join(SCANS, id, "summary.json"), {}) })).sort((a, b) => String(b.run_at).localeCompare(String(a.run_at)));
+    .map((id) => ({ id, ...readJson(join(SCANS, id, "summary.json"), {}), verify: (({ items, ...v }) => (v.run_at ? v : null))(readJson(join(SCANS, id, "verify.json"), {})) })).sort((a, b) => String(b.run_at).localeCompare(String(a.run_at)));
 }
 function prospects(scanId) {
   const dir = join(SCANS, scanId); const rows = parseCsv(readFileSync(join(dir, "prospects.csv"), "utf8"));
@@ -45,7 +45,7 @@ function prospects(scanId) {
     const key = `${scanId}/${r.prospect_id}`, st = c[key] ?? {}, host = hostSlug(r.website_url);
     const audit = host && existsSync(join(AUDITS, host, "audit.json")) ? readJson(join(AUDITS, host, "audit.json"), null) : null;
     return { ...r, key, scan: scanId, pipeline_stage: st.pipeline_stage ?? "DISCOVERED", crm_notes: st.notes ?? "", next_follow_up: st.next_follow_up ?? "",
-      founder_check: st.founder_check ?? r.founder_check ?? "", chosen_samples: st.chosen_samples ?? [], history: st.history ?? [],
+      founder_check: st.founder_check ?? r.founder_check ?? "", website_founder: st.website_founder ?? null, chosen_samples: st.chosen_samples ?? [], history: st.history ?? [],
       evidence: ev[r.prospect_id]?.evidence ?? [], audit: audit && { host, ...audit.row, _detail: undefined, issues: audit.row?._detail?.issues?.map((i) => i.text) ?? [] },
       proposal: existsSync(join(dir, "proposals", r.prospect_id + ".md")), offer: existsSync(join(dir, "proposals", r.prospect_id + ".client.html")),
       offer_pdf: existsSync(join(dir, "proposals", r.prospect_id + ".client.pdf")), prototype: readJson(join(dir, "prototypes", r.prospect_id, "prototype.json"), null) };
@@ -269,6 +269,13 @@ const server = createServer(async (req, res) => {
       if (b.pipeline_stage !== undefined) { if (!STAGES.includes(b.pipeline_stage)) return bad(res, "stage"); if (b.pipeline_stage !== cur.pipeline_stage) cur.history.push({ at, stage: b.pipeline_stage }); cur.pipeline_stage = b.pipeline_stage; }
       if (b.founder_check !== undefined) { if (!CHECKS.includes(b.founder_check)) return bad(res, "check"); cur.founder_check = b.founder_check; }
       if (b.notes !== undefined) cur.notes = String(b.notes).slice(0, 4000);
+      if (b.website_founder !== undefined) { // Founder's own check: the real website, or "searched, has no website"
+        const w = b.website_founder; if (!w || !w.status) delete cur.website_founder;
+        else if (w.status === "NONE_CONFIRMED") { cur.website_founder = { status: "NONE_CONFIRMED", at }; cur.history.push({ at, note: "Founder xác nhận: chưa có website" }); }
+        else if (w.status === "FOUND") { let u; try { u = new URL(String(w.url)); } catch { return bad(res, "URL website không hợp lệ"); } if (!/^https?:$/.test(u.protocol)) return bad(res, "Chỉ http/https");
+          cur.website_founder = { status: "FOUND", url: u.href, at }; cur.history.push({ at, note: `Founder xác nhận website ${u.hostname}` }); }
+        else return bad(res, "website_founder");
+      }
       if (b.next_follow_up !== undefined) { if (b.next_follow_up && !/^\d{4}-\d{2}-\d{2}$/.test(b.next_follow_up)) return bad(res, "date"); cur.next_follow_up = b.next_follow_up; }
       if (b.chosen_samples !== undefined) { const ok = new Set(catalog().map((s) => s.code)); cur.chosen_samples = [].concat(b.chosen_samples).filter((x) => ok.has(x)).slice(0, 4); }
       const txt = (v, n) => String(v ?? "").trim().slice(0, n);
@@ -305,6 +312,12 @@ const server = createServer(async (req, res) => {
       const limit = Math.max(5, Math.min(500, +b.limit || 100));
       const args = ["--industry", b.industry, "--area", area, "--limit", String(limit), ...(b.checkWeb ? ["--check-web"] : [])];
       return send(res, 200, run("scan", "scan.mjs", args, `Quét ${ind[b.industry].label ?? b.industry} · ${area}`));
+    }
+    if (path === "/api/jobs/verify" && req.method === "POST") { // activity, website check, discovery, analyzer, re-score (tools/scan/verify.mjs)
+      const b = await body(req); if (!safeId(b.scan) || !existsSync(join(SCANS, b.scan, "prospects.csv"))) return bad(res, "scan");
+      const ids = [].concat(b.ids ?? []).filter(safeId).slice(0, 50), top = Math.max(1, Math.min(100, +b.top || 20));
+      const args = [join(SCANS, b.scan, "prospects.csv"), ...(ids.length ? ["--ids", ids.join(",")] : ["--top", String(top)]), ...(b.lighthouse ? [] : ["--no-lighthouse"])];
+      return send(res, 200, run("verify", "verify.mjs", args, `Xác minh ${ids.length ? ids.join(", ") : "top " + top} · ${b.scan}`));
     }
     if (path === "/api/jobs/creators" && req.method === "POST") { // YouTube creators (free API key, see tools/scan/lib/providers/youtube.mjs)
       const b = await body(req), q = String(b.query ?? "").trim(); if (q.length < 2 || q.length > 80) return bad(res, "Chủ đề 2–80 ký tự");

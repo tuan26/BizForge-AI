@@ -2,7 +2,7 @@
   "name": "bizforge-scan",
   "private": true,
   "type": "module",
-  "description": "BizForge Business Engine tools: website quality analyzer, opportunity scoring (run locally or in cloud)",
+  "description": "BizForge Business Engine tools: scan, verify, website analyzer, scoring, proposal, prototype (run on the Founder machine; Playwright + Lighthouse)",
   "scripts": {
     "analyze": "node analyze.mjs",
     "score": "node score.mjs",
@@ -11,9 +11,11 @@
     "offer": "node offer.mjs",
     "prototype": "node prototype.mjs",
     "creators": "node creators.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "verify": "node verify.mjs"
   },
   "dependencies": {
-    "lighthouse": "^13.8.0"
+    "lighthouse": "^13.8.0",
+    "playwright": "1.63.0"
   }
 }

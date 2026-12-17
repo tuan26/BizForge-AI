@@ -9,7 +9,7 @@ const link = (u, t) => { const s = safeUrl(u); return s ? `<a href="${esc(s)}" t
 const L = {
   stage: { DISCOVERED: "Mới tìm thấy", QUALIFIED: "Đủ điều kiện", APPROVED_BY_FOUNDER: "Founder đã chọn", PROTOTYPE_READY: "Có bản mẫu", CONTACTED: "Đã liên hệ", RESPONDED: "Đã phản hồi", NEGOTIATION: "Đang thương lượng", WON: "Ký được", LOST: "Mất", NO_RESPONSE: "Không phản hồi" },
   check: { "": "Chưa kiểm", OK: "Đúng", SAI_TEN: "Sai tên", DA_DONG: "Đã đóng cửa", SAI_WEBSITE: "Sai website" },
-  web: { FOUND: "Có website trong nguồn", SOCIAL_ONLY_IN_SOURCES: "Chỉ có mạng xã hội", NOT_FOUND_IN_SOURCES: "Chưa tìm thấy website" },
+  web: { FOUND: "Có website trong nguồn", FOUND_BY_FOUNDER: "Website Founder xác nhận", FOUND_BY_DISCOVERY: "Tìm thấy theo tên miền (trùng SĐT)", FOUND_UNMATCHED: "Website trong nguồn không khớp", SOCIAL_ONLY_IN_SOURCES: "Chỉ có mạng xã hội", NOT_FOUND_IN_SOURCES: "Chưa tìm thấy website", NONE_CONFIRMED: "Founder xác nhận chưa có website" },
   act: { ACTIVE_EVIDENCE: "Có bằng chứng hoạt động", SOME_SIGNS: "Có vài dấu hiệu", UNVERIFIED: "Chưa xác minh", POSSIBLY_CLOSED: "Có thể đã đóng" },
 };
 const S = { ov: null, scan: null, rows: [], q: "", f: { web: "", contact: "", check: "", stage: "" }, sort: ["rank", 1], sel: null, samples: null };
@@ -82,7 +82,7 @@ async function scanView() {
 }
 function watch(job, onDone) {
   clearInterval(poll);
-  const draw = (j) => { const box = $("#job"); if (!box) return; box.innerHTML = `<div class="card"><b>${esc(j.label)}</b> · <span class="pill ${j.status === "done" ? "OK" : j.status === "failed" ? "LOST" : ""}">${esc(j.status)}</span><pre class="log">${esc(j.log?.join("\n") ?? "")}</pre></div>`; const pre = box.querySelector("pre"); pre.scrollTop = pre.scrollHeight; };
+  const draw = (j) => { const box = (!$("#drawer").hidden && $("#drawer #job")) || $("#job"); if (!box) return; box.innerHTML = `<div class="card"><b>${esc(j.label)}</b> · <span class="pill ${j.status === "done" ? "OK" : j.status === "failed" ? "LOST" : ""}">${esc(j.status)}</span><pre class="log">${esc(j.log?.join("\n") ?? "")}</pre></div>`; const pre = box.querySelector("pre"); pre.scrollTop = pre.scrollHeight; };
   draw(job);
   poll = setInterval(async () => { const j = await api("/api/jobs/" + job.id); draw(j); if (j.status !== "running") { clearInterval(poll); toast(j.status === "done" ? "Xong" : "Lỗi, xem nhật ký"); if (j.status === "done" && j.kind === "scan") { const m = j.log.join("\n").match(/Đã ghi\s+(.+)$/m); if (m) S.scan = m[1].trim().split(/[\\/]/).pop(); } onDone?.(j); } }, 1200);
 }
@@ -112,12 +112,24 @@ async function prospects() {
     <div class="bar">${scanPicker()}<input id="q" type="search" placeholder="Tìm tên, địa chỉ, mã" value="${esc(S.q)}" aria-label="Tìm">
     ${opt("web", L.web, "Website: tất cả")}${opt("contact", { yes: "Có liên hệ công khai", no: "Chưa có liên hệ" }, "Liên hệ: tất cả")}
     ${opt("check", { none: "Chưa kiểm", OK: "Đúng", SAI_TEN: "Sai tên", DA_DONG: "Đã đóng", SAI_WEBSITE: "Sai website" }, "Founder kiểm: tất cả")}${opt("stage", L.stage, "Giai đoạn: tất cả")}
-    ${S.scan ? `<a href="/api/scans/${encodeURIComponent(S.scan)}/export.csv" download>Xuất CSV</a>` : ""}</div><div id="tbl"></div>`;
+    ${S.scan ? `<a href="/api/scans/${encodeURIComponent(S.scan)}/export.csv" download>Xuất CSV</a>` : ""}</div>
+    ${S.scan ? verifyPanel() : ""}<div id="tbl"></div>`;
   bindScanPicker(prospects);
+  $("#vfForm") && ($("#vfForm").onsubmit = async (e) => { e.preventDefault(); const f = new FormData(e.target);
+    try { watch(await api("/api/jobs/verify", { scan: S.scan, top: +f.get("top"), lighthouse: !!f.get("lighthouse") }), async (j) => { if (j.status === "done") { S.ov = await api("/api/overview"); prospects(); } }); } catch (x) { toast(x.message); } });
   $("#q").oninput = (e) => { S.q = e.target.value; draw(); };
   $("#view").querySelectorAll("[data-f]").forEach((s) => (s.onchange = () => { S.f[s.dataset.f] = s.value; draw(); }));
   draw();
   if (S.pending) { const k = S.pending; S.pending = null; openDrawer(k, draw); } // opened from the Sales CRM
+}
+
+// Verification of the top prospects (runs on the Founder's machine: the cloud cannot open business websites).
+function verifyPanel() {
+  const v = S.ov.scans.find((x) => x.id === S.scan)?.verify;
+  return `<details class="card" id="vfBox" ${v ? "" : "open"}><summary><b>Xác minh ứng viên</b> ${v ? `<span class="small mute">· lần gần nhất ${esc(new Date(v.run_at).toLocaleString("vi-VN"))}: website khớp ${v.website_verified_match}/${v.website_checked}, tìm thêm ${v.discovered}, đã phân tích ${v.analyzed}, có bằng chứng hoạt động ${v.active_evidence}${v.behind_proxy ? " · chạy trong môi trường có proxy, nhiều website chưa mở được" : ""}</span>` : `<span class="small mute">· chưa chạy</span>`}</summary>
+    <p class="small mute">Lần lượt: mở website trong nguồn (có đúng của doanh nghiệp không), thử tên miền theo tên cho ứng viên chưa có website (chỉ nhận khi trùng số điện thoại), tìm dấu hiệu hoạt động có ngày, phân tích website khớp (ảnh, tốc độ, mobile, chuyển đổi), rồi chấm điểm lại. Chỉ đọc trang công khai, từng trang một. “Chưa tìm thấy website” không có nghĩa là không có: Founder xác nhận trong từng hồ sơ.</p>
+    <form id="vfForm" class="bar"><label>Số ứng viên đầu bảng <input name="top" type="number" min="1" max="100" value="20" class="w5"></label><label class="check"><input type="checkbox" name="lighthouse"> Đo tốc độ Lighthouse (thêm 30–60 giây/website)</label><button class="primary">Xác minh</button></form>
+    <div id="job"></div></details>`;
 }
 
 // ---------- detail drawer ----------
@@ -134,12 +146,18 @@ async function openDrawer(key, redraw) {
   <h2>Founder kiểm tra</h2><div class="bar">${Object.entries(L.check).filter(([k]) => k).map(([k, v]) => `<button data-check="${k}" ${p.founder_check === k ? 'class="primary"' : ""}>${esc(v)}</button>`).join("")}</div>
   <h2>Thông tin công khai</h2><dl class="kv">
     <dt>Ngành</dt><dd>${esc(p.industry)}</dd><dt>Địa chỉ</dt><dd>${esc(p.address)} ${p.lat ? `· <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${esc(p.lat)}&mlon=${esc(p.lon)}#map=19/${esc(p.lat)}/${esc(p.lon)}">bản đồ</a>` : ""}</dd>
-    <dt>Website</dt><dd>${p.website_url ? link(p.website_url) : esc(L.web[p.website_presence])}${p.website_match ? ` <span class="small mute">(${esc(p.website_match)})</span>` : ""}</dd>
+    <dt>Website</dt><dd>${p.website_url ? link(p.website_url) : esc(L.web[p.website_presence] ?? p.website_presence)}${p.website_match ? ` <span class="small mute">(${esc(p.website_match)})</span>` : ""}${p.website_url && L.web[p.website_presence] ? `<div class="small mute">${esc(L.web[p.website_presence])}</div>` : ""}
+      ${p.website_candidate ? `<div class="note small">Có thể là ${link(p.website_candidate)} (trùng tên, chưa trùng SĐT). <button type="button" data-wf="cand">Đúng website này</button></div>` : ""}
+      <details class="small" ${p.website_founder ? "" : ""}><summary>Founder xác nhận website${p.website_founder ? `: ${p.website_founder.status === "NONE_CONFIRMED" ? "chưa có website" : esc(p.website_founder.url)}` : ""}</summary>
+        <div class="bar"><input id="wfUrl" type="url" placeholder="https://… (website thật của doanh nghiệp)" value="${esc(p.website_founder?.url ?? "")}" aria-label="Website thật" size="28"><button type="button" data-wf="url">Lưu website</button>
+        <button type="button" data-wf="none">Đã tìm, chưa có website</button>${p.website_founder ? `<button type="button" data-wf="clear">Bỏ xác nhận</button>` : ""}</div>
+        <p class="mute">Tìm tên doanh nghiệp trên Google/Maps/Facebook bằng trình duyệt của anh/chị. Sau khi lưu, bấm “Xác minh lại hồ sơ này”.</p></details></dd>
     <dt>Điện thoại DN</dt><dd>${esc(p.business_phone || "—")}</dd><dt>Email DN</dt><dd>${esc(p.business_email || "—")}</dd>
     <dt>Mạng xã hội</dt><dd>${p.social_urls ? p.social_urls.split(/[ ;]+/).filter(Boolean).map((u) => link(u)).join("<br>") : "—"}</dd>
     <dt>Giờ mở cửa</dt><dd>${esc(p.opening_hours || "—")}</dd><dt>Hoạt động</dt><dd>${esc(L.act[p.activity_status] ?? p.activity_status)} <span class="small mute">${esc(p.activity_signals)}</span></dd>
     <dt>Chi nhánh</dt><dd>${esc(p.branches || "—")}</dd>
   </dl>
+  <div class="bar"><button type="button" id="reverify">Xác minh lại hồ sơ này</button><span class="small mute">website, dấu hiệu hoạt động, phân tích, chấm điểm</span></div>
   <h2>Lý do chấm điểm</h2><ul class="reasons">${p.reasons.split("; ").map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
   <h2>Chưa xác minh</h2><ul class="reasons small">${p.unverified_info.split("; ").filter(Boolean).map((r) => `<li>${esc(r)}</li>`).join("") || "<li>—</li>"}</ul>
   <h2>Nguồn bằng chứng</h2><ul class="reasons small">${(p.evidence.length ? p.evidence : p.evidence_urls.split(/[ ;]+/).filter(Boolean).map((url) => ({ url }))).map((e) => `<li>${esc(e.source ?? "")} ${link(e.url)} ${e.retrieved_at ? `<span class="mute">· lấy lúc ${esc(e.retrieved_at.slice(0, 16).replace("T", " "))}</span>` : ""}${e.fields ? `<div class="mute">trường: ${esc([].concat(e.fields).join(", "))}</div>` : ""}</li>`).join("")}</ul>
@@ -170,6 +188,10 @@ async function openDrawer(key, redraw) {
   d.hidden = false; $(".close", d).focus();
   $(".close", d).onclick = closeDrawer;
   d.querySelectorAll("[data-check]").forEach((b) => (b.onclick = async () => { await save({ founder_check: p.founder_check === b.dataset.check ? "" : b.dataset.check }); openDrawer(key, redraw); }));
+  d.querySelectorAll("[data-wf]").forEach((b) => (b.onclick = async () => { const k = b.dataset.wf;
+    const w = k === "none" ? { status: "NONE_CONFIRMED" } : k === "clear" ? null : { status: "FOUND", url: k === "cand" ? p.website_candidate : $("#wfUrl", d).value.trim() };
+    try { const st = await api("/api/crm", { scan: p.scan, id: p.prospect_id, website_founder: w }); p.website_founder = st.website_founder ?? null; toast("Đã lưu. Bấm “Xác minh lại hồ sơ này” để chấm điểm lại."); openDrawer(key, redraw); } catch (e) { toast(e.message); } }));
+  $("#reverify").onclick = async () => watch(await api("/api/jobs/verify", { scan: p.scan, ids: [p.prospect_id], lighthouse: false }), async (j) => { if (j.status === "done") { await loadRows(); openDrawer(key, redraw); } });
   const picked = () => [...d.querySelectorAll(".chips input:checked")].map((i) => i.value);
   $("#saveSamples").onclick = () => save({ chosen_samples: picked() }, "Đã lưu mẫu");
   $("#propose").onclick = async () => { await save({ chosen_samples: picked() }, "Đang tạo đề xuất"); watch(await api("/api/jobs/proposal", { scan: p.scan, id: p.prospect_id }), async (j) => { if (j.status === "done") { p.proposal = true; showProp(); } }); };
