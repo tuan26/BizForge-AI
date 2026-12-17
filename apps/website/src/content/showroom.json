@@ -49,7 +49,7 @@
       ],
       "status": "live",
       "featured": true,
-      "hero": 9,
+      "hero": 4,
       "added": "2026-12-15",
       "references": [
         "REF-002",
@@ -104,7 +104,7 @@
       ],
       "status": "live",
       "featured": true,
-      "hero": 3,
+      "hero": 6,
       "added": "2026-12-15",
       "references": [
         "REF-030",
@@ -158,7 +158,7 @@
       ],
       "status": "live",
       "featured": true,
-      "hero": 13,
+      "hero": 3,
       "added": "2026-12-15",
       "references": [
         "REF-022",
@@ -212,7 +212,7 @@
       ],
       "status": "live",
       "featured": true,
-      "hero": 6,
+      "hero": 12,
       "added": "2026-12-15",
       "references": [
         "REF-040",
@@ -267,7 +267,7 @@
       ],
       "status": "live",
       "featured": true,
-      "hero": 12,
+      "hero": 2,
       "added": "2026-12-15",
       "references": [
         "REF-032",
@@ -320,7 +320,7 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 5,
+      "hero": 7,
       "added": "2026-12-08",
       "references": []
     },
@@ -369,7 +369,6 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 8,
       "added": "2026-12-08",
       "references": []
     },
@@ -469,7 +468,6 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 14,
       "added": "2026-12-15",
       "references": [],
       "credit": "Bố cục dựa trên template Story của HTML5 UP (html5up.net), giấy phép CC BY 3.0. BizForge viết lại bằng React, thay toàn bộ nội dung và hình."
@@ -521,7 +519,6 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 11,
       "added": "2026-12-15",
       "references": [],
       "credit": "Bố cục dựa trên template Paradigm Shift của HTML5 UP (html5up.net), giấy phép CC BY 3.0. BizForge viết lại bằng React, thay toàn bộ nội dung và hình."
@@ -674,7 +671,8 @@
       "status": "live",
       "featured": false,
       "added": "2026-12-17",
-      "references": []
+      "references": [],
+      "hero": 8
     },
     {
       "code": "BF-PRO-001",
@@ -1170,7 +1168,7 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 4,
+      "hero": 9,
       "added": "2026-12-17",
       "references": []
     },
@@ -1319,7 +1317,7 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 2,
+      "hero": 5,
       "added": "2026-12-17",
       "references": []
     },
@@ -1419,7 +1417,7 @@
       ],
       "status": "live",
       "featured": false,
-      "hero": 7,
+      "hero": 11,
       "added": "2026-12-17",
       "references": []
     },

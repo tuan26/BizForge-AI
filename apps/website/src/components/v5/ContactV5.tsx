@@ -58,7 +58,7 @@ export function ContactV5({ initial = "", t = contactVi, lang = "vi", vocab = {}
       {interest && (
         <p className="inline-flex w-max max-w-full items-center gap-2 rounded-full bg-[var(--or-wash)] py-1.5 pl-4 pr-1.5 text-[15px] sm:col-span-2">
           <span className="truncate">{t.interest} <b className="font-semibold">{interest}</b></span>
-          <button type="button" onClick={() => setInterest("")} className="grid size-9 shrink-0 place-items-center rounded-full hover:bg-white"><span className="sr-only">{t.clearInterest}</span><IconClose /></button>
+          <button type="button" onClick={() => setInterest("")} className="relative grid size-9 shrink-0 place-items-center rounded-full hover:bg-white"><span className="sr-only">{t.clearInterest}</span><IconClose /></button>
         </p>
       )}
       <div className="hidden" aria-hidden><label>Website<input name="company_website" tabIndex={-1} autoComplete="off" /></label></div>

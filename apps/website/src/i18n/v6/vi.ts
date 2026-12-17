@@ -1,13 +1,16 @@
 /**
  * V6 dictionary, Vietnamese (source language). Every visible string of the V6 site lives here or in en.ts / ja.ts.
- * Placeholders: {n}, {name}, {x}… filled by fmt(). Vietnamese prices and policies come from src/config (unchanged).
+ * Placeholders: {n}, {name}, {x}… filled by fmt(). Prices and scope come from src/content/pricing.json via src/lib/pricing.
  */
 import { brand, benefits } from "@/components/v2/content";
-import { pricing } from "@/config/pricing";
+import { pricing, LEVELS } from "@/lib/pricing";
 import { commercialModels, warranty } from "@/config/policies";
 import { previewVi, contactVi } from "./vi-ui";
+import { pkgVi } from "./pkg-vi";
 
-const delivery = pricing.levels.map((l) => `${l.code}: ${l.delivery}`).join("; ");
+const code = (l: string) => (l === "starter" ? "Starter" : l.toUpperCase());
+const delivery = LEVELS.map((l) => `${code(l)}: ${pricing.scope[l].delivery_days.join("–")} ngày làm việc`).join("; ");
+const editHours = LEVELS.map((l) => `${code(l)} ${pricing.scope[l].edit_hours_year} giờ`).join(", ");
 
 export const vi = {
   locale: "vi",
@@ -159,47 +162,13 @@ export const vi = {
     ["Mất bao lâu để có website?", `Tuỳ gói: ${delivery}. Thời gian tính từ khi bạn duyệt bản mẫu và gửi đủ nội dung.`],
     ["Tôi có sở hữu website không?", commercialModels.map((m) => `${m.name}: ${m.own}`).join(" ")],
     ["Sau khi bàn giao, ai lo kỹ thuật?", `${commercialModels[0].infra} ${warranty.notes[0]} ${warranty.notes[1]}`],
-    ["Tôi có tự sửa nội dung được không?", "Từ gói L1 có CMS để bạn tự đổi giá, ảnh, dịch vụ. Ngoài ra có giờ hỗ trợ chỉnh nội dung hằng tháng theo gói."],
+    ["Tôi có tự sửa nội dung được không?", `Từ gói L1 có CMS theo phạm vi gói để bạn tự đổi giá, ảnh, dịch vụ. Mỗi năm có giờ chỉnh nội dung miễn phí: ${editHours}. Giờ không dùng không cộng dồn sang năm sau.`],
     ["Website có lên top Google không?", "BizForge không hứa thứ hạng. Website được dựng đúng chuẩn SEO kỹ thuật để công cụ tìm kiếm và trợ lý AI hiểu bạn bán gì, ở đâu. Thứ hạng còn phụ thuộc nội dung, đánh giá và đối thủ."],
     ["Các mẫu trong showroom có phải khách hàng thật không?", "Không. Các mẫu hiện tại là thương hiệu giả định (Concept) do BizForge thiết kế và lập trình để minh hoạ năng lực. Khi có dự án khách hàng thật, showroom sẽ ghi rõ."],
     ["Giá đã gồm VAT chưa?", "Giá chưa gồm VAT (nếu có), tên miền và dịch vụ bên thứ ba. Bảng giá hiện là đề xuất, đang chờ duyệt, chưa phải báo giá chính thức."],
+    ["Có hỗ trợ không giới hạn không?", "Không. Mỗi gói có số giờ chỉnh nội dung và bảo trì mỗi năm. Sửa lỗi do BizForge gây ra luôn miễn phí. Chức năng mới được báo giá riêng trước khi làm."],
   ] as [string, string][],
-  pricing: {
-    /** "prices" = show the VND table from src/config/pricing.ts; "quote" = no public price for this market yet. */
-    mode: "prices" as "prices" | "quote",
-    models: [
-      { id: "A", t: "Mua, BizForge vận hành", d: "Trả phí thiết kế một lần. Năm đầu đã gồm hosting và bảo trì." },
-      { id: "B", t: "Thuê theo tháng", d: "Chi phí ban đầu thấp. Thuê tối thiểu 12 tháng, có thể mua lại." },
-      { id: "C", t: "Mua đứt, tự vận hành", d: "Nhận toàn bộ mã nguồn, tự thuê máy chủ." },
-    ] as { id: "A" | "B" | "C"; t: string; d: string }[],
-    how: "Cách thanh toán",
-    term: "Thời hạn",
-    years: "{n} năm",
-    fits: "Hợp với ",
-    samples: "Mẫu cùng gói:",
-    note: "Giảm giá nhiều năm chỉ áp dụng cho phí vận hành và phí thuê. Giá chưa gồm VAT (nếu có), tên miền và dịch vụ bên thứ ba.",
-    quote: "Liên hệ để nhận báo giá",
-    quoteSub: "",
-    /** Side-by-side comparison (values mirror each level's `includes` in src/config/pricing.ts; no new promises). */
-    compare: {
-      caption: "So sánh nhanh các gói",
-      scroll: "Vuốt ngang để xem đủ 5 gói →",
-      price: "Giá",
-      yes: "Có",
-      no: "Không",
-      quote: "Báo giá riêng",
-      rows: [
-        { k: "Hợp với", v: Object.fromEntries(pricing.levels.map((l) => [l.id, l.bestFor])) },
-        { k: "Số trang", v: Object.fromEntries(pricing.levels.map((l) => [l.id, l.pages])) },
-        { k: "Thời gian", v: Object.fromEntries(pricing.levels.map((l) => [l.id, l.delivery])) },
-        { k: "Thiết kế", v: { starter: "Bộ khung BizForge", l1: "Thiết kế riêng", l2: "Thiết kế riêng", l3: "Thiết kế riêng", l4: "Theo dự án" } },
-        { k: "Tự sửa nội dung (CMS)", v: { starter: false, l1: true, l2: true, l3: true, l4: true } },
-        { k: "Chuyển động kể chuyện", v: { starter: false, l1: false, l2: true, l3: true, l4: true } },
-        { k: "3D", v: { starter: false, l1: false, l2: false, l3: "1–2 trải nghiệm", l4: "Toàn trang" } },
-      ] as { k: string; v: Record<string, string | boolean> }[],
-    },
-    levels: Object.fromEntries(pricing.levels.map((l) => [l.id, { name: l.name, summary: l.summary, bestFor: l.bestFor, includes: l.includes, pages: l.pages, delivery: l.delivery }])) as Record<string, { name: string; summary: string; bestFor: string; includes: string[]; pages: string; delivery: string }>,
-  },
+  pkg: pkgVi,
   contact: contactVi,
   footer: {
     title: "Website tiếp theo của bạn",

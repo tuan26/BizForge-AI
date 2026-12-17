@@ -1,4 +1,5 @@
 /**
+ * LEGACY: V1–V5 archive pages and the V6 type lab only. The current price config is src/content/pricing.json (src/lib/pricing).
  * Pricing & service configuration (Constitution VI — never hard-code prices in components).
  * `approved: false` → UI shows a "draft / pending approval" notice.
  * Numbers are in `currency`; `null` = "Liên hệ" (contact for quote).

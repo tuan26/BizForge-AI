@@ -3,14 +3,14 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LogoV3 } from "@/components/v3/Logo";
 import { live } from "@/content/showroom";
-import { pricing } from "@/config/pricing";
+import { LEVELS } from "@/lib/pricing";
 import { tr, type V6Dict } from "@/i18n/v6/util";
 import { Curl } from "./Curl";
 
 export type Lang = { code: string; short: string; name: string };
 type HeaderT = Pick<V6Dict, "nav" | "hero" | "locale">;
 
-/** Language switch: same page in another language, keeping the section the visitor is reading (#hash). No IP redirects. */
+/** Language switch: same page in another language, keeping the filters (?query) and the section (#hash). No IP redirects. */
 export function LangSwitch({ langs, current, label, big = false }: { langs: Lang[]; current: string; label: string; big?: boolean }) {
   const path = usePathname() ?? `/${current}/v6`;
   const to = (code: string) => path.replace(/^\/(vi|en|ja)(?=\/|$)/, `/${code}`);
@@ -18,7 +18,7 @@ export function LangSwitch({ langs, current, label, big = false }: { langs: Lang
     <nav aria-label={label} className={`flex items-center ${big ? "gap-2" : "gap-0.5"}`}>
       {langs.map((x) => (
         <a key={x.code} href={to(x.code)} hrefLang={x.code} lang={x.code} aria-current={x.code === current ? "true" : undefined}
-          onClick={(e) => { if (location.hash) { e.preventDefault(); location.href = to(x.code) + location.hash; } }}
+          onClick={(e) => { if (location.hash || location.search) { e.preventDefault(); location.href = to(x.code) + location.search + location.hash; } }}
           className={big
             ? `min-h-11 rounded-full px-4 py-2.5 text-[15px] ${x.code === current ? "bg-[var(--ink)] text-white" : "ring-1 ring-[var(--line-2)]"}`
             : `grid min-h-11 min-w-9 place-items-center rounded-full px-1.5 text-[13.5px] font-medium tracking-[.02em] ${x.code === current ? "text-[var(--ink)] underline decoration-[var(--or)] decoration-2 underline-offset-[6px]" : "text-[var(--muted)] hover:text-[var(--ink)]"}`}>
@@ -111,7 +111,7 @@ export function V6Footer({ l, base = "", t }: { l: string; base?: string; t: Pic
           </div>
           <div className="lg:col-span-3">
             <p className="idx !text-white/50">{t.footer.packages}</p>
-            <ul className="mt-4 space-y-2">{pricing.levels.map((lv) => <li key={lv.id}><a className={col} href={`${base}#bang-gia`}>{t.levelNames[lv.id]}</a></li>)}</ul>
+            <ul className="mt-4 space-y-2">{LEVELS.map((lv) => <li key={lv}><a className={col} href={`/${l}/v6/goi/${lv}`}>{t.levelNames[lv]}</a></li>)}</ul>
           </div>
           <div className="lg:col-span-2">
             <p className="idx !text-white/50">BizForge</p>

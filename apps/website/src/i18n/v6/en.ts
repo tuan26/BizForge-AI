@@ -1,5 +1,9 @@
 /** V6 dictionary, English (international market). Written for the reader, not translated word for word. No public prices yet. */
 import type { V6Dict } from "./vi";
+import { pkgEn } from "./pkg-en";
+import { pricing, LEVELS } from "@/lib/pricing";
+
+const code = (l: string) => (l === "starter" ? "Starter" : l.toUpperCase());
 
 export const en: V6Dict = {
   locale: "en",
@@ -52,7 +56,7 @@ export const en: V6Dict = {
     showroom: { mark: "Showroom", title: "Real, working websites", light: "you can click through.", cap: "demo samples: concepts and licensed templates, built by BizForge. Not client projects." },
     why: { mark: "Why BizForge", a: "A beautiful website is the starting point.", b1: "A website that brings in new customers", b2: "is the goal.", lede: "A small business does not need another pretty page that nobody calls. BizForge builds websites with one clear job: let customers book, reserve, ask for a quote or buy." },
     process: { mark: "Process", title: "Try it first. Decide later.", lede: "Four steps, no surprises. You decide only after you have tried a prototype of your own business." },
-    pricing: { mark: "Packages", title: "Each package suits", light: "a different kind of business.", draft: "International pricing is being finalised. Contact us for a quote." },
+    pricing: { mark: "Packages", title: "Each package suits", light: "a different kind of business.", draft: "Proposed prices, not yet approved. Not an official quote." },
     faq: { mark: "FAQ", title: "What business owners usually ask." },
     contact: { mark: "Contact", title: "Tell us about your business.", lede: "What you sell, who your customers are, what the website needs to do. A short conversation first, a working prototype after, free for businesses that are a good fit.", points: ["Nothing to prepare.", "No payment until you like the prototype."] },
   },
@@ -165,54 +169,16 @@ export const en: V6Dict = {
   },
   faq: [
     ["Is the prototype free?", "We build the working prototype free of charge for businesses that are a good fit. You view it on your own phone, give feedback, and pay nothing until you like it."],
-    ["How long does a website take?", "It depends on the package: Starter 3–5 days; L1 7–10 days; L2 10–15 days; L3 15–25 days; L4 by project. Timing starts once you approve the prototype and send all content."],
+    ["How long does a website take?", `It depends on the package: ${LEVELS.map((l) => `${code(l)} ${pricing.scope[l].delivery_days.join("–")} working days`).join("; ")}. Timing starts once you approve the prototype and send all content.`],
     ["Do I own the website?", "It depends on the arrangement. Buy, BizForge runs it: you own the website under the contract, along with your domain, content and data. Monthly plan: BizForge keeps the source code and you have the right to use it during the plan; your domain, content and data are yours. Full buy-out: the source code, an independent CMS, your data and deployment documentation are handed over under the contract."],
     ["Who handles the technical side after launch?", "BizForge takes care of hosting, CMS, SSL, backups, monitoring and security updates. Systems are monitored automatically around the clock; our team supports you during business hours. We do not promise unlimited support or absolute uptime."],
-    ["Can I edit the content myself?", "From the L1 package there is a CMS so you can change prices, photos and services yourself. Monthly content-editing hours are also included by package."],
+    ["Can I edit the content myself?", `From L1 there is a CMS, within the package scope, so you can change prices, photos and services yourself. Each year also includes free content-edit hours: ${LEVELS.map((l) => `${code(l)} ${pricing.scope[l].edit_hours_year} h`).join(", ")}. Unused hours do not roll over.`],
     ["Will my website rank first on Google?", "BizForge does not promise rankings. The website is built to technical SEO standards so search engines and AI assistants understand what you offer and where. Rankings also depend on your content, reviews and competition."],
     ["Are the showroom samples real clients?", "No. The current samples are fictional brands (concepts) designed and built by BizForge to show what we can do. Real client projects will be clearly marked when we have them."],
-    ["How is pricing handled outside Vietnam?", "We quote each international project individually, in USD, and the quote states exactly what is included (taxes, domain and third-party services). We do not simply convert Vietnamese prices."],
+    ["How is pricing handled outside Vietnam?", "Prices are set per market (Vietnam in VND, Japan in JPY, international in USD), not converted from Vietnamese prices. You can switch the market on the pricing section. All prices shown are proposals, not official quotes."],
+    ["Is support unlimited?", "No. Each package includes a set number of content-edit and maintenance hours per year. Bugs caused by BizForge are always fixed free. New features are quoted before any work starts."],
   ],
-  pricing: {
-    mode: "quote",
-    models: [
-      { id: "A", t: "Buy it, BizForge runs it", d: "One-time design fee. Hosting and maintenance included for the first year." },
-      { id: "B", t: "Monthly plan", d: "Low upfront cost, minimum term applies, buy-out possible later." },
-      { id: "C", t: "Full buy-out, self-hosted", d: "You receive the full source code and run your own server." },
-    ],
-    how: "How you pay",
-    term: "Term",
-    years: "{n} yr",
-    fits: "Best for ",
-    samples: "Samples at this level:",
-    note: "International quotes are prepared per project in USD and list exactly what is included.",
-    quote: "Contact us for a quote",
-    quoteSub: "Prepared per project",
-    compare: {
-      caption: "Compare packages at a glance",
-      scroll: "Swipe to see all 5 packages →",
-      price: "Price",
-      yes: "Yes",
-      no: "No",
-      quote: "On quote",
-      rows: [
-        { k: "Best for", v: { starter: "Freelancers, small shops", l1: "Spas, restaurants, consultants", l2: "Beauty and interior brands, creators", l3: "Furniture, manufacturing, premium products", l4: "Launches, campaigns" } },
-        { k: "Pages", v: { starter: "1–3", l1: "4–6", l2: "6–10", l3: "6–12", l4: "By project" } },
-        { k: "Timeline", v: { starter: "3–5 days", l1: "7–10 days", l2: "10–15 days", l3: "15–25 days", l4: "By project" } },
-        { k: "Design", v: { starter: "BizForge framework", l1: "Custom", l2: "Custom", l3: "Custom", l4: "By project" } },
-        { k: "Edit content yourself (CMS)", v: { starter: false, l1: true, l2: true, l3: true, l4: true } },
-        { k: "Storytelling motion", v: { starter: false, l1: false, l2: true, l3: true, l4: true } },
-        { k: "3D", v: { starter: false, l1: false, l2: false, l3: "1–2 experiences", l4: "Full page" } },
-      ],
-    },
-    levels: {
-      starter: { name: "Starter", summary: "A clean, polished website to look professional on Google.", bestFor: "Freelancers, small shops, experts just starting out", includes: ["Layout on the BizForge framework", "Responsive", "Basic technical SEO", "Contact form, chat button"], pages: "1–3 pages", delivery: "3–5 days" },
-      l1: { name: "Premium Design", summary: "Your own art direction, refined typography, a layout with intent.", bestFor: "Spas, restaurants, personal brands, consultants", includes: ["Brand DNA and design direction", "4–6 pages", "CMS for content", "SEO/AEO/GEO technical foundation"], pages: "4–6 pages", delivery: "7–10 days" },
-      l2: { name: "Creative Motion", summary: "Motion that tells your brand story, with subtle micro-interactions.", bestFor: "Beauty and interior brands, creators", includes: ["Everything in L1", "Scroll storytelling, purposeful motion", "Advanced booking and forms", "Mobile performance tuning"], pages: "6–10 pages", delivery: "10–15 days" },
-      l3: { name: "Selective 3D", summary: "3D where it matters, for a product or a space, with a fallback.", bestFor: "Beauty, furniture, manufacturing, premium products", includes: ["Everything in L2", "1–2 3D experiences (product or showroom)", "Still images for slower devices", "Dedicated performance budget"], pages: "6–12 pages", delivery: "15–25 days" },
-      l4: { name: "Immersive 3D", summary: "A fully immersive experience for launches and major brands.", bestFor: "Product launches, campaigns, premium brands", includes: ["Designed per project", "Full-page WebGL/3D", "Extended device testing"], pages: "By project", delivery: "By project" },
-    },
-  },
+  pkg: pkgEn,
   contact: {
     errName: "Please enter your name so we know how to address you.",
     errChannel: "Please add an email address or phone number so we can send the prototype.",

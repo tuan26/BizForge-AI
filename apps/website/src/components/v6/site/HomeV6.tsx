@@ -10,7 +10,8 @@ import { Curl } from "@/components/v6/site/Curl";
 import { ContactV5 } from "@/components/v5/ContactV5";
 import { Mark } from "@/components/v3/Logo";
 import { live } from "@/content/showroom";
-import { pricing } from "@/config/pricing";
+import { pricing } from "@/lib/pricing";
+import { LevelGroups } from "@/components/v6/site/LevelGroups";
 import { site } from "@/config/site";
 import { getV6, v6Alternates, v6Langs } from "@/i18n/v6";
 import { fmt } from "@/i18n/v6/util";
@@ -91,7 +92,11 @@ export async function HomeV6({ l, fontClass = "", consultTone = "light" }: { l: 
               <p className="cap max-w-[22ch] pb-2">{S.showroom.cap}</p>
             </div>
           </div>
-          <div className={wrap}><ShowroomV6 l={l} t={{ showroom: t.showroom, preview: t.preview, vocab: t.vocab, levelNames: t.levelNames, locale: t.locale, samples: t.samples }} /></div>
+          <div className={`${wrap} mb-14`}>
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2"><h3 className="h-card">{t.pkg.groups.title}</h3><p className="text-[14.5px] text-[var(--muted)]">{t.pkg.groups.lede}</p></div>
+            <LevelGroups l={l} t={{ pkg: t.pkg, levelNames: t.levelNames, showroom: t.showroom }} />
+          </div>
+          <div className={wrap}><ShowroomV6 l={l} t={{ showroom: t.showroom, preview: t.preview, vocab: t.vocab, levelNames: t.levelNames, locale: t.locale, samples: t.samples, pkg: t.pkg, langs: t.langs }} /></div>
         </section>
 
         {/* 03 Why + services: the one editorial moment (Fraunces italic) */}
@@ -125,9 +130,9 @@ export async function HomeV6({ l, fontClass = "", consultTone = "light" }: { l: 
             <Mark2 n="05" t={S.pricing.mark} />
             <div className="lg:col-span-9">
               <h2 id="pg-title" className="h-sec max-w-[20ch]">{S.pricing.title} <span className="font-[300]">{S.pricing.light}</span></h2>
-              {(!pricing.approved || t.pricing.mode === "quote") && <p role="note" className="mt-5 inline-block rounded-full bg-[var(--or-wash)] px-4 py-2 text-[14px] text-[#8F2C05]">{S.pricing.draft}</p>}
+              {!pricing.approved && <p role="note" className="mt-5 inline-block rounded-full bg-[var(--or-wash)] px-4 py-2 text-[14px] text-[#8F2C05]">{S.pricing.draft}</p>}
             </div>
-            <div className="mt-10 min-w-0 lg:col-span-12"><PricingV6 l={l} t={{ pricing: t.pricing }} /></div>
+            <div className="mt-10 min-w-0 lg:col-span-12"><PricingV6 l={l} t={{ pkg: t.pkg, levelNames: t.levelNames }} /></div>
           </div>
         </section>
 
