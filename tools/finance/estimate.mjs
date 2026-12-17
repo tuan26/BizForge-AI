@@ -25,7 +25,7 @@ export function evalItem(x) {
   const direct = human * H + x.ai_hours * R.ai_cost_per_hour + (x.direct_cost ?? 0);
   const buffer = R.buffer[x.complexity];
   if (x.complexity === "Custom" || buffer == null) return { ...x, human, direct, buffer: null, min: null, rec: null, expM: null, worstM: null, verdict: "ES riêng" };
-  const min = nice(direct * (1 + buffer) / (1 - TAX));
+  const floor = direct * (1 + buffer) / (1 - TAX), min = up(floor, floor < 100000 ? 5000 : 10000); // break-even with full buffer (plain rounding)
   const fp = x.founder_price;
   const m = (p) => (p ? (p * (1 - TAX) - direct) / p : null);
   const w = (p) => (p ? (p * (1 - TAX) - direct * (1 + buffer)) / p : null);
@@ -44,9 +44,9 @@ const I = Object.fromEntries(items.map((x) => [x.id, x]));
 // Package composition (brief §3): standard scope expressed with catalog items, compared with the target hours.
 export const PKG = {
   starter: [["Cá nhân hoá mẫu (logo, màu, chữ, ảnh khách gửi)", 1.5], ["3 trang dùng layout của mẫu", 3, "PG-REUSE"], ["2 layout lấy nguyên từ mẫu", 0], ["Form liên hệ", 1, "FM-CONTACT"], ["QA tự động + kiểm tay 2 thiết bị", 1], ["Triển khai", 0.5], ["1 vòng chỉnh sửa", 0.5]],
-  l1: [["Art direction theo thương hiệu", 1.5], ["5 trang dùng layout", 5, "PG-REUSE"], ["3 layout điều chỉnh từ mẫu", 1.5], ["1 layout mới", 1, "LY-UNIQUE"], ["Form thứ 2 gửi email", 1, "FM-EMAIL"], ["QA", 1.2], ["Triển khai", 0.5], ["2 vòng chỉnh sửa (gom góp ý)", 1]],
-  l2: [["Art direction theo thương hiệu", 1.5], ["7 trang dùng layout", 7, "PG-REUSE"], ["3 layout điều chỉnh từ mẫu", 1.5], ["1 layout mới", 1, "LY-UNIQUE"], ["1 Creative Motion Layout (dùng mẫu chuyển động có sẵn)", 1, "LY-MOTION"], ["Form thứ 2", 1, "FM-EMAIL"], ["QA + hiệu năng mobile", 1.5], ["Triển khai", 0.5], ["2 vòng chỉnh sửa", 1.5]],
-  l3: [["Art direction theo thương hiệu", 1.5], ["7 trang dùng layout", 7, "PG-REUSE"], ["3 layout điều chỉnh từ mẫu", 1.5], ["1 layout mới", 1, "LY-UNIQUE"], ["1 Interactive 3D Layout (mô hình khách cung cấp/có giấy phép)", 1, "LY-3D"], ["Chuyển động nhẹ", 1.5], ["Form thứ 2", 1, "FM-EMAIL"], ["QA thiết bị + ảnh dự phòng", 2], ["Triển khai", 0.5], ["3 vòng chỉnh sửa", 2.25]],
+  l1: [["Art direction theo thương hiệu", 1.5], ["5 trang dùng layout", 5, "PG-REUSE"], ["3 layout điều chỉnh từ mẫu", 1.5], ["1 layout mới ghép từ component library", 1, "LY-KIT"], ["Form thứ 2 gửi email", 1, "FM-EMAIL"], ["QA", 1.2], ["Triển khai", 0.5], ["2 vòng chỉnh sửa (gom góp ý)", 1]],
+  l2: [["Art direction theo thương hiệu", 1.5], ["7 trang dùng layout", 7, "PG-REUSE"], ["3 layout điều chỉnh từ mẫu", 1.5], ["1 layout mới ghép từ component library", 1, "LY-KIT"], ["1 Creative Motion Layout (dùng mẫu chuyển động có sẵn)", 1, "LY-MOTION"], ["Form thứ 2", 1, "FM-EMAIL"], ["QA + hiệu năng mobile", 1.5], ["Triển khai", 0.5], ["2 vòng chỉnh sửa", 1.5]],
+  l3: [["Art direction theo thương hiệu", 1.5], ["7 trang dùng layout", 7, "PG-REUSE"], ["3 layout điều chỉnh từ mẫu", 1.5], ["1 layout mới ghép từ component library", 1, "LY-KIT"], ["1 Interactive 3D Layout (mô hình khách cung cấp/có giấy phép)", 1, "LY-3D"], ["Chuyển động nhẹ", 1.5], ["Form thứ 2", 1, "FM-EMAIL"], ["QA thiết bị + ảnh dự phòng", 2], ["Triển khai", 0.5], ["3 vòng chỉnh sửa", 2.25]],
 };
 export const TARGET = A.recommended.build_hours;
 export function pkgHours(l) {
