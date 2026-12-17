@@ -1521,6 +1521,63 @@
       "hero": 10,
       "added": "2026-12-17",
       "references": []
+    },
+    {
+      "code": "BF-BEAUTY-002",
+      "slug": "mach-tram",
+      "name": "Mạch Trầm",
+      "kind": "concept",
+      "industry": "Mỹ phẩm",
+      "style": "Immersive Luxury",
+      "level": "l4",
+      "level_reason": "Một cảnh WebGL xuyên suốt cả trang: camera di chuyển theo cuộn qua 5 chương, khói bằng shader GPU, gỗ trầm dựng thủ tục, chai cấu hình 3D (dung tích, màu, nắp, khắc tên lên texture), chữ tương tác theo trục font biến thiên, màn chuyển trang. Bản riêng cho khách cần báo giá theo phạm vi.",
+      "effort_hours": [
+        120,
+        180
+      ],
+      "motion": "creative",
+      "three": true,
+      "langs": [
+        "vi"
+      ],
+      "functions": [
+        "Cấu hình sản phẩm 3D",
+        "Khắc tên cá nhân hoá",
+        "Kể chuyện theo cuộn",
+        "Đặt lịch thử hương"
+      ],
+      "feel": [
+        "Sang trọng, tinh tế",
+        "Táo bạo, nổi bật"
+      ],
+      "summary": "Tinh dầu trầm hương: một cảnh 3D theo suốt trang, từ khúc gỗ dó, cột khói chưng cất đến chai tự cấu hình và khắc tên.",
+      "href": "/vi/concepts/mach-tram",
+      "shots": {
+        "desktop": "/showroom/BF-BEAUTY-002/desktop.webp",
+        "mobile": "/showroom/BF-BEAUTY-002/mobile.webp"
+      },
+      "palette": [
+        "#16110D",
+        "#F3E9DC",
+        "#C9A266",
+        "#6B3A16"
+      ],
+      "type": "Fraunces (wght/SOFT/opsz) + Be Vietnam Pro",
+      "tech": [
+        "Next.js",
+        "Three.js",
+        "React Three Fiber",
+        "GLSL shader",
+        "Motion",
+        "Lenis"
+      ],
+      "status": "live",
+      "featured": true,
+      "added": "2026-12-17",
+      "references": [
+        "REF-034"
+      ],
+      "credit": "Three.js, React Three Fiber, drei, Lenis (giấy phép MIT). Mô hình, khói và chai dựng bằng code, không dùng tài sản tải về."
     }
   ]
 }

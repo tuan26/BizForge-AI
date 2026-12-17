@@ -16,12 +16,12 @@ async function settle(page) {
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 100)); } window.scrollTo(0, 0); });
   await page.waitForTimeout(1500);
 }
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--ignore-gpu-blocklist"] }); // WebGL samples render in headless too
 for (const s of todo) {
   mkdirSync(`public/showroom/${s.code}`, { recursive: true });
   for (const [view, opts, w] of [["desktop", { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, 1440], ["mobile", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, 520]]) {
     const ctx = await browser.newContext(opts); const p = await ctx.newPage();
-    await p.goto(`${BASE}${s.href}`, { waitUntil: "networkidle" }); await settle(p);
+    await p.goto(`${BASE}${s.href}`, { waitUntil: "networkidle" }); await settle(p); if (s.three) await p.waitForTimeout(3000);
     const png = `${TMP}/${s.code}-${view}.png`; await p.screenshot({ path: png });
     webp(png, `public${s.shots[view]}`, w); await ctx.close();
   }
