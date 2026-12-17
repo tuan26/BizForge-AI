@@ -40,6 +40,7 @@ async function dashboard() {
     ${kpi(t.approved, "Founder đã chọn")}${kpi(t.contacted, "đã liên hệ")}${kpi(t.won, "ký được")}<a class="kpi-link" href="#followups">${kpi(t.followups_due, "cần theo dõi (đến hạn)")}</a>
     ${kpi(t.leads_new, "khách website chờ xử lý")}${kpi(t.samples, "mẫu đang hiển thị")}${kpi(t.references, "website tham khảo")}
   </div>
+  ${bizBlock(S.ov.business)}
   ${s ? `<h2>Lần quét gần nhất</h2><div class="card"><dl class="kv">
     <dt>Ngành · khu vực</dt><dd>${esc(S.ov.industries[s.industry]?.label ?? s.industry)} · ${esc(s.area)}</dd>
     <dt>Thời gian</dt><dd>${esc(new Date(s.run_at).toLocaleString("vi-VN"))} · nguồn ${esc(s.provider)} · chi phí ${esc(s.cost_vnd)} đ</dd>
@@ -53,6 +54,20 @@ async function dashboard() {
     <li>Điền thông tin liên hệ, YouTube key, kết nối Sheet trong <a href="#settings">Cài đặt</a> (một lần).</li>
   </ol>`;
 }
+// Whole flow on one screen: find → check → prepare → sell → deliver → money. Every number comes from local files.
+const bizBlock = (b) => { if (!b) return ""; const w = b.work, m = b.money, st = b.stages, ef = b.effort, link = (h, v, l) => `<a class="kpi-link" href="${h}">${kpi(v, l)}</a>`;
+  return `<h2>Quy trình bán hàng</h2><div class="grid">
+    ${link("#prospects", w.verified, "lần quét đã xác minh")}${link("#prospects", w.analysed, "website đã phân tích")}${link("#prospects", w.proposals, "đề xuất nội bộ")}${link("#prospects", w.offers, "bản gửi khách (nháp/chính thức)")}
+    ${link("#prospects", `${w.prototypes}`, `bản demo (nhanh ${w.by_tier.quick} · cá nhân hoá ${w.by_tier.personal} · sẵn sàng bán ${w.by_tier.sales})`)}
+    ${link("#pipeline", st.CONTACTED + st.RESPONDED + st.NEGOTIATION, "đang trao đổi")}${link("#pipeline", st.WON, "ký được")}${link("#pipeline", st.LOST + st.NO_RESPONSE, "mất / không phản hồi")}</div>
+  <h2>Khách hàng & tiền</h2><div class="grid">
+    ${link("#customers", b.customers.count, "khách hàng")}${link("#customers", `${b.customers.signed}`, "hợp đồng đã ký")}${link("#customers", b.customers.contracts, "bản hợp đồng đã tạo")}
+    ${link("#customers", vnd(m.contract_value), "giá trị hợp đồng")}${link("#customers", vnd(m.collected), "đã thu")}${link("#customers", vnd(m.receivable), "còn phải thu")}${m.overdue ? link("#followups", m.overdue, "khoản thu quá hạn") : ""}
+    ${link("#customers", vnd(m.costs), "chi phí đã ghi")}${link("#customers", vnd(m.profit), "lãi gộp (đã thu − chi phí)")}${link("#followups", b.renewals.due_60d, "gia hạn trong 60 ngày")}</div>
+  <h2>Ước tính & công thực tế</h2><div class="grid">
+    ${link("#estimator", b.estimates.count, "ước tính")}${link("#estimator", b.estimates.confirmed, "bản đã chốt")}${link("#estimator", vnd(b.estimates.quoted_confirmed), "tổng giá đã chốt")}${b.estimates.risk ? link("#estimator", b.estimates.risk, "bản dưới ngưỡng biên lợi nhuận") : ""}
+    ${link("#estimator", ef.measured ? `${ef.actual_hours}/${ef.est_hours} giờ` : "chưa có", "công thực tế / ước tính")}${ef.ratio ? link("#estimator", `×${ef.ratio}`, "hệ số thực tế so với ước tính") : ""}</div>
+  <p class="small mute">Ghi “Công thực tế” ở từng bản ước tính sau mỗi dự án. Sau 3–5 dự án đầu, hệ số này cho biết có cần điều chỉnh ước tính hay giá không. Lãi gộp chỉ tính tiền đã thu trừ chi phí đã ghi, chưa gồm thuế và công Founder chưa ghi.</p>`; };
 const kpi = (v, l) => `<div class="card kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
 
 // ---------- scan ----------
@@ -190,6 +205,7 @@ async function openDrawer(key, redraw) {
   <div id="protoOut">${protoOut(p)}</div>
   <h2>Bản gửi khách</h2><p class="small mute">1–2 trang A4 (HTML + PDF), không có giá, không có điểm nội bộ. Mặc định là bản nháp có chữ “BẢN NHÁP”; bản chính thức cần thông tin liên hệ trong <code>data/console/contact.json</code>.</p>
   <div class="bar"><button id="offer">Tạo bản nháp</button><button id="offerFinal">Tạo bản chính thức</button><span id="offerLinks">${offerLinks(p)}</span></div>
+  <h2>Ước tính & báo giá (nội bộ)</h2><div id="pEst" class="small mute">Đang tải…</div><p><button type="button" id="pToEstimate">Lập ước tính cho ứng viên này</button></p>
   <h2>Bán hàng</h2><div class="bar"><label>Giai đoạn <select id="stage">${Object.entries(L.stage).map(([k, v]) => `<option value="${k}" ${p.pipeline_stage === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
     <label>Theo dõi lại <input id="fu" type="date" value="${esc(p.next_follow_up)}"></label></div>
   <label>Ghi chú<br><textarea id="notes" rows="3" style="width:100%">${esc(p.crm_notes)}</textarea></label>
@@ -202,6 +218,12 @@ async function openDrawer(key, redraw) {
   d.querySelectorAll("[data-wf]").forEach((b) => (b.onclick = async () => { const k = b.dataset.wf;
     const w = k === "none" ? { status: "NONE_CONFIRMED" } : k === "clear" ? null : { status: "FOUND", url: k === "cand" ? p.website_candidate : $("#wfUrl", d).value.trim() };
     try { const st = await api("/api/crm", { scan: p.scan, id: p.prospect_id, website_founder: w }); p.website_founder = st.website_founder ?? null; toast("Đã lưu. Bấm “Xác minh lại hồ sơ này” để chấm điểm lại."); openDrawer(key, redraw); } catch (e) { toast(e.message); } }));
+  api(`/api/estimates?customer_key=${encodeURIComponent(key)}`).then((list) => { const el = $("#pEst", d); if (!el) return;
+    el.innerHTML = list.length ? `<ul>${list.flatMap((e) => e.versions.map((v) => `<li><a href="#estimator" data-est="${esc(e.id)}" data-v="${v.v}">${esc(e.id)} bản ${v.v}</a> · ${esc(vnd(v.quoted))} · ${v.status === "confirmed" ? "đã chốt" : "nháp"} · bảng giá ${esc(v.price_version)}</li>`)).join("")}</ul>` : "Chưa có ước tính. Ước tính đã chốt có thể “Áp dụng vào hồ sơ khách” khi ứng viên đã vào mục Bán hàng.";
+    el.querySelectorAll("[data-est]").forEach((a) => (a.onclick = () => { E.pending = [a.dataset.est, a.dataset.v]; closeDrawer(); })); });
+  $("#pToEstimate").onclick = () => { const lv = String(S.samples.find((s) => s.code === (p.prototype?.sample ?? chosen[0] ?? p.suggested[0]))?.level ?? "l1").toLowerCase().replace(/^l?(\d)$/, "l$1");
+    E.draft = { ...newDraft(), customer_key: key, customer_name: p.name, title: `${p.name} · ${lv.toUpperCase()}`, level: lv, sample: p.prototype?.sample ?? chosen[0] ?? p.suggested[0] ?? "" };
+    E.id = null; E.v = null; E.locked = false; closeDrawer(); location.hash = "#estimator"; };
   $("#reverify").onclick = async () => watch(await api("/api/jobs/verify", { scan: p.scan, ids: [p.prospect_id], lighthouse: false }), async (j) => { if (j.status === "done") { await loadRows(); openDrawer(key, redraw); } });
   const picked = () => [...d.querySelectorAll(".chips input:checked")].map((i) => i.value);
   $("#saveSamples").onclick = () => save({ chosen_samples: picked() }, "Đã lưu mẫu");

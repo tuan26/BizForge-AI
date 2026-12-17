@@ -226,6 +226,26 @@ async function fetchLeads() {
   } catch (e) { return { configured: true, error: `Không tải được: ${e.message}`, leads: cache?.leads ?? [], fetched_at: cache?.fetched_at ?? null }; }
 }
 
+// ---------- business overview: one place for the whole flow, from real files only ----------
+function business(all, c) {
+  const count = (dir, test) => (existsSync(dir) ? readdirSync(dir).filter(test).length : 0);
+  const work = { verified: all.filter((x) => x.verify).length, analysed: count(AUDITS, (h) => existsSync(join(AUDITS, h, "audit.json"))), proposals: 0, offers: 0, prototypes: 0, by_tier: { quick: 0, personal: 0, sales: 0 } };
+  for (const x of all) { const d = join(SCANS, x.id);
+    work.proposals += count(join(d, "proposals"), (f) => f.endsWith(".md")); work.offers += count(join(d, "proposals"), (f) => f.endsWith(".client.html"));
+    for (const id of existsSync(join(d, "prototypes")) ? readdirSync(join(d, "prototypes")) : []) { const t = readJson(join(d, "prototypes", id, "prototype.json"), null); if (t) { work.prototypes++; work.by_tier[t.tier ?? "quick"]++; } } }
+  const stages = Object.fromEntries(STAGES.map((k) => [k, 0])); for (const x of c) if (x.pipeline_stage) stages[x.pipeline_stage]++;
+  const cs = customers(), today = isoDay(Date.now()), soon = addDays(60), sum = (f) => cs.reduce((s, x) => s + (f(x) ?? 0), 0);
+  const e = Object.values(ests()), vs = e.flatMap((x) => x.versions), conf = vs.filter((v) => v.status === "confirmed"), act = vs.filter((v) => v.actual);
+  const estH = act.reduce((s, v) => s + v.hours, 0), actH = act.reduce((s, v) => s + v.actual.hours, 0);
+  return { work, stages,
+    customers: { count: cs.length, contracts: cs.filter((x) => x.contract).length, signed: cs.filter((x) => x.customer.signed_at).length },
+    money: { contract_value: sum((x) => x.money.contract_value), collected: sum((x) => x.money.cash_collected), receivable: sum((x) => x.money.receivable), costs: sum((x) => x.money.costs_to_date),
+      profit: sum((x) => x.money.contribution_margin), overdue: sum((x) => x.overdue_payments), cost_hours: cs.reduce((s, x) => s + x.customer.costs.reduce((t, k) => t + (k.hours ?? 0), 0), 0) },
+    renewals: { due_60d: cs.filter((x) => x.next_renewal?.expires_at && x.next_renewal.expires_at <= soon).length, overdue: cs.filter((x) => x.next_renewal?.expires_at && x.next_renewal.expires_at < today).length },
+    estimates: { count: e.length, confirmed: conf.length, quoted_confirmed: conf.reduce((s, v) => s + (v.snapshot?.quoted ?? 0), 0), risk: vs.filter((v) => ["risk", "loss"].includes(v.risk)).length },
+    effort: { measured: act.length, est_hours: +estH.toFixed(1), actual_hours: +actH.toFixed(1), ratio: estH ? +(actH / estH).toFixed(2) : null } };
+}
+
 // ---------- HTTP ----------
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".md": "text/markdown; charset=utf-8" };
 const send = (res, code, body, type = "application/json; charset=utf-8", extra = {}) => { res.writeHead(code, { "content-type": type, "cache-control": "no-store", "x-content-type-options": "nosniff", ...extra }); res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body)); };
@@ -249,7 +269,8 @@ const server = createServer(async (req, res) => {
           contacted: c.filter((x) => STAGES.indexOf(x.pipeline_stage) >= 4 && x.pipeline_stage !== "NO_RESPONSE" && x.pipeline_stage !== "LOST").length,
           won: c.filter((x) => x.pipeline_stage === "WON").length, followups_due: c.filter((x) => x.next_follow_up && x.next_follow_up <= isoDay(Date.now())).length,
           samples: cat.filter((s) => s.status === "live").length, references: references().length,
-          leads: (readJson(LEADS_CACHE, {}).leads ?? []).length, leads_new: (readJson(LEADS_CACHE, {}).leads ?? []).filter((l) => l.pipeline_stage === "RESPONDED").length } });
+          leads: (readJson(LEADS_CACHE, {}).leads ?? []).length, leads_new: (readJson(LEADS_CACHE, {}).leads ?? []).filter((l) => l.pipeline_stage === "RESPONDED").length },
+        business: business(all, c) });
     }
     let m;
     if ((m = path.match(/^\/api\/scans\/([^/]+)\/prospects$/)) && safeId(m[1])) {
