@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { Bottle } from "./Bottle";
+import { FlavorTrack, MiaStory } from "./MiaStory";
 
 type Flavor = { id: string; name: string; note: string; bg: string; ink: string; label: string; liquid: string; price: number };
 const flavors: Flavor[] = [
@@ -60,6 +61,9 @@ export function MiaPage({ lang }: { lang: string }) {
           {Array.from({ length: 2 }).flatMap((_, k) => ["ép mỗi sáng", "✺", "uống trong ngày", "✺", "không thêm đường", "✺", "chai thuỷ tinh hoàn lại", "✺"].map((t, i) => <span key={`${k}${i}`}>{t}</span>))}
         </div>
       </div>
+
+      <MiaStory f={f} reduce={!!reduce} />
+      <FlavorTrack flavors={flavors} reduce={!!reduce} />
 
       <section id="vi" className="mx-auto max-w-[1500px] px-5 py-20 md:px-10 md:py-28">
         <h2 className="text-[clamp(2.4rem,6vw,5.5rem)] font-black lowercase leading-[0.9] tracking-[-0.06em] [font-family:var(--f-mia-d)]">ba vị, một cây mía.</h2>

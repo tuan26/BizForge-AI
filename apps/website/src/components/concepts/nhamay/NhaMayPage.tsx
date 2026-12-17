@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useDays } from "../useDays";
+import { DayScene } from "./DayScene";
 
 // BF-STAY-001 Nhà Mây: a three-room hillside homestay. Layered hills drawn in SVG drift on scroll; booking by room, dates and guests with a live total.
 const C = { bg: "#F2EEE8", ink: "#20262E", pine: "#3F5A4A", fog: "#DCE3E4", dusk: "#C98B6B", mute: "#5A6068", line: "rgba(32,38,46,.14)" };
@@ -26,7 +27,8 @@ function Hills() {
       <motion.svg style={{ y: y2 }} viewBox="0 0 1440 400" preserveAspectRatio="none" className="absolute bottom-[4%] h-[42%] w-full"><path d="M0 220c160-60 320 40 520 0s380-140 560-80 260 80 360 60v200H0z" fill="#7F9886" />
         {Array.from({ length: 22 }, (_, i) => { const x = 40 + i * 64 + (i % 3) * 12; const yy = Math.round(200 - Math.sin(i * 0.9) * 34); return <path key={i} d={`M${x} ${yy}l14 40h-28z`} fill="#4F6B58" />; })}</motion.svg>
       <motion.svg style={{ y: y3 }} viewBox="0 0 1440 400" preserveAspectRatio="none" className="absolute -bottom-[6%] h-[34%] w-full"><path d="M0 200c240-90 480 20 720-20s480-110 720-30v250H0z" fill={C.pine} />
-        <g transform="translate(980 96)"><rect x="0" y="40" width="110" height="70" fill="#F2EEE8" /><path d="M-14 44 55 -6l69 50z" fill={C.dusk} /><rect x="20" y="62" width="22" height="22" fill="#F6C7A1" /><rect x="66" y="62" width="22" height="48" fill={C.ink} /></g></motion.svg>
+</motion.svg>
+      <motion.svg style={{ y: y3 }} viewBox="-20 -10 150 125" className="absolute bottom-[9%] left-[66%] w-[clamp(64px,9vw,130px)]"><rect x="0" y="40" width="110" height="70" fill="#F2EEE8" /><path d="M-14 44 55 -6l69 50z" fill={C.dusk} /><rect x="20" y="62" width="22" height="22" fill="#F6C7A1" /><rect x="66" y="62" width="22" height="48" fill={C.ink} /></motion.svg>
     </div>
   );
 }
@@ -77,13 +79,7 @@ export function NhaMayPage({ lang }: { lang: string }) {
           </ul>
         </section>
 
-        <section id="mot-ngay" className="border-y px-5 py-20 md:px-12" style={{ borderColor: C.line, background: C.fog }}>
-          <h2 className="text-[clamp(2.2rem,4.6vw,3.8rem)] [font-family:var(--f-nm-r)]">Một ngày ở Nhà Mây</h2>
-          <ol className="mt-10 grid gap-px md:grid-cols-4" style={{ background: C.line }}>
-            {[["6:00", "Mây tràn qua thung lũng. Cà phê phin trên hiên."], ["8:00", "Bữa sáng: bánh mì nướng, trứng gà vườn, rau cải."], ["15:00", "Đạp xe xuống đồi chè, chủ nhà vẽ đường đi."], ["19:00", "Lẩu gà lá é quanh lò sưởi, đặt trước buổi trưa."]].map(([t, s]) => (
-              <li key={t} className="p-6" style={{ background: C.fog }}><span className="text-[40px] italic [font-family:var(--f-nm-r)]" style={{ color: C.pine }}>{t}</span><p className="mt-3 text-[16px] leading-relaxed">{s}</p></li>))}
-          </ol>
-        </section>
+        <DayScene reduce={!!useReducedMotion()} pine={C.pine} ink={C.ink} fog={C.fog} />
 
         <section id="dat-phong" className="px-5 py-20 md:px-12 md:py-28">
           <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[1.3fr_.7fr]">

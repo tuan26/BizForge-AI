@@ -9,7 +9,7 @@
       "industry": "Quán cà phê & đồ uống",
       "style": "Bold Graphic",
       "level": "l2",
-      "level_reason": "Chuyển động gắn với cuộn trang, cả trang đổi màu theo vị, chai nghiêng theo con trỏ, giỏ hàng trượt: motion là trung tâm của trải nghiệm.",
+      "level_reason": "Audit 17/12: nâng lên L2 thật. Cảnh ghim theo cuộn 'từ cây mía đến chai' (mía trượt vào, bị ép, chai đầy dần, nắp đóng, đồng hồ cuộn theo giờ), dải ba vị cuộn ngang đổi màu nền theo cuộn; bản tĩnh khi giảm chuyển động.",
       "effort_hours": [
         56,
         80
@@ -49,13 +49,14 @@
       ],
       "status": "live",
       "featured": true,
-      "added": "2026-12-15",
+      "added": "2026-12-17",
       "references": [
         "REF-002",
         "REF-003",
         "REF-006"
       ],
-      "hero": 7
+      "hero": 7,
+      "preview": "/showroom/BF-DRINK-001/preview.mp4"
     },
     {
       "code": "BF-CORP-001",
@@ -63,14 +64,14 @@
       "name": "Hekura Precision",
       "kind": "concept",
       "industry": "Sản xuất & B2B",
-      "style": "Industrial Corporate",
+      "style": "3D Selective · chi tiết kỹ thuật",
       "level": "l3",
-      "level_reason": "3D tương tác thật (Three.js/R3F) ở khu vực sản phẩm: xoay, xem chi tiết; phần còn lại là trang doanh nghiệp thường.",
+      "level_reason": "Audit 17/12: dựng lại. Cụm bích nối 3D chi tiết (lỗ bulông thật, vân tiện, bulông có ren, gioăng, trục), camera theo cuộn qua mặt cắt, chú thích dung sai, tách lắp ráp, đầu dò CMM; khách tự xoay và đổi vật liệu, bề mặt, số lượng. 3D ở một khu vực chính.",
       "effort_hours": [
-        80,
-        120
+        50,
+        80
       ],
-      "motion": "basic",
+      "motion": "creative",
       "three": true,
       "langs": [
         "vi"
@@ -83,34 +84,35 @@
       "feel": [
         "Chuyên nghiệp, tin cậy"
       ],
-      "summary": "Xưởng gia công CNC: chi tiết máy 3D xoay và tách lớp, bảng năng lực, form gửi bản vẽ xin báo giá.",
+      "summary": "Xưởng CNC: cuộn để cắt đôi bích nối, xem dung sai, tách lắp ráp và đầu dò CMM đo từng điểm; rồi tự xoay, chọn vật liệu và xem thời gian gia công.",
       "href": "/vi/concepts/hekura",
       "shots": {
         "desktop": "/showroom/BF-CORP-001/desktop.webp",
         "mobile": "/showroom/BF-CORP-001/mobile.webp"
       },
       "palette": [
-        "#EEF0F3",
-        "#0B1220",
+        "#0D1015",
+        "#FFFFFF",
         "#2340FF",
-        "#FF4D2E"
+        "#F0663A"
       ],
       "type": "Space Grotesk + JetBrains Mono",
       "tech": [
         "Next.js",
         "Three.js",
         "React Three Fiber",
-        "Motion"
+        "postprocessing"
       ],
       "status": "live",
       "featured": true,
-      "added": "2026-12-15",
+      "added": "2026-12-17",
       "references": [
         "REF-030",
         "REF-029",
         "REF-031"
       ],
-      "hero": 8
+      "hero": 8,
+      "preview": "/showroom/BF-CORP-001/preview.mp4"
     },
     {
       "code": "BF-JAPAN-001",
@@ -633,7 +635,7 @@
       "industry": "Khách sạn & resort",
       "style": "Soft Romantic",
       "level": "l2",
-      "level_reason": "Đồi núi nhiều lớp chuyển động theo cuộn (parallax kể chuyện), kết hợp đặt phòng theo khoảng ngày.",
+      "level_reason": "Audit 17/12: nâng lên L2 thật. Đồi núi ghim theo cuộn sống qua một ngày: màu trời, mặt trời đi theo cung, sương tan, trăng sao, đèn nhà bật lúc tối, đồng hồ và lời kể đổi theo; bản tĩnh khi giảm chuyển động.",
       "effort_hours": [
         56,
         80
@@ -674,7 +676,8 @@
       "featured": false,
       "added": "2026-12-17",
       "references": [],
-      "hero": 10
+      "hero": 10,
+      "preview": "/showroom/BF-STAY-001/preview.mp4"
     },
     {
       "code": "BF-PRO-001",
