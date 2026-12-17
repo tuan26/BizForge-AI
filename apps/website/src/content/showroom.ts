@@ -12,6 +12,8 @@ export type Sample = {
   functions: string[]; feel: string[]; summary: string; href: string; shots: { desktop: string; mobile: string };
   palette: string[]; type: string; tech: string[]; status: "live" | "draft"; featured?: boolean; added: string;
   references: string[]; credit?: string;
+  /** Audit 17/12: why this level (VI, internal/Console), estimated production hours to adapt for a client, motion depth, real 3D. */
+  level_reason?: string; effort_hours?: [number, number]; motion?: "basic" | "creative"; three?: boolean;
   /** Languages the demo site itself is written in (default ["vi"]). The showroom pages around it are VI/EN/JA. */
   langs?: string[];
   /** Position in the V6 hero reel (1 = first). Order alternates loud and calm palettes so no single sample dominates. */

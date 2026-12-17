@@ -1,0 +1,74 @@
+{
+  "_doc": "Cost assumptions for tools/finance/model.mjs. ASSUMPTIONS, not measured facts: update after the first 3-5 real projects (Console > Khách hàng logs real costs).",
+  "currency": "VND",
+  "usd_vnd": 26000,
+  "hour_cost": 200000,
+  "hour_cost_note": "Part-time developer or Founder time valued at the same rate. Cash cost is 0 when the Founder builds, but Founder hours are capped.",
+  "build_hours": {
+    "today": {
+      "starter": 16,
+      "l1": 32,
+      "l2": 56,
+      "l3": 80,
+      "l4": 140
+    },
+    "target": {
+      "starter": 6,
+      "l1": 12,
+      "l2": 20,
+      "l3": 32,
+      "l4": 60
+    }
+  },
+  "build_hours_note": "today = audit of the 30 samples (adapt a sample: content, brand, QA on devices, deploy). target = with component kit, Prototype Generator, content templates and a fixed checklist; must be proven on real projects.",
+  "sales_hours_per_won_deal": 5,
+  "sales_hours_note": "Scan, verify, proposal, prototype, calls, contract, amortised over lost deals (assume 1 in 4 proposals wins; tools do most of the scan/proposal work).",
+  "infra_per_site_year": {
+    "starter": 0,
+    "l1": 0,
+    "l2": 0,
+    "l3": 50000,
+    "l4": 100000
+  },
+  "infra_note": "Cloudflare Free covers static sites. InterData Base 999.000/yr only when a site needs a server (CMS/DB): shared across up to ~20 sites.",
+  "shared_server_year": 999000,
+  "shared_server_sites": 20,
+  "claude_usd_month": 20,
+  "tax_pct": 7,
+  "tax_note": "Hộ kinh doanh dịch vụ: ~5% VAT + 2% TNCN on revenue. Company: VAT 10% added on top, CIT on profit. Verify with an accountant.",
+  "retention_year2": 0.8,
+  "mix_levels": {
+    "starter": 0.4,
+    "l1": 0.35,
+    "l2": 0.15,
+    "l3": 0.08,
+    "l4": 0.02
+  },
+  "mix_models": {
+    "A": 0.7,
+    "B": 0.25,
+    "C": 0.05
+  },
+  "founder_hours_month": 120,
+  "recommended": {
+    "_doc": "Levers before raising prices (Founder rule): reuse/automation and scope. Used by model.mjs --plan recommended.",
+    "hour_cost": 180000,
+    "edit_hours_usage": 0.5,
+    "maint_hours_year": {
+      "starter": 1,
+      "l1": 1,
+      "l2": 1.5,
+      "l3": 2,
+      "l4": 3
+    },
+    "build_hours": {
+      "starter": 5,
+      "l1": 10,
+      "l2": 18,
+      "l3": 28,
+      "l4": 55
+    },
+    "sales_hours_per_won_deal": 3
+  },
+  "lifetime_years": 3
+}

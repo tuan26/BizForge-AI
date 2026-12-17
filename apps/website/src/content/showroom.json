@@ -9,6 +9,16 @@
       "industry": "Quán cà phê & đồ uống",
       "style": "Bold Graphic",
       "level": "l2",
+      "level_reason": "Chuyển động gắn với cuộn trang, cả trang đổi màu theo vị, chai nghiêng theo con trỏ, giỏ hàng trượt: motion là trung tâm của trải nghiệm.",
+      "effort_hours": [
+        56,
+        80
+      ],
+      "motion": "creative",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Bán sản phẩm online",
         "Giỏ hàng",
@@ -55,6 +65,16 @@
       "industry": "Sản xuất & B2B",
       "style": "Industrial Corporate",
       "level": "l3",
+      "level_reason": "3D tương tác thật (Three.js/R3F) ở khu vực sản phẩm: xoay, xem chi tiết; phần còn lại là trang doanh nghiệp thường.",
+      "effort_hours": [
+        80,
+        120
+      ],
+      "motion": "basic",
+      "three": true,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Nhận báo giá",
         "Mô hình 3D sản phẩm",
@@ -100,6 +120,17 @@
       "industry": "Doanh nghiệp Nhật",
       "style": "Japanese Typographic",
       "level": "l1",
+      "level_reason": "Typography Nhật dọc, bố cục kiểu Nhật, song ngữ. Art direction riêng, ít hiệu ứng.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "ja",
+        "vi"
+      ],
       "functions": [
         "Song ngữ",
         "Giới thiệu dịch vụ",
@@ -133,10 +164,6 @@
         "REF-022",
         "REF-035",
         "REF-013"
-      ],
-      "langs": [
-        "ja",
-        "vi"
       ]
     },
     {
@@ -147,6 +174,16 @@
       "industry": "Giáo dục & ngoại ngữ",
       "style": "Playful Colorful",
       "level": "starter",
+      "level_reason": "Màu sắc vui, bố cục một trang chuẩn, đăng ký học thử.",
+      "effort_hours": [
+        16,
+        24
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Đặt lịch hẹn",
         "Đăng ký học thử",
@@ -191,6 +228,16 @@
       "industry": "Nội thất",
       "style": "3D Product Configurator",
       "level": "l3",
+      "level_reason": "Cấu hình sản phẩm 3D (R3F): đổi màu, chất liệu, chân ghế, giá đổi theo. 3D ở một khu vực chính.",
+      "effort_hours": [
+        80,
+        120
+      ],
+      "motion": "basic",
+      "three": true,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Bán sản phẩm online",
         "Cấu hình sản phẩm 3D",
@@ -236,6 +283,16 @@
       "industry": "Mỹ phẩm",
       "style": "Luxury Editorial",
       "level": "l1",
+      "level_reason": "Art direction sang trọng với ảnh sản phẩm, bố cục editorial. Motion ở mức cơ bản.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Bán sản phẩm online",
         "Giỏ hàng",
@@ -275,6 +332,16 @@
       "industry": "Spa & wellness",
       "style": "Organic Premium",
       "level": "l1",
+      "level_reason": "Ảnh không gian, typography nhẹ, bảng liệu trình. Motion cơ bản.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Đặt lịch hẹn",
         "Bảng liệu trình",
@@ -314,6 +381,16 @@
       "industry": "Nhà hàng",
       "style": "Food Storytelling",
       "level": "l1",
+      "level_reason": "Art direction tạp chí, ảnh chất lượng cao, typography serif tinh tế. Hiệu ứng chỉ là cuộn mượt và hiện dần.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Đặt bàn",
         "Thực đơn theo mùa",
@@ -353,6 +430,16 @@
       "industry": "Thủ công & workshop",
       "style": "Warm Editorial",
       "level": "starter",
+      "level_reason": "Dựng trên template HTML5 UP có giấy phép, bố cục chuẩn, gốm vẽ bằng code.",
+      "effort_hours": [
+        16,
+        24
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Đặt lịch hẹn",
         "Bán sản phẩm online",
@@ -395,6 +482,16 @@
       "industry": "Kiến trúc & xây dựng",
       "style": "Swiss Minimal",
       "level": "l1",
+      "level_reason": "Bố cục Swiss, bản vẽ trục đo bằng code, dòng thời gian dọc. Dựng trên template HTML5 UP có giấy phép.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Nhận báo giá",
         "Giới thiệu năng lực",
@@ -436,7 +533,17 @@
       "kind": "concept",
       "industry": "Nha khoa & phòng khám",
       "style": "Calm Clinical",
-      "level": "l1",
+      "level": "starter",
+      "level_reason": "Phòng khám gọn gàng, bảng giá công khai, đặt lịch theo khung giờ. Minh hoạ đơn giản.",
+      "effort_hours": [
+        16,
+        24
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Đặt lịch hẹn",
         "Bảng giá dịch vụ",
@@ -476,7 +583,17 @@
       "kind": "concept",
       "industry": "Thời trang",
       "style": "Bold Editorial",
-      "level": "l2",
+      "level": "l1",
+      "level_reason": "Editorial chữ lớn, đổi màu sản phẩm, giỏ trượt. Chuyển động phục vụ chức năng, chưa phải kể chuyện.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Bán sản phẩm online",
         "Gợi ý size",
@@ -517,6 +634,16 @@
       "industry": "Khách sạn & resort",
       "style": "Soft Romantic",
       "level": "l2",
+      "level_reason": "Đồi núi nhiều lớp chuyển động theo cuộn (parallax kể chuyện), kết hợp đặt phòng theo khoảng ngày.",
+      "effort_hours": [
+        56,
+        80
+      ],
+      "motion": "creative",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Đặt phòng",
         "Tính giá tức thì",
@@ -557,6 +684,16 @@
       "industry": "Chuyên gia cá nhân",
       "style": "Ledger Clean",
       "level": "starter",
+      "level_reason": "Trang dịch vụ chuyên gia gọn gàng, máy tính phí đơn giản.",
+      "effort_hours": [
+        16,
+        24
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Tính giá tức thì",
         "Đặt lịch hẹn",
@@ -594,7 +731,17 @@
       "kind": "concept",
       "industry": "Bất động sản",
       "style": "Sunny Modern",
-      "level": "l1",
+      "level": "starter",
+      "level_reason": "Lọc căn hộ, bản đồ minh hoạ, tính khoản vay. Bố cục chuẩn.",
+      "effort_hours": [
+        16,
+        24
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Lọc tin đăng",
         "Tính khoản vay",
@@ -634,7 +781,17 @@
       "kind": "concept",
       "industry": "Creator & KOL",
       "style": "Playful Bold",
-      "level": "l1",
+      "level": "starter",
+      "level_reason": "Bố cục vui, tường video và media kit. Minh hoạ đơn giản.",
+      "effort_hours": [
+        16,
+        24
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Media kit",
         "Nhận báo giá",
@@ -674,7 +831,17 @@
       "kind": "concept",
       "industry": "Du lịch",
       "style": "Rugged Signage",
-      "level": "l2",
+      "level": "l1",
+      "level_reason": "Phong cách biển chỉ đường, bản đồ vẽ đường đi theo ngày. Hiệu ứng vẽ đường đơn giản.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Lịch trình tour",
         "Tính giá tức thì",
@@ -714,7 +881,17 @@
       "kind": "concept",
       "industry": "Công nghệ",
       "style": "SaaS Clean",
-      "level": "l1",
+      "level": "starter",
+      "level_reason": "Trang SaaS sạch, giao diện sản phẩm bấm thử, bảng giá tháng/năm. Bố cục chuẩn.",
+      "effort_hours": [
+        16,
+        24
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Dùng thử phần mềm",
         "Bảng giá dịch vụ",
@@ -753,7 +930,17 @@
       "kind": "concept",
       "industry": "Tiệm bánh",
       "style": "Sweet Editorial",
-      "level": "l2",
+      "level": "l1",
+      "level_reason": "Editorial ngọt ngào, bánh vẽ bằng code đổi theo lựa chọn. Tương tác chức năng, motion nhẹ.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Tự thiết kế sản phẩm",
         "Tính giá tức thì",
@@ -794,6 +981,16 @@
       "industry": "Thể thao & fitness",
       "style": "Condensed Calm",
       "level": "l1",
+      "level_reason": "Chữ cô đặc khổ lớn, lịch lớp có lọc. Bố cục có cá tính, motion nhẹ.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Lịch lớp",
         "Đặt lịch hẹn",
@@ -833,7 +1030,17 @@
       "kind": "concept",
       "industry": "Ô tô & xe máy",
       "style": "Industrial Dark",
-      "level": "l1",
+      "level": "starter",
+      "level_reason": "Nền tối, minh hoạ xe đơn giản, báo giá nhanh và bảng giờ trống.",
+      "effort_hours": [
+        16,
+        24
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Tính giá tức thì",
         "Đặt lịch hẹn",
@@ -873,7 +1080,17 @@
       "kind": "concept",
       "industry": "Thú cưng",
       "style": "Playful Warm",
-      "level": "l1",
+      "level": "starter",
+      "level_reason": "Minh hoạ đơn giản, bảng giá theo size, đặt hẹn. Bố cục chuẩn.",
+      "effort_hours": [
+        16,
+        24
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Tính giá tức thì",
         "Đặt lịch hẹn",
@@ -913,7 +1130,17 @@
       "kind": "concept",
       "industry": "Hoa & quà tặng",
       "style": "Soft Editorial",
-      "level": "l2",
+      "level": "l1",
+      "level_reason": "Serif mềm, bó hoa vẽ bằng code dựng lại theo lựa chọn. Tương tác chức năng, motion nhẹ.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Tự thiết kế sản phẩm",
         "Tính giá tức thì",
@@ -955,6 +1182,16 @@
       "industry": "Cưới & sự kiện",
       "style": "Classic Romantic",
       "level": "l1",
+      "level_reason": "Serif cổ điển, bảng màu đỏ son, công cụ chia ngân sách. Motion nhẹ.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Lập ngân sách",
         "Giới thiệu dịch vụ",
@@ -995,6 +1232,16 @@
       "industry": "Luật & tư vấn",
       "style": "Classic Trust",
       "level": "starter",
+      "level_reason": "Trang dịch vụ chuyên nghiệp, chọn lĩnh vực, hỏi đáp. Không cần art direction phức tạp.",
+      "effort_hours": [
+        16,
+        24
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Giới thiệu dịch vụ",
         "Đặt lịch hẹn",
@@ -1032,7 +1279,17 @@
       "kind": "concept",
       "industry": "Nhiếp ảnh",
       "style": "Poster Dark",
-      "level": "l2",
+      "level": "l1",
+      "level_reason": "Phong cách poster tối, thư viện lọc có hiệu ứng sắp xếp và khung xem lớn. Ảnh là hình minh hoạ: khi làm thật cần ảnh của khách.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Thư viện ảnh",
         "Đặt lịch hẹn",
@@ -1073,7 +1330,17 @@
       "kind": "concept",
       "industry": "Nông sản & thực phẩm sạch",
       "style": "Farm Journal",
-      "level": "l1",
+      "level": "starter",
+      "level_reason": "Serif kiểu sổ tay nông trại, hộp rau đặt định kỳ. Minh hoạ đơn giản.",
+      "effort_hours": [
+        16,
+        24
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Đặt hàng định kỳ",
         "Tính giá tức thì",
@@ -1114,6 +1381,16 @@
       "industry": "In ấn & quảng cáo",
       "style": "CMYK Bold",
       "level": "l1",
+      "level_reason": "Hệ thống màu CMYK, chữ poster, danh thiếp lật 3D bằng CSS. Một tương tác nổi bật, không phải motion xuyên suốt.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Tính giá tức thì",
         "Xem trước thiết kế",
@@ -1154,6 +1431,16 @@
       "industry": "Dịch vụ gia đình",
       "style": "Friendly Rounded",
       "level": "starter",
+      "level_reason": "Trang dịch vụ thân thiện, ước tính giờ công. Bố cục chuẩn.",
+      "effort_hours": [
+        16,
+        24
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Tính giá tức thì",
         "Đặt lịch hẹn",
@@ -1193,7 +1480,17 @@
       "kind": "concept",
       "industry": "Âm nhạc & nghệ thuật",
       "style": "Warm Classic",
-      "level": "l2",
+      "level": "l1",
+      "level_reason": "Serif trang nhã, đàn piano chơi được (Web Audio). Tương tác thú vị nhưng không phải motion kể chuyện.",
+      "effort_hours": [
+        32,
+        48
+      ],
+      "motion": "basic",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
       "functions": [
         "Đăng ký học thử",
         "Trải nghiệm tương tác",
