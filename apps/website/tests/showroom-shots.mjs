@@ -21,7 +21,7 @@ for (const s of todo) {
   mkdirSync(`public/showroom/${s.code}`, { recursive: true });
   for (const [view, opts, w] of [["desktop", { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, 1440], ["mobile", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, 520]]) {
     const ctx = await browser.newContext(opts); const p = await ctx.newPage();
-    await p.goto(`${BASE}${s.href}`, { waitUntil: "networkidle" }); await settle(p); if (s.three) await p.waitForTimeout(3000);
+    await p.goto(`${BASE}${s.href}`, { waitUntil: "networkidle" }); await settle(p); if (s.three) await p.waitForTimeout(9000);
     const png = `${TMP}/${s.code}-${view}.png`; await p.screenshot({ path: png });
     webp(png, `public${s.shots[view]}`, w); await ctx.close();
   }

@@ -49,7 +49,7 @@ function shapes(n: number) {
   for (let i = 0; i < n; i++) {
     R[i] = r();
     // 0 bean: ellipsoid shell with the centre crease pressed in
-    { const u = r() * 2 - 1, th = r() * Math.PI * 2, s = Math.sqrt(1 - u * u); let x = s * Math.cos(th), y = s * Math.sin(th), z = u;
+    { const u = r() * 2 - 1, th = r() * Math.PI * 2, s = Math.sqrt(1 - u * u); const x = s * Math.cos(th), y = s * Math.sin(th); let z = u;
       if (z > 0 && Math.abs(x) < 0.12) z -= 0.35 * (1 - Math.abs(x) / 0.12); const k = 0.96 + r() * 0.04;
       P[0].set([x * 0.95 * k, y * 1.45 * k, z * 0.7 * k], i * 3); }
     // 1 highland ridges: layered fbm-like sines

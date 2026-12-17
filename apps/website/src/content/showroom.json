@@ -55,8 +55,8 @@
         "REF-003",
         "REF-006"
       ],
-      "hero": 7,
-      "preview": "/showroom/BF-DRINK-001/preview.mp4"
+      "preview": "/showroom/BF-DRINK-001/preview.mp4",
+      "hero": 7
     },
     {
       "code": "BF-CORP-001",
@@ -111,8 +111,8 @@
         "REF-029",
         "REF-031"
       ],
-      "hero": 8,
-      "preview": "/showroom/BF-CORP-001/preview.mp4"
+      "preview": "/showroom/BF-CORP-001/preview.mp4",
+      "hero": 8
     },
     {
       "code": "BF-JAPAN-001",
@@ -275,9 +275,9 @@
         "REF-033",
         "REF-021"
       ],
-      "hero": 4,
       "set": "ghe-la",
-      "preview": "/showroom/BF-3D-001/preview.mp4"
+      "preview": "/showroom/BF-3D-001/preview.mp4",
+      "hero": 5
     },
     {
       "code": "BF-BEAUTY-001",
@@ -423,7 +423,7 @@
       "featured": false,
       "added": "2026-12-08",
       "references": [],
-      "hero": 2
+      "hero": 3
     },
     {
       "code": "BF-CRAFT-001",
@@ -676,8 +676,8 @@
       "featured": false,
       "added": "2026-12-17",
       "references": [],
-      "hero": 10,
-      "preview": "/showroom/BF-STAY-001/preview.mp4"
+      "preview": "/showroom/BF-STAY-001/preview.mp4",
+      "hero": 10
     },
     {
       "code": "BF-PRO-001",
@@ -1174,8 +1174,7 @@
       "status": "live",
       "featured": false,
       "added": "2026-12-17",
-      "references": [],
-      "hero": 12
+      "references": []
     },
     {
       "code": "BF-EVENT-001",
@@ -1323,8 +1322,7 @@
       "status": "live",
       "featured": false,
       "added": "2026-12-17",
-      "references": [],
-      "hero": 11
+      "references": []
     },
     {
       "code": "BF-FARM-001",
@@ -1640,7 +1638,7 @@
         "REF-025"
       ],
       "credit": "Three.js, React Three Fiber, drei, Lenis (giấy phép MIT). Địa hình, cây và nhà dựng bằng code, không dùng tài sản tải về.",
-      "hero": 3
+      "hero": 11
     },
     {
       "code": "BF-DRINK-002",
@@ -1699,7 +1697,7 @@
         "REF-006"
       ],
       "credit": "Three.js, React Three Fiber, Lenis (giấy phép MIT). Hình hạt, đồi, lồng rang và tách tạo bằng code, không dùng tài sản tải về.",
-      "hero": 5
+      "hero": 4
     },
     {
       "kind": "concept",
@@ -1863,7 +1861,8 @@
       "added": "2026-12-17",
       "set": "ghe-la",
       "credit": "Ảnh sản phẩm render từ bộ 3D Ghế Lá của BizForge; HDRI CC0 (Poly Haven).",
-      "preview": "/showroom/BF-HOME-003/preview.mp4"
+      "preview": "/showroom/BF-HOME-003/preview.mp4",
+      "hero": 12
     },
     {
       "kind": "concept",
@@ -1921,7 +1920,8 @@
       "added": "2026-12-17",
       "set": "ghe-la",
       "credit": "Ảnh sản phẩm render từ bộ 3D Ghế Lá của BizForge; HDRI CC0 (Poly Haven).",
-      "preview": "/showroom/BF-HOME-004/preview.mp4"
+      "preview": "/showroom/BF-HOME-004/preview.mp4",
+      "hero": 2
     }
   ]
 }

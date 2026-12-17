@@ -113,3 +113,40 @@ Kết luận: nhóm L1 có 9 mẫu dùng hình vector phẳng, không đạt đ�
 3. L4 flagship trong bộ so sánh (nội thất: phòng trưng bày 3D).
 4. Showroom: thẻ cấp độ có ảnh, giá, số mẫu, khác biệt, video xem trước tải khi cần, trang “So sánh cấp độ”.
 5. Founder duyệt preview → mới mở rộng 50–100–200.
+
+## 7. Sau nâng cấp (17/12, cuối ngày)
+
+Điểm do AI tự chấm trên ảnh chụp headless (swiftshader) và video cuộn trang. Chưa phải nghiệm thu: cần Founder xem trên máy thật.
+
+| Mẫu | Level | Visual | Motion | 3D | WOW | Đã làm | Còn yếu |
+|---|---|---|---|---|---|---|---|
+| Mía Mía | L2 | 4 | 4 | – | 3 | Cảnh ghim “từ cây mía đến chai”: mía trượt vào, bị ép, chai đầy dần, nắp đóng, đồng hồ cuộn; dải ba vị cuộn ngang đổi màu nền | Cây mía vẽ đơn giản |
+| Nhà Mây | L2 | 3 | 4 | – | 3 | Đồi núi sống qua một ngày: màu trời, mặt trời theo cung, sương tan, trăng sao, đèn nhà bật | Hình phẳng, chưa có ảnh phòng thật |
+| Ghế Lá (BF-3D-001) | L3 | 4 | 4 | 4 | 3 | Ghế dựng chi tiết (khung uốn, đệm viền, bouclé, vân gỗ), HDRI + AO, camera theo cuộn, tách lớp, đo kích thước, cấu hình vải/gỗ/gối/đôn | Vải vẫn hơi “sạch” so với ảnh chụp |
+| Hekura (BF-CORP-001) | L3 | 4 | 4 | 4 | 3 | Bích nối có lỗ bulông thật, vân tiện, bulông có ren, gioăng, trục; mặt cắt màu CAD, chú thích dung sai, tách lắp ráp, đầu dò CMM, vật liệu/bề mặt/số lượng → thời gian | Inox hơi bóng như gương |
+| Ghế Lá · Starter | Starter | 3 | 1 | – | 2 | Trang một cột gọn, thẻ sản phẩm, đổi màu vải, form hẹn | Đúng chuẩn Starter, không cố làm xấu |
+| Ghế Lá · L1 | L1 | 4 | 1 | – | 3 | Art direction biên tập: ảnh full-bleed, chú thích, bảng thông số tối, wordmark lớn | — |
+| Ghế Lá · L2 | L2 | 4 | 4 | – | 3 | Mask mở phòng, tách lớp, dải vải ngang, đồng hồ một ngày, wipe ảnh, nút từ tính | — |
+| Ghế Lá · Một ngày (L4) | L4 | 4 | 4 | 4 | 4 | Toàn trang là phòng 3D sống qua một ngày, nắng theo giờ, tháo lớp, cấu hình trong phòng, DoF/AO, camera riêng cho điện thoại, bản tĩnh | Cần xem trên GPU thật |
+
+Ảnh trong các trang Starter/L1/L2 của Ghế Lá là ảnh render từ chính bộ 3D (ghi rõ trên trang), không phải ảnh chụp.
+
+### Công sức và tái sử dụng
+
+Không có giờ công người thật để đo (mẫu do AI dựng). Bảng dưới là ước tính giờ công tương đương nếu người làm, dùng cho báo giá nội bộ, không công bố cho khách.
+
+| Hạng mục | Ước tính giờ công | Tái sử dụng |
+|---|---|---|
+| Bộ 3D Ghế Lá (Furniture kit, vật liệu, HDRI, AO) | 30–45 giờ | Cao: thay kích thước, vải, gỗ cho ghế/sofa/đôn khác |
+| Trang L3 cuộn + cấu hình (ChairStage, PartStage) | 15–25 giờ mỗi trang | Cao: khung chương + camera dùng lại cho mọi sản phẩm 3D |
+| Phòng L4 theo giờ (Room, keys) | 40–60 giờ | Trung bình: khung phòng/ánh sáng dùng lại, đồ vật phải dựng lại |
+| Cụm bích nối Hekura | 15–25 giờ | Trung bình: mặt cắt, dung sai, CMM dùng cho mọi chi tiết cơ khí |
+| Cảnh L2 kể chuyện (Mía Mía, Nhà Mây, Ghế Lá L2) | 10–18 giờ mỗi cảnh | Cao: mẫu ghim + đồng hồ + dải ngang dùng lại |
+| Trang Starter/L1 cùng thương hiệu | 4–10 giờ | Cao |
+
+### Tách chi phí khi báo giá
+
+- **Đầu tư flagship (Ghế Lá · Một ngày):** là mẫu trình diễn năng lực, không tính vào giá L4 của khách. Không sinh lời trực tiếp.
+- **Giá L3/L4 hiện hành** chỉ áp dụng cho phạm vi chuẩn dùng lại khung có sẵn (khung chương, camera, ánh sáng, cấu hình).
+- **Tính riêng khi khách cần:** cá nhân hoá nội dung; dựng mô hình 3D mới cho sản phẩm của khách; tích hợp (giỏ hàng, CRM, thanh toán); bảo trì. Đây là phần báo giá riêng, không đổi bảng giá.
+- Bảng giá giữ nguyên: Starter 2.990.000đ, L1 5.990.000đ, L2 8.990.000đ, L3 12.990.000đ, L4 từ 19.990.000đ.

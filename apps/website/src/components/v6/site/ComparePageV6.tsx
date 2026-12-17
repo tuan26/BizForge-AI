@@ -43,10 +43,10 @@ export async function ComparePageV6({ l, fontClass = "" }: { l: string; fontClas
                 <h2 className="h-card mt-1 !text-[1.1rem]">{t.levelNames[s.level]}</h2>
                 <p className="mt-1 text-[14.5px]"><span className="font-medium tabular-nums">{price(s.level)}</span> <span className="text-[var(--muted)]">{P.firstYear}</span></p>
                 <p className="mt-3 text-[12.5px] uppercase tracking-[0.08em] text-[var(--muted)]">{C.vsLower}</p>
-                <ul className="mt-1.5 space-y-1.5 text-[13.5px] leading-snug text-[var(--ink-2)]">
+                <ul className="mb-4 mt-1.5 space-y-1.5 text-[13.5px] leading-snug text-[var(--ink-2)]">
                   {P.levels[s.level].diff.map((d) => <li key={d} className="flex gap-2"><span aria-hidden className="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-[var(--or)]" />{d}</li>)}
                 </ul>
-                <a href={s.href} target="_blank" rel="noopener" className="mt-auto inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--ink)] px-4 py-2.5 text-[14px] font-medium text-white hover:opacity-90 [&]:mt-4">{fmt(C.open, { level: s.level === "starter" ? "Starter" : s.level.toUpperCase() })} <span aria-hidden>↗</span></a>
+                <a href={s.href} target="_blank" rel="noopener" className="mt-auto inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--ink)] px-4 py-2.5 text-[14px] font-medium text-white hover:opacity-90">{fmt(C.open, { level: s.level === "starter" ? "Starter" : s.level.toUpperCase() })} <span aria-hidden>↗</span></a>
               </li>
             ))}
           </ol>

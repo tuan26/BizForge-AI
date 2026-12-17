@@ -1,5 +1,5 @@
 "use client";
-/** BF-HOME-005 Ghế Lá · Một ngày (L4 flagship): the same chair, now inside a room that lives through a day as you scroll. */
+/** BF-HOME-004 Ghế Lá · Một ngày (L4 flagship): the same chair, now inside a room that lives through a day as you scroll. */
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
@@ -14,7 +14,7 @@ const vnd = (n: number) => n.toLocaleString("vi-VN") + "đ";
 /** Masked line reveal. The observer sits on the (unclipped) mask, not on the moving line, so it always fires. */
 function Line({ children, d = 0 }: { children: React.ReactNode; d?: number }) {
   const reduce = useReducedMotion(), ref = useRef<HTMLSpanElement>(null), seen = useInView(ref, { once: true, margin: "-10% 0px" });
-  return <span ref={ref} className="block overflow-hidden pb-[0.06em]"><motion.span className="block" initial={reduce ? false : { y: "110%" }} animate={seen || reduce ? { y: "0%" } : { y: "110%" }} transition={{ duration: 1, delay: d, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.span></span>;
+  return <span ref={ref} className="block overflow-hidden pb-[0.2em] -mb-[0.14em]"><motion.span className="block" initial={reduce ? false : { y: "110%" }} animate={seen || reduce ? { y: "0%" } : { y: "110%" }} transition={{ duration: 1, delay: d, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.span></span>;
 }
 function Ch({ n, time, title, children, dark = false }: { n: string; time: string; title: string[]; children: React.ReactNode; dark?: boolean }) {
   return (
@@ -71,7 +71,7 @@ export function GheLaL4Page({ lang }: { lang: string }) {
       </header>
 
       <main className="relative z-10">
-        <section data-ch className="flex min-h-[130svh] items-end px-5 pb-[14svh] md:px-12">
+        <section data-ch className="flex min-h-[100svh] items-end px-5 pb-[9svh] md:px-12">
           <div className="rounded-[28px] bg-[#F4EEE5]/78 p-6 backdrop-blur-md md:p-10">
           <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#8A4526]">Ghế Lá N°1 · 05:40</p>
           <h1 className="mt-5 text-[clamp(3.2rem,8.4vw,8.6rem)] leading-[0.86] tracking-[-0.045em] [font-family:var(--f-ge-r)]"><Line>Một ngày</Line><Line d={0.1}><i>với chiếc ghế.</i></Line></h1>
