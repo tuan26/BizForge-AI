@@ -312,7 +312,7 @@
   ],
   "_scope_doc": "Standard scope (Hybrid Estimation brief §3). Starter reuses an existing sample's layouts. Extra pages, languages, forms and features are priced from extras (config/estimation.json).",
   "extras": {
-    "_doc": "Customer prices synced from config/estimation.json by tools/finance/estimate.mjs --write (VN only; other markets: quote). null = consult and quote separately.",
+    "_doc": "Customer prices synced from config/estimation.json by tools/finance/estimate.mjs --write (VN only; other markets: quote). null = consult and quote separately. Prices approved by the Founder on 2026-12-17 (not yet published; the whole price list stays approved=false until publication).",
     "units": [
       {
         "id": "PG-REUSE",
@@ -481,6 +481,7 @@
         "vn": 1490000,
         "includes": []
       }
-    ]
+    ],
+    "approved_at": "2026-12-17"
   }
 }

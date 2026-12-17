@@ -17,7 +17,8 @@
   "notes": [
    "min_price = chi phí trực tiếp × (1 + buffer): bán thấp hơn là có rủi ro lỗ.",
    "recommended_price = giá Founder nếu biên kỳ vọng ≥ floor_margin (25%) và không lỗ khi dùng hết buffer; nếu không, mức thấp nhất (đuôi .90.000) đạt target_margin (35%) và chịu được buffer. Chức năng bán kèm gói nên không cộng chi phí bán hàng riêng.",
-   "Custom: không có giá chính xác, khách thấy 'Cần tư vấn và báo giá riêng'."
+   "Custom: không có giá chính xác, khách thấy 'Cần tư vấn và báo giá riêng'.",
+   "17/12/2026: Founder duyệt giá chức năng bổ sung (gồm các giá điều chỉnh). Hạng mục Custom vẫn ES riêng. Duyệt giá chưa phải công bố: bảng giá công khai và production vẫn chờ Founder."
   ]
  },
  "items": [
@@ -66,8 +67,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "PG-CONTENT",
@@ -113,8 +116,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "PG-DYNAMIC",
@@ -160,8 +165,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "LY-KIT",
@@ -208,8 +215,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "LY-UNIQUE",
@@ -257,8 +266,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "LY-LANDING",
@@ -304,8 +315,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "LY-MOTION",
@@ -352,8 +365,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "LY-3D",
@@ -401,8 +416,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "DATA-ENTRY",
@@ -447,8 +464,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "DATA-IMPORT",
@@ -494,8 +513,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FM-CONTACT",
@@ -537,8 +558,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FM-EMAIL",
@@ -582,8 +605,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FM-SHEET",
@@ -629,8 +654,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FM-MULTISTEP",
@@ -677,8 +704,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FM-CONDITIONAL",
@@ -725,8 +754,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FM-UPLOAD",
@@ -774,8 +805,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FM-QUOTE",
@@ -822,8 +855,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FM-BOOKING-REQ",
@@ -872,8 +907,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "BK-SLOTS",
@@ -923,8 +960,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "BK-EXTERNAL",
@@ -1011,8 +1050,10 @@
    "customer_facing": false,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "API-GET-AUTH",
@@ -1057,8 +1098,10 @@
    "customer_facing": false,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "API-POST",
@@ -1105,8 +1148,10 @@
    "customer_facing": false,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "API-WEBHOOK",
@@ -1149,8 +1194,10 @@
    "customer_facing": false,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "API-SYNC",
@@ -1237,8 +1284,10 @@
    "customer_facing": false,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "API-PAYMENT",
@@ -1288,8 +1337,10 @@
    "customer_facing": false,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "API-COMPLEX",
@@ -1416,8 +1467,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FP-BLOG",
@@ -1465,8 +1518,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FP-CMS",
@@ -1512,8 +1567,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FP-LANG",
@@ -1560,8 +1617,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FP-BOOKING-LITE",
@@ -1604,8 +1663,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FP-BOOKING-PRO",
@@ -1650,8 +1711,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FP-CATALOG",
@@ -1698,8 +1761,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FP-ECOM-LITE",
@@ -1749,8 +1814,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FP-ECOM-PRO",
@@ -1890,8 +1957,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FP-MOTION-PLUS",
@@ -1935,8 +2004,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FP-3D-VIEWER",
@@ -1982,8 +2053,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "FP-SEO-PLUS",
@@ -2031,8 +2104,10 @@
    "customer_facing": true,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   },
   {
    "id": "OP-EXTRA-HOUR",
@@ -2076,8 +2151,10 @@
    "customer_facing": false,
    "market": "vn",
    "currency": "VND",
-   "approval": "draft",
-   "actual_effort": []
+   "approval": "approved",
+   "actual_effort": [],
+   "approved_at": "2026-12-17",
+   "approved_by": "Founder"
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Hybrid Estimation, gói dịch vụ và tối ưu giá (17/12/2026)
 
-Trạng thái: **đề xuất nội bộ, chưa duyệt** (`pricing.json approved=false`). Chưa công bố giá, chưa deploy production. Bảng giá gói Starter–L4 giữ nguyên như Founder đưa.
+Trạng thái: **giá chức năng bổ sung đã được Founder duyệt 17/12/2026; bảng giá chưa công bố** (`pricing.json approved=false`). Chưa công bố giá, chưa deploy production. Bảng giá gói Starter–L4 giữ nguyên như Founder đưa.
 
 Nguồn số liệu: danh mục `config/estimation.json` (44 hạng mục), giả định chi phí `config/cost-assumptions.json` (đơn giá giờ 180.000đ, thuế 7% doanh thu, AI 8.700đ/giờ), báo cáo khả thi 17/12, audit 30 mẫu, đo Prototype Generator trên 7 mẫu. Tính lại bằng `node tools/finance/estimate.mjs --md`; đồng bộ giá khách sang website bằng `--write`.
 
@@ -167,7 +167,7 @@ So sánh ước tính và đo: phần máy làm (dựng demo, QA tự động, t
 
 ## 10. Quyết định cần Founder duyệt
 
-1. Duyệt các giá điều chỉnh ở mục 2 (bố cục riêng 890k, Creative Motion 2,29 triệu, 3D 3,09 triệu, nhập dữ liệu 30k, Bulk import 590k, upload 1,19 triệu, Booking Pro 2,99 triệu + 490k/năm, Chatbot 2,29 triệu) hay giữ giá cũ và chấp nhận biên thấp.
+1. ~~Duyệt các giá điều chỉnh ở mục 2~~ **Đã duyệt 17/12/2026**: bố cục riêng 890k, Creative Motion 2,29 triệu, 3D 3,09 triệu, nhập dữ liệu 30k, Bulk import 590k, upload 1,19 triệu, Booking Pro 2,99 triệu + 490k/năm, Chatbot 2,29 triệu, API nội bộ. Ghi trong `config/estimation.json` (approval) và `pricing.json` (`extras.approved_at`). Chưa công bố công khai.
 2. Duyệt phạm vi chuẩn mục 3 (đặc biệt Starter: 3 trang, 2 bố cục lấy từ mẫu, 1 vòng sửa).
 3. Có hiện giá chức năng thêm cho thị trường Nhật/Quốc tế không (hiện: báo giá riêng).
 4. Phí duy trì Booking Pro 490k/năm: tính vào phí gia hạn hay tách dòng riêng trên hợp đồng.
