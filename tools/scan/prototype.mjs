@@ -52,7 +52,7 @@ async function personalise(page) {
   await page.goto(url, { waitUntil: "networkidle", timeout: 60000 });
   await page.evaluate(async () => { await document.fonts.ready; for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); } scrollTo(0, 0); });
   await page.waitForTimeout(1200);
-  return page.evaluate(({ from, to, phone, accent, notice, city }) => {
+  return page.evaluate(({ from, to, phone, accent, notice, city, local }) => {
     const cx = document.querySelector(".cx"); if (!cx) return { error: "Không thấy khung concept (.cx)" };
     const css = getComputedStyle(cx), oldAccent = css.getPropertyValue("--cx-accent").trim(), bg = css.getPropertyValue("--cx-bg").trim();
     const rgb = (hex) => { const h = hex.replace("#", ""); const f = h.length === 3 ? h.split("").map((c) => c + c).join("") : h; return `rgb(${parseInt(f.slice(0, 2), 16)}, ${parseInt(f.slice(2, 4), 16)}, ${parseInt(f.slice(4, 6), 16)})`; };
@@ -69,7 +69,8 @@ async function personalise(page) {
     const names = [...new Set([from, from.toUpperCase(), ...(/\s/.test(from.trim()) ? [from.toLowerCase()] : [])])].filter((x) => x.length > 1);
     const nameRe = new RegExp(`(?<![\\p{L}\\p{N}])(${names.map(esc).join("|")})(?![\\p{L}\\p{N}])`, "gu");
     const phoneRe = /(\+84|0)\d[\d .]{7,11}\d/g, fiction = /hư cấu|giả định|concept|架空|fictional/i;
-    const cityRe = /Sài Gòn|TP\. ?HCM|TP\. ?Hồ Chí Minh|Hà Nội/g; // sample's own city → prospect's city (travel destinations are left alone)
+    // Sample's own city → prospect's city. Travel/hotel samples keep other place names (they are destinations, not the address).
+    const cityRe = local ? /Sài Gòn|TP\. ?HCM|TP\. ?Hồ Chí Minh|Hà Nội|Đà Lạt|Đà Nẵng|Hội An|Nha Trang|Hải Phòng|Cần Thơ|Huế/g : /Sài Gòn|TP\. ?HCM|TP\. ?Hồ Chí Minh|Hà Nội/g;
     let names_replaced = 0, phones = 0;
     const swap = (t) => t.replace(nameRe, (m) => { names_replaced++; return m === m.toUpperCase() && m !== m.toLowerCase() ? to.toUpperCase() : m === m.toLowerCase() && m !== m.toUpperCase() ? to.toLowerCase() : to; })
       .replace(phoneRe, () => { phones++; return phone; }).replace(cityRe, (m) => (city ? (m === m.toUpperCase() ? city.toUpperCase() : city) : m));
@@ -85,7 +86,7 @@ async function personalise(page) {
     document.body.appendChild(tag);
     document.title = `${to} · bản demo đề xuất (BizForge)`;
     return { oldAccent, bg, recoloured, names_replaced, phones };
-  }, { from: sample.name, to: brand, phone: p.business_phone || "0xxx xxx xxx", accent: accentArg, notice, city: /\p{L}/u.test(p.province_city) ? p.province_city.replace(/^(Thành phố|TP\.?)\s*/i, "") : "" });
+  }, { from: sample.name, to: brand, phone: p.business_phone || "0xxx xxx xxx", accent: accentArg, notice, city: /\p{L}/u.test(p.province_city) ? p.province_city.replace(/^(Thành phố|TP\.?)\s*/i, "") : "", local: !/du lịch|khách sạn|resort|travel/i.test(sample.industry) });
 }
 
 const shots = {}, report = {};
