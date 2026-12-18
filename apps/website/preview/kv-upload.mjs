@@ -9,10 +9,13 @@ const walk = (d) => readdirSync(d).flatMap((f) => (statSync(d + f).isDirectory()
 const MAN = new URL("./.kv-manifest.json", import.meta.url).pathname;
 let man = {}; try { man = JSON.parse(readFileSync(MAN, "utf8")); } catch {}
 const all = walk(DIST).map((p) => { const buf = readFileSync(p); return { key: p.slice(DIST.length), buf, hash: createHash("sha1").update(buf).digest("hex") }; });
-const changed = process.argv.includes("--all") ? all : all.filter((x) => man[x.key] !== x.hash);
+// --only=<regex>: upload just the matching changed keys (e.g. new pages + new static files when the daily quota is short);
+// the manifest records only what was uploaded, so the rest is picked up by the next full run.
+const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7);
+const changed = (process.argv.includes("--all") ? all : all.filter((x) => man[x.key] !== x.hash)).filter((x) => !only || new RegExp(only).test(x.key));
 const items = changed.map((x) => ({ key: x.key, value: x.buf.toString("base64"), base64: true }));
 console.log(all.length, "files,", items.length, "changed");
 if (!items.length) process.exit(0);
 const tmp = new URL("./kv-bulk.json", import.meta.url).pathname; writeFileSync(tmp, JSON.stringify(items));
 execFileSync("npx", ["wrangler", "kv", "bulk", "put", tmp, "--binding", "SITE", "--remote"], { stdio: "inherit" });
-for (const x of all) man[x.key] = x.hash; writeFileSync(MAN, JSON.stringify(man));
+for (const x of changed) man[x.key] = x.hash; writeFileSync(MAN, JSON.stringify(man));

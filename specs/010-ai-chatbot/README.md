@@ -1,4 +1,4 @@
-# 010 · BizForge AI Chatbot: nghiên cứu và đề xuất (chờ Founder duyệt)
+# 010 · BizForge AI Chatbot: nghiên cứu, đề xuất và Phase 1
 
 Ngày 18/12/2026. Theo định vị mới: 60–70% Chatbot AI, ~30% thiết kế website, tư vấn ứng dụng AI là dịch vụ bổ trợ. Giai đoạn này **chỉ nghiên cứu và đề xuất**, chưa sửa code website. V1–V6, Showroom, Calculator giữ nguyên.
 
@@ -9,6 +9,17 @@ Ngày 18/12/2026. Theo định vị mới: 60–70% Chatbot AI, ~30% thiết k�
 | `homepage.md` | Nội dung trang chủ mới, thứ tự section, câu chữ, nhận diện, route |
 | `wireframe/desktop.png`, `wireframe/mobile.png` | Wireframe khung xám (nguồn `wireframe/index.html`) |
 | `architecture.md` | Kiến trúc chatbot MVP, RAG, chống bịa, chuyển nhân viên, multi-tenant, kênh, giá model, chi phí mỗi phản hồi, giá gợi ý nội bộ, mã nguồn mở, đánh giá, ước lượng công |
+
+## Phase 1: trạng thái (18/12/2026, Founder đã duyệt 8 đề xuất)
+
+Đã làm, chưa có AI thật và chưa có server chatbot:
+- Demo mô phỏng: dữ liệu 4 bot (`src/content/chat-demo/bots.mjs`, giá chép từ trang concept), engine từ khoá (`src/lib/chat/engine.mjs`), lớp `ChatTransport` (`src/lib/chat/transport.ts`) để Phase 2 cắm API thật. Nhãn “Demo mô phỏng” luôn hiện khi transport còn mô phỏng.
+- Cấu hình `src/config/chat.ts`: `PRICING_PUBLIC = false`, trạng thái kênh, phạm vi gói. Không có giá chatbot nào trong code.
+- Trang mới VI/EN/JA: `/home-ai`, `/ai-chatbot`, `/demo`, `/pricing`, `/ai-solutions` (redirect từ `/ai-consulting`, `/solutions`), `/contact`, `/about`, `/website` (menu dọc: cột trái trên desktop, ngăn kéo trên mobile). V6 và mọi route cũ giữ nguyên.
+- Nút “Trò chuyện với BizForge” mở khung chat BizForge Assistant (mô phỏng). Ẩn “Đăng nhập” tới Phase 3.
+- Test: `tests/ai-site.mjs` (316 kiểm tra), `tests/unit/chat-engine.test.mjs`.
+
+Lệch so với kế hoạch: trang chủ mới ở `/vi/home-ai` (V6 giữ ở `/vi/v6`); khu vực website là trang hub `/website` dẫn vào các trang V6 thay vì sửa V6.
 
 ## Kết luận chính
 
