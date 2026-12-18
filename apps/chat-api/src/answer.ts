@@ -22,7 +22,7 @@ type Ctx = { c: pg.PoolClient; ref: BotRef; bot: Bot; conv: string; locale: Loca
  * empty → injection → asks for a person → sensitive topic not covered → greeting/thanks → retrieval → FAQ (no model)
  * → no evidence → monthly quota → model → verification. Anything that fails a check is handed to staff, never guessed.
  */
-export async function answer(gw: Gateway, ref: BotRef, input: { text: string; locale: Locale; conversationId?: string }): Promise<ChatResult> {
+export async function answer(gw: Gateway, ref: BotRef, input: { text: string; locale: Locale; conversationId?: string; externalId?: string }): Promise<ChatResult> {
   const text = input.text.trim().slice(0, config.maxMessageChars);
   return withTenant(ref.tenant_id, async (c) => {
     const bot = (await c.query<Bot>("SELECT id, name, greeting FROM bots WHERE id = $1", [ref.bot_id])).rows[0];
@@ -30,7 +30,7 @@ export async function answer(gw: Gateway, ref: BotRef, input: { text: string; lo
     const conv = await conversation(c, ref, input.conversationId);
     const x: Ctx = { c, ref, bot, conv: conv.id, locale: input.locale, text };
     if (!text) return reply(x, "empty", texts.empty[x.locale](), [], undefined, false);
-    await c.query("INSERT INTO messages (tenant_id, conversation_id, role, text) VALUES ($1, $2, 'customer', $3)", [ref.tenant_id, conv.id, text]);
+    await c.query("INSERT INTO messages (tenant_id, conversation_id, role, text, external_id) VALUES ($1, $2, 'customer', $3, $4)", [ref.tenant_id, conv.id, text, input.externalId ?? null]);
     await c.query("UPDATE conversations SET last_message_at = now() WHERE id = $1", [conv.id]);
 
     // A staff member has taken over: the bot stays quiet.

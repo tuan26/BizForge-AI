@@ -9,6 +9,7 @@ import { answer } from "./answer.ts";
 import { upsertFact, setStatus, audit } from "./facts.ts";
 import { asLocale } from "./text.ts";
 import type { Gateway } from "./llm/gateway.ts";
+import { Messenger, messengerConfig, verifySignature } from "./channels/messenger.ts";
 
 const ChatBody = z.object({ bot: z.string().min(3).max(80), text: z.string().max(2000), locale: z.string().optional(), conversationId: z.string().optional() });
 const FactBody = z.object({
@@ -16,8 +17,29 @@ const FactBody = z.object({
   keys: z.array(z.string().min(1).max(80)).max(40), content: z.record(z.string(), z.string().max(4000)), source: z.record(z.string(), z.string().max(200)),
 });
 
-export function createApp(gw: Gateway) {
+/** `awaitWebhooks`: tests only. In production the webhook answers 200 at once and works in the background (Meta: ≤ 5 s). */
+export function createApp(gw: Gateway, opts: { messenger?: Messenger; awaitWebhooks?: boolean } = {}) {
   const app = new Hono();
+  const messenger = opts.messenger ?? new Messenger(gw);
+
+  // Messenger webhook. Off (404) until MESSENGER_VERIFY_TOKEN / MESSENGER_APP_SECRET are set.
+  app.get("/webhooks/messenger", (c) => {
+    const cfg = messengerConfig();
+    if (!cfg.verifyToken) return c.text("not found", 404);
+    const ok = c.req.query("hub.mode") === "subscribe" && c.req.query("hub.verify_token") === cfg.verifyToken;
+    return ok ? c.text(c.req.query("hub.challenge") ?? "") : c.text("forbidden", 403);
+  });
+  app.post("/webhooks/messenger", async (c) => {
+    const cfg = messengerConfig();
+    if (!cfg.appSecret) return c.text("not found", 404);
+    const raw = await c.req.text(); // the signature covers the exact bytes Meta sent: never re-serialize first
+    if (!verifySignature(raw, c.req.header("x-hub-signature-256"), cfg.appSecret)) return c.text("bad signature", 401);
+    let body: Parameters<Messenger["handle"]>[0];
+    try { body = JSON.parse(raw); } catch { return c.text("bad json", 400); }
+    const work = messenger.handle(body).catch((e) => console.error("messenger webhook", e));
+    if (opts.awaitWebhooks) await work;
+    return c.text("EVENT_RECEIVED");
+  });
   // The widget runs on customers' sites, so CORS is open; each bot's allowed_origins is checked per request instead.
   app.use("/v1/*", cors({ origin: (o) => o || "*", allowMethods: ["GET", "POST", "OPTIONS"] }));
   const allowed = (ref: BotRef, origin: string | undefined) =>
@@ -84,7 +106,7 @@ export function createApp(gw: Gateway) {
     return c.json(r, r.ok ? 200 : 409);
   });
   app.get("/admin/tenants", async (c) =>
-    c.json((await owner().query("SELECT t.id, t.name, t.plan, json_agg(json_build_object('id', b.id, 'name', b.name, 'key', b.public_key, 'demo', b.is_demo, 'origins', b.allowed_origins)) bots FROM tenants t JOIN bots b ON b.tenant_id = t.id GROUP BY t.id ORDER BY t.name")).rows));
+    c.json((await owner().query("SELECT t.id, t.name, t.plan, json_agg(json_build_object('id', b.id, 'name', b.name, 'key', b.public_key, 'demo', b.is_demo, 'origins', b.allowed_origins, 'page', b.messenger_page_id)) bots FROM tenants t JOIN bots b ON b.tenant_id = t.id GROUP BY t.id ORDER BY t.name")).rows));
 
   app.post("/admin/:tenant/facts/import", async (c) => {
     const body = z.object({ botId: z.uuid(), csv: z.string().max(500_000) }).safeParse(await c.req.json().catch(() => null));
@@ -98,17 +120,21 @@ export function createApp(gw: Gateway) {
 
   // Inbox: conversations needing staff first, then the latest.
   app.get("/admin/:tenant/conversations", (c) => withTenant(c.req.param("tenant"), async (db) => c.json((await db.query(
-    `SELECT v.id, v.state, v.needs_staff, v.last_message_at, b.name bot,
+    `SELECT v.id, v.state, v.needs_staff, v.last_message_at, v.channel, v.last_customer_at, b.name bot,
        (SELECT text FROM messages m WHERE m.conversation_id = v.id ORDER BY id DESC LIMIT 1) last_text,
        (SELECT reason FROM messages m WHERE m.conversation_id = v.id AND reason IS NOT NULL ORDER BY id DESC LIMIT 1) last_reason
      FROM conversations v JOIN bots b ON b.id = v.bot_id ORDER BY v.needs_staff DESC, v.last_message_at DESC LIMIT 100`)).rows)));
   app.get("/admin/:tenant/conversations/:id/messages", (c) => withTenant(c.req.param("tenant"), async (db) => c.json((await db.query(
-    "SELECT id::int, role, kind, text, citations, reason, created_at FROM messages WHERE conversation_id = $1 ORDER BY id", [c.req.param("id")])).rows)));
+    "SELECT id::int, role, kind, text, citations, reason, delivery, created_at FROM messages WHERE conversation_id = $1 ORDER BY id", [c.req.param("id")])).rows)));
   // Staff reply: takes the conversation over (bot stays quiet) until released.
   app.post("/admin/:tenant/conversations/:id/reply", async (c) => {
     const b = z.object({ text: z.string().trim().min(1).max(2000) }).safeParse(await c.req.json().catch(() => null));
     if (!b.success) return c.json({ error: "bad-request" }, 400);
     const tenant = c.req.param("tenant"), id = c.req.param("id");
+    const channel = await withTenant(tenant, async (db) => (await db.query<{ channel: string }>("SELECT channel FROM conversations WHERE id = $1", [id])).rows[0]?.channel);
+    if (!channel) return c.json({ ok: false }, 404);
+    // Messenger: sent to the person through Meta, within the allowed window; the result is shown to staff.
+    if (channel === "messenger") return c.json(await messenger.staffReply(tenant, id, b.data.text));
     const ok = await withTenant(tenant, async (db) => {
       const n = await db.query("UPDATE conversations SET state = 'human', needs_staff = false, last_message_at = now() WHERE id = $1", [id]);
       if (n.rowCount !== 1) return false;
@@ -137,6 +163,20 @@ export function createApp(gw: Gateway) {
       return r.rowCount;
     });
     return c.json({ ok: n === 1 });
+  });
+  // Connect a bot to a Facebook Page (page id only; the page token stays in the server environment).
+  app.post("/admin/:tenant/bots/:id/messenger", async (c) => {
+    const b = z.object({ pageId: z.string().regex(/^\d{5,25}$/).nullable() }).safeParse(await c.req.json().catch(() => null));
+    if (!b.success) return c.json({ error: "bad-request" }, 400);
+    const tenant = c.req.param("tenant");
+    try {
+      const n = await withTenant(tenant, async (db) => {
+        const r = await db.query("UPDATE bots SET messenger_page_id = $2 WHERE id = $1", [c.req.param("id"), b.data.pageId]);
+        await audit(db, tenant, "admin", "bot.messenger", c.req.param("id"));
+        return r.rowCount;
+      });
+      return c.json({ ok: n === 1, tokenConfigured: !!b.data.pageId && !!process.env[`MESSENGER_PAGE_TOKEN_${b.data.pageId}`] });
+    } catch { return c.json({ ok: false, error: "page-already-connected" }, 409); }
   });
   // Usage this month: AI replies counted against the plan, FAQ answers (free), handoffs, tokens.
   app.get("/admin/:tenant/usage", (c) => withTenant(c.req.param("tenant"), async (db) => {

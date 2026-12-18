@@ -28,6 +28,10 @@ services:
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       ADMIN_TOKEN: ${ADMIN_TOKEN:-}
       CORS_ORIGINS: ${CORS_ORIGINS:-}
+      MESSENGER_APP_SECRET: ${MESSENGER_APP_SECRET:-}
+      MESSENGER_VERIFY_TOKEN: ${MESSENGER_VERIFY_TOKEN:-}
+    # Page tokens (MESSENGER_PAGE_TOKEN_<page id>) are added per Page in the server's .env and passed with env_file.
+    env_file: [{ path: .env, required: false }]
     # Only reachable through a reverse proxy (TLS) on the same host.
     ports: ["127.0.0.1:8787:8787"]
     depends_on: { db: { condition: service_healthy } }

@@ -51,7 +51,7 @@
     <button role="tab" data-tab="inbox" aria-selected="true">Hộp thư</button>
     <button role="tab" data-tab="facts" aria-selected="false">Kho kiến thức</button>
     <button role="tab" data-tab="import" aria-selected="false">Nhập CSV</button>
-    <button role="tab" data-tab="widget" aria-selected="false">Widget</button>
+    <button role="tab" data-tab="widget" aria-selected="false">Kênh</button>
     <button role="tab" data-tab="usage" aria-selected="false">Sử dụng</button>
   </nav>
   <span id="status" class="muted" role="status"></span>
@@ -73,7 +73,7 @@
     <div class="row"><button class="primary" id="doImport">Nhập thành bản nháp</button><span id="importOut"></span></div>
   </section>
   <section id="tab-widget" class="card" hidden>
-    <b>Widget cho website</b>
+    <b>Kênh: widget website và Facebook Messenger</b>
     <div id="widgets"></div>
   </section>
   <section id="tab-usage" class="card" hidden><div id="usage"></div></section>
@@ -103,6 +103,8 @@
   let tenants = [], tenant = null, current = null, tab = "inbox";
   const fmt = (d) => new Date(d).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" });
   const REASON = { "asked-for-person": "Khách muốn gặp người", "no-data": "Thiếu dữ liệu", pregnancy: "Chủ đề nhạy cảm", medical: "Chủ đề nhạy cảm", allergy: "Chủ đề nhạy cảm", discount: "Hỏi giảm giá", complaint: "Khiếu nại", refund: "Hoàn tiền", wholesale: "Mua sỉ", quota: "Hết hạn mức", "model-insufficient": "AI không đủ căn cứ", "model-error": "Lỗi model", blocked: "Câu trả lời bị chặn" };
+  const DELIVERY = { "failed:no-page-token": "chưa cấu hình token của Page trên server", "blocked:outside-7-day-window": "quá 7 ngày từ tin cuối của khách", "blocked:outside-24h-window": "quá 24 giờ", "failed:not-messenger": "không phải cuộc Messenger" };
+  const deliveryText = (d) => DELIVERY[d] || d;
   const reasonText = (r) => (r ? REASON[r.split(":")[0]] || r.split(":")[0] : "");
 
   document.querySelectorAll("[role=tab]").forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
@@ -140,6 +142,7 @@
     const { j } = await call(`/admin/${tenant.id}/conversations`);
     $("convs").replaceChildren(...(j.length ? j.map((c) => h("button", { class: "item", "aria-current": String(current === c.id), onclick: () => { current = c.id; inbox(); } },
       c.needs_staff ? h("span", { class: "badge warn" }, "Cần nhân viên") : null,
+      h("span", { class: "badge" }, c.channel === "messenger" ? "Messenger" : "Website"),
       h("span", { class: "badge" }, c.state === "human" ? "Nhân viên đang xử lý" : c.state === "ai" ? "AI" : "Đóng"),
       h("div", {}, (c.last_text || "").slice(0, 80)),
       h("div", { class: "muted" }, `${fmt(c.last_message_at)} ${reasonText(c.last_reason) ? "· " + reasonText(c.last_reason) : ""}`))) : [h("p", { class: "muted" }, "Chưa có cuộc trò chuyện.")]));
@@ -153,17 +156,23 @@
     const box = h("div", { class: "thread", role: "log" }, j.map((m) => h("div", { class: `msg ${m.role}` },
       h("div", { class: "muted" }, `${who[m.role]} · ${fmt(m.created_at)}${m.reason ? " · " + reasonText(m.reason) : ""}`),
       m.text,
-      m.citations?.length ? h("div", { class: "muted" }, "Nguồn: " + m.citations.map((x) => x.label).join(" · ")) : null)));
+      m.citations?.length ? h("div", { class: "muted" }, "Nguồn: " + m.citations.map((x) => x.label).join(" · ")) : null,
+      m.delivery && m.delivery !== "sent" ? h("div", { class: "err" }, "Chưa gửi tới khách: " + deliveryText(m.delivery)) : null)));
+    // Messenger: staff may answer within 24 h of the customer's last message, or up to 7 days with the Human Agent tag.
+    const age = c.last_customer_at ? (Date.now() - new Date(c.last_customer_at).getTime()) / 3600e3 : null;
+    const windowNote = c.channel !== "messenger" ? null : age == null ? "Chưa có tin của khách" : age <= 24 ? `Trong khung 24 giờ (còn ${Math.floor(24 - age)} giờ)` : age <= 168 ? `Ngoài 24 giờ: gửi bằng tag Human Agent (còn ${Math.floor((168 - age) / 24)} ngày)` : "Quá 7 ngày: Messenger không cho gửi, cần khách nhắn lại";
     const input = h("textarea", { "aria-label": "Trả lời khách", placeholder: "Nhân viên trả lời… (AI tạm dừng trong cuộc này)", style: "min-height:70px" });
     const act = (path, label) => h("button", { onclick: async () => { await call(`/admin/${tenant.id}/conversations/${c.id}/${path}`, {}); say(label); inbox(); } }, label);
     $("conv").replaceChildren(
-      h("div", { class: "row" }, h("b", {}, "Cuộc trò chuyện"), h("span", { class: "muted" }, c.state === "human" ? "AI đang tạm dừng" : "AI đang trả lời"),
+      h("div", { class: "row" }, h("b", {}, c.channel === "messenger" ? "Messenger" : "Website"), h("span", { class: "muted" }, c.state === "human" ? "AI đang tạm dừng" : "AI đang trả lời"),
+        windowNote ? h("span", { class: age != null && age > 168 ? "err" : "muted" }, windowNote) : null,
         c.state === "human" ? act("release", "Trả lại cho AI") : act("takeover", "Tiếp quản")),
       box,
       h("div", { class: "row" }, input, h("button", { class: "primary", onclick: async () => {
         if (!input.value.trim()) return;
         const r = await call(`/admin/${tenant.id}/conversations/${c.id}/reply`, { text: input.value });
-        say(r.ok ? "Đã gửi (khách thấy trong widget)" : "Gửi lỗi", !r.ok); inbox();
+        const where = c.channel === "messenger" ? "qua Messenger" : "(khách thấy trong widget)";
+        say(r.ok ? `Đã gửi ${where}` : "Chưa gửi được: " + deliveryText(r.j.delivery || "failed"), !r.ok); inbox();
       } }, "Gửi")));
     box.scrollTop = box.scrollHeight;
   }
@@ -203,8 +212,21 @@
             const r = await call(`/admin/${tenant.id}/bots/${b.id}/origins`, { origins: list });
             say(r.ok ? "Đã lưu" : "Sai định dạng (ví dụ https://example.vn)", !r.ok);
             if (r.ok) b.origins = list;
-          } }, "Lưu")));
+          } }, "Lưu")),
+        messengerRow(b));
     }));
+  }
+  function messengerRow(b) {
+    const page = h("input", { size: 22, value: b.page || "", inputmode: "numeric", "aria-label": "Facebook Page ID", placeholder: "Page ID (chỉ số)" });
+    const out = h("span", { class: "muted" }, b.page ? `Đang nối Page ${b.page}` : "Chưa nối Messenger");
+    return h("div", { class: "row" }, h("label", {}, "Facebook Page ID ", page),
+      h("button", { onclick: async () => {
+        const r = await call(`/admin/${tenant.id}/bots/${b.id}/messenger`, { pageId: page.value.trim() || null });
+        if (!r.ok) { out.className = "err"; out.textContent = r.j.error === "page-already-connected" ? "Page này đã nối với bot khác" : "Page ID không hợp lệ"; return; }
+        b.page = page.value.trim() || null;
+        out.className = r.j.tokenConfigured || !b.page ? "ok" : "err";
+        out.textContent = !b.page ? "Đã gỡ Messenger" : r.j.tokenConfigured ? "Đã nối. Token của Page có trên server." : "Đã lưu Page ID, nhưng server chưa có token của Page (MESSENGER_PAGE_TOKEN_<id>) nên chưa gửi được.";
+      } }, "Lưu"), out);
   }
 
   async function usage() {

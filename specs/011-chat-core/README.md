@@ -50,3 +50,22 @@ Chờ Founder: VPS; tài khoản + key Anthropic/DeepSeek (qua secret store); du
 | Test | `npm test`: 25/25; eval mock 54/54 |
 
 Chưa làm, chờ Founder: đăng nhập nhiều nhân viên (cần quyết định nơi chạy: VPS), Messenger (cần app Meta + duyệt quyền), Zalo OA (Phase 4, điều kiện chưa xác minh).
+
+## Messenger (chuẩn bị local, 18/12/2026, chi phí 0, chưa nối Meta)
+
+Đã làm (`src/channels/messenger.ts`, test với Meta giả lập, không gọi mạng: 12 ca):
+- Webhook: bắt tay xác minh, kiểm tra chữ ký `X-Hub-Signature-256` trên đúng dữ liệu thô, trả 200 ngay rồi xử lý sau (Meta yêu cầu ≤ 5 giây), bỏ tin trùng.
+- Tin khách → cùng luồng trả lời như website (dữ liệu đã duyệt, chặn số bịa, chuyển người). Ảnh/sticker → báo nhân viên.
+- Nhân viên trả lời trong Page inbox của Facebook (echo) → bot tự dừng trong cuộc đó. Tin do bot gửi có `metadata` riêng nên không bị nhầm.
+- Nhân viên trả lời từ trang quản trị BizForge: trong 24 giờ gửi `RESPONSE`; 24 giờ–7 ngày gửi với tag Human Agent; quá 7 ngày chặn, không gửi. Lỗi gửi được lưu và hiện cho nhân viên.
+- Token của Page để trong biến môi trường của server, không lưu trong database.
+
+Chưa xác minh được trên trang tham chiếu của Meta (trang không đọc được bằng công cụ): chuỗi tag Human Agent, giá trị `messaging_type` khi gắn tag, độ dài tối đa tin nhắn. Đã để thành cấu hình, cần xác nhận khi thiết lập app.
+
+Founder cần làm khi muốn nối thật (em không tự làm vì cần tài khoản và xác minh doanh nghiệp):
+1. Có server HTTPS công khai (VPS + tên miền) để Meta gọi webhook.
+2. Tạo app trên developers.facebook.com (Business), thêm sản phẩm Messenger, nối Page.
+3. Xin quyền `pages_messaging` (và quyền Human Agent nếu nhân viên trả lời sau 24 giờ) qua App Review; có thể phải xác minh doanh nghiệp.
+4. Lưu App Secret, Verify Token và Page token vào kho bí mật của server; nhập Page ID trong Quản trị → Kênh.
+5. Đăng ký webhook `https://<tên miền>/webhooks/messenger` với các trường `messages` và `message_echoes`.
+6. Thử bằng tài khoản tester trước khi bật cho khách thật.
