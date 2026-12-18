@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wireframe · Trang chủ BizForge AI Chatbot (đề xuất)</title>
+<style>
+  :root { --ink:#0E0E0C; --mut:#6b6b66; --line:#d6d5cf; --box:#efeee9; --or:#FF5B1F; }
+  * { box-sizing:border-box; margin:0; }
+  body { font:15px/1.5 system-ui, "Segoe UI", sans-serif; color:var(--ink); background:#fff; }
+  .w { max-width:1200px; margin:0 auto; padding:0 24px; }
+  .tag { display:inline-block; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--mut); }
+  .sec { border-top:1px dashed var(--line); padding:56px 0; position:relative; }
+  .sec > .w > .tag:first-child { position:absolute; top:12px; }
+  h1 { font-size:44px; line-height:1.1; font-weight:650; max-width:16ch; }
+  h2 { font-size:28px; line-height:1.2; font-weight:650; margin-bottom:20px; }
+  p.sub { color:var(--mut); max-width:52ch; margin:16px 0 24px; font-size:17px; }
+  .box { background:var(--box); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .btn { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:999px; border:1px solid var(--ink); font-weight:600; font-size:14px; }
+  .btn.or { background:var(--or); border-color:var(--or); }
+  .grid { display:grid; gap:16px; }
+  .g2 { grid-template-columns:1.1fr 1fr; align-items:center; gap:40px; }
+  .g3 { grid-template-columns:repeat(3,1fr); }
+  .g4 { grid-template-columns:repeat(4,1fr); }
+  .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); background:#fff; }
+  .pill.dev { border-color:var(--or); color:#CF3E08; }
+  header { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); z-index:2; }
+  header .w { display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px; }
+  nav a { margin-right:22px; color:var(--mut); font-size:14px; }
+  .logo { width:110px; height:26px; background:var(--ink); border-radius:6px; color:#fff; font-size:12px; display:grid; place-items:center; }
+  .chat { display:flex; flex-direction:column; gap:10px; min-height:420px; }
+  .tabs span { font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:#fff; margin-right:4px; }
+  .tabs span.on { background:var(--ink); color:#fff; }
+  .msg { max-width:80%; padding:10px 12px; border-radius:12px; background:#fff; font-size:14px; }
+  .msg.me { align-self:flex-end; background:var(--ink); color:#fff; }
+  .src { font-size:11px; color:var(--mut); margin-top:4px; }
+  .label { align-self:flex-start; font-size:11px; font-weight:700; color:#CF3E08; border:1px solid var(--or); border-radius:6px; padding:2px 6px; }
+  .input { margin-top:auto; height:44px; border:1px solid var(--line); border-radius:999px; background:#fff; padding:0 14px; display:flex; align-items:center; color:var(--mut); font-size:13px; }
+  .ph { height:140px; border-radius:10px; background:repeating-linear-gradient(45deg,#e6e5df 0 8px,#efeee9 8px 16px); display:grid; place-items:center; color:var(--mut); font-size:12px; }
+  .note { font-size:12px; color:var(--mut); margin-top:12px; }
+  .dark { background:var(--ink); color:#fff; }
+  .dark .box { background:#1d1d1a; border-color:#34342f; }
+  .slider { height:260px; border-radius:12px; display:grid; grid-template-columns:1fr 1fr; overflow:hidden; border:1px solid var(--line); }
+  .slider div { display:grid; place-items:center; font-size:13px; color:var(--mut); }
+  .slider div:first-child { background:#e0dfd9; border-right:3px solid var(--or); }
+  details { border-bottom:1px solid var(--line); padding:12px 0; }
+  footer { padding:40px 0 60px; }
+  @media (max-width:760px) {
+    nav, .hide-m { display:none; }
+    h1 { font-size:32px; } h2 { font-size:23px; }
+    .g2, .g3, .g4 { grid-template-columns:1fr; gap:16px; }
+    .hs { display:flex; overflow-x:auto; gap:12px; } .hs > * { min-width:78%; }
+    .sec { padding:44px 0; }
+  }
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="logo">Logo C</div>
+  <nav><a>AI Chatbot</a><a>Thiết kế website</a><a>Giải pháp AI</a><a>Demo</a><a>Bảng giá</a></nav>
+  <div><span class="tag hide-m" style="margin-right:12px">VI · EN · JA</span><span class="btn or">Đăng ký dùng thử sớm</span></div>
+</div></header>
+
+<section class="sec" style="border-top:0"><div class="w grid g2">
+  <div>
+    <span class="tag">① Hero · Human-crafted, AI-powered.</span>
+    <h1 style="margin-top:10px">Khách nhắn lúc 11 giờ đêm vẫn được trả lời đúng giá, đúng chính sách.</h1>
+    <p class="sub">BizForge dựng chatbot từ bảng giá, tài liệu và câu hỏi thường gặp của bạn. Câu nào chưa có dữ liệu, AI chuyển cho nhân viên thay vì đoán.</p>
+    <span class="btn or">Đăng ký dùng thử sớm</span> <span class="btn">Xem demo theo ngành</span>
+  </div>
+  <div class="box chat">
+    <span class="label">Demo mô phỏng</span>
+    <div class="tabs"><span class="on">Spa Lặng</span><span>Mỹ phẩm Sương</span><span>Nhà hàng Mộc</span><span>BizForge</span></div>
+    <div class="msg me">Liệu trình đá nóng bao nhiêu tiền?</div>
+    <div class="msg">Liệu trình đá nóng 90 phút giá … (lấy từ bảng giá đã duyệt)<div class="src">Nguồn: Bảng giá liệu trình · mục 2</div></div>
+    <div class="msg me">Có dịch vụ cho bà bầu không?</div>
+    <div class="msg">Em chưa có thông tin về dịch vụ này, em chuyển chị qua nhân viên nhé.<div class="src">Không có dữ liệu → gắn nhãn “Cần người”</div></div>
+    <div class="tabs"><span>Chủ nhật có mở cửa không?</span><span>Đặt lịch thế nào?</span></div>
+    <div class="input">Nhập câu hỏi…</div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="tag">②–③ Vấn đề → cách làm · Trả lời từ dữ liệu (mobile: gộp, cuộn ngang)</span>
+  <h2>AI chỉ nói điều bạn đã duyệt.</h2>
+  <div class="grid g3 hs">
+    <div class="box"><b>Trả lời chậm, mất khách</b><p class="note">Bot trả lời ngay theo dữ liệu đã duyệt, cả ngoài giờ.</p></div>
+    <div class="box"><b>Mỗi người một giá</b><p class="note">Giá và chính sách lấy từ một bảng, AI không tự viết.</p></div>
+    <div class="box"><b>Câu khó vẫn cần người</b><p class="note">Thiếu dữ liệu → nhãn “Cần người” → nhân viên.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="ph">Tài liệu · FAQ · Bảng giá · Link website</div>
+    <div class="ph">Bạn duyệt từng mục (nháp → đã duyệt)</div>
+    <div class="ph">Bot trả lời kèm nguồn</div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="tag">④ Kênh</span>
+  <h2>Một bot, nhiều nơi khách nhắn.</h2>
+  <div class="grid g4">
+    <div class="box">Website <br><span class="pill dev">Đang phát triển</span></div>
+    <div class="box">Facebook Messenger <br><span class="pill">Dự kiến</span></div>
+    <div class="box">Zalo OA <br><span class="pill">Dự kiến</span></div>
+    <div class="box">TikTok <br><span class="pill">Dự kiến</span></div>
+  </div>
+  <p class="note">Chỉ dùng kết nối chính thức của từng nền tảng. Nhãn đổi khi kênh chạy thật.</p>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="tag">⑤ Demo theo ngành</span>
+  <h2>Nhắn thử với bot của từng ngành.</h2>
+  <div class="grid g4">
+    <div class="box"><div class="ph" style="height:90px">ảnh mẫu</div><b>Spa Lặng</b><br><span class="pill">Nhắn thử</span></div>
+    <div class="box"><div class="ph" style="height:90px">ảnh mẫu</div><b>Mỹ phẩm Sương</b><br><span class="pill">Nhắn thử</span></div>
+    <div class="box"><div class="ph" style="height:90px">ảnh mẫu</div><b>Nhà hàng Mộc</b><br><span class="pill">Nhắn thử</span></div>
+    <div class="box"><div class="ph" style="height:90px">ảnh mẫu</div><b>BizForge Assistant</b><br><span class="pill">Nhắn thử</span></div>
+  </div>
+  <p class="note">Sắp có: Gara Bền · Hoa Ngõ · Vải Thô</p>
+</div></section>
+
+<section class="sec dark"><div class="w grid g2">
+  <div><span class="tag" style="color:#aaa">⑥ Hộp thư & chuyển nhân viên · Dự kiến Phase 3</span>
+    <h2 style="margin-top:10px">Nhân viên tiếp quản khi cần, AI tự im lặng.</h2>
+    <p class="note" style="color:#bbb">Nhãn Khách / AI / Nhân viên · nguồn mỗi câu AI · nút Tiếp quản và Trả lại bot · lọc theo kênh, trạng thái, lead.</p></div>
+  <div class="box" style="min-height:240px"><div class="ph" style="height:208px;background:#26261f;color:#999">Ảnh giao diện hộp thư mô phỏng</div></div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="tag">⑦ Bảng giá chatbot · PRICING_PUBLIC=false</span>
+  <h2>Bảng giá chatbot sắp công bố.</h2>
+  <div class="grid g3">
+    <div class="box"><b>Khởi đầu</b><p class="note">1 bot · website + 1 kênh · … phản hồi AI/tháng</p><p><b>Sắp công bố</b></p><span class="btn">Nhận báo giá khi mở bán</span></div>
+    <div class="box" style="border-color:var(--ink)"><b>Kinh doanh</b><p class="note">1 bot · 3 kênh · … phản hồi AI/tháng</p><p><b>Sắp công bố</b></p><span class="btn or">Nhận báo giá khi mở bán</span></div>
+    <div class="box"><b>Chuyên nghiệp</b><p class="note">2 bot · 5 kênh · … phản hồi AI/tháng</p><p><b>Sắp công bố</b></p><span class="btn">Nhận báo giá khi mở bán</span></div>
+  </div>
+  <p class="note">Phí triển khai trọn gói tính riêng; giảm khi làm kèm website.</p>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="tag">⑧ Quy trình triển khai</span>
+  <h2>Bốn bước, bạn duyệt ở mỗi bước.</h2>
+  <div class="grid g4">
+    <div class="box"><b>1</b> Gửi tài liệu, kể về khách hàng</div>
+    <div class="box"><b>2</b> BizForge dựng bot, kiểm tra bằng bộ câu hỏi của ngành</div>
+    <div class="box"><b>3</b> Bạn duyệt dữ liệu, nhắn thử</div>
+    <div class="box"><b>4</b> Gắn lên website, bổ sung dữ liệu hằng tuần</div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="tag">⑨ Thiết kế website (≈ 25% trang)</span>
+  <h2>Website vẫn là nơi khách tin bạn.</h2>
+  <div class="slider"><div>Trước · kiểu website thường gặp</div><div>Sau · mẫu BizForge</div></div>
+  <div class="grid g4" style="margin-top:16px">
+    <div class="ph">Lặng · L1</div><div class="ph">Ghế Lá · L3</div><div class="ph">Hekura · L3</div><div class="ph">Hiên Nam · L4</div>
+  </div>
+  <p style="margin-top:16px"><span class="btn">Xem 38 mẫu</span> <span class="btn">Tính giá website</span></p>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="tag">⑩ Tư vấn ứng dụng AI</span>
+  <h2>Chưa chắc nên dùng AI ở đâu?</h2>
+  <div class="grid g3">
+    <div class="box">Xem quy trình hiện tại, chọn 1–2 việc nên tự động hoá</div>
+    <div class="box">Làm thử trên một việc nhỏ trước khi đầu tư</div>
+    <div class="box">Hướng dẫn đội ngũ dùng AI an toàn với dữ liệu khách</div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w" style="max-width:820px">
+  <span class="tag">⑪ Hỏi đáp</span>
+  <h2>Câu hỏi thường gặp</h2>
+  <details><summary>AI có tự bịa giá không?</summary></details>
+  <details><summary>Dữ liệu của tôi có dùng cho doanh nghiệp khác không?</summary></details>
+  <details><summary>Tôi cần chuẩn bị gì?</summary></details>
+  <details><summary>Đã kết nối được Zalo, Messenger chưa?</summary></details>
+  <details><summary>Có cần mua website của BizForge không?</summary></details>
+</div></section>
+
+<section class="sec dark"><div class="w grid g2">
+  <div><span class="tag" style="color:#aaa">⑫ CTA cuối</span><h2 style="margin-top:10px">Kể cho chúng tôi về doanh nghiệp của bạn.</h2></div>
+  <div class="box" style="min-height:180px"><div class="ph" style="height:148px;background:#26261f;color:#999">Form ngắn (dùng form → CRM hiện có)</div></div>
+</div></section>
+
+<footer><div class="w grid g4">
+  <div><div class="logo">Logo C</div><p class="note">Build Fast. Grow Smart.</p></div>
+  <div class="note">Sản phẩm<br>AI Chatbot · Demo · Bảng giá</div>
+  <div class="note">Website<br>Showroom · Tính giá · Quy trình</div>
+  <div class="note">Công ty<br>Pháp nhân: chờ Founder cung cấp</div>
+</div></footer>
+</body>
+</html>
