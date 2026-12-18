@@ -1,0 +1,6 @@
+slug,kind,keys,vi,en,source
+gia-san-pham,fact,giá|bao nhiêu tiền|bảng giá,"[[Sản phẩm 1]] ([[dung tích/kích cỡ]]): [[giá]]đ. [[Sản phẩm 2]]: [[giá]]đ.","[[Product 1]] ([[size]]): [[price]] VND. [[Product 2]]: [[price]] VND.",Bảng giá cửa hàng
+phi-giao-hang,fact,phí giao|ship|miễn phí giao|giao hàng,"Phí giao [[mức phí]]đ; miễn phí cho đơn từ [[giá trị đơn]]đ. Giao trong [[số ngày]] ngày.","Shipping [[fee]] VND; free from [[amount]] VND. Delivery in [[days]] days.",Chính sách giao hàng
+doi-tra,fact,đổi trả|hoàn tiền|trả hàng,"Đổi/trả trong [[số ngày]] ngày nếu [[điều kiện]].","Returns within [[days]] days if [[conditions]].",Chính sách đổi trả
+chinh-hang,faq,chính hãng|hàng thật|nguồn gốc,"[[Nguồn hàng và giấy tờ chứng minh mà cửa hàng có thể đưa ra]].","[[Sourcing and proof the shop can show]].",Chủ cửa hàng
+thanh-toan,faq,thanh toán|cod|chuyển khoản,"Nhận [[COD, chuyển khoản, thẻ]].","We accept [[COD, transfer, card]].",Chủ cửa hàng

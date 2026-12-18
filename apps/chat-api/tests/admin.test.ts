@@ -108,3 +108,19 @@ test("admin needs the token; tenants list only via token", async () => {
   const t = await (await admin("/admin/tenants")).json() as { id: string }[];
   assert.ok(t.some((x) => x.id === tenant));
 });
+
+test("industry templates parse cleanly, and blanks [[...]] block approval", async () => {
+  const { readFileSync } = await import("node:fs");
+  for (const f of ["spa", "restaurant", "shop"]) {
+    const r = factsFromCsv(readFileSync(new URL(`../templates/${f}.csv`, import.meta.url), "utf8"), bot);
+    assert.deepEqual(r.errors, [], f);
+    assert.ok(r.facts.length >= 5, f);
+  }
+  const csv = readFileSync(new URL("../templates/spa.csv", import.meta.url), "utf8");
+  await admin(`/admin/${tenant}/facts/import`, { botId: bot, csv });
+  const facts = (await (await admin(`/admin/${tenant}/facts`)).json()) as { id: string; slug: string; status: string }[];
+  const dl = facts.find((f) => f.slug === "dat-lich")!;
+  const r = await admin(`/admin/${tenant}/facts/${dl.id}/status`, { status: "approved" });
+  assert.equal(r.status, 409);
+  assert.match(((await r.json()) as { error: string }).error, /^unfilled-template/);
+});

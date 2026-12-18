@@ -22,6 +22,11 @@ export async function setStatus(c: pg.PoolClient, tenantId: string, id: string, 
   const cur = (await c.query<{ status: string }>("SELECT status FROM facts WHERE id = $1", [id])).rows[0];
   if (!cur) return { ok: false as const, error: "not-found" };
   if (!NEXT[cur.status]?.includes(status)) return { ok: false as const, error: `cannot go from ${cur.status} to ${status}` };
+  // Template blanks ([[...]]) must be filled with the business's real information before anyone can approve the item.
+  if (status === "approved" || status === "published") {
+    const blank = (await c.query<{ n: number }>("SELECT count(*)::int n FROM facts WHERE id = $1 AND (content::text ~ '\\[\\[' OR array_to_string(keys, ' ') ~ '\\[\\[')", [id])).rows[0].n;
+    if (blank) return { ok: false as const, error: "unfilled-template: replace every [[...]] first" };
+  }
   await c.query("UPDATE facts SET status = $2, updated_at = now() WHERE id = $1", [id, status]);
   await audit(c, tenantId, actor, `fact.${status}`, id);
   return { ok: true as const };

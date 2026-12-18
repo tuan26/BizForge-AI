@@ -9,8 +9,9 @@ cp .env.example .env              # local values only; real keys go in the secre
 npm install
 npm run migrate                   # Postgres 16 + pg_trgm + pgvector
 npm run seed                      # 4 demo tenants from the website demo bots (keys demo-<id>)
-npm test                          # 37 tests: RLS, verification, fallback, limits, admin, import, inbox, widget API, Messenger
+npm test                          # 38 tests: RLS, verification, fallback, limits, admin, import, inbox, widget API, Messenger
 npm run eval                      # suggested questions + traps; must be 0 invented numbers
+npm run e2e                       # widget + admin in Chromium (desktop + iPhone 13 emulation)
 npm start                         # http://127.0.0.1:8787  (POST /v1/chat, GET /health)
 ```
 

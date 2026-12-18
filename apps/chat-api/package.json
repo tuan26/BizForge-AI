@@ -10,6 +10,7 @@
     "seed": "tsx scripts/seed.ts",
     "eval": "tsx eval/run.ts",
     "test": "tsx --test tests/*.test.ts",
+    "e2e": "node tests/e2e/browser.cjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

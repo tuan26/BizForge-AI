@@ -1,0 +1,7 @@
+slug,kind,keys,vi,en,source
+gio-mo-cua,faq,giờ mở cửa|mấy giờ mở|thứ hai có mở,"Quán mở [[giờ mở]]–[[giờ đóng]], [[ngày nghỉ nếu có]].","Open [[opening time]]–[[closing time]], [[closed days]].",Chủ quán
+dia-chi,faq,địa chỉ|ở đâu|gửi xe|đỗ xe,"Địa chỉ: [[địa chỉ]]. Gửi xe: [[chỗ gửi xe máy/ô tô]].","Address: [[address]]. Parking: [[parking]].",Chủ quán
+dat-ban,faq,đặt bàn|giữ bàn|đặt chỗ,"Đặt bàn qua [[kênh đặt bàn]]. Nhóm trên [[số người]] người vui lòng đặt trước [[số giờ]] giờ.","Reserve via [[channel]]. Groups over [[people]] please book [[hours]] hours ahead.",Chủ quán
+thuc-don,fact,thực đơn|menu|món|giá món,"[[Món 1]]: [[giá]]đ. [[Món 2]]: [[giá]]đ. [[Món 3]]: [[giá]]đ.","[[Dish 1]]: [[price]] VND. [[Dish 2]]: [[price]] VND.",Thực đơn hiện hành
+mon-chay,fact,món chay|ăn chay|chay,"[[Có/không có]] món chay: [[tên món chay]].","Vegetarian: [[dishes or none]].",Thực đơn hiện hành
+giao-hang,fact,giao hàng|ship|mang về,"[[Có/không]] giao hàng qua [[kênh giao]], phạm vi [[khu vực]].","Delivery [[yes/no]] via [[channel]], area [[area]].",Chủ quán

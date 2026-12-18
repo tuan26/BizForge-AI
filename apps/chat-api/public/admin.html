@@ -188,7 +188,7 @@
       h("td", {}, h("span", { class: f.status === "published" ? "badge" : "badge warn" }, LABEL[f.status])),
       h("td", {}, NEXT[f.status].map((s) => h("button", { onclick: async () => {
         const r = await call(`/admin/${tenant.id}/facts/${f.id}/status`, { status: s });
-        say(r.ok ? `${f.slug} → ${LABEL[s]}` : r.j.error, !r.ok); facts();
+        say(r.ok ? `${f.slug} → ${LABEL[s]}` : String(r.j.error).startsWith("unfilled-template") ? "Còn chỗ [[...]] chưa điền: sửa bằng thông tin thật rồi mới duyệt được." : r.j.error, !r.ok); facts();
       } }, LABEL[s]))))));
   }
 
