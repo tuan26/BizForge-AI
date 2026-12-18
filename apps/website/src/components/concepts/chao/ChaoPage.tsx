@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-CREATOR-001 Chảo Nhỏ: a home-cooking creator. Video wall with code-drawn thumbnails, a media kit for brands
 // (all figures marked as invented), sponsorship packages and a brand inquiry form.

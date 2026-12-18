@@ -1,7 +1,8 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 const Particles = dynamic(() => import("./Particles"), { ssr: false });
 

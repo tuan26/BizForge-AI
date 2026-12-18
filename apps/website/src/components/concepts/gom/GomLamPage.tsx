@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 import { Pot, shapes, glazes } from "./Pot";
 
 // Layout adapted from "Story" by HTML5 UP (html5up.net, CC BY 3.0): split banner, alternating spotlights, gallery, contact.

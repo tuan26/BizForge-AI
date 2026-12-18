@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-LAW-001 Lề Luật: a small law office. Pick a matter; the page lists what to bring, the steps, and the fixed fee
 // for a first consultation, then books a meeting. Content is general and invented; no outcome is promised.

@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-MUSIC-001 Phím Gỗ: a small music school. A playable one-octave piano (Web Audio, nothing loaded from outside),
 // an instrument and age picker that suggests a course, and a free trial lesson booking. Courses and fees are invented.

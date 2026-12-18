@@ -1,7 +1,8 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 import type { Config } from "./Scene";
 
 const Scene = dynamic(() => import("./Scene"), { ssr: false });

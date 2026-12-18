@@ -272,6 +272,8 @@ export const en: V6Dict = {
     "BF-DENTAL-001": { summary: "A family dental clinic: public price ranges by treatment group, the four steps of a first visit, and booking by treatment, day and free time slot." },
     "BF-FASHION-001": { summary: "A linen label made in Vietnam: change each garment's colour, get a size from height and weight, and watch the bag slide in. Clothes are drawn in code." },
     "BF-STAY-001": { summary: "A three-room hillside homestay in Da Lat: the hills live through one day as you scroll (fog lifts, the sun crosses, the house lights up at night); pick a room and dates for a live total." },
+    "BF-SPA-002": { summary: "An herbal bath house in Hue: scroll through one 90-minute ritual in a wooden tub drawn in code; pick a ritual, day, open slot and herb blend for a live total." },
+    "BF-FOOD-002": { summary: "A one-pot-a-day pho shop: scroll through the broth's 12-hour night; build your bowl (size, cuts, extras) and the bowl drawn in code changes with it, then pick a pick-up time or a table for a live total." },
     "BF-PRO-001": { summary: "An independent bookkeeper for household businesses and small companies: a monthly fee calculator by business type, invoices and staff, plus a 20-minute call booking." },
     "BF-REAL-001": { summary: "A small apartment agency: filter by district, bedrooms and budget, an illustrated map that follows the filters, a monthly loan estimate and a viewing request." },
     "BF-CREATOR-001": { summary: "A home-cooking creator: a video wall with dishes drawn in code, a media kit for brands (figures left blank on purpose; a real site uses the channel's own numbers), and a sponsorship enquiry." },

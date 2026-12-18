@@ -1,6 +1,7 @@
 "use client";
 import { useId, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-PHOTO-001 Khung Sáng: a photo studio. Filter a gallery of code-drawn frames by shoot type, open a frame in a lightbox,
 // compare packages and pick a free date in the month. Photos are abstract compositions; prices and dates are invented.

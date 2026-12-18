@@ -1983,6 +1983,110 @@
       "credit": "Ảnh sản phẩm render từ bộ 3D Ghế Lá của BizForge; HDRI CC0 (Poly Haven).",
       "preview": "/showroom/BF-HOME-004/preview.mp4",
       "hero": 2
+    },
+    {
+      "code": "BF-SPA-002",
+      "slug": "thuy-moc",
+      "name": "Thuỷ Mộc",
+      "kind": "concept",
+      "industry": "Spa & wellness",
+      "style": "Organic Premium",
+      "level": "l2",
+      "level_reason": "Mẫu L2 mới 18/12: bồn gỗ nhìn từ trên ghim theo cuộn qua một liệu trình 90 phút (lá rơi xuống và trôi, nước ngả màu hổ phách, gợn sóng, hơi nước, đá nóng, chén trà; bộ đếm phút và lời kể đổi theo), tiêu đề hé lộ từng dòng; bản tĩnh khi giảm chuyển động. Chưa qua Visual Quality Gate của Founder.",
+      "effort_hours": [
+        56,
+        80
+      ],
+      "motion": "creative",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
+      "functions": [
+        "Đặt lịch hẹn",
+        "Bảng liệu trình",
+        "Tính giá tức thì",
+        "Kể chuyện theo cuộn"
+      ],
+      "feel": [
+        "Thư thái, tự nhiên",
+        "Sang trọng, tinh tế"
+      ],
+      "summary": "Nhà tắm thảo mộc ở Huế: cuộn trang để trải qua một liệu trình 90 phút trong bồn gỗ vẽ bằng code; chọn liệu trình, ngày, giờ còn trống, loại nước lá, tổng tiền tính ngay.",
+      "href": "/vi/concepts/thuy-moc",
+      "shots": {
+        "desktop": "/showroom/BF-SPA-002/desktop.webp",
+        "mobile": "/showroom/BF-SPA-002/mobile.webp"
+      },
+      "palette": [
+        "#EFE9DD",
+        "#5E7A5A",
+        "#B5734E",
+        "#1F2A24"
+      ],
+      "type": "Alegreya + Nunito Sans",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-18",
+      "references": [],
+      "preview": "/showroom/BF-SPA-002/preview.mp4"
+    },
+    {
+      "code": "BF-FOOD-002",
+      "slug": "noi-muoi-hai",
+      "name": "Nồi Mười Hai",
+      "kind": "concept",
+      "industry": "Nhà hàng",
+      "style": "Food Storytelling",
+      "level": "l2",
+      "level_reason": "Mẫu L2 mới 18/12: nồi nước dùng cắt lớp ghim theo cuộn qua một đêm 12 giờ (xương chìm xuống, hớt bọt, nước trong dần, gừng hành nướng và hoa hồi rơi vào, lửa hạ, nồi nhấc lên và tô đầu tiên bốc khói; đồng hồ chạy theo); trình dựng tô phở vẽ lại tô theo lựa chọn. Bản tĩnh khi giảm chuyển động. Chưa qua Visual Quality Gate của Founder.",
+      "effort_hours": [
+        56,
+        80
+      ],
+      "motion": "creative",
+      "three": false,
+      "langs": [
+        "vi"
+      ],
+      "functions": [
+        "Đặt hàng trước",
+        "Đặt bàn",
+        "Tính giá tức thì",
+        "Kể chuyện theo cuộn"
+      ],
+      "feel": [
+        "Táo bạo, nổi bật",
+        "Ấm áp, gần gũi"
+      ],
+      "summary": "Quán phở một nồi mỗi ngày: cuộn trang xem nồi nước dùng ninh qua đêm 12 giờ; tự chọn cỡ tô, loại thịt, món thêm, tô vẽ bằng code đổi theo, chọn giờ lấy hoặc giữ bàn, tổng tiền tính ngay.",
+      "href": "/vi/concepts/noi-muoi-hai",
+      "shots": {
+        "desktop": "/showroom/BF-FOOD-002/desktop.webp",
+        "mobile": "/showroom/BF-FOOD-002/mobile.webp"
+      },
+      "palette": [
+        "#1E1410",
+        "#F4ECDD",
+        "#C8382A",
+        "#E3B04B"
+      ],
+      "type": "Anton + Chivo",
+      "tech": [
+        "Next.js",
+        "Motion",
+        "SVG"
+      ],
+      "status": "live",
+      "featured": false,
+      "added": "2026-12-18",
+      "references": [],
+      "preview": "/showroom/BF-FOOD-002/preview.mp4"
     }
   ]
 }

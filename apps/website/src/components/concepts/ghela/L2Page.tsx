@@ -5,7 +5,8 @@
  * a day that passes with a rolling clock, image wipes and a magnetic call to action. No WebGL on this level.
  */
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 import { BRAND, NOTE, Pic, vnd, type PicName } from "./Pic";
 
 const caps = "text-[11px] font-semibold uppercase tracking-[0.28em]";

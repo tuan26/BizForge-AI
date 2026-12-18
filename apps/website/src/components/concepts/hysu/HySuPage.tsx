@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-EVENT-001 Hỷ Sự: a wedding planner. A budget planner splits the couple's budget by guest count and style into
 // venue, food, decor, photo and attire; a countdown checklist shows what to do by month. All figures are invented examples.

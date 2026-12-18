@@ -1,7 +1,8 @@
 "use client";
 /** Ghế Lá · L1 Premium Design: same content as Starter, told as an editorial catalogue (art direction, type, photography, detail). */
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 import { BRAND, NOTE, Pic, vnd, type PicName } from "./Pic";
 
 const caps = "text-[11px] font-semibold uppercase tracking-[0.28em]";

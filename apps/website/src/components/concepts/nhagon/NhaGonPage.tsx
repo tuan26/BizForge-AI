@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-CLEAN-001 Nhà Gọn: hourly home cleaning. Set the home size, rooms and extras; the floor plan drawn in code shows each
 // room being cleaned, hours and staff are estimated, and a weekly plan is cheaper than one visit. Prices are invented.

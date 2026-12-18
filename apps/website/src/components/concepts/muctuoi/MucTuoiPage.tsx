@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-PRINT-001 Mực Tươi: a quick-print shop. Pick a product, quantity, paper and finish; the quote updates per piece and
 // in total, and a name card drawn in code previews the customer's own text and colour, front and back. Prices are invented.

@@ -2,7 +2,8 @@
 /** BF-3D-001 Ghế Lá, L3 Selective 3D: one chair, a camera that tells its story, then the visitor takes over in the configurator. */
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 import { FABRICS, WOODS } from "./Furniture";
 import type { Key } from "./ChairStage";
 

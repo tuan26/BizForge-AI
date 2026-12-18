@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 import { useDays } from "../useDays";
 
 // BF-BAKERY-001 Bột & Bơ: a pre-order cake shop. A cake builder whose SVG preview follows size, sponge, cream colour,

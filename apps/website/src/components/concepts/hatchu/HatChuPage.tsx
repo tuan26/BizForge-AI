@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 const tiles = [
   { c: "A", bg: "#C6F432", x: "6%", y: "18%", r: -8, m: true }, { c: "b", bg: "#FFFFFF", x: "80%", y: "12%", r: 10 }, { c: "C", bg: "#FF8A3D", x: "86%", y: "62%", r: -6 },

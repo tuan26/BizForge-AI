@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-FIT-001 Nhịp: a pilates and yoga studio. Weekly timetable filtered by class type and level, seats left per class,
 // class-pack pricing and a first-class booking. Schedule and prices are invented.

@@ -1,7 +1,8 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 import { FLOORS, UNITS, priceOf } from "./spec";
 
 // BF-REAL-003 Hiên Nam: a fictional riverside apartment block. One code-built 3D scene stays fixed behind the page;

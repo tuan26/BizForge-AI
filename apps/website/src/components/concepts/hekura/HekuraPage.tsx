@@ -6,7 +6,8 @@
  */
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 import { LIFT, MATERIALS, type MatKey, type PKey } from "./spec";
 
 const PartStage = dynamic(() => import("./PartStage"), { ssr: false, loading: () => <div className="grid h-full place-items-center text-[12px] text-white/50 [font-family:var(--f-hek-m)]">đang tải mô hình 3D…</div> });

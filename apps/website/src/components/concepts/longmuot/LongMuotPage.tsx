@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-PET-001 Lông Mượt: a pet grooming spa. Choose dog or cat and weight; the pet drawn in code grows with the weight,
 // the size band and price follow, add-ons stack up, then book with pick-up. Prices are invented.

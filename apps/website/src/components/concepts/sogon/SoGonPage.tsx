@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-PRO-001 Sổ Gọn: an independent bookkeeper for household businesses and small companies.
 // Ledger-paper look, a monthly-fee calculator, what's included, a free 20-minute call booking.

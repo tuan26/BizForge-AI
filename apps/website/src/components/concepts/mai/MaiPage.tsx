@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 import { Axo, projects } from "./Axo";
 
 // Layout adapted from "Paradigm Shift" by HTML5 UP (html5up.net, CC BY 3.0): a vertical timeline, labels on the left, content on the right.

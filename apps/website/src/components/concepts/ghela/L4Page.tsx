@@ -2,7 +2,8 @@
 /** BF-HOME-004 Ghế Lá · Một ngày (L4 flagship): the same chair, now inside a room that lives through a day as you scroll. */
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 import { FABRICS, WOODS } from "./Furniture";
 import { ROOM_KEYS as KEYS, ROOM_KEYS_M as KEYS_M } from "./keys";
 

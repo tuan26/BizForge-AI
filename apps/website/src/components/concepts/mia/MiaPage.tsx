@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 import { Bottle } from "./Bottle";
 import { FlavorTrack, MiaStory } from "./MiaStory";
 

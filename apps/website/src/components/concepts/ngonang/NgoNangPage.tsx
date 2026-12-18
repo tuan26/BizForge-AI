@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-REAL-001 Ngõ Nắng: a small apartment agency. Listings filtered by district/bedrooms/budget, a code-drawn map whose pins
 // follow the filter, a loan calculator, and a viewing request. All listings are invented.

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-AUTO-001 Gara Bền: a car service workshop. Pick the car size and the jobs, get a price range and time on the lift,
 // then book a drop-off slot. A car drawn in code lights up the parts being serviced. Prices and slots are invented.

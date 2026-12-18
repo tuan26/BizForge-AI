@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-FLOWER-001 Hoa Ngõ: a small alley flower shop. Build a bouquet: pick the main flower, colour mood and size;
 // the bouquet drawn in code is rebuilt live, a card message is previewed, and delivery is booked by time window. Prices invented.

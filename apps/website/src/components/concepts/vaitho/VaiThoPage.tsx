@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-FASHION-001 Vải Thô: a local linen label. Garments drawn in SVG, colour swatches per item, a size advisor, a slide-in bag.
 const C = { bg: "#EDE8DF", ink: "#1B1A17", rust: "#A3360A", mute: "#5F5A50", line: "rgba(27,26,23,.14)" };

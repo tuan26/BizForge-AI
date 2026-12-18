@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-FARM-001 Vườn Sáu: a small vegetable farm delivering weekly boxes. Choose box size and frequency, swap items you
 // do not eat, see the box drawn in code fill up, and the price per delivery and per month. Produce and prices are invented.

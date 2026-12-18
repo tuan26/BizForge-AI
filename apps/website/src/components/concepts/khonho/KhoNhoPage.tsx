@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-TECH-001 Kho Nhỏ: inventory software for small shops. A live product mock built in HTML (scan → stock drops → low-stock alert),
 // monthly/yearly pricing toggle, a plan comparison and a trial sign-up. The product and its numbers are invented.

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced as useReducedMotion } from "../useReduced";
 
 // BF-TRAVEL-001 Lối Mòn: small-group treks in the northern mountains. A code-drawn route map that draws the selected day,
 // a day-by-day itinerary, group-size pricing and a departure request. Places are generic; the operator is invented.
