@@ -10,7 +10,7 @@ export default async function Mia() {
   return (
     <div className={`cx ${miaDisplay.variable} ${miaSans.variable}`} style={{ "--cx-bg": "#C6F04F", "--cx-ink": "#0E2A12", "--cx-accent": "#0E2A12" } as React.CSSProperties}>
       <MiaPage lang={l} />
-      <ConceptBadge lang={l} home="v4" />
+      <ConceptBadge lang={l} home="v6" />
     </div>
   );
 }

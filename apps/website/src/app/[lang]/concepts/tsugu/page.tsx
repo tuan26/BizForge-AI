@@ -10,7 +10,7 @@ export default async function Tsugu() {
   return (
     <div className={`cx ${tsuMincho.variable} ${tsuGothic.variable} ${langSans.variable}`} style={{ "--cx-bg": "#FFFFFF", "--cx-ink": "#141414", "--cx-accent": "#D7261E", "--f-tsu-vi": "var(--f-lang-sans)" } as React.CSSProperties}>
       <TsuguPage lang={l} />
-      <ConceptBadge lang={l} home="v4" />
+      <ConceptBadge lang={l} home="v6" />
     </div>
   );
 }

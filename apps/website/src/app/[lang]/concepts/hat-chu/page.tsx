@@ -10,7 +10,7 @@ export default async function HatChu() {
   return (
     <div className={`cx ${hatSans.variable} ${hatHand.variable}`} style={{ "--cx-bg": "#FFFFFF", "--cx-ink": "#1B1035", "--cx-accent": "#6C3BFF" } as React.CSSProperties}>
       <HatChuPage lang={l} />
-      <ConceptBadge lang={l} home="v4" />
+      <ConceptBadge lang={l} home="v6" />
     </div>
   );
 }

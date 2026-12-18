@@ -101,7 +101,7 @@ function Card({ s, w, i, view, l, onPreview, t, mHidden, price }: { s: Sample; w
         <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[11.5px] font-medium md:left-3 md:top-3 md:px-2.5 md:py-1 md:text-[12.5px]">{S.badge[s.kind]}</span>
         <div className="absolute inset-x-3 bottom-3 hidden translate-y-2 gap-2 opacity-0 transition-[opacity,transform] duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 lg:flex">
           <button type="button" onClick={onPreview} className="min-h-11 rounded-full bg-[var(--ink)] px-4 text-[14px] font-medium text-white">{S.live}</button>
-          <a href={s.href} className="inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-4 text-[14px] font-medium">{S.open}<IconOpen /></a>
+          <a href={s.href} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-4 text-[14px] font-medium">{S.open}<IconOpen /></a>
         </div>
       </div>
       <div className="mt-3 grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-t border-[var(--ink)] pt-2.5 md:mt-4 md:pt-3">
@@ -113,7 +113,7 @@ function Card({ s, w, i, view, l, onPreview, t, mHidden, price }: { s: Sample; w
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 max-md:hidden">
         <button type="button" onClick={onPreview} className="min-h-11 text-[14.5px] font-medium underline underline-offset-4 lg:hidden">{S.live}</button>
-        <a href={s.href} className="inline-flex min-h-11 items-center gap-1 text-[14.5px] font-medium underline underline-offset-4 lg:hidden">{S.open}<IconOpen /></a>
+        <a href={s.href} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1 text-[14.5px] font-medium underline underline-offset-4 lg:hidden">{S.open}<IconOpen /></a>
         <button type="button" onClick={() => registerInterest(similarText(t, s))} className="group/b inline-flex min-h-11 items-center gap-1.5 text-[14.5px] font-medium">
           <span className="underline decoration-[var(--or)] decoration-2 underline-offset-[5px] group-hover/b:decoration-[var(--ink)]">{S.request}</span>
         </button>

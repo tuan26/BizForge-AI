@@ -49,7 +49,7 @@ export function LivePreviewDialog({ s, onClose, l, home = "v5", t = previewVi }:
         <div className="flex items-center gap-2">
           <ViewToggle view={view} setView={setView} dark t={t} />
           <a href={`/${l}/${home}/mau/${s.code}`} className="hidden min-h-12 items-center rounded-full px-4 text-[14px] ring-1 ring-white/25 hover:bg-white/10 sm:inline-flex">{t.detail}</a>
-          <a href={s.href} className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-[var(--or)] px-4 text-[14px] font-semibold text-[var(--ink)]">{t.tab}<IconOpen /></a>
+          <a href={s.href} target="_blank" rel="noopener" className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-[var(--or)] px-4 text-[14px] font-semibold text-[var(--ink)]">{t.tab}<IconOpen /></a>
         </div>
       </div>
       <div className="min-h-0 flex-1"><LiveFrame s={s} view={view} t={t} /></div>

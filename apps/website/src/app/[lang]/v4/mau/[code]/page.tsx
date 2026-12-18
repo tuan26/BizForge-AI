@@ -31,7 +31,7 @@ export default async function SamplePage({ params }: { params: Promise<{ code: s
               <p className="mt-5 max-w-[36rem] text-[18px] leading-relaxed text-[#3A3A36]">{s.summary}</p>
             </div>
             <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-              <a href={s.href} className="inline-flex items-center gap-1.5 rounded-full bg-[#0E0E0C] px-6 py-3.5 text-[15px] font-medium text-white hover:bg-[#2A2A27]">Mở bản chạy thật<IconOpen /></a>
+              <a href={s.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-[#0E0E0C] px-6 py-3.5 text-[15px] font-medium text-white hover:bg-[#2A2A27]">Mở bản chạy thật<IconOpen /></a>
               <a href="#lien-he" className="rounded-full bg-[#FF5B1F] px-6 py-3.5 text-[15px] font-semibold text-[#0E0E0C] hover:bg-[#FF7440]">Thiết kế tương tự</a>
             </div>
           </div>

@@ -113,7 +113,7 @@ export function ConsultV6({ l, t }: { l: string; t: Pick<V6Dict, "consult" | "vo
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <button type="button" onClick={() => registerInterest(best.s.name)} className="min-h-12 rounded-full bg-[var(--or)] px-6 text-[15px] font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--or-hover)]">{C.similar}</button>
-                <a href={best.s.href} className="inline-flex min-h-12 items-center gap-1.5 rounded-full px-6 text-[15px] font-medium text-[var(--c-fg)] ring-1 ring-[var(--c-ring2)] transition-colors hover:bg-[var(--c-hover)]">{C.open}<IconOpen /></a>
+                <a href={best.s.href} target="_blank" rel="noopener" className="inline-flex min-h-12 items-center gap-1.5 rounded-full px-6 text-[15px] font-medium text-[var(--c-fg)] ring-1 ring-[var(--c-ring2)] transition-colors hover:bg-[var(--c-hover)]">{C.open}<IconOpen /></a>
               </div>
               <div className="mt-10 border-t border-[var(--c-line)] pt-6">
                 <p className="text-[14px] text-[var(--c-t3)]">{C.also}</p>

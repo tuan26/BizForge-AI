@@ -95,7 +95,7 @@ export function SmartMatch({ l }: { l: string }) {
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <button type="button" onClick={() => registerInterest(best.s.name)} className="min-h-12 rounded-full bg-[var(--or)] px-6 text-[15px] font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--or-hover)]">Đăng ký thiết kế tương tự</button>
-              <a href={best.s.href} className="inline-flex min-h-12 items-center gap-1.5 rounded-full px-6 text-[15px] font-medium text-white ring-1 ring-white/30 transition-colors hover:bg-white/10">Mở bản chạy thật<IconOpen /></a>
+              <a href={best.s.href} target="_blank" rel="noopener" className="inline-flex min-h-12 items-center gap-1.5 rounded-full px-6 text-[15px] font-medium text-white ring-1 ring-white/30 transition-colors hover:bg-white/10">Mở bản chạy thật<IconOpen /></a>
             </div>
           </motion.div>
         </AnimatePresence>

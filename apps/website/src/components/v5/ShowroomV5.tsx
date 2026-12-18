@@ -54,7 +54,7 @@ function Item({ s, w, view, l, onPreview, lead }: { s: Sample; w: number; view: 
         <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-[13px] font-medium">{badge(s)}</span>
         <div className="absolute inset-x-4 bottom-4 hidden translate-y-2 gap-2 opacity-0 transition-[opacity,transform] duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 lg:flex">
           <button type="button" onClick={onPreview} className="min-h-11 rounded-full bg-[var(--ink)] px-4 text-[14px] font-medium text-white">Xem trực tiếp</button>
-          <a href={s.href} className="inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-4 text-[14px] font-medium">Mở website<IconOpen /></a>
+          <a href={s.href} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-4 text-[14px] font-medium">Mở website<IconOpen /></a>
         </div>
       </div>
       <div className="mt-4 flex items-baseline justify-between gap-4">
@@ -65,7 +65,7 @@ function Item({ s, w, view, l, onPreview, lead }: { s: Sample; w: number; view: 
       {lead && <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-[var(--muted)]">{s.summary}</p>}
       <div className="mt-4 flex flex-wrap gap-2 lg:hidden">
         <button type="button" onClick={onPreview} className="min-h-11 rounded-full bg-[var(--ink)] px-4 text-[14px] font-medium text-white">Xem trực tiếp</button>
-        <a href={s.href} className="inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-[14px] font-medium ring-1 ring-[var(--line-2)]">Mở website<IconOpen /></a>
+        <a href={s.href} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-[14px] font-medium ring-1 ring-[var(--line-2)]">Mở website<IconOpen /></a>
       </div>
       <button type="button" onClick={() => registerInterest(`Mẫu tương tự ${s.name}`)} className="mt-3 min-h-11 text-[15px] font-medium text-[var(--or-ink)] underline decoration-[var(--or-ink)]/30 decoration-2 underline-offset-[5px] hover:decoration-[var(--or-ink)]">Đăng ký thiết kế tương tự</button>
     </motion.article>

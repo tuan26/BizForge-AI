@@ -104,7 +104,7 @@ export function HeroStage({ items = featured, l }: { items?: Sample[]; l: string
           <p className="text-[14px] text-[var(--muted)]">{s.code} · {s.industry} · Concept</p>
           <p className="fd mt-1 text-[clamp(1.9rem,3.2vw,2.75rem)] font-semibold leading-none tracking-[-0.03em]">{s.name}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a href={s.href} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#2a2a27]">Mở website<IconOpen /></a>
+            <a href={s.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#2a2a27]">Mở website<IconOpen /></a>
             <a href={`/${l}/v5/mau/${s.code}`} className="rounded-full px-5 py-3 text-[15px] font-medium ring-1 ring-[var(--line-2)] transition-colors hover:bg-[var(--paper-2)]">Chi tiết mẫu</a>
             <button type="button" onClick={() => registerInterest(s.name)} className="rounded-full px-5 py-3 text-[15px] font-medium text-[var(--or-ink)] underline decoration-[var(--or)] decoration-2 underline-offset-[6px]">Đăng ký thiết kế tương tự</button>
           </div>

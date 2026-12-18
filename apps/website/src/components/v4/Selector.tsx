@@ -69,7 +69,7 @@ export function Selector() {
                   className="rounded-full bg-[#FF5B1F] px-6 py-3.5 text-[15px] font-semibold text-[#0E0E0C] transition-[transform,background] hover:-translate-y-0.5 hover:bg-[#FF7440]">
                   {sameIndustry ? "Đăng ký thiết kế tương tự" : "Nhận thiết kế mẫu cho ngành của tôi"}
                 </button>
-                <a href={best.s.href} className="inline-flex items-center gap-1.5 rounded-full px-5 py-3.5 text-[15px] text-white ring-1 ring-white/30 transition-colors hover:bg-white/10">Mở {best.s.name}<IconOpen /></a>
+                <a href={best.s.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full px-5 py-3.5 text-[15px] text-white ring-1 ring-white/30 transition-colors hover:bg-white/10">Mở {best.s.name}<IconOpen /></a>
               </div>
             </motion.div>
           </AnimatePresence>

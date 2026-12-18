@@ -119,7 +119,7 @@ export function StageV6({ items = heroReel, l, t }: { items?: Sample[]; l: strin
           <p className="idx">{s.code} · {L(s.industry)} · {t.showroom.badge[s.kind]}</p>
           <p className="h-sub mt-1 !text-[clamp(1.6rem,2.6vw,2.25rem)]">{s.name}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a href={s.href} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#2a2a27]">{T.open}<IconOpen /></a>
+            <a href={s.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#2a2a27]">{T.open}<IconOpen /></a>
             <a href={`/${l}/v6/mau/${s.code}`} className="rounded-full px-5 py-3 text-[15px] font-medium ring-1 ring-[var(--line-2)] transition-colors hover:bg-[var(--paper-2)]">{T.detail}</a>
             <button type="button" onClick={() => registerInterest(s.name)} className="rounded-full px-5 py-3 text-[15px] font-medium underline decoration-[var(--or)] decoration-2 underline-offset-[6px] hover:decoration-[var(--ink)]">{T.similar}</button>
           </div>

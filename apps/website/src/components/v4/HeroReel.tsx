@@ -22,7 +22,7 @@ export function HeroReel() {
       <motion.div initial={reduce ? false : { clipPath: "inset(18% 6% 0% 6% round 16px)", y: 40, opacity: 0 }} animate={{ clipPath: "inset(0% 0% 0% 0% round 0px)", y: 0, opacity: 1 }}
         transition={{ duration: 1.1, ease, delay: 0.15 }} className="relative">
         <AnimatePresence mode="popLayout" initial={false}>
-          <motion.a key={s.slug} href={s.href} aria-label={`Mở website concept ${s.name}`} className="block"
+          <motion.a key={s.slug} href={s.href} target="_blank" rel="noopener" aria-label={`Mở website concept ${s.name}`} className="block"
             initial={reduce ? { opacity: 0 } : { opacity: 0, filter: "blur(8px)", scale: 0.985 }} animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, filter: "blur(6px)" }} transition={{ duration: 0.7, ease }}>
             <Frame s={s} priority />
@@ -40,7 +40,7 @@ export function HeroReel() {
           ))}
         </div>
         <p className="text-[14px] text-[#5E5E58]"><span className="text-[#0E0E0C]">{s.industry}</span>, {s.style}. Thương hiệu giả định (Concept).</p>
-        <a href={s.href} className="ml-auto inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0E0E0C] underline decoration-[#FF5B1F] decoration-2 underline-offset-[6px]">Mở bản chạy thật<IconOpen /></a>
+        <a href={s.href} target="_blank" rel="noopener" className="ml-auto inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0E0E0C] underline decoration-[#FF5B1F] decoration-2 underline-offset-[6px]">Mở bản chạy thật<IconOpen /></a>
       </div>
     </div>
   );

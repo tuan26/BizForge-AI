@@ -42,7 +42,7 @@ function Card({ s, view }: { s: Sample; view: "desktop" | "mobile" }) {
       <p className="mt-3 text-[14px] text-[#3A3A36]">{s.functions.join(", ")}</p>
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-medium">
         <a href={`/vi/v4/mau/${s.code}`} className="underline decoration-[#DCDBD5] decoration-2 underline-offset-[5px] hover:decoration-[#FF5B1F]">Chi tiết</a>
-        <a href={s.href} className="inline-flex items-center gap-1 underline decoration-[#DCDBD5] decoration-2 underline-offset-[5px] transition-colors hover:decoration-[#FF5B1F]">Mở website<IconOpen /></a>
+        <a href={s.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1 underline decoration-[#DCDBD5] decoration-2 underline-offset-[5px] transition-colors hover:decoration-[#FF5B1F]">Mở website<IconOpen /></a>
         <button type="button" onClick={() => registerInterest(`Mẫu tương tự ${s.name}`)} className="text-[#CF3E08] underline decoration-[#CF3E08]/30 decoration-2 underline-offset-[5px] hover:decoration-[#CF3E08]">Đăng ký thiết kế tương tự</button>
       </div>
     </motion.article>
