@@ -98,6 +98,7 @@ export const en: AiDict = {
       lede: "BizForge still designs websites for your industry. Click through working samples before you decide.",
       before: "Old page", after: "New page", drag: "Drag to compare",
       beforeT: "A generic info page; customers have to hunt for prices and booking.",
+      old: { brand: "LANG SPA", tag: "Beauty · Relax · Spa", nav: ["Home", "About us", "Services", "News", "Contact"], welcome: "Welcome to our website!", cat: "CATEGORIES", cats: ["Massage", "Skin care", "Hair wash", "Promotions", "Careers"], title: "ABOUT US", body: "Our spa was founded to bring you the best services. Professional, friendly and caring staff. A luxurious, airy space. Come and experience…", price: "Price: Contact us", hotline: "Hotline: 09xx xxx xxx", counter: "Visitors: 001234" },
       afterT: "A page built for your industry: clear prices, instant booking, a chatbot for questions.",
       showroom: "See {n} samples", calc: "Estimate a website", more: "Website area",
       concept: "Concept · fictional brand",
@@ -163,9 +164,9 @@ export const en: AiDict = {
   },
   websiteHub: {
     title: "Website design.",
-    lede: "Websites made for your industry and brand. The full Showroom, sample finder and website pricing stay as they are.",
+    lede: "Websites made for your industry and brand: try working samples, find the closest one, see the process and pricing, all on this page.",
     menu: "Website sections", open: "Website sections",
-    items: [["/v6/mau", "Showroom", "Working website samples you can click through."], ["/v6#tu-van", "Sample finder", "Three questions to find the closest sample."], ["/v6#dich-vu", "Services", "What a BizForge website includes."], ["/v6#quy-trinh", "Process", "Four steps from sample to launch."], ["/v6/tinh-gia", "Pricing", "Website packages and the calculator."], ["/v6#hoi-dap", "FAQ", "Common questions about websites."]],
+    items: [["/website#showroom", "Showroom", "Working website samples you can click through."], ["/website#tu-van", "Sample finder", "Three questions to find the closest sample."], ["/website#dich-vu", "Services", "What a BizForge website includes."], ["/website#quy-trinh", "Process", "Four steps from sample to launch."], ["/website#bang-gia", "Pricing", "Website packages and the calculator."], ["/website#hoi-dap", "FAQ", "Common questions about websites."]],
   },
   form: { interest: "Interested in:", message: "What should the chatbot or website do for you?", need: "AI Chatbot · early trial" },
   footer: {

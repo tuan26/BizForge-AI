@@ -120,6 +120,8 @@ export const ja: V6Dict = {
     custom: "オリジナルのプロトタイプを依頼",
     customInterest: "オリジナルのプロトタイプ：{x}",
     more: "さらに{n}点を表示",
+    showAll: "全{n}点を表示",
+    picked: "各レベルの代表例を1点ずつ表示しています。",
     live: "その場でプレビュー",
     open: "サイトを開く",
     request: "このサンプルをもとに依頼する",

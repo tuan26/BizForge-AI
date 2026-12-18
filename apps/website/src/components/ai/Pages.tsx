@@ -7,6 +7,11 @@ import { AiFrame, Mark2, grid, wrap } from "./Frame";
 import { ChatDemo } from "./ChatDemo";
 import { Compare } from "./Compare";
 import { WebsiteNav } from "./WebsiteNav";
+import { ShowroomV6 } from "@/components/v6/site/Showroom";
+import { ConsultV6 } from "@/components/v6/site/Consult";
+import { ProcessV6, ProcessHint, ServicesV6, FaqV6 } from "@/components/v6/site/Sections";
+import { PricingV6 } from "@/components/v6/site/Pricing";
+import { pricing } from "@/lib/pricing";
 
 type P = { l: string; fontClass?: string };
 const n = live.length;
@@ -389,30 +394,57 @@ export function AboutPage({ l, fontClass }: P) {
 }
 
 export function WebsitePage({ l, fontClass }: P) {
-  const t = getAi(l), W = t.websiteHub;
-  const picks = live.filter((s) => s.featured).slice(0, 6);
+  const t = getAi(l), W = t.websiteHub, v = getV6(l), S = v.sec;
+  // One page: each menu item is a section here (Founder 18/12), built from the same V6 components, so nothing is duplicated.
+  const sec = "scroll-mt-24 border-t border-[var(--line)] pt-14 mt-16 md:mt-20";
   return (
     <AiFrame l={l} fontClass={fontClass}>
       <div className={`${grid} gap-y-8 pb-24 pt-10 md:pt-14`}>
         <WebsiteNav l={l} items={W.items} label={W.menu} closeLabel={t.nav.close} />
-        <div className="lg:col-span-9">
+        <div className="min-w-0 lg:col-span-9">
           <h1 className="h-hero !text-[clamp(2.25rem,5vw,4.25rem)]">{W.title}</h1>
           <p className="lede mt-6 max-w-[56ch]">{W.lede}</p>
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-            {W.items.map(([p, name, d]) => (
-              <li key={p}><a href={`/${l}${p}`} className="block h-full rounded-[12px] p-5 ring-1 ring-[var(--line)] transition-colors hover:ring-[var(--ink)]"><p className="h-card !text-[19px]">{name} →</p><p className="mt-1.5 text-[15px] text-[var(--ink-2)]">{d}</p></a></li>
-            ))}
-          </ul>
-          <div className="mt-12"><Compare after="/v3/shots/spa-desktop.webp" alt={`${t.home.web.after}: Lặng`} t={t.home.web} /></div>
-          <ul className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3">
-            {picks.map((s) => (
-              <li key={s.code}><a href={s.href} target="_blank" rel="noopener" className="group block">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.shots.desktop} alt={s.name} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-[10px] object-cover object-top ring-1 ring-[var(--line)]" />
-                <p className="mt-2 text-[14.5px] font-medium">{s.name}</p><p className="text-[12.5px] text-[var(--muted)]">{t.home.web.concept}</p>
-              </a></li>
-            ))}
-          </ul>
+          <div className="mt-10"><Compare after="/v3/shots/spa-desktop.webp" alt={`${t.home.web.after}: Lặng`} t={t.home.web} /></div>
+
+          <section id="showroom" aria-labelledby="w-sr" className={sec}>
+            <p className="idx">(01) {S.showroom.mark}</p>
+            <h2 id="w-sr" className="h-sec mt-3">{S.showroom.title} <span className="font-[300]">{S.showroom.light}</span></h2>
+            <div className="mt-10"><ShowroomV6 l={l} t={{ showroom: v.showroom, preview: v.preview, vocab: v.vocab, levelNames: v.levelNames, locale: v.locale, samples: v.samples, pkg: v.pkg, langs: v.langs }} /></div>
+          </section>
+
+          <section id="tu-van" aria-labelledby="w-tv" className={sec}>
+            <p className="idx">(02) {S.consult.mark}</p>
+            <h2 id="w-tv" className="h-sec mt-3 max-w-[18ch]">{S.consult.title}</h2>
+            <p className="lede mt-5 max-w-[52ch]">{S.consult.lede}</p>
+            <div className="cs-light mt-10"><ConsultV6 l={l} t={{ consult: v.consult, vocab: v.vocab, levelNames: v.levelNames, locale: v.locale }} /></div>
+          </section>
+
+          <section id="dich-vu" aria-labelledby="w-dv" className={sec}>
+            <p className="idx">(03) {S.why.mark}</p>
+            <h2 id="w-dv" className="h-sec mt-3"><span className="block text-[var(--muted)]">{S.why.a}</span><span className="block"><span className="acc">{S.why.b1}</span>{l === "ja" ? "" : " "}{S.why.b2}</span></h2>
+            <p className="lede mt-5 max-w-[54ch]">{S.why.lede}</p>
+            <div className="mt-12"><ServicesV6 t={v.services} art={v.servicesArt} /></div>
+          </section>
+
+          <section id="quy-trinh" aria-labelledby="w-qt" className={sec}>
+            <p className="idx">(04) {S.process.mark}</p>
+            <h2 id="w-qt" className="h-sec mt-3">{S.process.title}</h2>
+            <p className="lede mt-5 max-w-[52ch]">{S.process.lede}</p>
+            <div className="mt-12"><ProcessV6 t={v.process} /><ProcessHint t={v.process} /></div>
+          </section>
+
+          <section id="bang-gia" aria-labelledby="w-bg" className={sec}>
+            <p className="idx">(05) {S.pricing.mark}</p>
+            <h2 id="w-bg" className="h-sec mt-3 max-w-[20ch]">{S.pricing.title} <span className="font-[300]">{S.pricing.light}</span></h2>
+            {!pricing.approved && <p role="note" className="mt-5 inline-block rounded-full bg-[var(--or-wash)] px-4 py-2 text-[14px] text-[#8F2C05]">{S.pricing.draft}</p>}
+            <div className="mt-10 min-w-0"><PricingV6 l={l} t={{ pkg: v.pkg, levelNames: v.levelNames }} /></div>
+          </section>
+
+          <section id="hoi-dap" aria-labelledby="w-hd" className={sec}>
+            <p className="idx">(06) {S.faq.mark}</p>
+            <h2 id="w-hd" className="h-sec mt-3 max-w-[16ch]">{S.faq.title}</h2>
+            <div className="mt-10"><FaqV6 t={v.faq} /></div>
+          </section>
         </div>
       </div>
     </AiFrame>

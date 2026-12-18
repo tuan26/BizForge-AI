@@ -117,6 +117,8 @@ export const en: V6Dict = {
     custom: "Get a custom prototype",
     customInterest: "Custom prototype: {x}",
     more: "Show {n} more",
+    showAll: "Show all {n} samples",
+    picked: "Showing one typical sample per level.",
     live: "Live preview",
     open: "Open website",
     request: "Request a design like this",

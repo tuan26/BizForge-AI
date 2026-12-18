@@ -124,6 +124,8 @@ export const vi = {
     custom: "Nhận thiết kế mẫu riêng",
     customInterest: "Mẫu riêng: {x}",
     more: "Xem thêm {n} mẫu",
+    showAll: "Xem toàn bộ {n} mẫu",
+    picked: "Đang hiện mỗi cấp một mẫu tiêu biểu.",
     live: "Xem trực tiếp",
     open: "Mở website",
     request: "Yêu cầu thiết kế theo mẫu này",

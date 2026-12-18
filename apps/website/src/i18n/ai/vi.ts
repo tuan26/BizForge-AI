@@ -98,6 +98,7 @@ export const vi = {
       lede: "BizForge vẫn thiết kế website riêng theo ngành. Bấm thử mẫu chạy thật trước khi quyết định.",
       before: "Trang cũ", after: "Trang mới", drag: "Kéo để so sánh",
       beforeT: "Một trang thông tin chung, khách phải tự tìm giá và cách đặt lịch.",
+      old: { brand: "SPA LẶNG", tag: "Chăm sóc sắc đẹp · Thư giãn · Spa", nav: ["Trang chủ", "Giới thiệu", "Dịch vụ", "Tin tức", "Liên hệ"], welcome: "Chào mừng quý khách đến với website của chúng tôi!", cat: "DANH MỤC", cats: ["Massage", "Chăm sóc da", "Gội đầu", "Khuyến mãi", "Tuyển dụng"], title: "GIỚI THIỆU", body: "Spa chúng tôi được thành lập với mong muốn mang đến cho quý khách những dịch vụ tốt nhất. Đội ngũ nhân viên chuyên nghiệp, nhiệt tình, chu đáo. Không gian sang trọng, thoáng mát. Hãy đến và trải nghiệm…", price: "Giá: Liên hệ", hotline: "Hotline: 09xx xxx xxx", counter: "Lượt truy cập: 001234" },
       afterT: "Trang riêng theo ngành: giá rõ, đặt lịch ngay, chatbot trả lời câu hỏi.",
       showroom: "Xem {n} mẫu", calc: "Tính giá website", more: "Khu vực website",
       concept: "Concept · thương hiệu hư cấu",
@@ -163,9 +164,9 @@ export const vi = {
   },
   websiteHub: {
     title: "Thiết kế website.",
-    lede: "Website riêng theo ngành và thương hiệu. Toàn bộ Showroom, công cụ tư vấn mẫu và bảng giá website vẫn giữ nguyên.",
+    lede: "Website riêng theo ngành và thương hiệu: xem mẫu chạy thật, chọn mẫu gần nhất, xem quy trình và bảng giá ngay trên trang này.",
     menu: "Mục website", open: "Mục website",
-    items: [["/v6/mau", "Showroom", "Mẫu website chạy thật, bấm thử được."], ["/v6#tu-van", "Tư vấn mẫu", "Ba câu hỏi để chọn mẫu gần nhất."], ["/v6#dich-vu", "Dịch vụ", "Những gì có trong một website BizForge."], ["/v6#quy-trinh", "Quy trình", "Bốn bước từ bản mẫu đến lúc chạy."], ["/v6/tinh-gia", "Bảng giá", "Gói website và công cụ tính giá."], ["/v6#hoi-dap", "Hỏi đáp", "Câu hỏi thường gặp về website."]] as [string, string, string][],
+    items: [["/website#showroom", "Showroom", "Mẫu website chạy thật, bấm thử được."], ["/website#tu-van", "Tư vấn mẫu", "Ba câu hỏi để chọn mẫu gần nhất."], ["/website#dich-vu", "Dịch vụ", "Những gì có trong một website BizForge."], ["/website#quy-trinh", "Quy trình", "Bốn bước từ bản mẫu đến lúc chạy."], ["/website#bang-gia", "Bảng giá", "Gói website và công cụ tính giá."], ["/website#hoi-dap", "Hỏi đáp", "Câu hỏi thường gặp về website."]] as [string, string, string][],
   },
   form: { interest: "Quan tâm:", message: "Bạn cần chatbot hoặc website giúp gì?", need: "AI Chatbot · dùng thử sớm" },
   footer: {

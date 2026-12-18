@@ -2,12 +2,28 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Website-area vertical menu (Phase 1 spec): fixed left column on desktop, drawer on mobile. Items link into the existing
- * V6 pages and anchors, which stay untouched.
+ * Website-area vertical menu: sticky left column on desktop, drawer on mobile. Items are sections of the same page
+ * (/website#showroom …), so the AI site header stays; the current section is marked while scrolling.
  */
 export function WebsiteNav({ l, items, label, closeLabel }: { l: string; items: [string, string, string][]; label: string; closeLabel: string }) {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
   const btn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const ids = items.map(([p]) => p.split("#")[1] ?? "");
+    // Current section = the last one whose top has passed 35% of the screen; at the very bottom, the last section.
+    const spy = () => {
+      const els = ids.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+      if (!els.length) return;
+      const bottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const lastInView = bottom ? els.filter((e) => e.getBoundingClientRect().top < innerHeight).at(-1) : undefined;
+      const passed = els.filter((e) => e.getBoundingClientRect().top <= innerHeight * 0.35).at(-1);
+      setActive((lastInView ?? passed)?.id ?? "");
+    };
+    spy();
+    addEventListener("scroll", spy, { passive: true }); addEventListener("hashchange", spy);
+    return () => { removeEventListener("scroll", spy); removeEventListener("hashchange", spy); };
+  }, [items]);
   useEffect(() => {
     if (!open) return;
     const k = (e: KeyboardEvent) => {
@@ -23,7 +39,8 @@ export function WebsiteNav({ l, items, label, closeLabel }: { l: string; items: 
   const list = (onClick?: () => void) => (
     <ul className="flex flex-col border-t border-[var(--ink)]">
       {items.map(([p, name], i) => (
-        <li key={p}><a href={`/${l}${p}`} onClick={onClick} className="flex items-baseline gap-3 border-b border-[var(--line)] py-3.5 text-[15.5px] transition-colors hover:text-[var(--or-ink)]">
+        <li key={p}><a href={`/${l}${p}`} onClick={onClick} aria-current={active && p.endsWith(`#${active}`) ? "location" : undefined}
+          className="flex items-baseline gap-3 border-b border-[var(--line)] py-3.5 text-[15.5px] transition-colors hover:text-[var(--or-ink)] aria-[current=location]:font-semibold aria-[current=location]:text-[var(--ink)]">
           <span className="idx w-6">{String(i + 1).padStart(2, "0")}</span>{name}
         </a></li>
       ))}

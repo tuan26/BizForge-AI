@@ -159,6 +159,8 @@ export function ShowroomV6({ l, t, sync = false }: { l: string; t: ShowT; sync?:
   const [f, setF] = useState<F>(EMPTY);
   const [market] = useMarket(l);
   const [view, setView] = useState<"desktop" | "mobile">("desktop"); const [mode, setMode] = useState<"grid" | "index">("grid");
+  // Default view: one typical sample per level (Founder 18/12: the full list was too long). Filters or "show all" open the rest.
+  const [all, setAll] = useState(false);
   const [shown, setShown] = useState(PAGE); const [mShown, setMShown] = useState(MPAGE); const [fOpen, setFOpen] = useState(false); const [preview, setPreview] = useState<Sample | null>(null);
   useEffect(() => {
     if (!sync) return;
@@ -191,9 +193,11 @@ export function ShowroomV6({ l, t, sync = false }: { l: string; t: ShowT; sync?:
   }, [t]);
   const list = useMemo(() => live.filter((s) => test(s, f)).sort((a, b) => (a.hero ?? 99) - (b.hero ?? 99) || b.added.localeCompare(a.added)), [f, t, market]); // eslint-disable-line react-hooks/exhaustive-deps
   const any = KEYS.some((k) => f[k]);
+  const picked = !any && !all;
+  const visible = picked ? (Object.keys(levels) as Level[]).map((lv) => list.find((s) => s.level === lv)).filter((s): s is Sample => !!s) : list;
   const reset = () => set(EMPTY);
   const nf = (["style", "level", "fn", "budget", "lang", "motion", "three"] as const).filter((k) => f[k]).length;
-  const ws = widths(Math.min(shown, list.length));
+  const ws = widths(Math.min(shown, visible.length));
   const withN = (key: keyof F) => (v: string, label: string) => `${label} (${count(key, v)})`;
   const toggle = "flex min-h-12 items-center gap-2.5 border-b text-[15px]";
   return (
@@ -254,7 +258,7 @@ export function ShowroomV6({ l, t, sync = false }: { l: string; t: ShowT; sync?:
         </label>
       </div>
       <p className="mt-5 text-[14.5px] text-[var(--muted)]" aria-live="polite">
-        {fmt(S.count, { n: list.length })} · {list.every((s) => s.kind === "concept") ? S.allConcept : fmt(S.mixed, { c: list.filter((s) => s.kind === "concept").length, t: list.filter((s) => s.kind === "licensed-template").length })}
+        {fmt(S.count, { n: list.length })}{picked && <> · {S.picked}</>} · {list.every((s) => s.kind === "concept") ? S.allConcept : fmt(S.mixed, { c: list.filter((s) => s.kind === "concept").length, t: list.filter((s) => s.kind === "licensed-template").length })}
         {any && <> · <button type="button" onClick={reset} className="underline underline-offset-4 hover:text-[var(--ink)]">{S.clear}</button></>}
         {sync && any && <span className="block text-[13px]">{P.filter.shareable}</span>}
       </p>
@@ -269,16 +273,19 @@ export function ShowroomV6({ l, t, sync = false }: { l: string; t: ShowT; sync?:
           </div>
         </div>
       ) : mode === "index" ? (
-        <IndexList list={list} l={l} onPreview={setPreview} t={t} />
+        <IndexList list={visible} l={l} onPreview={setPreview} t={t} />
       ) : (
         <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 md:mt-8 md:gap-x-6 md:gap-y-14 lg:grid-cols-12">
-          {list.slice(0, shown).map((s, i) => <Card key={s.code} s={s} w={ws[i]} i={i} view={view} l={l} onPreview={() => setPreview(s)} t={t} mHidden={i >= mShown} price={startingAt(P, market, s.level as LevelId)} />)}
+          {visible.slice(0, shown).map((s, i) => <Card key={s.code} s={s} w={ws[i]} i={i} view={view} l={l} onPreview={() => setPreview(s)} t={t} mHidden={i >= mShown} price={startingAt(P, market, s.level as LevelId)} />)}
         </div>
       )}
-      {mode === "grid" && list.length > mShown && (
+      {picked && list.length > visible.length && (
+        <div className="mt-12 text-center"><button type="button" onClick={() => setAll(true)} data-testid="showroom-all" className="min-h-12 rounded-full bg-[var(--ink)] px-7 text-[15px] font-medium text-white hover:bg-[var(--ink-2)]">{fmt(S.showAll, { n: list.length })}</button></div>
+      )}
+      {!picked && mode === "grid" && list.length > mShown && (
         <div className="mt-10 text-center md:hidden"><button type="button" onClick={() => { setMShown((n) => n + MPAGE); setShown((n) => Math.max(n, mShown + MPAGE)); }} className="min-h-12 rounded-full px-7 text-[15px] font-medium ring-1 ring-[var(--ink)]">{fmt(S.more, { n: Math.min(MPAGE, list.length - mShown) })}</button></div>
       )}
-      {mode === "grid" && list.length > shown && (
+      {!picked && mode === "grid" && list.length > shown && (
         <div className="mt-14 text-center max-md:hidden"><button type="button" onClick={() => setShown((n) => n + PAGE)} className="min-h-12 rounded-full px-7 text-[15px] font-medium ring-1 ring-[var(--ink)] hover:bg-[var(--ink)] hover:text-white">{fmt(S.more, { n: Math.min(PAGE, list.length - shown) })}</button></div>
       )}
       {preview && <LivePreviewDialog s={preview} l={l} home="v6" onClose={() => setPreview(null)} t={t.preview} />}
