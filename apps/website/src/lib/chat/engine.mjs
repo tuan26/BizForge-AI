@@ -106,3 +106,7 @@ export function reply(bot, message, locale = "vi", ctx = {}) {
   const fill = (s) => s.replace(/\{n\}/g, String(ctx.n ?? ""));
   return out("answer", picked.map((f) => fill(f.a[l])).join(l === "ja" ? "" : " "), picked.map((f) => f.src[l]));
 }
+
+/** Shared with the real engine (apps/chat-api) so both apply the same guard rules and wording. */
+export const lists = { GREET, THANKS, INJECT, HUMAN, SENSITIVE, STOP };
+export const texts = T;

@@ -8,3 +8,4 @@ node_modules/
 
 # Business Engine outputs (prospect data, screenshots): local only
 data/
+apps/chat-api/eval/out/

@@ -1,0 +1,37 @@
+# For the future VPS only (specs/011-chat-core T10). Not run yet: no VPS has been approved.
+# Secrets (DB passwords, ANTHROPIC_API_KEY, DEEPSEEK_API_KEY, ADMIN_TOKEN) come from a .env file on the server, never git.
+# The build context is the repo root because chat-api reads shared config and demo data from apps/website.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bizforge_chat
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d bizforge_chat"], interval: 5s, retries: 10 }
+
+  api:
+    image: node:22-slim
+    restart: unless-stopped
+    working_dir: /app/apps/chat-api
+    command: sh -c "npm ci --omit=dev --include=optional && npx tsx scripts/migrate.ts && npx tsx src/server.ts"
+    volumes: ["../..:/app:ro", "api_modules:/app/apps/chat-api/node_modules"]
+    environment:
+      HOST: 0.0.0.0
+      DATABASE_URL: postgres://chat_app:${CHAT_APP_PASSWORD:?set in .env}@db:5432/bizforge_chat
+      DATABASE_OWNER_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/bizforge_chat
+      CHAT_APP_PASSWORD: ${CHAT_APP_PASSWORD}
+      LLM_PRIMARY: ${LLM_PRIMARY:-mock}
+      LLM_FALLBACK: ${LLM_FALLBACK:-none}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+    # Only reachable through a reverse proxy (TLS) on the same host.
+    ports: ["127.0.0.1:8787:8787"]
+    depends_on: { db: { condition: service_healthy } }
+
+volumes:
+  pgdata:
+  api_modules:

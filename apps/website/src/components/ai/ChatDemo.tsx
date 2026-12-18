@@ -1,20 +1,21 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
 import { bots, comingSoon } from "@/content/chat-demo/bots.mjs";
-import { createSimulatedTransport, type ChatLocale, type ChatReply } from "@/lib/chat/transport";
+import { createTransport, type ChatLocale, type ChatReply } from "@/lib/chat/transport";
 import type { AiDict } from "@/i18n/ai";
 
 type Msg = { who: "user" | "bot"; text: string; kind?: ChatReply["kind"]; sources?: string[] };
 type DemoT = AiDict["demo"];
 
 /**
- * Simulated chatbot demo (Phase 1). No AI, no network: answers come from src/content/chat-demo through the ChatTransport
- * seam. The "Demo mô phỏng" label is rendered whenever transport.simulated is true, which is always in Phase 1.
+ * Chatbot demo. Default (Phase 1): simulated, no AI, no network: answers come from src/content/chat-demo through the
+ * ChatTransport seam. With NEXT_PUBLIC_CHAT_API_URL set, the same UI talks to apps/chat-api (Phase 2, local only).
+ * The "Demo mô phỏng" label is rendered whenever transport.simulated is true, which is always for these concept bots.
  * `only`: lock to one bot (the "Chat with BizForge" panel). `n`: number of live Showroom samples for {n} in answers.
  */
 export function ChatDemo({ l, t, n, only, initial = "lang", compact = false }: { l: string; t: DemoT; n: number; only?: string; initial?: string; compact?: boolean }) {
   const locale = (["vi", "en", "ja"].includes(l) ? l : "vi") as ChatLocale;
-  const transport = useMemo(() => createSimulatedTransport({ n }), [n]);
+  const transport = useMemo(() => createTransport({ n }), [n]);
   const [botId, setBotId] = useState(only ?? initial);
   const bot = bots.find((b) => b.id === botId) ?? bots[0];
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -28,7 +29,8 @@ export function ChatDemo({ l, t, n, only, initial = "lang", compact = false }: {
     if (!v) return;
     setText("");
     const r = await transport.send({ botId: bot.id, text: v, locale });
-    setMsgs((m) => [...m, { who: "user", text: v }, { who: "bot", text: r.text, kind: r.kind, sources: r.sources }]);
+    // Empty text = staff has taken over the conversation (real engine only): show the customer's message alone.
+    setMsgs((m) => [...m, { who: "user", text: v }, ...(r.text ? [{ who: "bot" as const, text: r.text, kind: r.kind, sources: r.sources }] : [])]);
     scroll();
   }
   const pick = (id: string) => { setBotId(id); setMsgs([]); setText(""); };

@@ -1,0 +1,25 @@
+# chat-api (Phase 2, local only)
+
+The BizForge chatbot engine: answers only from a business's published data, cites the source, and hands over to staff when the data is missing. Spec: `specs/011-chat-core/README.md`.
+
+## Run locally (free: the `mock` model makes no network calls)
+
+```bash
+cp .env.example .env              # local values only; real keys go in the secret store
+npm install
+npm run migrate                   # Postgres 16 + pg_trgm + pgvector
+npm run seed                      # 4 demo tenants from the website demo bots (keys demo-<id>)
+npm test                          # 17 tests: RLS, verification, fallback, limits, admin flow, HTTP
+npm run eval                      # suggested questions + traps; must be 0 invented numbers
+npm start                         # http://127.0.0.1:8787  (POST /v1/chat, GET /health)
+```
+
+Website against the local engine: build it with `NEXT_PUBLIC_CHAT_API_URL=http://127.0.0.1:8787`. Without it the website stays simulated.
+
+## Rules in code
+
+- Every query runs inside `withTenant` (RLS, `FORCE`, role without `BYPASSRLS`).
+- New or edited items are drafts; only `published` items are used.
+- An answer is shown only if every cited item was retrieved and every number in it appears in the cited items or in the question. Otherwise it is handed to staff.
+- FAQ answers cost nothing (no model call, `billable = false`).
+- Real models (`LLM_PRIMARY=anthropic`, `LLM_FALLBACK=deepseek`) cost money. Turn them on only with the Founder's approval, then re-run `npm run eval`.
