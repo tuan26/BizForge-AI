@@ -2,7 +2,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import pg from "pg";
 import { config } from "../src/config.ts";
-import { pool, withTenant, resolveBot, type BotRef } from "../src/db.ts";
+import { pool, closeAll, withTenant, resolveBot, type BotRef } from "../src/db.ts";
 import { answer, verify } from "../src/answer.ts";
 import { upsertFact, setStatus } from "../src/facts.ts";
 import { searchText } from "../src/retrieve.ts";
@@ -45,7 +45,7 @@ before(async () => {
 after(async () => {
   await owner.query("DELETE FROM tenants WHERE name LIKE $1", [`${tag} %`]);
   await owner.end();
-  await pool.end();
+  await closeAll();
 });
 
 const ask = (ref: BotRef, text: string, gw = echo, conversationId?: string) => answer(gw, ref, { text, locale: "vi", conversationId });

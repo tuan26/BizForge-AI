@@ -38,3 +38,15 @@ AI không tự tạo giá hay chính sách; giá lấy từ DB. Tách tenant b�
 | T10 | `docker-compose.yml` (chỉ file, chưa chạy) |
 
 Chờ Founder: VPS; tài khoản + key Anthropic/DeepSeek (qua secret store); duyệt việc dữ liệu đi qua DeepSeek; model embedding.
+
+## Phase 2c + Phase 3 (bản local, 18/12/2026, chi phí 0)
+
+| Việc | Kết quả |
+|---|---|
+| Widget nhúng | `public/widget.js`: 1 thẻ script, Web Component + Shadow DOM (không ảnh hưởng CSS website khách), VI/EN/JA, nhãn "Demo" cho bot demo, hiện nguồn, sau khi chuyển người thì nhận tin nhân viên (hỏi lại mỗi 5 giây, tối đa 30 phút). Kiểm tra bằng Chromium (máy tính + giả lập iPhone 13): 14/14. **Chưa thử trên điện thoại thật/Safari thật** |
+| Chặn website lạ | `bots.allowed_origins`; trống = mọi website (chỉ dùng cho demo) |
+| Nhập dữ liệu | CSV → bản nháp (slug, kind fact/faq, keys, vi/en/ja, source). Dòng lỗi được báo, không nhập nửa vời |
+| Quản trị local `/ui/admin` | Hộp thư (cần nhân viên lên đầu, lý do chuyển), nhân viên trả lời/tiếp quản/trả lại AI, kho kiến thức (Nháp → Đã duyệt → Đang dùng), mã nhúng + website được phép, thống kê tháng (hạn mức, FAQ, lý do chuyển người) |
+| Test | `npm test`: 25/25; eval mock 54/54 |
+
+Chưa làm, chờ Founder: đăng nhập nhiều nhân viên (cần quyết định nơi chạy: VPS), Messenger (cần app Meta + duyệt quyền), Zalo OA (Phase 4, điều kiện chưa xác minh).

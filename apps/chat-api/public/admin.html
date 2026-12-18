@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BizForge Chat · Quản trị (local)</title>
+<style>
+  :root { --ink: #17181c; --muted: #5b5d66; --line: #e3e4e8; --bg: #f6f6f8; --accent: #A3300A; --soft: #FFEDE5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; color: var(--ink); background: var(--bg); }
+  header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav button { border: 1px solid transparent; background: none; padding: 6px 10px; border-radius: 8px; }
+  nav button[aria-selected="true"] { background: var(--ink); color: #fff; }
+  button, select, input, textarea { font: inherit; }
+  button { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 10px; }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  select, input, textarea { border: 1px solid #cfd0d6; border-radius: 8px; padding: 6px 8px; background: #fff; }
+  main { padding: 16px; max-width: 1200px; margin: 0 auto; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .grid { display: grid; grid-template-columns: 340px 1fr; gap: 14px; min-height: 70vh; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .list { display: flex; flex-direction: column; gap: 6px; max-height: 75vh; overflow-y: auto; }
+  .item { text-align: left; width: 100%; padding: 8px 10px; }
+  .item[aria-current="true"] { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--ink); }
+  .badge { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: #ececf0; margin-right: 4px; }
+  .badge.warn { background: var(--soft); color: var(--accent); font-weight: 600; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .thread { display: flex; flex-direction: column; gap: 8px; max-height: 55vh; overflow-y: auto; padding: 8px; background: var(--bg); border-radius: 8px; }
+  .msg { max-width: 80%; padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line); white-space: pre-wrap; }
+  .msg.customer { align-self: flex-end; background: var(--ink); color: #fff; }
+  .msg.staff { background: var(--soft); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  textarea { width: 100%; min-height: 160px; }
+  .err { color: #b00020; }
+  .ok { color: #1f6f3a; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BizForge Chat · Quản trị</h1>
+  <label>Token <input id="token" type="password" size="14" autocomplete="off"></label>
+  <label>Doanh nghiệp <select id="tenant"></select></label>
+  <nav role="tablist" aria-label="Mục">
+    <button role="tab" data-tab="inbox" aria-selected="true">Hộp thư</button>
+    <button role="tab" data-tab="facts" aria-selected="false">Kho kiến thức</button>
+    <button role="tab" data-tab="import" aria-selected="false">Nhập CSV</button>
+    <button role="tab" data-tab="widget" aria-selected="false">Widget</button>
+    <button role="tab" data-tab="usage" aria-selected="false">Sử dụng</button>
+  </nav>
+  <span id="status" class="muted" role="status"></span>
+</header>
+<main>
+  <section id="tab-inbox" class="grid">
+    <div class="card"><div class="row"><b>Cuộc trò chuyện</b><button id="refresh">Tải lại</button></div><div id="convs" class="list"></div></div>
+    <div class="card" id="conv"><p class="muted">Chọn một cuộc trò chuyện. Cuộc cần nhân viên luôn nằm trên cùng.</p></div>
+  </section>
+  <section id="tab-facts" class="card" hidden>
+    <div class="row"><b>Kho kiến thức</b><span class="muted">Chỉ mục “published” được dùng để trả lời. Mục mới hoặc sửa luôn về “draft”.</span></div>
+    <table><thead><tr><th>Mục</th><th>Nội dung (VI)</th><th>Từ khoá</th><th>Trạng thái</th><th></th></tr></thead><tbody id="facts"></tbody></table>
+  </section>
+  <section id="tab-import" class="card" hidden>
+    <b>Nhập CSV (thành bản nháp)</b>
+    <p class="muted">Cột: <code>slug</code> (tuỳ chọn), <code>kind</code> (fact hoặc faq), <code>keys</code> (các cụm khách hay hỏi, ngăn bằng |), <code>vi</code>, <code>en</code>, <code>ja</code>, <code>source</code>. FAQ được trả lời nguyên văn, không gọi AI. Nhập xong vẫn phải duyệt rồi publish.</p>
+    <div class="row"><label>Bot <select id="importBot"></select></label><input type="file" id="csvFile" accept=".csv,text/csv"></div>
+    <textarea id="csv" placeholder="slug,kind,keys,vi,source&#10;gio-mo-cua,faq,giờ mở cửa|mấy giờ mở,Mở cửa 8:00–20:00 mỗi ngày.,Chủ cửa hàng"></textarea>
+    <div class="row"><button class="primary" id="doImport">Nhập thành bản nháp</button><span id="importOut"></span></div>
+  </section>
+  <section id="tab-widget" class="card" hidden>
+    <b>Widget cho website</b>
+    <div id="widgets"></div>
+  </section>
+  <section id="tab-usage" class="card" hidden><div id="usage"></div></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  // Builds DOM with textContent only: customer messages are untrusted and must never be parsed as HTML.
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (v !== false && v != null) el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat()) if (k != null) el.append(k instanceof Node ? k : document.createTextNode(String(k)));
+    return el;
+  };
+  const say = (t, bad) => { $("status").textContent = t; $("status").className = bad ? "err" : "muted"; };
+  $("token").value = sessionStorage.getItem("bf-admin-token") || "";
+  $("token").addEventListener("change", () => { sessionStorage.setItem("bf-admin-token", $("token").value); boot(); });
+  const call = async (path, body) => {
+    const r = await fetch(path, { method: body ? "POST" : "GET", headers: { authorization: `Bearer ${$("token").value}`, ...(body ? { "content-type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 404 && j.error === "not-found" && path === "/admin/tenants") throw new Error("Sai token (hoặc chưa đặt ADMIN_TOKEN khi chạy server).");
+    return { ok: r.ok, status: r.status, j };
+  };
+  let tenants = [], tenant = null, current = null, tab = "inbox";
+  const fmt = (d) => new Date(d).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" });
+  const REASON = { "asked-for-person": "Khách muốn gặp người", "no-data": "Thiếu dữ liệu", pregnancy: "Chủ đề nhạy cảm", medical: "Chủ đề nhạy cảm", allergy: "Chủ đề nhạy cảm", discount: "Hỏi giảm giá", complaint: "Khiếu nại", refund: "Hoàn tiền", wholesale: "Mua sỉ", quota: "Hết hạn mức", "model-insufficient": "AI không đủ căn cứ", "model-error": "Lỗi model", blocked: "Câu trả lời bị chặn" };
+  const reasonText = (r) => (r ? REASON[r.split(":")[0]] || r.split(":")[0] : "");
+
+  document.querySelectorAll("[role=tab]").forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
+  function show(t) {
+    tab = t;
+    document.querySelectorAll("[role=tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+    for (const s of ["inbox", "facts", "import", "widget", "usage"]) $(`tab-${s}`).hidden = s !== t;
+    render();
+  }
+  $("tenant").addEventListener("change", () => { tenant = tenants.find((t) => t.id === $("tenant").value); current = null; render(); });
+  $("refresh").addEventListener("click", () => render());
+
+  async function boot() {
+    try {
+      const r = await call("/admin/tenants");
+      if (!r.ok) throw new Error("Sai token (hoặc chưa đặt ADMIN_TOKEN khi chạy server).");
+      tenants = r.j;
+      $("tenant").replaceChildren(...tenants.map((t) => h("option", { value: t.id }, t.name)));
+      tenant = tenants[0];
+      say(`${tenants.length} doanh nghiệp`);
+      render();
+    } catch (e) { say(e.message, true); }
+  }
+
+  async function render() {
+    if (!tenant) return;
+    if (tab === "inbox") return inbox();
+    if (tab === "facts") return facts();
+    if (tab === "import") $("importBot").replaceChildren(...tenant.bots.map((b) => h("option", { value: b.id }, b.name)));
+    if (tab === "widget") return widgets();
+    if (tab === "usage") return usage();
+  }
+
+  async function inbox() {
+    const { j } = await call(`/admin/${tenant.id}/conversations`);
+    $("convs").replaceChildren(...(j.length ? j.map((c) => h("button", { class: "item", "aria-current": String(current === c.id), onclick: () => { current = c.id; inbox(); } },
+      c.needs_staff ? h("span", { class: "badge warn" }, "Cần nhân viên") : null,
+      h("span", { class: "badge" }, c.state === "human" ? "Nhân viên đang xử lý" : c.state === "ai" ? "AI" : "Đóng"),
+      h("div", {}, (c.last_text || "").slice(0, 80)),
+      h("div", { class: "muted" }, `${fmt(c.last_message_at)} ${reasonText(c.last_reason) ? "· " + reasonText(c.last_reason) : ""}`))) : [h("p", { class: "muted" }, "Chưa có cuộc trò chuyện.")]));
+    if (current) thread(j.find((c) => c.id === current));
+  }
+
+  async function thread(c) {
+    if (!c) return;
+    const { j } = await call(`/admin/${tenant.id}/conversations/${c.id}/messages`);
+    const who = { customer: "Khách", ai: "AI", staff: "Nhân viên" };
+    const box = h("div", { class: "thread", role: "log" }, j.map((m) => h("div", { class: `msg ${m.role}` },
+      h("div", { class: "muted" }, `${who[m.role]} · ${fmt(m.created_at)}${m.reason ? " · " + reasonText(m.reason) : ""}`),
+      m.text,
+      m.citations?.length ? h("div", { class: "muted" }, "Nguồn: " + m.citations.map((x) => x.label).join(" · ")) : null)));
+    const input = h("textarea", { "aria-label": "Trả lời khách", placeholder: "Nhân viên trả lời… (AI tạm dừng trong cuộc này)", style: "min-height:70px" });
+    const act = (path, label) => h("button", { onclick: async () => { await call(`/admin/${tenant.id}/conversations/${c.id}/${path}`, {}); say(label); inbox(); } }, label);
+    $("conv").replaceChildren(
+      h("div", { class: "row" }, h("b", {}, "Cuộc trò chuyện"), h("span", { class: "muted" }, c.state === "human" ? "AI đang tạm dừng" : "AI đang trả lời"),
+        c.state === "human" ? act("release", "Trả lại cho AI") : act("takeover", "Tiếp quản")),
+      box,
+      h("div", { class: "row" }, input, h("button", { class: "primary", onclick: async () => {
+        if (!input.value.trim()) return;
+        const r = await call(`/admin/${tenant.id}/conversations/${c.id}/reply`, { text: input.value });
+        say(r.ok ? "Đã gửi (khách thấy trong widget)" : "Gửi lỗi", !r.ok); inbox();
+      } }, "Gửi")));
+    box.scrollTop = box.scrollHeight;
+  }
+
+  const NEXT = { draft: ["approved", "archived"], approved: ["published", "draft", "archived"], published: ["archived", "draft"], archived: ["draft"] };
+  const LABEL = { draft: "Nháp", approved: "Đã duyệt", published: "Đang dùng", archived: "Lưu trữ" };
+  async function facts() {
+    const { j } = await call(`/admin/${tenant.id}/facts`);
+    $("facts").replaceChildren(...j.map((f) => h("tr", {},
+      h("td", {}, h("b", {}, f.slug), h("div", { class: "muted" }, f.kind === "faq" ? "FAQ (nguyên văn)" : "Dữ kiện")),
+      h("td", {}, f.content.vi || f.content.en || f.content.ja, h("div", { class: "muted" }, "Nguồn: " + (f.source.vi || Object.values(f.source)[0] || ""))),
+      h("td", { class: "muted" }, f.keys.join(" | ")),
+      h("td", {}, h("span", { class: f.status === "published" ? "badge" : "badge warn" }, LABEL[f.status])),
+      h("td", {}, NEXT[f.status].map((s) => h("button", { onclick: async () => {
+        const r = await call(`/admin/${tenant.id}/facts/${f.id}/status`, { status: s });
+        say(r.ok ? `${f.slug} → ${LABEL[s]}` : r.j.error, !r.ok); facts();
+      } }, LABEL[s]))))));
+  }
+
+  $("csvFile").addEventListener("change", async (e) => { const f = e.target.files[0]; if (f) $("csv").value = await f.text(); });
+  $("doImport").addEventListener("click", async () => {
+    const r = await call(`/admin/${tenant.id}/facts/import`, { botId: $("importBot").value, csv: $("csv").value });
+    $("importOut").className = r.ok ? "ok" : "err";
+    $("importOut").textContent = r.ok ? `Đã nhập ${r.j.imported} mục thành bản nháp. Vào “Kho kiến thức” để duyệt.` : (r.j.errors || [r.j.error]).join("; ");
+  });
+
+  function widgets() {
+    $("widgets").replaceChildren(...tenant.bots.map((b) => {
+      const origins = h("input", { size: 50, value: b.origins.join(", "), "aria-label": "Website được phép nhúng", placeholder: "https://ten-mien-cua-khach.vn" });
+      return h("div", { style: "margin:12px 0" },
+        h("p", {}, h("b", {}, b.name), b.demo ? h("span", { class: "badge" }, "Demo") : null),
+        h("p", { class: "muted" }, "Dán vào cuối thẻ <body> của website:"),
+        h("pre", { class: "card", style: "white-space:pre-wrap" }, `<script src="${location.origin}/widget.js" data-bot="${b.key}" data-locale="vi" async><\/script>`),
+        h("div", { class: "row" }, h("label", {}, "Website được phép nhúng (trống = mọi website, chỉ nên dùng cho demo) ", origins),
+          h("button", { onclick: async () => {
+            const list = origins.value.split(",").map((s) => s.trim()).filter(Boolean);
+            const r = await call(`/admin/${tenant.id}/bots/${b.id}/origins`, { origins: list });
+            say(r.ok ? "Đã lưu" : "Sai định dạng (ví dụ https://example.vn)", !r.ok);
+            if (r.ok) b.origins = list;
+          } }, "Lưu")));
+    }));
+  }
+
+  async function usage() {
+    const { j } = await call(`/admin/${tenant.id}/usage`);
+    $("usage").replaceChildren(
+      h("p", {}, h("b", {}, "Tháng này"), ` · gói ${j.plan}`),
+      h("table", {}, h("tbody", {},
+        h("tr", {}, h("th", {}, "Phản hồi AI tính vào hạn mức"), h("td", {}, `${j.billable} / ${j.limit}`)),
+        h("tr", {}, h("th", {}, "Trả lời từ FAQ (không tính)"), h("td", {}, j.faq)),
+        h("tr", {}, h("th", {}, "Token vào / ra"), h("td", {}, `${j.tokens_in} / ${j.tokens_out}`)))),
+      h("p", {}, h("b", {}, "Lý do chuyển nhân viên")),
+      h("table", {}, h("tbody", {}, j.handoffs.map((x) => h("tr", {}, h("td", {}, reasonText(x.reason) || "—"), h("td", {}, x.n))))),
+      h("p", { class: "muted" }, "“Thiếu dữ liệu” nhiều = nên bổ sung kho kiến thức cho các câu khách hỏi."));
+  }
+
+  if ($("token").value) boot(); else say("Nhập token quản trị (ADMIN_TOKEN) để bắt đầu.");
+})();
+</script>
+</body>
+</html>

@@ -31,6 +31,7 @@ export async function answer(gw: Gateway, ref: BotRef, input: { text: string; lo
     const x: Ctx = { c, ref, bot, conv: conv.id, locale: input.locale, text };
     if (!text) return reply(x, "empty", texts.empty[x.locale](), [], undefined, false);
     await c.query("INSERT INTO messages (tenant_id, conversation_id, role, text) VALUES ($1, $2, 'customer', $3)", [ref.tenant_id, conv.id, text]);
+    await c.query("UPDATE conversations SET last_message_at = now() WHERE id = $1", [conv.id]);
 
     // A staff member has taken over: the bot stays quiet.
     if (conv.state === "human") return { conversationId: conv.id, kind: "handoff", text: "", sources: [], reason: "human-mode" };
@@ -114,6 +115,7 @@ async function reply(x: Ctx, kind: Kind, text: string, sources: string[], reason
 
 /** Flags the conversation for staff. "asked-for-person" also pauses the bot for the rest of the conversation. */
 async function handoff(x: Ctx, reason: string, text = texts.handoff[x.locale](x.bot.name)): Promise<ChatResult> {
-  if (reason === "asked-for-person") await x.c.query("UPDATE conversations SET state = 'human' WHERE id = $1", [x.conv]);
+  // Every handoff shows up first in the staff inbox; asking for a person also pauses the bot.
+  await x.c.query(`UPDATE conversations SET needs_staff = true${reason === "asked-for-person" ? ", state = 'human'" : ""} WHERE id = $1`, [x.conv]);
   return reply(x, "handoff", text, [], reason);
 }

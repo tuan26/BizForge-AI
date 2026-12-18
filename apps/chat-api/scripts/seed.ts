@@ -23,8 +23,8 @@ for (const b of bots as DemoBot[]) {
   let row = (await c.query<{ id: string; tenant_id: string }>("SELECT id, tenant_id FROM bots WHERE public_key = $1", [key])).rows[0];
   if (!row) {
     const t = (await c.query<{ id: string }>("INSERT INTO tenants (name, plan) VALUES ($1, 'chat_trial') RETURNING id", [`Demo · ${b.name}`])).rows[0];
-    row = (await c.query<{ id: string; tenant_id: string }>("INSERT INTO bots (tenant_id, public_key, name, greeting) VALUES ($1,$2,$3,$4) RETURNING id, tenant_id", [t.id, key, b.name, b.greeting])).rows[0];
-  } else await c.query("UPDATE bots SET name = $2, greeting = $3 WHERE id = $1", [row.id, b.name, b.greeting]);
+    row = (await c.query<{ id: string; tenant_id: string }>("INSERT INTO bots (tenant_id, public_key, name, greeting, is_demo) VALUES ($1,$2,$3,$4,true) RETURNING id, tenant_id", [t.id, key, b.name, b.greeting])).rows[0];
+  } else await c.query("UPDATE bots SET name = $2, greeting = $3, is_demo = true WHERE id = $1", [row.id, b.name, b.greeting]);
   for (const f of b.facts) {
     const content = fill(f.a);
     await c.query(

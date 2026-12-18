@@ -9,10 +9,14 @@ cp .env.example .env              # local values only; real keys go in the secre
 npm install
 npm run migrate                   # Postgres 16 + pg_trgm + pgvector
 npm run seed                      # 4 demo tenants from the website demo bots (keys demo-<id>)
-npm test                          # 17 tests: RLS, verification, fallback, limits, admin flow, HTTP
+npm test                          # 25 tests: RLS, verification, fallback, limits, admin, import, inbox, widget API
 npm run eval                      # suggested questions + traps; must be 0 invented numbers
 npm start                         # http://127.0.0.1:8787  (POST /v1/chat, GET /health)
 ```
+
+Local admin: run with `ADMIN_TOKEN=<anything> npm start`, open http://127.0.0.1:8787/ui/admin and enter the token (inbox, staff replies, knowledge review, CSV import, embed code, usage).
+
+Widget on any page: `<script src="http://127.0.0.1:8787/widget.js" data-bot="demo-lang" data-locale="vi" async></script>`. Restrict real bots to their sites in Admin → Widget.
 
 Website against the local engine: build it with `NEXT_PUBLIC_CHAT_API_URL=http://127.0.0.1:8787`. Without it the website stays simulated.
 
